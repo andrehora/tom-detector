@@ -2,6 +2,7 @@
 
 Detects *Tests Obsessed by Methods* (TOM): a test method that covers multiple paths of a single production method.
 These tests can usually be split into smaller tests, each verifying a single behavior. 
+
 Example report: [test_setfirstweekday](https://andrehora.github.io/tom-detector/html/calendar/__main__.CalendarTestCase.test_setfirstweekday.html), a TOM test from the standard library's `calendar`.
 
 Paper: [Test Behaviors, Not Methods! Detecting Tests Obsessed by Methods](https://arxiv.org/pdf/2602.00761) (ICPC 2026).
