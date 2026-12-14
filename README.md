@@ -1,4 +1,4 @@
-# tom-detector
+# TOM Detector
 
 Detects Tests Obsessed by Methods (TOM): a test method that covers multiple paths of a single production method.
 Example report: [test_setfirstweekday](https://andrehora.github.io/tom-detector/html/calendar/__main__.CalendarTestCase.test_setfirstweekday.html), a TOM test from the standard library's `calendar`.
