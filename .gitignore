@@ -1,0 +1,11 @@
+__pycache__
+.pytest_cache
+.coverage
+.DS_Store
+.venv
+
+# Generated tom_detector reports
+reports/
+
+# SpotFlow: cloned and installed separately (see README)
+spotflow/

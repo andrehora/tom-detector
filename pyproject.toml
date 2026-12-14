@@ -1,0 +1,29 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "tom_detector"
+version = "0.1"
+description = "Detect Tests Obsessed by Methods (TOM)"
+authors = [
+  { name="Andre Hora", email="andrehoraa@gmail.com" },
+]
+license = "MIT"
+readme = "README.md"
+keywords = ["dynamic-analysis", "testing"]
+requires-python = ">=3.15"
+dependencies = [
+  'spotflow >= 2.0.0',
+]
+
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.15",
+    "License :: OSI Approved :: MIT License",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Topic :: Software Development :: Quality Assurance",
+    "Topic :: Software Development :: Testing"
+]
