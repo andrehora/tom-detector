@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <title>tests.test_strutils.test_pluralize_x</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=emulateIE7" />
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>&#128270;</text></svg>">
+    <link rel="stylesheet" href="highlight.css" type="text/css">
+</head>
+<body class="pyfile">
+    <div id="source">
+        <div class="highlight">
+            <div id="header">
+                <div class="content">
+                    <h1>Test: tests.test_strutils.test_pluralize_x</h1>
+                    <span>Methods: 1, </span>
+                    <span>Paths: 2, </span>
+                    <span>Calls: 7</span>
+                    <p>
+                        <button title="boltons.strutils.pluralize: path 1" onclick="location.hash = 'call-1'">1</button>
+                        <button title="boltons.strutils.pluralize: path 2" onclick="location.hash = 'call-2'">2</button>
+                    </p>
+                    <div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">test_pluralize_x</span><span class="p">():</span>
+    <span class="n">pluralize</span> <span class="o">=</span> <span class="n">strutils</span><span class="o">.</span><span class="n">pluralize</span>
+    <span class="c1"># Words ending in 'x' take an '-es' plural, like the 's'/'ch'/'sh' cases</span>
+    <span class="c1"># already handled; previously they wrongly got a bare 's' ('boxs').</span>
+    <span class="k">assert</span> <span class="n">pluralize</span><span class="p">(</span><span class="s1">'box'</span><span class="p">)</span> <span class="o">==</span> <span class="s1">'boxes'</span>
+    <span class="k">assert</span> <span class="n">pluralize</span><span class="p">(</span><span class="s1">'fox'</span><span class="p">)</span> <span class="o">==</span> <span class="s1">'foxes'</span>
+    <span class="k">assert</span> <span class="n">pluralize</span><span class="p">(</span><span class="s1">'tax'</span><span class="p">)</span> <span class="o">==</span> <span class="s1">'taxes'</span>
+    <span class="k">assert</span> <span class="n">pluralize</span><span class="p">(</span><span class="s1">'prefix'</span><span class="p">)</span> <span class="o">==</span> <span class="s1">'prefixes'</span>
+    <span class="c1"># Case pattern is preserved, like the rest of pluralize().</span>
+    <span class="k">assert</span> <span class="n">pluralize</span><span class="p">(</span><span class="s1">'Box'</span><span class="p">)</span> <span class="o">==</span> <span class="s1">'Boxes'</span>
+    <span class="k">assert</span> <span class="n">pluralize</span><span class="p">(</span><span class="s1">'FOX'</span><span class="p">)</span> <span class="o">==</span> <span class="s1">'FOXES'</span>
+    <span class="c1"># Irregular '-x' words are unaffected (handled before the rule).</span>
+    <span class="k">assert</span> <span class="n">pluralize</span><span class="p">(</span><span class="s1">'ox'</span><span class="p">)</span> <span class="o">==</span> <span class="s1">'oxen'</span>
+</pre></div>
+                    <span><a href="index.html">Home</a></span>
+                </div>
+            </div>
+            <hr>
+            <h3 id="call-1">boltons.strutils.pluralize (6)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.80 (8/10)
+                </button>
+                <button>
+                    Path pos: 1 out of 2
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">pluralize</span><span class="p">(</span><span class="n">word</span><span class="p">):</span></span>
+<span class="num"><a href="#2">2</a></span><span><span class="w">    </span><span class="sd">"""Semi-intelligently converts an English *word* from singular form to</span></span>
+<span class="num"><a href="#3">3</a></span><span><span class="sd">    plural, preserving case pattern.</span></span>
+<span class="num"><a href="#4">4</a></span><span></span>
+<span class="num"><a href="#5">5</a></span><span><span class="sd">    &gt;&gt;&gt; pluralize('friend')</span></span>
+<span class="num"><a href="#6">6</a></span><span><span class="sd">    'friends'</span></span>
+<span class="num"><a href="#7">7</a></span><span><span class="sd">    &gt;&gt;&gt; pluralize('enemy')</span></span>
+<span class="num"><a href="#8">8</a></span><span><span class="sd">    'enemies'</span></span>
+<span class="num"><a href="#9">9</a></span><span><span class="sd">    &gt;&gt;&gt; pluralize('Sheep')</span></span>
+<span class="num"><a href="#10">10</a></span><span><span class="sd">    'Sheep'</span></span>
+<span class="num"><a href="#11">11</a></span><span><span class="sd">    """</span></span>
+<span class="num"><a href="#12">12</a></span><span class="full run">    <span class="n">orig_word</span><span class="p">,</span> <span class="n">word</span> <span class="o">=</span> <span class="n">word</span><span class="p">,</span> <span class="n">word</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span></span>
+<span class="num"><a href="#13">13</a></span><span class="full run">    <span class="k">if</span> <span class="ow">not</span> <span class="n">word</span> <span class="ow">or</span> <span class="n">word</span> <span class="ow">in</span> <span class="n">_IRR_P2S</span><span class="p">:</span></span>
+<span class="num"><a href="#14">14</a></span><span class="full not_run">        <span class="k">return</span> <span class="n">orig_word</span></span>
+<span class="num"><a href="#15">15</a></span><span class="full run">    <span class="n">irr_plural</span> <span class="o">=</span> <span class="n">_IRR_S2P</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">word</span><span class="p">)</span></span>
+<span class="num"><a href="#16">16</a></span><span class="full run">    <span class="k">if</span> <span class="n">irr_plural</span><span class="p">:</span></span>
+<span class="num"><a href="#17">17</a></span><span class="full not_run">        <span class="n">plural</span> <span class="o">=</span> <span class="n">irr_plural</span></span>
+<span class="num"><a href="#18">18</a></span><span class="full run">    <span class="k">elif</span> <span class="n">word</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s1">'y'</span><span class="p">)</span> <span class="ow">and</span> <span class="n">word</span><span class="p">[</span><span class="o">-</span><span class="mi">2</span><span class="p">:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="ow">not</span> <span class="ow">in</span> <span class="s1">'aeiou'</span><span class="p">:</span></span>
+<span class="num"><a href="#19">19</a></span><span class="full not_run">        <span class="n">plural</span> <span class="o">=</span> <span class="n">word</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="s1">'ies'</span></span>
+<span class="num"><a href="#20">20</a></span><span class="full run">    <span class="k">elif</span> <span class="n">word</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="ow">in</span> <span class="s1">'sxz'</span> <span class="ow">or</span> <span class="n">word</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s1">'ch'</span><span class="p">)</span> <span class="ow">or</span> <span class="n">word</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s1">'sh'</span><span class="p">):</span></span>
+<span class="num"><a href="#21">21</a></span><span class="full run">        <span class="n">plural</span> <span class="o">=</span> <span class="n">word</span> <span class="k">if</span> <span class="n">word</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s1">'es'</span><span class="p">)</span> <span class="k">else</span> <span class="n">word</span> <span class="o">+</span> <span class="s1">'es'</span></span>
+<span class="num"><a href="#22">22</a></span><span>    <span class="k">else</span><span class="p">:</span></span>
+<span class="num"><a href="#23">23</a></span><span class="full not_run">        <span class="n">plural</span> <span class="o">=</span> <span class="n">word</span> <span class="o">+</span> <span class="s1">'s'</span></span>
+<span class="num"><a href="#24">24</a></span><span class="full run">    <span class="k">return</span> <span class="n">_match_case</span><span class="p">(</span><span class="n">orig_word</span><span class="p">,</span> <span class="n">plural</span><span class="p">)</span></span>
+            </pre>
+            <hr>
+            <h3 id="call-2">boltons.strutils.pluralize (1)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.20 (2/10)
+                </button>
+                <button>
+                    Path pos: 2 out of 2
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">pluralize</span><span class="p">(</span><span class="n">word</span><span class="p">):</span></span>
+<span class="num"><a href="#2">2</a></span><span><span class="w">    </span><span class="sd">"""Semi-intelligently converts an English *word* from singular form to</span></span>
+<span class="num"><a href="#3">3</a></span><span><span class="sd">    plural, preserving case pattern.</span></span>
+<span class="num"><a href="#4">4</a></span><span></span>
+<span class="num"><a href="#5">5</a></span><span><span class="sd">    &gt;&gt;&gt; pluralize('friend')</span></span>
+<span class="num"><a href="#6">6</a></span><span><span class="sd">    'friends'</span></span>
+<span class="num"><a href="#7">7</a></span><span><span class="sd">    &gt;&gt;&gt; pluralize('enemy')</span></span>
+<span class="num"><a href="#8">8</a></span><span><span class="sd">    'enemies'</span></span>
+<span class="num"><a href="#9">9</a></span><span><span class="sd">    &gt;&gt;&gt; pluralize('Sheep')</span></span>
+<span class="num"><a href="#10">10</a></span><span><span class="sd">    'Sheep'</span></span>
+<span class="num"><a href="#11">11</a></span><span><span class="sd">    """</span></span>
+<span class="num"><a href="#12">12</a></span><span class="full run">    <span class="n">orig_word</span><span class="p">,</span> <span class="n">word</span> <span class="o">=</span> <span class="n">word</span><span class="p">,</span> <span class="n">word</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span></span>
+<span class="num"><a href="#13">13</a></span><span class="full run">    <span class="k">if</span> <span class="ow">not</span> <span class="n">word</span> <span class="ow">or</span> <span class="n">word</span> <span class="ow">in</span> <span class="n">_IRR_P2S</span><span class="p">:</span></span>
+<span class="num"><a href="#14">14</a></span><span class="full not_run">        <span class="k">return</span> <span class="n">orig_word</span></span>
+<span class="num"><a href="#15">15</a></span><span class="full run">    <span class="n">irr_plural</span> <span class="o">=</span> <span class="n">_IRR_S2P</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">word</span><span class="p">)</span></span>
+<span class="num"><a href="#16">16</a></span><span class="full run">    <span class="k">if</span> <span class="n">irr_plural</span><span class="p">:</span></span>
+<span class="num"><a href="#17">17</a></span><span class="full run">        <span class="n">plural</span> <span class="o">=</span> <span class="n">irr_plural</span></span>
+<span class="num"><a href="#18">18</a></span><span class="full not_run">    <span class="k">elif</span> <span class="n">word</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s1">'y'</span><span class="p">)</span> <span class="ow">and</span> <span class="n">word</span><span class="p">[</span><span class="o">-</span><span class="mi">2</span><span class="p">:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="ow">not</span> <span class="ow">in</span> <span class="s1">'aeiou'</span><span class="p">:</span></span>
+<span class="num"><a href="#19">19</a></span><span class="full not_run">        <span class="n">plural</span> <span class="o">=</span> <span class="n">word</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="s1">'ies'</span></span>
+<span class="num"><a href="#20">20</a></span><span class="full not_run">    <span class="k">elif</span> <span class="n">word</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="ow">in</span> <span class="s1">'sxz'</span> <span class="ow">or</span> <span class="n">word</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s1">'ch'</span><span class="p">)</span> <span class="ow">or</span> <span class="n">word</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s1">'sh'</span><span class="p">):</span></span>
+<span class="num"><a href="#21">21</a></span><span class="full not_run">        <span class="n">plural</span> <span class="o">=</span> <span class="n">word</span> <span class="k">if</span> <span class="n">word</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s1">'es'</span><span class="p">)</span> <span class="k">else</span> <span class="n">word</span> <span class="o">+</span> <span class="s1">'es'</span></span>
+<span class="num"><a href="#22">22</a></span><span>    <span class="k">else</span><span class="p">:</span></span>
+<span class="num"><a href="#23">23</a></span><span class="full not_run">        <span class="n">plural</span> <span class="o">=</span> <span class="n">word</span> <span class="o">+</span> <span class="s1">'s'</span></span>
+<span class="num"><a href="#24">24</a></span><span class="full run">    <span class="k">return</span> <span class="n">_match_case</span><span class="p">(</span><span class="n">orig_word</span><span class="p">,</span> <span class="n">plural</span><span class="p">)</span></span>
+            </pre>
+        </div>
+    </div>
+</body>
+</html>

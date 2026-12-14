@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <title>tests.test_locales.TestZuluLocale.test_format_timeframe</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=emulateIE7" />
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>&#128270;</text></svg>">
+    <link rel="stylesheet" href="highlight.css" type="text/css">
+</head>
+<body class="pyfile">
+    <div id="source">
+        <div class="highlight">
+            <div id="header">
+                <div class="content">
+                    <h1>Test: tests.test_locales.TestZuluLocale.test_format_timeframe</h1>
+                    <span>Methods: 1, </span>
+                    <span>Paths: 3, </span>
+                    <span>Calls: 29</span>
+                    <p>
+                        <button title="arrow.locales.ZuluLocale._format_timeframe: path 1" onclick="location.hash = 'call-1'">1</button>
+                        <button title="arrow.locales.ZuluLocale._format_timeframe: path 1" onclick="location.hash = 'call-2'">1</button>
+                        <button title="arrow.locales.ZuluLocale._format_timeframe: path 2" onclick="location.hash = 'call-3'">2</button>
+                    </p>
+                    <div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">test_format_timeframe</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="c1"># Now</span>
+        <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">locale</span><span class="o">.</span><span class="n">_format_timeframe</span><span class="p">(</span><span class="s2">"now"</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"manje"</span>
+        <span class="c1"># Second(s)</span>
+        <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">locale</span><span class="o">.</span><span class="n">_format_timeframe</span><span class="p">(</span><span class="s2">"second"</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"umzuzwana"</span>
+        <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">locale</span><span class="o">.</span><span class="n">_format_timeframe</span><span class="p">(</span><span class="s2">"second"</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"ngomzuzwana"</span>
+        <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">locale</span><span class="o">.</span><span class="n">_format_timeframe</span><span class="p">(</span><span class="s2">"seconds"</span><span class="p">,</span> <span class="o">-</span><span class="mi">3</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"3 imizuzwana"</span>
+        <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">locale</span><span class="o">.</span><span class="n">_format_timeframe</span><span class="p">(</span><span class="s2">"seconds"</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"3 ngemizuzwana"</span>
+        <span class="c1"># Minute(s)</span>
+        <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">locale</span><span class="o">.</span><span class="n">_format_timeframe</span><span class="p">(</span><span class="s2">"minute"</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"umzuzu"</span>
+        <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">locale</span><span class="o">.</span><span class="n">_format_timeframe</span><span class="p">(</span><span class="s2">"minute"</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"ngomzuzu"</span>
+        <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">locale</span><span class="o">.</span><span class="n">_format_timeframe</span><span class="p">(</span><span class="s2">"minutes"</span><span class="p">,</span> <span class="o">-</span><span class="mi">4</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"4 imizuzu"</span>
+        <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">locale</span><span class="o">.</span><span class="n">_format_timeframe</span><span class="p">(</span><span class="s2">"minutes"</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"4 ngemizuzu"</span>
+        <span class="c1"># Hour(s)</span>
+        <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">locale</span><span class="o">.</span><span class="n">_format_timeframe</span><span class="p">(</span><span class="s2">"hour"</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"ihora"</span>
+        <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">locale</span><span class="o">.</span><span class="n">_format_timeframe</span><span class="p">(</span><span class="s2">"hour"</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"ngehora"</span>
+        <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">locale</span><span class="o">.</span><span class="n">_format_timeframe</span><span class="p">(</span><span class="s2">"hours"</span><span class="p">,</span> <span class="o">-</span><span class="mi">23</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"23 amahora"</span>
+        <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">locale</span><span class="o">.</span><span class="n">_format_timeframe</span><span class="p">(</span><span class="s2">"hours"</span><span class="p">,</span> <span class="mi">23</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"23 emahoreni"</span>
+        <span class="c1"># Day(s)</span>
+        <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">locale</span><span class="o">.</span><span class="n">_format_timeframe</span><span class="p">(</span><span class="s2">"day"</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"usuku"</span>
+        <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">locale</span><span class="o">.</span><span class="n">_format_timeframe</span><span class="p">(</span><span class="s2">"day"</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"ngosuku"</span>
+        <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">locale</span><span class="o">.</span><span class="n">_format_timeframe</span><span class="p">(</span><span class="s2">"days"</span><span class="p">,</span> <span class="o">-</span><span class="mi">12</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"12 izinsuku"</span>
+        <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">locale</span><span class="o">.</span><span class="n">_format_timeframe</span><span class="p">(</span><span class="s2">"days"</span><span class="p">,</span> <span class="mi">12</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"12 ezinsukwini"</span>
+        <span class="c1"># Day(s)</span>
+        <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">locale</span><span class="o">.</span><span class="n">_format_timeframe</span><span class="p">(</span><span class="s2">"week"</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"isonto"</span>
+        <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">locale</span><span class="o">.</span><span class="n">_format_timeframe</span><span class="p">(</span><span class="s2">"week"</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"ngesonto"</span>
+        <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">locale</span><span class="o">.</span><span class="n">_format_timeframe</span><span class="p">(</span><span class="s2">"weeks"</span><span class="p">,</span> <span class="o">-</span><span class="mi">12</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"12 amasonto"</span>
+        <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">locale</span><span class="o">.</span><span class="n">_format_timeframe</span><span class="p">(</span><span class="s2">"weeks"</span><span class="p">,</span> <span class="mi">12</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"12 emasontweni"</span>
+        <span class="c1"># Month(s)</span>
+        <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">locale</span><span class="o">.</span><span class="n">_format_timeframe</span><span class="p">(</span><span class="s2">"month"</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"inyanga"</span>
+        <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">locale</span><span class="o">.</span><span class="n">_format_timeframe</span><span class="p">(</span><span class="s2">"month"</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"ngenyanga"</span>
+        <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">locale</span><span class="o">.</span><span class="n">_format_timeframe</span><span class="p">(</span><span class="s2">"months"</span><span class="p">,</span> <span class="o">-</span><span class="mi">2</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"2 izinyanga"</span>
+        <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">locale</span><span class="o">.</span><span class="n">_format_timeframe</span><span class="p">(</span><span class="s2">"months"</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"2 ezinyangeni"</span>
+        <span class="c1"># Year(s)</span>
+        <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">locale</span><span class="o">.</span><span class="n">_format_timeframe</span><span class="p">(</span><span class="s2">"year"</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"unyaka"</span>
+        <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">locale</span><span class="o">.</span><span class="n">_format_timeframe</span><span class="p">(</span><span class="s2">"year"</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"ngonyak"</span>
+        <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">locale</span><span class="o">.</span><span class="n">_format_timeframe</span><span class="p">(</span><span class="s2">"years"</span><span class="p">,</span> <span class="o">-</span><span class="mi">2</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"2 iminyaka"</span>
+        <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">locale</span><span class="o">.</span><span class="n">_format_timeframe</span><span class="p">(</span><span class="s2">"years"</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"2 eminyakeni"</span>
+</pre></div>
+                    <span><a href="index.html">Home</a></span>
+                </div>
+            </div>
+            <hr>
+            <h3 id="call-1">arrow.locales.ZuluLocale._format_timeframe (14)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.48 (62/129)
+                </button>
+                <button>
+                    Path pos: 1 out of 3
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">_format_timeframe</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">timeframe</span><span class="p">:</span> <span class="n">TimeFrameLiteral</span><span class="p">,</span> <span class="n">delta</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span></span>
+<span class="num"><a href="#2">2</a></span><span><span class="w">        </span><span class="sd">"""Zulu aware time frame format function, takes into account</span></span>
+<span class="num"><a href="#3">3</a></span><span><span class="sd">        the differences between past and future forms."""</span></span>
+<span class="num"><a href="#4">4</a></span><span class="full run">        <span class="n">abs_delta</span> <span class="o">=</span> <span class="nb">abs</span><span class="p">(</span><span class="n">delta</span><span class="p">)</span></span>
+<span class="num"><a href="#5">5</a></span><span class="full run">        <span class="n">form</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">timeframes</span><span class="p">[</span><span class="n">timeframe</span><span class="p">]</span></span>
+<span class="num"><a href="#6">6</a></span><span></span>
+<span class="num"><a href="#7">7</a></span><span class="full run">        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">form</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span></span>
+<span class="num"><a href="#8">8</a></span><span class="full not_run">            <span class="k">return</span> <span class="n">form</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">abs_delta</span><span class="p">)</span></span>
+<span class="num"><a href="#9">9</a></span><span></span>
+<span class="num"><a href="#10">10</a></span><span class="full run">        <span class="k">if</span> <span class="n">delta</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span></span>
+<span class="num"><a href="#11">11</a></span><span class="full not_run">            <span class="n">key</span> <span class="o">=</span> <span class="s2">"future"</span></span>
+<span class="num"><a href="#12">12</a></span><span>        <span class="k">else</span><span class="p">:</span></span>
+<span class="num"><a href="#13">13</a></span><span class="full run">            <span class="n">key</span> <span class="o">=</span> <span class="s2">"past"</span></span>
+<span class="num"><a href="#14">14</a></span><span class="full run">        <span class="n">form</span> <span class="o">=</span> <span class="n">form</span><span class="p">[</span><span class="n">key</span><span class="p">]</span></span>
+<span class="num"><a href="#15">15</a></span><span></span>
+<span class="num"><a href="#16">16</a></span><span class="full run">        <span class="k">return</span> <span class="n">form</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">abs_delta</span><span class="p">)</span></span>
+            </pre>
+            <hr>
+            <h3 id="call-2">arrow.locales.ZuluLocale._format_timeframe (14)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.48 (62/129)
+                </button>
+                <button>
+                    Path pos: 1 out of 3
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">_format_timeframe</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">timeframe</span><span class="p">:</span> <span class="n">TimeFrameLiteral</span><span class="p">,</span> <span class="n">delta</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span></span>
+<span class="num"><a href="#2">2</a></span><span><span class="w">        </span><span class="sd">"""Zulu aware time frame format function, takes into account</span></span>
+<span class="num"><a href="#3">3</a></span><span><span class="sd">        the differences between past and future forms."""</span></span>
+<span class="num"><a href="#4">4</a></span><span class="full run">        <span class="n">abs_delta</span> <span class="o">=</span> <span class="nb">abs</span><span class="p">(</span><span class="n">delta</span><span class="p">)</span></span>
+<span class="num"><a href="#5">5</a></span><span class="full run">        <span class="n">form</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">timeframes</span><span class="p">[</span><span class="n">timeframe</span><span class="p">]</span></span>
+<span class="num"><a href="#6">6</a></span><span></span>
+<span class="num"><a href="#7">7</a></span><span class="full run">        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">form</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span></span>
+<span class="num"><a href="#8">8</a></span><span class="full not_run">            <span class="k">return</span> <span class="n">form</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">abs_delta</span><span class="p">)</span></span>
+<span class="num"><a href="#9">9</a></span><span></span>
+<span class="num"><a href="#10">10</a></span><span class="full run">        <span class="k">if</span> <span class="n">delta</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span></span>
+<span class="num"><a href="#11">11</a></span><span class="full run">            <span class="n">key</span> <span class="o">=</span> <span class="s2">"future"</span></span>
+<span class="num"><a href="#12">12</a></span><span>        <span class="k">else</span><span class="p">:</span></span>
+<span class="num"><a href="#13">13</a></span><span class="full not_run">            <span class="n">key</span> <span class="o">=</span> <span class="s2">"past"</span></span>
+<span class="num"><a href="#14">14</a></span><span class="full run">        <span class="n">form</span> <span class="o">=</span> <span class="n">form</span><span class="p">[</span><span class="n">key</span><span class="p">]</span></span>
+<span class="num"><a href="#15">15</a></span><span></span>
+<span class="num"><a href="#16">16</a></span><span class="full run">        <span class="k">return</span> <span class="n">form</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">abs_delta</span><span class="p">)</span></span>
+            </pre>
+            <hr>
+            <h3 id="call-3">arrow.locales.ZuluLocale._format_timeframe (1)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.04 (5/129)
+                </button>
+                <button>
+                    Path pos: 2 out of 3
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">_format_timeframe</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">timeframe</span><span class="p">:</span> <span class="n">TimeFrameLiteral</span><span class="p">,</span> <span class="n">delta</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span></span>
+<span class="num"><a href="#2">2</a></span><span><span class="w">        </span><span class="sd">"""Zulu aware time frame format function, takes into account</span></span>
+<span class="num"><a href="#3">3</a></span><span><span class="sd">        the differences between past and future forms."""</span></span>
+<span class="num"><a href="#4">4</a></span><span class="full run">        <span class="n">abs_delta</span> <span class="o">=</span> <span class="nb">abs</span><span class="p">(</span><span class="n">delta</span><span class="p">)</span></span>
+<span class="num"><a href="#5">5</a></span><span class="full run">        <span class="n">form</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">timeframes</span><span class="p">[</span><span class="n">timeframe</span><span class="p">]</span></span>
+<span class="num"><a href="#6">6</a></span><span></span>
+<span class="num"><a href="#7">7</a></span><span class="full run">        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">form</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span></span>
+<span class="num"><a href="#8">8</a></span><span class="full run">            <span class="k">return</span> <span class="n">form</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">abs_delta</span><span class="p">)</span></span>
+<span class="num"><a href="#9">9</a></span><span></span>
+<span class="num"><a href="#10">10</a></span><span class="full not_run">        <span class="k">if</span> <span class="n">delta</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span></span>
+<span class="num"><a href="#11">11</a></span><span class="full not_run">            <span class="n">key</span> <span class="o">=</span> <span class="s2">"future"</span></span>
+<span class="num"><a href="#12">12</a></span><span>        <span class="k">else</span><span class="p">:</span></span>
+<span class="num"><a href="#13">13</a></span><span class="full not_run">            <span class="n">key</span> <span class="o">=</span> <span class="s2">"past"</span></span>
+<span class="num"><a href="#14">14</a></span><span class="full not_run">        <span class="n">form</span> <span class="o">=</span> <span class="n">form</span><span class="p">[</span><span class="n">key</span><span class="p">]</span></span>
+<span class="num"><a href="#15">15</a></span><span></span>
+<span class="num"><a href="#16">16</a></span><span class="full not_run">        <span class="k">return</span> <span class="n">form</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">abs_delta</span><span class="p">)</span></span>
+            </pre>
+        </div>
+    </div>
+</body>
+</html>

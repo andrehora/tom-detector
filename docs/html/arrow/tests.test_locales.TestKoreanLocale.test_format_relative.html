@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <title>tests.test_locales.TestKoreanLocale.test_format_relative</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=emulateIE7" />
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>&#128270;</text></svg>">
+    <link rel="stylesheet" href="highlight.css" type="text/css">
+</head>
+<body class="pyfile">
+    <div id="source">
+        <div class="highlight">
+            <div id="header">
+                <div class="content">
+                    <h1>Test: tests.test_locales.TestKoreanLocale.test_format_relative</h1>
+                    <span>Methods: 1, </span>
+                    <span>Paths: 5, </span>
+                    <span>Calls: 36</span>
+                    <p>
+                        <button title="arrow.locales.KoreanLocale._format_relative: path 1" onclick="location.hash = 'call-1'">1</button>
+                        <button title="arrow.locales.KoreanLocale._format_relative: path 2" onclick="location.hash = 'call-2'">2</button>
+                        <button title="arrow.locales.KoreanLocale._format_relative: path 3" onclick="location.hash = 'call-3'">3</button>
+                        <button title="arrow.locales.KoreanLocale._format_relative: path 4" onclick="location.hash = 'call-4'">4</button>
+                        <button title="arrow.locales.KoreanLocale._format_relative: path 5" onclick="location.hash = 'call-5'">5</button>
+                    </p>
+                    <div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">test_format_relative</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">locale</span><span class="o">.</span><span class="n">_format_relative</span><span class="p">(</span><span class="s2">"&#51648;&#44552;"</span><span class="p">,</span> <span class="s2">"now"</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"&#51648;&#44552;"</span>
+        <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">locale</span><span class="o">.</span><span class="n">_format_relative</span><span class="p">(</span><span class="s2">"1&#52488;"</span><span class="p">,</span> <span class="s2">"second"</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"1&#52488; &#54980;"</span>
+        <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">locale</span><span class="o">.</span><span class="n">_format_relative</span><span class="p">(</span><span class="s2">"2&#52488;"</span><span class="p">,</span> <span class="s2">"seconds"</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"2&#52488; &#54980;"</span>
+        <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">locale</span><span class="o">.</span><span class="n">_format_relative</span><span class="p">(</span><span class="s2">"1&#48516;"</span><span class="p">,</span> <span class="s2">"minute"</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"1&#48516; &#54980;"</span>
+        <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">locale</span><span class="o">.</span><span class="n">_format_relative</span><span class="p">(</span><span class="s2">"2&#48516;"</span><span class="p">,</span> <span class="s2">"minutes"</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"2&#48516; &#54980;"</span>
+        <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">locale</span><span class="o">.</span><span class="n">_format_relative</span><span class="p">(</span><span class="s2">"&#54620;&#49884;&#44036;"</span><span class="p">,</span> <span class="s2">"hour"</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"&#54620;&#49884;&#44036; &#54980;"</span>
+        <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">locale</span><span class="o">.</span><span class="n">_format_relative</span><span class="p">(</span><span class="s2">"2&#49884;&#44036;"</span><span class="p">,</span> <span class="s2">"hours"</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"2&#49884;&#44036; &#54980;"</span>
+        <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">locale</span><span class="o">.</span><span class="n">_format_relative</span><span class="p">(</span><span class="s2">"&#54616;&#47336;"</span><span class="p">,</span> <span class="s2">"day"</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"&#45236;&#51068;"</span>
+        <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">locale</span><span class="o">.</span><span class="n">_format_relative</span><span class="p">(</span><span class="s2">"2&#51068;"</span><span class="p">,</span> <span class="s2">"days"</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"&#47784;&#47112;"</span>
+        <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">locale</span><span class="o">.</span><span class="n">_format_relative</span><span class="p">(</span><span class="s2">"3&#51068;"</span><span class="p">,</span> <span class="s2">"days"</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"&#44544;&#54588;"</span>
+        <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">locale</span><span class="o">.</span><span class="n">_format_relative</span><span class="p">(</span><span class="s2">"4&#51068;"</span><span class="p">,</span> <span class="s2">"days"</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"&#44536;&#44544;&#54588;"</span>
+        <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">locale</span><span class="o">.</span><span class="n">_format_relative</span><span class="p">(</span><span class="s2">"5&#51068;"</span><span class="p">,</span> <span class="s2">"days"</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"5&#51068; &#54980;"</span>
+        <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">locale</span><span class="o">.</span><span class="n">_format_relative</span><span class="p">(</span><span class="s2">"1&#51452;"</span><span class="p">,</span> <span class="s2">"week"</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"1&#51452; &#54980;"</span>
+        <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">locale</span><span class="o">.</span><span class="n">_format_relative</span><span class="p">(</span><span class="s2">"2&#51452;"</span><span class="p">,</span> <span class="s2">"weeks"</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"2&#51452; &#54980;"</span>
+        <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">locale</span><span class="o">.</span><span class="n">_format_relative</span><span class="p">(</span><span class="s2">"&#54620;&#45804;"</span><span class="p">,</span> <span class="s2">"month"</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"&#54620;&#45804; &#54980;"</span>
+        <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">locale</span><span class="o">.</span><span class="n">_format_relative</span><span class="p">(</span><span class="s2">"2&#44060;&#50900;"</span><span class="p">,</span> <span class="s2">"months"</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"2&#44060;&#50900; &#54980;"</span>
+        <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">locale</span><span class="o">.</span><span class="n">_format_relative</span><span class="p">(</span><span class="s2">"1&#45380;"</span><span class="p">,</span> <span class="s2">"year"</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"&#45236;&#45380;"</span>
+        <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">locale</span><span class="o">.</span><span class="n">_format_relative</span><span class="p">(</span><span class="s2">"2&#45380;"</span><span class="p">,</span> <span class="s2">"years"</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"&#45236;&#54980;&#45380;"</span>
+        <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">locale</span><span class="o">.</span><span class="n">_format_relative</span><span class="p">(</span><span class="s2">"3&#45380;"</span><span class="p">,</span> <span class="s2">"years"</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"3&#45380; &#54980;"</span>
+        <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">locale</span><span class="o">.</span><span class="n">_format_relative</span><span class="p">(</span><span class="s2">"1&#52488;"</span><span class="p">,</span> <span class="s2">"second"</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"1&#52488; &#51204;"</span>
+        <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">locale</span><span class="o">.</span><span class="n">_format_relative</span><span class="p">(</span><span class="s2">"2&#52488;"</span><span class="p">,</span> <span class="s2">"seconds"</span><span class="p">,</span> <span class="o">-</span><span class="mi">2</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"2&#52488; &#51204;"</span>
+        <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">locale</span><span class="o">.</span><span class="n">_format_relative</span><span class="p">(</span><span class="s2">"1&#48516;"</span><span class="p">,</span> <span class="s2">"minute"</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"1&#48516; &#51204;"</span>
+        <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">locale</span><span class="o">.</span><span class="n">_format_relative</span><span class="p">(</span><span class="s2">"2&#48516;"</span><span class="p">,</span> <span class="s2">"minutes"</span><span class="p">,</span> <span class="o">-</span><span class="mi">2</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"2&#48516; &#51204;"</span>
+        <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">locale</span><span class="o">.</span><span class="n">_format_relative</span><span class="p">(</span><span class="s2">"&#54620;&#49884;&#44036;"</span><span class="p">,</span> <span class="s2">"hour"</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"&#54620;&#49884;&#44036; &#51204;"</span>
+        <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">locale</span><span class="o">.</span><span class="n">_format_relative</span><span class="p">(</span><span class="s2">"2&#49884;&#44036;"</span><span class="p">,</span> <span class="s2">"hours"</span><span class="p">,</span> <span class="o">-</span><span class="mi">2</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"2&#49884;&#44036; &#51204;"</span>
+        <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">locale</span><span class="o">.</span><span class="n">_format_relative</span><span class="p">(</span><span class="s2">"&#54616;&#47336;"</span><span class="p">,</span> <span class="s2">"day"</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"&#50612;&#51228;"</span>
+        <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">locale</span><span class="o">.</span><span class="n">_format_relative</span><span class="p">(</span><span class="s2">"2&#51068;"</span><span class="p">,</span> <span class="s2">"days"</span><span class="p">,</span> <span class="o">-</span><span class="mi">2</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"&#44536;&#51228;"</span>
+        <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">locale</span><span class="o">.</span><span class="n">_format_relative</span><span class="p">(</span><span class="s2">"3&#51068;"</span><span class="p">,</span> <span class="s2">"days"</span><span class="p">,</span> <span class="o">-</span><span class="mi">3</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"3&#51068; &#51204;"</span>
+        <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">locale</span><span class="o">.</span><span class="n">_format_relative</span><span class="p">(</span><span class="s2">"4&#51068;"</span><span class="p">,</span> <span class="s2">"days"</span><span class="p">,</span> <span class="o">-</span><span class="mi">4</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"4&#51068; &#51204;"</span>
+        <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">locale</span><span class="o">.</span><span class="n">_format_relative</span><span class="p">(</span><span class="s2">"1&#51452;"</span><span class="p">,</span> <span class="s2">"week"</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"1&#51452; &#51204;"</span>
+        <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">locale</span><span class="o">.</span><span class="n">_format_relative</span><span class="p">(</span><span class="s2">"2&#51452;"</span><span class="p">,</span> <span class="s2">"weeks"</span><span class="p">,</span> <span class="o">-</span><span class="mi">2</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"2&#51452; &#51204;"</span>
+        <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">locale</span><span class="o">.</span><span class="n">_format_relative</span><span class="p">(</span><span class="s2">"&#54620;&#45804;"</span><span class="p">,</span> <span class="s2">"month"</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"&#54620;&#45804; &#51204;"</span>
+        <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">locale</span><span class="o">.</span><span class="n">_format_relative</span><span class="p">(</span><span class="s2">"2&#44060;&#50900;"</span><span class="p">,</span> <span class="s2">"months"</span><span class="p">,</span> <span class="o">-</span><span class="mi">2</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"2&#44060;&#50900; &#51204;"</span>
+        <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">locale</span><span class="o">.</span><span class="n">_format_relative</span><span class="p">(</span><span class="s2">"1&#45380;"</span><span class="p">,</span> <span class="s2">"year"</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"&#51089;&#45380;"</span>
+        <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">locale</span><span class="o">.</span><span class="n">_format_relative</span><span class="p">(</span><span class="s2">"2&#45380;"</span><span class="p">,</span> <span class="s2">"years"</span><span class="p">,</span> <span class="o">-</span><span class="mi">2</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"&#51116;&#51089;&#45380;"</span>
+        <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">locale</span><span class="o">.</span><span class="n">_format_relative</span><span class="p">(</span><span class="s2">"3&#45380;"</span><span class="p">,</span> <span class="s2">"years"</span><span class="p">,</span> <span class="o">-</span><span class="mi">3</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"3&#45380; &#51204;"</span>
+</pre></div>
+                    <span><a href="index.html">Home</a></span>
+                </div>
+            </div>
+            <hr>
+            <h3 id="call-1">arrow.locales.KoreanLocale._format_relative (21)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.61 (23/38)
+                </button>
+                <button>
+                    Path pos: 1 out of 5
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">_format_relative</span><span class="p">(</span></span>
+<span class="num"><a href="#2">2</a></span><span>        <span class="bp">self</span><span class="p">,</span></span>
+<span class="num"><a href="#3">3</a></span><span>        <span class="n">humanized</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span></span>
+<span class="num"><a href="#4">4</a></span><span>        <span class="n">timeframe</span><span class="p">:</span> <span class="n">TimeFrameLiteral</span><span class="p">,</span></span>
+<span class="num"><a href="#5">5</a></span><span>        <span class="n">delta</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">int</span><span class="p">],</span></span>
+<span class="num"><a href="#6">6</a></span><span>    <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span></span>
+<span class="num"><a href="#7">7</a></span><span class="full run">        <span class="k">if</span> <span class="n">timeframe</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"day"</span><span class="p">,</span> <span class="s2">"days"</span><span class="p">):</span></span>
+<span class="num"><a href="#8">8</a></span><span class="full not_run">            <span class="n">special</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">special_dayframes</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">delta</span><span class="p">))</span></span>
+<span class="num"><a href="#9">9</a></span><span class="full not_run">            <span class="k">if</span> <span class="n">special</span><span class="p">:</span></span>
+<span class="num"><a href="#10">10</a></span><span class="full not_run">                <span class="k">return</span> <span class="n">special</span></span>
+<span class="num"><a href="#11">11</a></span><span class="full run">        <span class="k">elif</span> <span class="n">timeframe</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"year"</span><span class="p">,</span> <span class="s2">"years"</span><span class="p">):</span></span>
+<span class="num"><a href="#12">12</a></span><span class="full not_run">            <span class="n">special</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">special_yearframes</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">delta</span><span class="p">))</span></span>
+<span class="num"><a href="#13">13</a></span><span class="full not_run">            <span class="k">if</span> <span class="n">special</span><span class="p">:</span></span>
+<span class="num"><a href="#14">14</a></span><span class="full not_run">                <span class="k">return</span> <span class="n">special</span></span>
+<span class="num"><a href="#15">15</a></span><span></span>
+<span class="num"><a href="#16">16</a></span><span class="full run">        <span class="k">return</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">_format_relative</span><span class="p">(</span><span class="n">humanized</span><span class="p">,</span> <span class="n">timeframe</span><span class="p">,</span> <span class="n">delta</span><span class="p">)</span></span>
+            </pre>
+            <hr>
+            <h3 id="call-2">arrow.locales.KoreanLocale._format_relative (6)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.16 (6/38)
+                </button>
+                <button>
+                    Path pos: 2 out of 5
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">_format_relative</span><span class="p">(</span></span>
+<span class="num"><a href="#2">2</a></span><span>        <span class="bp">self</span><span class="p">,</span></span>
+<span class="num"><a href="#3">3</a></span><span>        <span class="n">humanized</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span></span>
+<span class="num"><a href="#4">4</a></span><span>        <span class="n">timeframe</span><span class="p">:</span> <span class="n">TimeFrameLiteral</span><span class="p">,</span></span>
+<span class="num"><a href="#5">5</a></span><span>        <span class="n">delta</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">int</span><span class="p">],</span></span>
+<span class="num"><a href="#6">6</a></span><span>    <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span></span>
+<span class="num"><a href="#7">7</a></span><span class="full run">        <span class="k">if</span> <span class="n">timeframe</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"day"</span><span class="p">,</span> <span class="s2">"days"</span><span class="p">):</span></span>
+<span class="num"><a href="#8">8</a></span><span class="full run">            <span class="n">special</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">special_dayframes</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">delta</span><span class="p">))</span></span>
+<span class="num"><a href="#9">9</a></span><span class="full run">            <span class="k">if</span> <span class="n">special</span><span class="p">:</span></span>
+<span class="num"><a href="#10">10</a></span><span class="full run">                <span class="k">return</span> <span class="n">special</span></span>
+<span class="num"><a href="#11">11</a></span><span class="full not_run">        <span class="k">elif</span> <span class="n">timeframe</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"year"</span><span class="p">,</span> <span class="s2">"years"</span><span class="p">):</span></span>
+<span class="num"><a href="#12">12</a></span><span class="full not_run">            <span class="n">special</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">special_yearframes</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">delta</span><span class="p">))</span></span>
+<span class="num"><a href="#13">13</a></span><span class="full not_run">            <span class="k">if</span> <span class="n">special</span><span class="p">:</span></span>
+<span class="num"><a href="#14">14</a></span><span class="full not_run">                <span class="k">return</span> <span class="n">special</span></span>
+<span class="num"><a href="#15">15</a></span><span></span>
+<span class="num"><a href="#16">16</a></span><span class="full not_run">        <span class="k">return</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">_format_relative</span><span class="p">(</span><span class="n">humanized</span><span class="p">,</span> <span class="n">timeframe</span><span class="p">,</span> <span class="n">delta</span><span class="p">)</span></span>
+            </pre>
+            <hr>
+            <h3 id="call-3">arrow.locales.KoreanLocale._format_relative (4)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.11 (4/38)
+                </button>
+                <button>
+                    Path pos: 3 out of 5
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">_format_relative</span><span class="p">(</span></span>
+<span class="num"><a href="#2">2</a></span><span>        <span class="bp">self</span><span class="p">,</span></span>
+<span class="num"><a href="#3">3</a></span><span>        <span class="n">humanized</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span></span>
+<span class="num"><a href="#4">4</a></span><span>        <span class="n">timeframe</span><span class="p">:</span> <span class="n">TimeFrameLiteral</span><span class="p">,</span></span>
+<span class="num"><a href="#5">5</a></span><span>        <span class="n">delta</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">int</span><span class="p">],</span></span>
+<span class="num"><a href="#6">6</a></span><span>    <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span></span>
+<span class="num"><a href="#7">7</a></span><span class="full run">        <span class="k">if</span> <span class="n">timeframe</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"day"</span><span class="p">,</span> <span class="s2">"days"</span><span class="p">):</span></span>
+<span class="num"><a href="#8">8</a></span><span class="full not_run">            <span class="n">special</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">special_dayframes</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">delta</span><span class="p">))</span></span>
+<span class="num"><a href="#9">9</a></span><span class="full not_run">            <span class="k">if</span> <span class="n">special</span><span class="p">:</span></span>
+<span class="num"><a href="#10">10</a></span><span class="full not_run">                <span class="k">return</span> <span class="n">special</span></span>
+<span class="num"><a href="#11">11</a></span><span class="full run">        <span class="k">elif</span> <span class="n">timeframe</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"year"</span><span class="p">,</span> <span class="s2">"years"</span><span class="p">):</span></span>
+<span class="num"><a href="#12">12</a></span><span class="full run">            <span class="n">special</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">special_yearframes</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">delta</span><span class="p">))</span></span>
+<span class="num"><a href="#13">13</a></span><span class="full run">            <span class="k">if</span> <span class="n">special</span><span class="p">:</span></span>
+<span class="num"><a href="#14">14</a></span><span class="full run">                <span class="k">return</span> <span class="n">special</span></span>
+<span class="num"><a href="#15">15</a></span><span></span>
+<span class="num"><a href="#16">16</a></span><span class="full not_run">        <span class="k">return</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">_format_relative</span><span class="p">(</span><span class="n">humanized</span><span class="p">,</span> <span class="n">timeframe</span><span class="p">,</span> <span class="n">delta</span><span class="p">)</span></span>
+            </pre>
+            <hr>
+            <h3 id="call-4">arrow.locales.KoreanLocale._format_relative (3)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.08 (3/38)
+                </button>
+                <button>
+                    Path pos: 4 out of 5
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">_format_relative</span><span class="p">(</span></span>
+<span class="num"><a href="#2">2</a></span><span>        <span class="bp">self</span><span class="p">,</span></span>
+<span class="num"><a href="#3">3</a></span><span>        <span class="n">humanized</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span></span>
+<span class="num"><a href="#4">4</a></span><span>        <span class="n">timeframe</span><span class="p">:</span> <span class="n">TimeFrameLiteral</span><span class="p">,</span></span>
+<span class="num"><a href="#5">5</a></span><span>        <span class="n">delta</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">int</span><span class="p">],</span></span>
+<span class="num"><a href="#6">6</a></span><span>    <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span></span>
+<span class="num"><a href="#7">7</a></span><span class="full run">        <span class="k">if</span> <span class="n">timeframe</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"day"</span><span class="p">,</span> <span class="s2">"days"</span><span class="p">):</span></span>
+<span class="num"><a href="#8">8</a></span><span class="full run">            <span class="n">special</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">special_dayframes</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">delta</span><span class="p">))</span></span>
+<span class="num"><a href="#9">9</a></span><span class="full run">            <span class="k">if</span> <span class="n">special</span><span class="p">:</span></span>
+<span class="num"><a href="#10">10</a></span><span class="full not_run">                <span class="k">return</span> <span class="n">special</span></span>
+<span class="num"><a href="#11">11</a></span><span class="full not_run">        <span class="k">elif</span> <span class="n">timeframe</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"year"</span><span class="p">,</span> <span class="s2">"years"</span><span class="p">):</span></span>
+<span class="num"><a href="#12">12</a></span><span class="full not_run">            <span class="n">special</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">special_yearframes</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">delta</span><span class="p">))</span></span>
+<span class="num"><a href="#13">13</a></span><span class="full not_run">            <span class="k">if</span> <span class="n">special</span><span class="p">:</span></span>
+<span class="num"><a href="#14">14</a></span><span class="full not_run">                <span class="k">return</span> <span class="n">special</span></span>
+<span class="num"><a href="#15">15</a></span><span></span>
+<span class="num"><a href="#16">16</a></span><span class="full run">        <span class="k">return</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">_format_relative</span><span class="p">(</span><span class="n">humanized</span><span class="p">,</span> <span class="n">timeframe</span><span class="p">,</span> <span class="n">delta</span><span class="p">)</span></span>
+            </pre>
+            <hr>
+            <h3 id="call-5">arrow.locales.KoreanLocale._format_relative (2)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.05 (2/38)
+                </button>
+                <button>
+                    Path pos: 5 out of 5
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">_format_relative</span><span class="p">(</span></span>
+<span class="num"><a href="#2">2</a></span><span>        <span class="bp">self</span><span class="p">,</span></span>
+<span class="num"><a href="#3">3</a></span><span>        <span class="n">humanized</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span></span>
+<span class="num"><a href="#4">4</a></span><span>        <span class="n">timeframe</span><span class="p">:</span> <span class="n">TimeFrameLiteral</span><span class="p">,</span></span>
+<span class="num"><a href="#5">5</a></span><span>        <span class="n">delta</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">int</span><span class="p">],</span></span>
+<span class="num"><a href="#6">6</a></span><span>    <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span></span>
+<span class="num"><a href="#7">7</a></span><span class="full run">        <span class="k">if</span> <span class="n">timeframe</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"day"</span><span class="p">,</span> <span class="s2">"days"</span><span class="p">):</span></span>
+<span class="num"><a href="#8">8</a></span><span class="full not_run">            <span class="n">special</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">special_dayframes</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">delta</span><span class="p">))</span></span>
+<span class="num"><a href="#9">9</a></span><span class="full not_run">            <span class="k">if</span> <span class="n">special</span><span class="p">:</span></span>
+<span class="num"><a href="#10">10</a></span><span class="full not_run">                <span class="k">return</span> <span class="n">special</span></span>
+<span class="num"><a href="#11">11</a></span><span class="full run">        <span class="k">elif</span> <span class="n">timeframe</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"year"</span><span class="p">,</span> <span class="s2">"years"</span><span class="p">):</span></span>
+<span class="num"><a href="#12">12</a></span><span class="full run">            <span class="n">special</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">special_yearframes</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">delta</span><span class="p">))</span></span>
+<span class="num"><a href="#13">13</a></span><span class="full run">            <span class="k">if</span> <span class="n">special</span><span class="p">:</span></span>
+<span class="num"><a href="#14">14</a></span><span class="full not_run">                <span class="k">return</span> <span class="n">special</span></span>
+<span class="num"><a href="#15">15</a></span><span></span>
+<span class="num"><a href="#16">16</a></span><span class="full run">        <span class="k">return</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">_format_relative</span><span class="p">(</span><span class="n">humanized</span><span class="p">,</span> <span class="n">timeframe</span><span class="p">,</span> <span class="n">delta</span><span class="p">)</span></span>
+            </pre>
+        </div>
+    </div>
+</body>
+</html>

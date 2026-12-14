@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <title>tests.test_pathutils.test_augpath</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=emulateIE7" />
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>&#128270;</text></svg>">
+    <link rel="stylesheet" href="highlight.css" type="text/css">
+</head>
+<body class="pyfile">
+    <div id="source">
+        <div class="highlight">
+            <div id="header">
+                <div class="content">
+                    <h1>Test: tests.test_pathutils.test_augpath</h1>
+                    <span>Methods: 1, </span>
+                    <span>Paths: 5, </span>
+                    <span>Calls: 6</span>
+                    <p>
+                        <button title="boltons.pathutils.augpath: path 1" onclick="location.hash = 'call-1'">1</button>
+                        <button title="boltons.pathutils.augpath: path 2" onclick="location.hash = 'call-2'">2</button>
+                        <button title="boltons.pathutils.augpath: path 3" onclick="location.hash = 'call-3'">3</button>
+                        <button title="boltons.pathutils.augpath: path 3" onclick="location.hash = 'call-4'">3</button>
+                        <button title="boltons.pathutils.augpath: path 3" onclick="location.hash = 'call-5'">3</button>
+                    </p>
+                    <div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">test_augpath</span><span class="p">():</span>
+    <span class="k">assert</span> <span class="n">augpath</span><span class="p">(</span><span class="s1">'foo.bar'</span><span class="p">)</span> <span class="o">==</span> <span class="s1">'foo.bar'</span>
+    <span class="k">assert</span> <span class="n">augpath</span><span class="p">(</span><span class="s1">'foo.bar'</span><span class="p">,</span> <span class="n">dpath</span><span class="o">=</span><span class="s1">'/tmp'</span><span class="p">)</span> <span class="o">==</span> <span class="n">join</span><span class="p">(</span><span class="s1">'/tmp'</span><span class="p">,</span> <span class="s1">'foo.bar'</span><span class="p">)</span>
+    <span class="k">assert</span> <span class="n">augpath</span><span class="p">(</span><span class="n">join</span><span class="p">(</span><span class="s1">'a'</span><span class="p">,</span> <span class="s1">'b'</span><span class="p">,</span> <span class="s1">'foo.bar'</span><span class="p">),</span> <span class="n">base</span><span class="o">=</span><span class="s1">'qux'</span><span class="p">)</span> <span class="o">==</span> <span class="n">join</span><span class="p">(</span><span class="s1">'a'</span><span class="p">,</span> <span class="s1">'b'</span><span class="p">,</span> <span class="s1">'qux.bar'</span><span class="p">)</span>
+    <span class="k">assert</span> <span class="n">augpath</span><span class="p">(</span><span class="s1">'foo.bar'</span><span class="p">,</span> <span class="n">prefix</span><span class="o">=</span><span class="s1">'p_'</span><span class="p">,</span> <span class="n">base</span><span class="o">=</span><span class="s1">'bar'</span><span class="p">,</span> <span class="n">suffix</span><span class="o">=</span><span class="s1">'_s'</span><span class="p">,</span> <span class="n">ext</span><span class="o">=</span><span class="s1">'.baz'</span><span class="p">)</span> <span class="o">==</span> <span class="s1">'p_bar_s.baz'</span>
+    <span class="k">assert</span> <span class="n">augpath</span><span class="p">(</span><span class="s1">'foo'</span><span class="p">,</span> <span class="n">ext</span><span class="o">=</span><span class="s1">'.txt'</span><span class="p">)</span> <span class="o">==</span> <span class="s1">'foo.txt'</span>
+    <span class="k">assert</span> <span class="n">augpath</span><span class="p">(</span><span class="s1">'foo.bar'</span><span class="p">,</span> <span class="n">ext</span><span class="o">=</span><span class="s1">''</span><span class="p">)</span> <span class="o">==</span> <span class="s1">'foo'</span>
+</pre></div>
+                    <span><a href="index.html">Home</a></span>
+                </div>
+            </div>
+            <hr>
+            <h3 id="call-1">boltons.pathutils.augpath (2)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.30 (3/10)
+                </button>
+                <button>
+                    Path pos: 1 out of 7
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">augpath</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">suffix</span><span class="o">=</span><span class="s1">''</span><span class="p">,</span> <span class="n">prefix</span><span class="o">=</span><span class="s1">''</span><span class="p">,</span> <span class="n">ext</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">base</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">dpath</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span></span>
+<span class="num"><a href="#2">2</a></span><span>            <span class="n">multidot</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span></span>
+<span class="num"><a href="#3">3</a></span><span><span class="w">    </span><span class="sd">"""</span></span>
+<span class="num"><a href="#4">4</a></span><span><span class="sd">    Augment a path by modifying its components.</span></span>
+<span class="num"><a href="#5">5</a></span><span></span>
+<span class="num"><a href="#6">6</a></span><span><span class="sd">    Creates a new path with a different extension, basename, directory, prefix,</span></span>
+<span class="num"><a href="#7">7</a></span><span><span class="sd">    and/or suffix.</span></span>
+<span class="num"><a href="#8">8</a></span><span></span>
+<span class="num"><a href="#9">9</a></span><span><span class="sd">    A prefix is inserted before the basename. A suffix is inserted</span></span>
+<span class="num"><a href="#10">10</a></span><span><span class="sd">    between the basename and the extension. The basename and extension can be</span></span>
+<span class="num"><a href="#11">11</a></span><span><span class="sd">    replaced with a new one. Essentially a path is broken down into components</span></span>
+<span class="num"><a href="#12">12</a></span><span><span class="sd">    (dpath, base, ext), and then recombined as (dpath, prefix, base, suffix,</span></span>
+<span class="num"><a href="#13">13</a></span><span><span class="sd">    ext) after replacing any specified component.</span></span>
+<span class="num"><a href="#14">14</a></span><span></span>
+<span class="num"><a href="#15">15</a></span><span><span class="sd">    Args:</span></span>
+<span class="num"><a href="#16">16</a></span><span><span class="sd">        path (str | PathLike): a path to augment</span></span>
+<span class="num"><a href="#17">17</a></span><span><span class="sd">        suffix (str, default=''): placed between the basename and extension</span></span>
+<span class="num"><a href="#18">18</a></span><span><span class="sd">        prefix (str, default=''): placed in front of the basename</span></span>
+<span class="num"><a href="#19">19</a></span><span><span class="sd">        ext (str, default=None): if specified, replaces the extension</span></span>
+<span class="num"><a href="#20">20</a></span><span><span class="sd">        base (str, default=None): if specified, replaces the basename without</span></span>
+<span class="num"><a href="#21">21</a></span><span><span class="sd">            extension</span></span>
+<span class="num"><a href="#22">22</a></span><span><span class="sd">        dpath (str | PathLike, default=None): if specified, replaces the</span></span>
+<span class="num"><a href="#23">23</a></span><span><span class="sd">            directory</span></span>
+<span class="num"><a href="#24">24</a></span><span><span class="sd">        multidot (bool, default=False): Allows extensions to contain multiple</span></span>
+<span class="num"><a href="#25">25</a></span><span><span class="sd">            dots. Specifically, if False, everything after the last dot in the</span></span>
+<span class="num"><a href="#26">26</a></span><span><span class="sd">            basename is the extension. If True, everything after the first dot</span></span>
+<span class="num"><a href="#27">27</a></span><span><span class="sd">            in the basename is the extension.</span></span>
+<span class="num"><a href="#28">28</a></span><span></span>
+<span class="num"><a href="#29">29</a></span><span><span class="sd">    Returns:</span></span>
+<span class="num"><a href="#30">30</a></span><span><span class="sd">        str: augmented path</span></span>
+<span class="num"><a href="#31">31</a></span><span></span>
+<span class="num"><a href="#32">32</a></span><span><span class="sd">    Example:</span></span>
+<span class="num"><a href="#33">33</a></span><span><span class="sd">        &gt;&gt;&gt; path = 'foo.bar'</span></span>
+<span class="num"><a href="#34">34</a></span><span><span class="sd">        &gt;&gt;&gt; suffix = '_suff'</span></span>
+<span class="num"><a href="#35">35</a></span><span><span class="sd">        &gt;&gt;&gt; prefix = 'pref_'</span></span>
+<span class="num"><a href="#36">36</a></span><span><span class="sd">        &gt;&gt;&gt; ext = '.baz'</span></span>
+<span class="num"><a href="#37">37</a></span><span><span class="sd">        &gt;&gt;&gt; newpath = augpath(path, suffix, prefix, ext=ext, base='bar')</span></span>
+<span class="num"><a href="#38">38</a></span><span><span class="sd">        &gt;&gt;&gt; print('newpath = %s' % (newpath,))</span></span>
+<span class="num"><a href="#39">39</a></span><span><span class="sd">        newpath = pref_bar_suff.baz</span></span>
+<span class="num"><a href="#40">40</a></span><span></span>
+<span class="num"><a href="#41">41</a></span><span><span class="sd">    Example:</span></span>
+<span class="num"><a href="#42">42</a></span><span><span class="sd">        &gt;&gt;&gt; augpath('foo.bar')</span></span>
+<span class="num"><a href="#43">43</a></span><span><span class="sd">        'foo.bar'</span></span>
+<span class="num"><a href="#44">44</a></span><span><span class="sd">        &gt;&gt;&gt; augpath('foo.bar', ext='.BAZ')</span></span>
+<span class="num"><a href="#45">45</a></span><span><span class="sd">        'foo.BAZ'</span></span>
+<span class="num"><a href="#46">46</a></span><span><span class="sd">        &gt;&gt;&gt; augpath('foo.bar', suffix='_')</span></span>
+<span class="num"><a href="#47">47</a></span><span><span class="sd">        'foo_.bar'</span></span>
+<span class="num"><a href="#48">48</a></span><span><span class="sd">        &gt;&gt;&gt; augpath('foo.bar', prefix='_')</span></span>
+<span class="num"><a href="#49">49</a></span><span><span class="sd">        '_foo.bar'</span></span>
+<span class="num"><a href="#50">50</a></span><span><span class="sd">        &gt;&gt;&gt; augpath('foo.bar', base='baz')</span></span>
+<span class="num"><a href="#51">51</a></span><span><span class="sd">        'baz.bar'</span></span>
+<span class="num"><a href="#52">52</a></span><span><span class="sd">        &gt;&gt;&gt; augpath('foo.tar.gz', ext='.zip', multidot=True)</span></span>
+<span class="num"><a href="#53">53</a></span><span><span class="sd">        'foo.zip'</span></span>
+<span class="num"><a href="#54">54</a></span><span><span class="sd">        &gt;&gt;&gt; augpath('foo.tar.gz', ext='.zip', multidot=False)</span></span>
+<span class="num"><a href="#55">55</a></span><span><span class="sd">        'foo.tar.zip'</span></span>
+<span class="num"><a href="#56">56</a></span><span><span class="sd">        &gt;&gt;&gt; augpath('foo.tar.gz', suffix='_new', multidot=True)</span></span>
+<span class="num"><a href="#57">57</a></span><span><span class="sd">        'foo_new.tar.gz'</span></span>
+<span class="num"><a href="#58">58</a></span><span><span class="sd">    """</span></span>
+<span class="num"><a href="#59">59</a></span><span>    <span class="c1"># Breakup path</span></span>
+<span class="num"><a href="#60">60</a></span><span class="full run">    <span class="n">orig_dpath</span><span class="p">,</span> <span class="n">fname</span> <span class="o">=</span> <span class="n">split</span><span class="p">(</span><span class="n">path</span><span class="p">)</span></span>
+<span class="num"><a href="#61">61</a></span><span class="full run">    <span class="k">if</span> <span class="n">multidot</span><span class="p">:</span></span>
+<span class="num"><a href="#62">62</a></span><span>        <span class="c1"># The first dot defines the extension</span></span>
+<span class="num"><a href="#63">63</a></span><span class="full not_run">        <span class="n">parts</span> <span class="o">=</span> <span class="n">fname</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">'.'</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span></span>
+<span class="num"><a href="#64">64</a></span><span class="full not_run">        <span class="n">orig_base</span> <span class="o">=</span> <span class="n">parts</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span></span>
+<span class="num"><a href="#65">65</a></span><span class="full not_run">        <span class="n">orig_ext</span> <span class="o">=</span> <span class="s1">''</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">parts</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span> <span class="k">else</span> <span class="s1">'.'</span> <span class="o">+</span> <span class="n">parts</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span></span>
+<span class="num"><a href="#66">66</a></span><span>    <span class="k">else</span><span class="p">:</span></span>
+<span class="num"><a href="#67">67</a></span><span>        <span class="c1"># The last dot defines the extension</span></span>
+<span class="num"><a href="#68">68</a></span><span class="full run">        <span class="n">orig_base</span><span class="p">,</span> <span class="n">orig_ext</span> <span class="o">=</span> <span class="n">splitext</span><span class="p">(</span><span class="n">fname</span><span class="p">)</span></span>
+<span class="num"><a href="#69">69</a></span><span>    <span class="c1"># Replace parts with specified augmentations</span></span>
+<span class="num"><a href="#70">70</a></span><span class="full run">    <span class="k">if</span> <span class="n">dpath</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span></span>
+<span class="num"><a href="#71">71</a></span><span class="full run">        <span class="n">dpath</span> <span class="o">=</span> <span class="n">orig_dpath</span></span>
+<span class="num"><a href="#72">72</a></span><span class="full run">    <span class="k">if</span> <span class="n">ext</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span></span>
+<span class="num"><a href="#73">73</a></span><span class="full not_run">        <span class="n">ext</span> <span class="o">=</span> <span class="n">orig_ext</span></span>
+<span class="num"><a href="#74">74</a></span><span class="full run">    <span class="k">if</span> <span class="n">base</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span></span>
+<span class="num"><a href="#75">75</a></span><span class="full run">        <span class="n">base</span> <span class="o">=</span> <span class="n">orig_base</span></span>
+<span class="num"><a href="#76">76</a></span><span>    <span class="c1"># Recombine into new path</span></span>
+<span class="num"><a href="#77">77</a></span><span class="full run">    <span class="n">new_fname</span> <span class="o">=</span> <span class="s1">''</span><span class="o">.</span><span class="n">join</span><span class="p">((</span><span class="n">prefix</span><span class="p">,</span> <span class="n">base</span><span class="p">,</span> <span class="n">suffix</span><span class="p">,</span> <span class="n">ext</span><span class="p">))</span></span>
+<span class="num"><a href="#78">78</a></span><span class="full run">    <span class="n">newpath</span> <span class="o">=</span> <span class="n">join</span><span class="p">(</span><span class="n">dpath</span><span class="p">,</span> <span class="n">new_fname</span><span class="p">)</span></span>
+<span class="num"><a href="#79">79</a></span><span class="full run">    <span class="k">return</span> <span class="n">newpath</span></span>
+            </pre>
+            <hr>
+            <h3 id="call-2">boltons.pathutils.augpath (1)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.20 (2/10)
+                </button>
+                <button>
+                    Path pos: 2 out of 7
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">augpath</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">suffix</span><span class="o">=</span><span class="s1">''</span><span class="p">,</span> <span class="n">prefix</span><span class="o">=</span><span class="s1">''</span><span class="p">,</span> <span class="n">ext</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">base</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">dpath</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span></span>
+<span class="num"><a href="#2">2</a></span><span>            <span class="n">multidot</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span></span>
+<span class="num"><a href="#3">3</a></span><span><span class="w">    </span><span class="sd">"""</span></span>
+<span class="num"><a href="#4">4</a></span><span><span class="sd">    Augment a path by modifying its components.</span></span>
+<span class="num"><a href="#5">5</a></span><span></span>
+<span class="num"><a href="#6">6</a></span><span><span class="sd">    Creates a new path with a different extension, basename, directory, prefix,</span></span>
+<span class="num"><a href="#7">7</a></span><span><span class="sd">    and/or suffix.</span></span>
+<span class="num"><a href="#8">8</a></span><span></span>
+<span class="num"><a href="#9">9</a></span><span><span class="sd">    A prefix is inserted before the basename. A suffix is inserted</span></span>
+<span class="num"><a href="#10">10</a></span><span><span class="sd">    between the basename and the extension. The basename and extension can be</span></span>
+<span class="num"><a href="#11">11</a></span><span><span class="sd">    replaced with a new one. Essentially a path is broken down into components</span></span>
+<span class="num"><a href="#12">12</a></span><span><span class="sd">    (dpath, base, ext), and then recombined as (dpath, prefix, base, suffix,</span></span>
+<span class="num"><a href="#13">13</a></span><span><span class="sd">    ext) after replacing any specified component.</span></span>
+<span class="num"><a href="#14">14</a></span><span></span>
+<span class="num"><a href="#15">15</a></span><span><span class="sd">    Args:</span></span>
+<span class="num"><a href="#16">16</a></span><span><span class="sd">        path (str | PathLike): a path to augment</span></span>
+<span class="num"><a href="#17">17</a></span><span><span class="sd">        suffix (str, default=''): placed between the basename and extension</span></span>
+<span class="num"><a href="#18">18</a></span><span><span class="sd">        prefix (str, default=''): placed in front of the basename</span></span>
+<span class="num"><a href="#19">19</a></span><span><span class="sd">        ext (str, default=None): if specified, replaces the extension</span></span>
+<span class="num"><a href="#20">20</a></span><span><span class="sd">        base (str, default=None): if specified, replaces the basename without</span></span>
+<span class="num"><a href="#21">21</a></span><span><span class="sd">            extension</span></span>
+<span class="num"><a href="#22">22</a></span><span><span class="sd">        dpath (str | PathLike, default=None): if specified, replaces the</span></span>
+<span class="num"><a href="#23">23</a></span><span><span class="sd">            directory</span></span>
+<span class="num"><a href="#24">24</a></span><span><span class="sd">        multidot (bool, default=False): Allows extensions to contain multiple</span></span>
+<span class="num"><a href="#25">25</a></span><span><span class="sd">            dots. Specifically, if False, everything after the last dot in the</span></span>
+<span class="num"><a href="#26">26</a></span><span><span class="sd">            basename is the extension. If True, everything after the first dot</span></span>
+<span class="num"><a href="#27">27</a></span><span><span class="sd">            in the basename is the extension.</span></span>
+<span class="num"><a href="#28">28</a></span><span></span>
+<span class="num"><a href="#29">29</a></span><span><span class="sd">    Returns:</span></span>
+<span class="num"><a href="#30">30</a></span><span><span class="sd">        str: augmented path</span></span>
+<span class="num"><a href="#31">31</a></span><span></span>
+<span class="num"><a href="#32">32</a></span><span><span class="sd">    Example:</span></span>
+<span class="num"><a href="#33">33</a></span><span><span class="sd">        &gt;&gt;&gt; path = 'foo.bar'</span></span>
+<span class="num"><a href="#34">34</a></span><span><span class="sd">        &gt;&gt;&gt; suffix = '_suff'</span></span>
+<span class="num"><a href="#35">35</a></span><span><span class="sd">        &gt;&gt;&gt; prefix = 'pref_'</span></span>
+<span class="num"><a href="#36">36</a></span><span><span class="sd">        &gt;&gt;&gt; ext = '.baz'</span></span>
+<span class="num"><a href="#37">37</a></span><span><span class="sd">        &gt;&gt;&gt; newpath = augpath(path, suffix, prefix, ext=ext, base='bar')</span></span>
+<span class="num"><a href="#38">38</a></span><span><span class="sd">        &gt;&gt;&gt; print('newpath = %s' % (newpath,))</span></span>
+<span class="num"><a href="#39">39</a></span><span><span class="sd">        newpath = pref_bar_suff.baz</span></span>
+<span class="num"><a href="#40">40</a></span><span></span>
+<span class="num"><a href="#41">41</a></span><span><span class="sd">    Example:</span></span>
+<span class="num"><a href="#42">42</a></span><span><span class="sd">        &gt;&gt;&gt; augpath('foo.bar')</span></span>
+<span class="num"><a href="#43">43</a></span><span><span class="sd">        'foo.bar'</span></span>
+<span class="num"><a href="#44">44</a></span><span><span class="sd">        &gt;&gt;&gt; augpath('foo.bar', ext='.BAZ')</span></span>
+<span class="num"><a href="#45">45</a></span><span><span class="sd">        'foo.BAZ'</span></span>
+<span class="num"><a href="#46">46</a></span><span><span class="sd">        &gt;&gt;&gt; augpath('foo.bar', suffix='_')</span></span>
+<span class="num"><a href="#47">47</a></span><span><span class="sd">        'foo_.bar'</span></span>
+<span class="num"><a href="#48">48</a></span><span><span class="sd">        &gt;&gt;&gt; augpath('foo.bar', prefix='_')</span></span>
+<span class="num"><a href="#49">49</a></span><span><span class="sd">        '_foo.bar'</span></span>
+<span class="num"><a href="#50">50</a></span><span><span class="sd">        &gt;&gt;&gt; augpath('foo.bar', base='baz')</span></span>
+<span class="num"><a href="#51">51</a></span><span><span class="sd">        'baz.bar'</span></span>
+<span class="num"><a href="#52">52</a></span><span><span class="sd">        &gt;&gt;&gt; augpath('foo.tar.gz', ext='.zip', multidot=True)</span></span>
+<span class="num"><a href="#53">53</a></span><span><span class="sd">        'foo.zip'</span></span>
+<span class="num"><a href="#54">54</a></span><span><span class="sd">        &gt;&gt;&gt; augpath('foo.tar.gz', ext='.zip', multidot=False)</span></span>
+<span class="num"><a href="#55">55</a></span><span><span class="sd">        'foo.tar.zip'</span></span>
+<span class="num"><a href="#56">56</a></span><span><span class="sd">        &gt;&gt;&gt; augpath('foo.tar.gz', suffix='_new', multidot=True)</span></span>
+<span class="num"><a href="#57">57</a></span><span><span class="sd">        'foo_new.tar.gz'</span></span>
+<span class="num"><a href="#58">58</a></span><span><span class="sd">    """</span></span>
+<span class="num"><a href="#59">59</a></span><span>    <span class="c1"># Breakup path</span></span>
+<span class="num"><a href="#60">60</a></span><span class="full run">    <span class="n">orig_dpath</span><span class="p">,</span> <span class="n">fname</span> <span class="o">=</span> <span class="n">split</span><span class="p">(</span><span class="n">path</span><span class="p">)</span></span>
+<span class="num"><a href="#61">61</a></span><span class="full run">    <span class="k">if</span> <span class="n">multidot</span><span class="p">:</span></span>
+<span class="num"><a href="#62">62</a></span><span>        <span class="c1"># The first dot defines the extension</span></span>
+<span class="num"><a href="#63">63</a></span><span class="full not_run">        <span class="n">parts</span> <span class="o">=</span> <span class="n">fname</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">'.'</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span></span>
+<span class="num"><a href="#64">64</a></span><span class="full not_run">        <span class="n">orig_base</span> <span class="o">=</span> <span class="n">parts</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span></span>
+<span class="num"><a href="#65">65</a></span><span class="full not_run">        <span class="n">orig_ext</span> <span class="o">=</span> <span class="s1">''</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">parts</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span> <span class="k">else</span> <span class="s1">'.'</span> <span class="o">+</span> <span class="n">parts</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span></span>
+<span class="num"><a href="#66">66</a></span><span>    <span class="k">else</span><span class="p">:</span></span>
+<span class="num"><a href="#67">67</a></span><span>        <span class="c1"># The last dot defines the extension</span></span>
+<span class="num"><a href="#68">68</a></span><span class="full run">        <span class="n">orig_base</span><span class="p">,</span> <span class="n">orig_ext</span> <span class="o">=</span> <span class="n">splitext</span><span class="p">(</span><span class="n">fname</span><span class="p">)</span></span>
+<span class="num"><a href="#69">69</a></span><span>    <span class="c1"># Replace parts with specified augmentations</span></span>
+<span class="num"><a href="#70">70</a></span><span class="full run">    <span class="k">if</span> <span class="n">dpath</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span></span>
+<span class="num"><a href="#71">71</a></span><span class="full run">        <span class="n">dpath</span> <span class="o">=</span> <span class="n">orig_dpath</span></span>
+<span class="num"><a href="#72">72</a></span><span class="full run">    <span class="k">if</span> <span class="n">ext</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span></span>
+<span class="num"><a href="#73">73</a></span><span class="full run">        <span class="n">ext</span> <span class="o">=</span> <span class="n">orig_ext</span></span>
+<span class="num"><a href="#74">74</a></span><span class="full run">    <span class="k">if</span> <span class="n">base</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span></span>
+<span class="num"><a href="#75">75</a></span><span class="full run">        <span class="n">base</span> <span class="o">=</span> <span class="n">orig_base</span></span>
+<span class="num"><a href="#76">76</a></span><span>    <span class="c1"># Recombine into new path</span></span>
+<span class="num"><a href="#77">77</a></span><span class="full run">    <span class="n">new_fname</span> <span class="o">=</span> <span class="s1">''</span><span class="o">.</span><span class="n">join</span><span class="p">((</span><span class="n">prefix</span><span class="p">,</span> <span class="n">base</span><span class="p">,</span> <span class="n">suffix</span><span class="p">,</span> <span class="n">ext</span><span class="p">))</span></span>
+<span class="num"><a href="#78">78</a></span><span class="full run">    <span class="n">newpath</span> <span class="o">=</span> <span class="n">join</span><span class="p">(</span><span class="n">dpath</span><span class="p">,</span> <span class="n">new_fname</span><span class="p">)</span></span>
+<span class="num"><a href="#79">79</a></span><span class="full run">    <span class="k">return</span> <span class="n">newpath</span></span>
+            </pre>
+            <hr>
+            <h3 id="call-3">boltons.pathutils.augpath (1)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.10 (1/10)
+                </button>
+                <button>
+                    Path pos: 3 out of 7
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">augpath</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">suffix</span><span class="o">=</span><span class="s1">''</span><span class="p">,</span> <span class="n">prefix</span><span class="o">=</span><span class="s1">''</span><span class="p">,</span> <span class="n">ext</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">base</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">dpath</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span></span>
+<span class="num"><a href="#2">2</a></span><span>            <span class="n">multidot</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span></span>
+<span class="num"><a href="#3">3</a></span><span><span class="w">    </span><span class="sd">"""</span></span>
+<span class="num"><a href="#4">4</a></span><span><span class="sd">    Augment a path by modifying its components.</span></span>
+<span class="num"><a href="#5">5</a></span><span></span>
+<span class="num"><a href="#6">6</a></span><span><span class="sd">    Creates a new path with a different extension, basename, directory, prefix,</span></span>
+<span class="num"><a href="#7">7</a></span><span><span class="sd">    and/or suffix.</span></span>
+<span class="num"><a href="#8">8</a></span><span></span>
+<span class="num"><a href="#9">9</a></span><span><span class="sd">    A prefix is inserted before the basename. A suffix is inserted</span></span>
+<span class="num"><a href="#10">10</a></span><span><span class="sd">    between the basename and the extension. The basename and extension can be</span></span>
+<span class="num"><a href="#11">11</a></span><span><span class="sd">    replaced with a new one. Essentially a path is broken down into components</span></span>
+<span class="num"><a href="#12">12</a></span><span><span class="sd">    (dpath, base, ext), and then recombined as (dpath, prefix, base, suffix,</span></span>
+<span class="num"><a href="#13">13</a></span><span><span class="sd">    ext) after replacing any specified component.</span></span>
+<span class="num"><a href="#14">14</a></span><span></span>
+<span class="num"><a href="#15">15</a></span><span><span class="sd">    Args:</span></span>
+<span class="num"><a href="#16">16</a></span><span><span class="sd">        path (str | PathLike): a path to augment</span></span>
+<span class="num"><a href="#17">17</a></span><span><span class="sd">        suffix (str, default=''): placed between the basename and extension</span></span>
+<span class="num"><a href="#18">18</a></span><span><span class="sd">        prefix (str, default=''): placed in front of the basename</span></span>
+<span class="num"><a href="#19">19</a></span><span><span class="sd">        ext (str, default=None): if specified, replaces the extension</span></span>
+<span class="num"><a href="#20">20</a></span><span><span class="sd">        base (str, default=None): if specified, replaces the basename without</span></span>
+<span class="num"><a href="#21">21</a></span><span><span class="sd">            extension</span></span>
+<span class="num"><a href="#22">22</a></span><span><span class="sd">        dpath (str | PathLike, default=None): if specified, replaces the</span></span>
+<span class="num"><a href="#23">23</a></span><span><span class="sd">            directory</span></span>
+<span class="num"><a href="#24">24</a></span><span><span class="sd">        multidot (bool, default=False): Allows extensions to contain multiple</span></span>
+<span class="num"><a href="#25">25</a></span><span><span class="sd">            dots. Specifically, if False, everything after the last dot in the</span></span>
+<span class="num"><a href="#26">26</a></span><span><span class="sd">            basename is the extension. If True, everything after the first dot</span></span>
+<span class="num"><a href="#27">27</a></span><span><span class="sd">            in the basename is the extension.</span></span>
+<span class="num"><a href="#28">28</a></span><span></span>
+<span class="num"><a href="#29">29</a></span><span><span class="sd">    Returns:</span></span>
+<span class="num"><a href="#30">30</a></span><span><span class="sd">        str: augmented path</span></span>
+<span class="num"><a href="#31">31</a></span><span></span>
+<span class="num"><a href="#32">32</a></span><span><span class="sd">    Example:</span></span>
+<span class="num"><a href="#33">33</a></span><span><span class="sd">        &gt;&gt;&gt; path = 'foo.bar'</span></span>
+<span class="num"><a href="#34">34</a></span><span><span class="sd">        &gt;&gt;&gt; suffix = '_suff'</span></span>
+<span class="num"><a href="#35">35</a></span><span><span class="sd">        &gt;&gt;&gt; prefix = 'pref_'</span></span>
+<span class="num"><a href="#36">36</a></span><span><span class="sd">        &gt;&gt;&gt; ext = '.baz'</span></span>
+<span class="num"><a href="#37">37</a></span><span><span class="sd">        &gt;&gt;&gt; newpath = augpath(path, suffix, prefix, ext=ext, base='bar')</span></span>
+<span class="num"><a href="#38">38</a></span><span><span class="sd">        &gt;&gt;&gt; print('newpath = %s' % (newpath,))</span></span>
+<span class="num"><a href="#39">39</a></span><span><span class="sd">        newpath = pref_bar_suff.baz</span></span>
+<span class="num"><a href="#40">40</a></span><span></span>
+<span class="num"><a href="#41">41</a></span><span><span class="sd">    Example:</span></span>
+<span class="num"><a href="#42">42</a></span><span><span class="sd">        &gt;&gt;&gt; augpath('foo.bar')</span></span>
+<span class="num"><a href="#43">43</a></span><span><span class="sd">        'foo.bar'</span></span>
+<span class="num"><a href="#44">44</a></span><span><span class="sd">        &gt;&gt;&gt; augpath('foo.bar', ext='.BAZ')</span></span>
+<span class="num"><a href="#45">45</a></span><span><span class="sd">        'foo.BAZ'</span></span>
+<span class="num"><a href="#46">46</a></span><span><span class="sd">        &gt;&gt;&gt; augpath('foo.bar', suffix='_')</span></span>
+<span class="num"><a href="#47">47</a></span><span><span class="sd">        'foo_.bar'</span></span>
+<span class="num"><a href="#48">48</a></span><span><span class="sd">        &gt;&gt;&gt; augpath('foo.bar', prefix='_')</span></span>
+<span class="num"><a href="#49">49</a></span><span><span class="sd">        '_foo.bar'</span></span>
+<span class="num"><a href="#50">50</a></span><span><span class="sd">        &gt;&gt;&gt; augpath('foo.bar', base='baz')</span></span>
+<span class="num"><a href="#51">51</a></span><span><span class="sd">        'baz.bar'</span></span>
+<span class="num"><a href="#52">52</a></span><span><span class="sd">        &gt;&gt;&gt; augpath('foo.tar.gz', ext='.zip', multidot=True)</span></span>
+<span class="num"><a href="#53">53</a></span><span><span class="sd">        'foo.zip'</span></span>
+<span class="num"><a href="#54">54</a></span><span><span class="sd">        &gt;&gt;&gt; augpath('foo.tar.gz', ext='.zip', multidot=False)</span></span>
+<span class="num"><a href="#55">55</a></span><span><span class="sd">        'foo.tar.zip'</span></span>
+<span class="num"><a href="#56">56</a></span><span><span class="sd">        &gt;&gt;&gt; augpath('foo.tar.gz', suffix='_new', multidot=True)</span></span>
+<span class="num"><a href="#57">57</a></span><span><span class="sd">        'foo_new.tar.gz'</span></span>
+<span class="num"><a href="#58">58</a></span><span><span class="sd">    """</span></span>
+<span class="num"><a href="#59">59</a></span><span>    <span class="c1"># Breakup path</span></span>
+<span class="num"><a href="#60">60</a></span><span class="full run">    <span class="n">orig_dpath</span><span class="p">,</span> <span class="n">fname</span> <span class="o">=</span> <span class="n">split</span><span class="p">(</span><span class="n">path</span><span class="p">)</span></span>
+<span class="num"><a href="#61">61</a></span><span class="full run">    <span class="k">if</span> <span class="n">multidot</span><span class="p">:</span></span>
+<span class="num"><a href="#62">62</a></span><span>        <span class="c1"># The first dot defines the extension</span></span>
+<span class="num"><a href="#63">63</a></span><span class="full not_run">        <span class="n">parts</span> <span class="o">=</span> <span class="n">fname</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">'.'</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span></span>
+<span class="num"><a href="#64">64</a></span><span class="full not_run">        <span class="n">orig_base</span> <span class="o">=</span> <span class="n">parts</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span></span>
+<span class="num"><a href="#65">65</a></span><span class="full not_run">        <span class="n">orig_ext</span> <span class="o">=</span> <span class="s1">''</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">parts</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span> <span class="k">else</span> <span class="s1">'.'</span> <span class="o">+</span> <span class="n">parts</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span></span>
+<span class="num"><a href="#66">66</a></span><span>    <span class="k">else</span><span class="p">:</span></span>
+<span class="num"><a href="#67">67</a></span><span>        <span class="c1"># The last dot defines the extension</span></span>
+<span class="num"><a href="#68">68</a></span><span class="full run">        <span class="n">orig_base</span><span class="p">,</span> <span class="n">orig_ext</span> <span class="o">=</span> <span class="n">splitext</span><span class="p">(</span><span class="n">fname</span><span class="p">)</span></span>
+<span class="num"><a href="#69">69</a></span><span>    <span class="c1"># Replace parts with specified augmentations</span></span>
+<span class="num"><a href="#70">70</a></span><span class="full run">    <span class="k">if</span> <span class="n">dpath</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span></span>
+<span class="num"><a href="#71">71</a></span><span class="full not_run">        <span class="n">dpath</span> <span class="o">=</span> <span class="n">orig_dpath</span></span>
+<span class="num"><a href="#72">72</a></span><span class="full run">    <span class="k">if</span> <span class="n">ext</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span></span>
+<span class="num"><a href="#73">73</a></span><span class="full run">        <span class="n">ext</span> <span class="o">=</span> <span class="n">orig_ext</span></span>
+<span class="num"><a href="#74">74</a></span><span class="full run">    <span class="k">if</span> <span class="n">base</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span></span>
+<span class="num"><a href="#75">75</a></span><span class="full run">        <span class="n">base</span> <span class="o">=</span> <span class="n">orig_base</span></span>
+<span class="num"><a href="#76">76</a></span><span>    <span class="c1"># Recombine into new path</span></span>
+<span class="num"><a href="#77">77</a></span><span class="full run">    <span class="n">new_fname</span> <span class="o">=</span> <span class="s1">''</span><span class="o">.</span><span class="n">join</span><span class="p">((</span><span class="n">prefix</span><span class="p">,</span> <span class="n">base</span><span class="p">,</span> <span class="n">suffix</span><span class="p">,</span> <span class="n">ext</span><span class="p">))</span></span>
+<span class="num"><a href="#78">78</a></span><span class="full run">    <span class="n">newpath</span> <span class="o">=</span> <span class="n">join</span><span class="p">(</span><span class="n">dpath</span><span class="p">,</span> <span class="n">new_fname</span><span class="p">)</span></span>
+<span class="num"><a href="#79">79</a></span><span class="full run">    <span class="k">return</span> <span class="n">newpath</span></span>
+            </pre>
+            <hr>
+            <h3 id="call-4">boltons.pathutils.augpath (1)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.10 (1/10)
+                </button>
+                <button>
+                    Path pos: 3 out of 7
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">augpath</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">suffix</span><span class="o">=</span><span class="s1">''</span><span class="p">,</span> <span class="n">prefix</span><span class="o">=</span><span class="s1">''</span><span class="p">,</span> <span class="n">ext</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">base</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">dpath</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span></span>
+<span class="num"><a href="#2">2</a></span><span>            <span class="n">multidot</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span></span>
+<span class="num"><a href="#3">3</a></span><span><span class="w">    </span><span class="sd">"""</span></span>
+<span class="num"><a href="#4">4</a></span><span><span class="sd">    Augment a path by modifying its components.</span></span>
+<span class="num"><a href="#5">5</a></span><span></span>
+<span class="num"><a href="#6">6</a></span><span><span class="sd">    Creates a new path with a different extension, basename, directory, prefix,</span></span>
+<span class="num"><a href="#7">7</a></span><span><span class="sd">    and/or suffix.</span></span>
+<span class="num"><a href="#8">8</a></span><span></span>
+<span class="num"><a href="#9">9</a></span><span><span class="sd">    A prefix is inserted before the basename. A suffix is inserted</span></span>
+<span class="num"><a href="#10">10</a></span><span><span class="sd">    between the basename and the extension. The basename and extension can be</span></span>
+<span class="num"><a href="#11">11</a></span><span><span class="sd">    replaced with a new one. Essentially a path is broken down into components</span></span>
+<span class="num"><a href="#12">12</a></span><span><span class="sd">    (dpath, base, ext), and then recombined as (dpath, prefix, base, suffix,</span></span>
+<span class="num"><a href="#13">13</a></span><span><span class="sd">    ext) after replacing any specified component.</span></span>
+<span class="num"><a href="#14">14</a></span><span></span>
+<span class="num"><a href="#15">15</a></span><span><span class="sd">    Args:</span></span>
+<span class="num"><a href="#16">16</a></span><span><span class="sd">        path (str | PathLike): a path to augment</span></span>
+<span class="num"><a href="#17">17</a></span><span><span class="sd">        suffix (str, default=''): placed between the basename and extension</span></span>
+<span class="num"><a href="#18">18</a></span><span><span class="sd">        prefix (str, default=''): placed in front of the basename</span></span>
+<span class="num"><a href="#19">19</a></span><span><span class="sd">        ext (str, default=None): if specified, replaces the extension</span></span>
+<span class="num"><a href="#20">20</a></span><span><span class="sd">        base (str, default=None): if specified, replaces the basename without</span></span>
+<span class="num"><a href="#21">21</a></span><span><span class="sd">            extension</span></span>
+<span class="num"><a href="#22">22</a></span><span><span class="sd">        dpath (str | PathLike, default=None): if specified, replaces the</span></span>
+<span class="num"><a href="#23">23</a></span><span><span class="sd">            directory</span></span>
+<span class="num"><a href="#24">24</a></span><span><span class="sd">        multidot (bool, default=False): Allows extensions to contain multiple</span></span>
+<span class="num"><a href="#25">25</a></span><span><span class="sd">            dots. Specifically, if False, everything after the last dot in the</span></span>
+<span class="num"><a href="#26">26</a></span><span><span class="sd">            basename is the extension. If True, everything after the first dot</span></span>
+<span class="num"><a href="#27">27</a></span><span><span class="sd">            in the basename is the extension.</span></span>
+<span class="num"><a href="#28">28</a></span><span></span>
+<span class="num"><a href="#29">29</a></span><span><span class="sd">    Returns:</span></span>
+<span class="num"><a href="#30">30</a></span><span><span class="sd">        str: augmented path</span></span>
+<span class="num"><a href="#31">31</a></span><span></span>
+<span class="num"><a href="#32">32</a></span><span><span class="sd">    Example:</span></span>
+<span class="num"><a href="#33">33</a></span><span><span class="sd">        &gt;&gt;&gt; path = 'foo.bar'</span></span>
+<span class="num"><a href="#34">34</a></span><span><span class="sd">        &gt;&gt;&gt; suffix = '_suff'</span></span>
+<span class="num"><a href="#35">35</a></span><span><span class="sd">        &gt;&gt;&gt; prefix = 'pref_'</span></span>
+<span class="num"><a href="#36">36</a></span><span><span class="sd">        &gt;&gt;&gt; ext = '.baz'</span></span>
+<span class="num"><a href="#37">37</a></span><span><span class="sd">        &gt;&gt;&gt; newpath = augpath(path, suffix, prefix, ext=ext, base='bar')</span></span>
+<span class="num"><a href="#38">38</a></span><span><span class="sd">        &gt;&gt;&gt; print('newpath = %s' % (newpath,))</span></span>
+<span class="num"><a href="#39">39</a></span><span><span class="sd">        newpath = pref_bar_suff.baz</span></span>
+<span class="num"><a href="#40">40</a></span><span></span>
+<span class="num"><a href="#41">41</a></span><span><span class="sd">    Example:</span></span>
+<span class="num"><a href="#42">42</a></span><span><span class="sd">        &gt;&gt;&gt; augpath('foo.bar')</span></span>
+<span class="num"><a href="#43">43</a></span><span><span class="sd">        'foo.bar'</span></span>
+<span class="num"><a href="#44">44</a></span><span><span class="sd">        &gt;&gt;&gt; augpath('foo.bar', ext='.BAZ')</span></span>
+<span class="num"><a href="#45">45</a></span><span><span class="sd">        'foo.BAZ'</span></span>
+<span class="num"><a href="#46">46</a></span><span><span class="sd">        &gt;&gt;&gt; augpath('foo.bar', suffix='_')</span></span>
+<span class="num"><a href="#47">47</a></span><span><span class="sd">        'foo_.bar'</span></span>
+<span class="num"><a href="#48">48</a></span><span><span class="sd">        &gt;&gt;&gt; augpath('foo.bar', prefix='_')</span></span>
+<span class="num"><a href="#49">49</a></span><span><span class="sd">        '_foo.bar'</span></span>
+<span class="num"><a href="#50">50</a></span><span><span class="sd">        &gt;&gt;&gt; augpath('foo.bar', base='baz')</span></span>
+<span class="num"><a href="#51">51</a></span><span><span class="sd">        'baz.bar'</span></span>
+<span class="num"><a href="#52">52</a></span><span><span class="sd">        &gt;&gt;&gt; augpath('foo.tar.gz', ext='.zip', multidot=True)</span></span>
+<span class="num"><a href="#53">53</a></span><span><span class="sd">        'foo.zip'</span></span>
+<span class="num"><a href="#54">54</a></span><span><span class="sd">        &gt;&gt;&gt; augpath('foo.tar.gz', ext='.zip', multidot=False)</span></span>
+<span class="num"><a href="#55">55</a></span><span><span class="sd">        'foo.tar.zip'</span></span>
+<span class="num"><a href="#56">56</a></span><span><span class="sd">        &gt;&gt;&gt; augpath('foo.tar.gz', suffix='_new', multidot=True)</span></span>
+<span class="num"><a href="#57">57</a></span><span><span class="sd">        'foo_new.tar.gz'</span></span>
+<span class="num"><a href="#58">58</a></span><span><span class="sd">    """</span></span>
+<span class="num"><a href="#59">59</a></span><span>    <span class="c1"># Breakup path</span></span>
+<span class="num"><a href="#60">60</a></span><span class="full run">    <span class="n">orig_dpath</span><span class="p">,</span> <span class="n">fname</span> <span class="o">=</span> <span class="n">split</span><span class="p">(</span><span class="n">path</span><span class="p">)</span></span>
+<span class="num"><a href="#61">61</a></span><span class="full run">    <span class="k">if</span> <span class="n">multidot</span><span class="p">:</span></span>
+<span class="num"><a href="#62">62</a></span><span>        <span class="c1"># The first dot defines the extension</span></span>
+<span class="num"><a href="#63">63</a></span><span class="full not_run">        <span class="n">parts</span> <span class="o">=</span> <span class="n">fname</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">'.'</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span></span>
+<span class="num"><a href="#64">64</a></span><span class="full not_run">        <span class="n">orig_base</span> <span class="o">=</span> <span class="n">parts</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span></span>
+<span class="num"><a href="#65">65</a></span><span class="full not_run">        <span class="n">orig_ext</span> <span class="o">=</span> <span class="s1">''</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">parts</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span> <span class="k">else</span> <span class="s1">'.'</span> <span class="o">+</span> <span class="n">parts</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span></span>
+<span class="num"><a href="#66">66</a></span><span>    <span class="k">else</span><span class="p">:</span></span>
+<span class="num"><a href="#67">67</a></span><span>        <span class="c1"># The last dot defines the extension</span></span>
+<span class="num"><a href="#68">68</a></span><span class="full run">        <span class="n">orig_base</span><span class="p">,</span> <span class="n">orig_ext</span> <span class="o">=</span> <span class="n">splitext</span><span class="p">(</span><span class="n">fname</span><span class="p">)</span></span>
+<span class="num"><a href="#69">69</a></span><span>    <span class="c1"># Replace parts with specified augmentations</span></span>
+<span class="num"><a href="#70">70</a></span><span class="full run">    <span class="k">if</span> <span class="n">dpath</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span></span>
+<span class="num"><a href="#71">71</a></span><span class="full run">        <span class="n">dpath</span> <span class="o">=</span> <span class="n">orig_dpath</span></span>
+<span class="num"><a href="#72">72</a></span><span class="full run">    <span class="k">if</span> <span class="n">ext</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span></span>
+<span class="num"><a href="#73">73</a></span><span class="full run">        <span class="n">ext</span> <span class="o">=</span> <span class="n">orig_ext</span></span>
+<span class="num"><a href="#74">74</a></span><span class="full run">    <span class="k">if</span> <span class="n">base</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span></span>
+<span class="num"><a href="#75">75</a></span><span class="full not_run">        <span class="n">base</span> <span class="o">=</span> <span class="n">orig_base</span></span>
+<span class="num"><a href="#76">76</a></span><span>    <span class="c1"># Recombine into new path</span></span>
+<span class="num"><a href="#77">77</a></span><span class="full run">    <span class="n">new_fname</span> <span class="o">=</span> <span class="s1">''</span><span class="o">.</span><span class="n">join</span><span class="p">((</span><span class="n">prefix</span><span class="p">,</span> <span class="n">base</span><span class="p">,</span> <span class="n">suffix</span><span class="p">,</span> <span class="n">ext</span><span class="p">))</span></span>
+<span class="num"><a href="#78">78</a></span><span class="full run">    <span class="n">newpath</span> <span class="o">=</span> <span class="n">join</span><span class="p">(</span><span class="n">dpath</span><span class="p">,</span> <span class="n">new_fname</span><span class="p">)</span></span>
+<span class="num"><a href="#79">79</a></span><span class="full run">    <span class="k">return</span> <span class="n">newpath</span></span>
+            </pre>
+            <hr>
+            <h3 id="call-5">boltons.pathutils.augpath (1)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.10 (1/10)
+                </button>
+                <button>
+                    Path pos: 3 out of 7
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">augpath</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">suffix</span><span class="o">=</span><span class="s1">''</span><span class="p">,</span> <span class="n">prefix</span><span class="o">=</span><span class="s1">''</span><span class="p">,</span> <span class="n">ext</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">base</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">dpath</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span></span>
+<span class="num"><a href="#2">2</a></span><span>            <span class="n">multidot</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span></span>
+<span class="num"><a href="#3">3</a></span><span><span class="w">    </span><span class="sd">"""</span></span>
+<span class="num"><a href="#4">4</a></span><span><span class="sd">    Augment a path by modifying its components.</span></span>
+<span class="num"><a href="#5">5</a></span><span></span>
+<span class="num"><a href="#6">6</a></span><span><span class="sd">    Creates a new path with a different extension, basename, directory, prefix,</span></span>
+<span class="num"><a href="#7">7</a></span><span><span class="sd">    and/or suffix.</span></span>
+<span class="num"><a href="#8">8</a></span><span></span>
+<span class="num"><a href="#9">9</a></span><span><span class="sd">    A prefix is inserted before the basename. A suffix is inserted</span></span>
+<span class="num"><a href="#10">10</a></span><span><span class="sd">    between the basename and the extension. The basename and extension can be</span></span>
+<span class="num"><a href="#11">11</a></span><span><span class="sd">    replaced with a new one. Essentially a path is broken down into components</span></span>
+<span class="num"><a href="#12">12</a></span><span><span class="sd">    (dpath, base, ext), and then recombined as (dpath, prefix, base, suffix,</span></span>
+<span class="num"><a href="#13">13</a></span><span><span class="sd">    ext) after replacing any specified component.</span></span>
+<span class="num"><a href="#14">14</a></span><span></span>
+<span class="num"><a href="#15">15</a></span><span><span class="sd">    Args:</span></span>
+<span class="num"><a href="#16">16</a></span><span><span class="sd">        path (str | PathLike): a path to augment</span></span>
+<span class="num"><a href="#17">17</a></span><span><span class="sd">        suffix (str, default=''): placed between the basename and extension</span></span>
+<span class="num"><a href="#18">18</a></span><span><span class="sd">        prefix (str, default=''): placed in front of the basename</span></span>
+<span class="num"><a href="#19">19</a></span><span><span class="sd">        ext (str, default=None): if specified, replaces the extension</span></span>
+<span class="num"><a href="#20">20</a></span><span><span class="sd">        base (str, default=None): if specified, replaces the basename without</span></span>
+<span class="num"><a href="#21">21</a></span><span><span class="sd">            extension</span></span>
+<span class="num"><a href="#22">22</a></span><span><span class="sd">        dpath (str | PathLike, default=None): if specified, replaces the</span></span>
+<span class="num"><a href="#23">23</a></span><span><span class="sd">            directory</span></span>
+<span class="num"><a href="#24">24</a></span><span><span class="sd">        multidot (bool, default=False): Allows extensions to contain multiple</span></span>
+<span class="num"><a href="#25">25</a></span><span><span class="sd">            dots. Specifically, if False, everything after the last dot in the</span></span>
+<span class="num"><a href="#26">26</a></span><span><span class="sd">            basename is the extension. If True, everything after the first dot</span></span>
+<span class="num"><a href="#27">27</a></span><span><span class="sd">            in the basename is the extension.</span></span>
+<span class="num"><a href="#28">28</a></span><span></span>
+<span class="num"><a href="#29">29</a></span><span><span class="sd">    Returns:</span></span>
+<span class="num"><a href="#30">30</a></span><span><span class="sd">        str: augmented path</span></span>
+<span class="num"><a href="#31">31</a></span><span></span>
+<span class="num"><a href="#32">32</a></span><span><span class="sd">    Example:</span></span>
+<span class="num"><a href="#33">33</a></span><span><span class="sd">        &gt;&gt;&gt; path = 'foo.bar'</span></span>
+<span class="num"><a href="#34">34</a></span><span><span class="sd">        &gt;&gt;&gt; suffix = '_suff'</span></span>
+<span class="num"><a href="#35">35</a></span><span><span class="sd">        &gt;&gt;&gt; prefix = 'pref_'</span></span>
+<span class="num"><a href="#36">36</a></span><span><span class="sd">        &gt;&gt;&gt; ext = '.baz'</span></span>
+<span class="num"><a href="#37">37</a></span><span><span class="sd">        &gt;&gt;&gt; newpath = augpath(path, suffix, prefix, ext=ext, base='bar')</span></span>
+<span class="num"><a href="#38">38</a></span><span><span class="sd">        &gt;&gt;&gt; print('newpath = %s' % (newpath,))</span></span>
+<span class="num"><a href="#39">39</a></span><span><span class="sd">        newpath = pref_bar_suff.baz</span></span>
+<span class="num"><a href="#40">40</a></span><span></span>
+<span class="num"><a href="#41">41</a></span><span><span class="sd">    Example:</span></span>
+<span class="num"><a href="#42">42</a></span><span><span class="sd">        &gt;&gt;&gt; augpath('foo.bar')</span></span>
+<span class="num"><a href="#43">43</a></span><span><span class="sd">        'foo.bar'</span></span>
+<span class="num"><a href="#44">44</a></span><span><span class="sd">        &gt;&gt;&gt; augpath('foo.bar', ext='.BAZ')</span></span>
+<span class="num"><a href="#45">45</a></span><span><span class="sd">        'foo.BAZ'</span></span>
+<span class="num"><a href="#46">46</a></span><span><span class="sd">        &gt;&gt;&gt; augpath('foo.bar', suffix='_')</span></span>
+<span class="num"><a href="#47">47</a></span><span><span class="sd">        'foo_.bar'</span></span>
+<span class="num"><a href="#48">48</a></span><span><span class="sd">        &gt;&gt;&gt; augpath('foo.bar', prefix='_')</span></span>
+<span class="num"><a href="#49">49</a></span><span><span class="sd">        '_foo.bar'</span></span>
+<span class="num"><a href="#50">50</a></span><span><span class="sd">        &gt;&gt;&gt; augpath('foo.bar', base='baz')</span></span>
+<span class="num"><a href="#51">51</a></span><span><span class="sd">        'baz.bar'</span></span>
+<span class="num"><a href="#52">52</a></span><span><span class="sd">        &gt;&gt;&gt; augpath('foo.tar.gz', ext='.zip', multidot=True)</span></span>
+<span class="num"><a href="#53">53</a></span><span><span class="sd">        'foo.zip'</span></span>
+<span class="num"><a href="#54">54</a></span><span><span class="sd">        &gt;&gt;&gt; augpath('foo.tar.gz', ext='.zip', multidot=False)</span></span>
+<span class="num"><a href="#55">55</a></span><span><span class="sd">        'foo.tar.zip'</span></span>
+<span class="num"><a href="#56">56</a></span><span><span class="sd">        &gt;&gt;&gt; augpath('foo.tar.gz', suffix='_new', multidot=True)</span></span>
+<span class="num"><a href="#57">57</a></span><span><span class="sd">        'foo_new.tar.gz'</span></span>
+<span class="num"><a href="#58">58</a></span><span><span class="sd">    """</span></span>
+<span class="num"><a href="#59">59</a></span><span>    <span class="c1"># Breakup path</span></span>
+<span class="num"><a href="#60">60</a></span><span class="full run">    <span class="n">orig_dpath</span><span class="p">,</span> <span class="n">fname</span> <span class="o">=</span> <span class="n">split</span><span class="p">(</span><span class="n">path</span><span class="p">)</span></span>
+<span class="num"><a href="#61">61</a></span><span class="full run">    <span class="k">if</span> <span class="n">multidot</span><span class="p">:</span></span>
+<span class="num"><a href="#62">62</a></span><span>        <span class="c1"># The first dot defines the extension</span></span>
+<span class="num"><a href="#63">63</a></span><span class="full not_run">        <span class="n">parts</span> <span class="o">=</span> <span class="n">fname</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">'.'</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span></span>
+<span class="num"><a href="#64">64</a></span><span class="full not_run">        <span class="n">orig_base</span> <span class="o">=</span> <span class="n">parts</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span></span>
+<span class="num"><a href="#65">65</a></span><span class="full not_run">        <span class="n">orig_ext</span> <span class="o">=</span> <span class="s1">''</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">parts</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span> <span class="k">else</span> <span class="s1">'.'</span> <span class="o">+</span> <span class="n">parts</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span></span>
+<span class="num"><a href="#66">66</a></span><span>    <span class="k">else</span><span class="p">:</span></span>
+<span class="num"><a href="#67">67</a></span><span>        <span class="c1"># The last dot defines the extension</span></span>
+<span class="num"><a href="#68">68</a></span><span class="full run">        <span class="n">orig_base</span><span class="p">,</span> <span class="n">orig_ext</span> <span class="o">=</span> <span class="n">splitext</span><span class="p">(</span><span class="n">fname</span><span class="p">)</span></span>
+<span class="num"><a href="#69">69</a></span><span>    <span class="c1"># Replace parts with specified augmentations</span></span>
+<span class="num"><a href="#70">70</a></span><span class="full run">    <span class="k">if</span> <span class="n">dpath</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span></span>
+<span class="num"><a href="#71">71</a></span><span class="full run">        <span class="n">dpath</span> <span class="o">=</span> <span class="n">orig_dpath</span></span>
+<span class="num"><a href="#72">72</a></span><span class="full run">    <span class="k">if</span> <span class="n">ext</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span></span>
+<span class="num"><a href="#73">73</a></span><span class="full not_run">        <span class="n">ext</span> <span class="o">=</span> <span class="n">orig_ext</span></span>
+<span class="num"><a href="#74">74</a></span><span class="full run">    <span class="k">if</span> <span class="n">base</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span></span>
+<span class="num"><a href="#75">75</a></span><span class="full not_run">        <span class="n">base</span> <span class="o">=</span> <span class="n">orig_base</span></span>
+<span class="num"><a href="#76">76</a></span><span>    <span class="c1"># Recombine into new path</span></span>
+<span class="num"><a href="#77">77</a></span><span class="full run">    <span class="n">new_fname</span> <span class="o">=</span> <span class="s1">''</span><span class="o">.</span><span class="n">join</span><span class="p">((</span><span class="n">prefix</span><span class="p">,</span> <span class="n">base</span><span class="p">,</span> <span class="n">suffix</span><span class="p">,</span> <span class="n">ext</span><span class="p">))</span></span>
+<span class="num"><a href="#78">78</a></span><span class="full run">    <span class="n">newpath</span> <span class="o">=</span> <span class="n">join</span><span class="p">(</span><span class="n">dpath</span><span class="p">,</span> <span class="n">new_fname</span><span class="p">)</span></span>
+<span class="num"><a href="#79">79</a></span><span class="full run">    <span class="k">return</span> <span class="n">newpath</span></span>
+            </pre>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <title>__main__.LegacyBase64TestCase.test_decodebytes</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=emulateIE7" />
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>&#128270;</text></svg>">
+    <link rel="stylesheet" href="highlight.css" type="text/css">
+</head>
+<body class="pyfile">
+    <div id="source">
+        <div class="highlight">
+            <div id="header">
+                <div class="content">
+                    <h1>Test: __main__.LegacyBase64TestCase.test_decodebytes</h1>
+                    <span>Methods: 1, </span>
+                    <span>Paths: 2, </span>
+                    <span>Calls: 14</span>
+                    <p>
+                        <button title="base64.decodebytes: path 1" onclick="location.hash = 'call-1'">1</button>
+                        <button title="base64.decodebytes: path 2" onclick="location.hash = 'call-2'">2</button>
+                    </p>
+                    <div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">test_decodebytes</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">eq</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span>
+        <span class="n">eq</span><span class="p">(</span><span class="n">base64</span><span class="o">.</span><span class="n">decodebytes</span><span class="p">(</span><span class="sa">b</span><span class="s2">"d3d3LnB5dGhvbi5vcmc=</span><span class="se">\n</span><span class="s2">"</span><span class="p">),</span> <span class="sa">b</span><span class="s2">"www.python.org"</span><span class="p">)</span>
+        <span class="n">eq</span><span class="p">(</span><span class="n">base64</span><span class="o">.</span><span class="n">decodebytes</span><span class="p">(</span><span class="sa">b</span><span class="s2">"YQ==</span><span class="se">\n</span><span class="s2">"</span><span class="p">),</span> <span class="sa">b</span><span class="s2">"a"</span><span class="p">)</span>
+        <span class="n">eq</span><span class="p">(</span><span class="n">base64</span><span class="o">.</span><span class="n">decodebytes</span><span class="p">(</span><span class="sa">b</span><span class="s2">"YWI=</span><span class="se">\n</span><span class="s2">"</span><span class="p">),</span> <span class="sa">b</span><span class="s2">"ab"</span><span class="p">)</span>
+        <span class="n">eq</span><span class="p">(</span><span class="n">base64</span><span class="o">.</span><span class="n">decodebytes</span><span class="p">(</span><span class="sa">b</span><span class="s2">"YWJj</span><span class="se">\n</span><span class="s2">"</span><span class="p">),</span> <span class="sa">b</span><span class="s2">"abc"</span><span class="p">)</span>
+        <span class="n">eq</span><span class="p">(</span><span class="n">base64</span><span class="o">.</span><span class="n">decodebytes</span><span class="p">(</span><span class="sa">b</span><span class="s2">"YWJjZGVmZ2hpamtsbW5vcHFyc3R1dnd4eXpBQkNE"</span>
+                               <span class="sa">b</span><span class="s2">"RUZHSElKS0xNTk9QUVJTVFVWV1hZWjAxMjM0</span><span class="se">\n</span><span class="s2">NT"</span>
+                               <span class="sa">b</span><span class="s2">"Y3ODkhQCMwXiYqKCk7Ojw+LC4gW117fQ==</span><span class="se">\n</span><span class="s2">"</span><span class="p">),</span>
+           <span class="sa">b</span><span class="s2">"abcdefghijklmnopqrstuvwxyz"</span>
+           <span class="sa">b</span><span class="s2">"ABCDEFGHIJKLMNOPQRSTUVWXYZ"</span>
+           <span class="sa">b</span><span class="s2">"0123456789!@#0^&amp;*();:&lt;&gt;,. []</span><span class="si">{}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="n">eq</span><span class="p">(</span><span class="n">base64</span><span class="o">.</span><span class="n">decodebytes</span><span class="p">(</span><span class="sa">b</span><span class="s1">''</span><span class="p">),</span> <span class="sa">b</span><span class="s1">''</span><span class="p">)</span>
+        <span class="n">eq</span><span class="p">(</span><span class="n">base64</span><span class="o">.</span><span class="n">decodebytes</span><span class="p">(</span><span class="sa">b</span><span class="s2">"QWxhZGRpbjpvcGVuIHNlc2FtZQ==</span><span class="se">\n</span><span class="s2">"</span><span class="p">),</span>
+                              <span class="sa">b</span><span class="s2">"Aladdin:open sesame"</span><span class="p">)</span>
+        <span class="c1"># Non-bytes</span>
+        <span class="n">eq</span><span class="p">(</span><span class="n">base64</span><span class="o">.</span><span class="n">decodebytes</span><span class="p">(</span><span class="nb">bytearray</span><span class="p">(</span><span class="sa">b</span><span class="s1">'YWJj</span><span class="se">\n</span><span class="s1">'</span><span class="p">)),</span> <span class="sa">b</span><span class="s1">'abc'</span><span class="p">)</span>
+        <span class="n">eq</span><span class="p">(</span><span class="n">base64</span><span class="o">.</span><span class="n">decodebytes</span><span class="p">(</span><span class="nb">memoryview</span><span class="p">(</span><span class="sa">b</span><span class="s1">'YWJj</span><span class="se">\n</span><span class="s1">'</span><span class="p">)),</span> <span class="sa">b</span><span class="s1">'abc'</span><span class="p">)</span>
+        <span class="n">eq</span><span class="p">(</span><span class="n">base64</span><span class="o">.</span><span class="n">decodebytes</span><span class="p">(</span><span class="n">array</span><span class="p">(</span><span class="s1">'B'</span><span class="p">,</span> <span class="sa">b</span><span class="s1">'YWJj</span><span class="se">\n</span><span class="s1">'</span><span class="p">)),</span> <span class="sa">b</span><span class="s1">'abc'</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">check_type_errors</span><span class="p">(</span><span class="n">base64</span><span class="o">.</span><span class="n">decodebytes</span><span class="p">)</span>
+</pre></div>
+                    <span><a href="index.html">Home</a></span>
+                </div>
+            </div>
+            <hr>
+            <h3 id="call-1">base64.decodebytes (10)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.73 (11/15)
+                </button>
+                <button>
+                    Path pos: 1 out of 2
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">decodebytes</span><span class="p">(</span><span class="n">s</span><span class="p">):</span></span>
+<span class="num"><a href="#2">2</a></span><span><span class="w">    </span><span class="sd">"""Decode a bytestring of base-64 data into a bytes object."""</span></span>
+<span class="num"><a href="#3">3</a></span><span class="full run">    <span class="n">_input_type_check</span><span class="p">(</span><span class="n">s</span><span class="p">)</span></span>
+<span class="num"><a href="#4">4</a></span><span class="full run">    <span class="k">return</span> <span class="n">binascii</span><span class="o">.</span><span class="n">a2b_base64</span><span class="p">(</span><span class="n">s</span><span class="p">)</span></span>
+            </pre>
+            <hr>
+            <h3 id="call-2">base64.decodebytes (4)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.27 (4/15)
+                </button>
+                <button>
+                    Path pos: 2 out of 2
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">decodebytes</span><span class="p">(</span><span class="n">s</span><span class="p">):</span></span>
+<span class="num"><a href="#2">2</a></span><span><span class="w">    </span><span class="sd">"""Decode a bytestring of base-64 data into a bytes object."""</span></span>
+<span class="num"><a href="#3">3</a></span><span class="full run">    <span class="n">_input_type_check</span><span class="p">(</span><span class="n">s</span><span class="p">)</span></span>
+<span class="num"><a href="#4">4</a></span><span class="full not_run">    <span class="k">return</span> <span class="n">binascii</span><span class="o">.</span><span class="n">a2b_base64</span><span class="p">(</span><span class="n">s</span><span class="p">)</span></span>
+            </pre>
+        </div>
+    </div>
+</body>
+</html>

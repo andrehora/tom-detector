@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <title>tests.test_locales.TestModule.test_get_locale_by_class_name</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=emulateIE7" />
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>&#128270;</text></svg>">
+    <link rel="stylesheet" href="highlight.css" type="text/css">
+</head>
+<body class="pyfile">
+    <div id="source">
+        <div class="highlight">
+            <div id="header">
+                <div class="content">
+                    <h1>Test: tests.test_locales.TestModule.test_get_locale_by_class_name</h1>
+                    <span>Methods: 1, </span>
+                    <span>Paths: 2, </span>
+                    <span>Calls: 2</span>
+                    <p>
+                        <button title="arrow.locales.get_locale_by_class_name: path 1" onclick="location.hash = 'call-1'">1</button>
+                        <button title="arrow.locales.get_locale_by_class_name: path 2" onclick="location.hash = 'call-2'">2</button>
+                    </p>
+                    <div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">test_get_locale_by_class_name</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">mocker</span><span class="p">):</span>
+        <span class="n">mock_locale_cls</span> <span class="o">=</span> <span class="n">mocker</span><span class="o">.</span><span class="n">Mock</span><span class="p">()</span>
+        <span class="n">mock_locale_obj</span> <span class="o">=</span> <span class="n">mock_locale_cls</span><span class="o">.</span><span class="n">return_value</span> <span class="o">=</span> <span class="n">mocker</span><span class="o">.</span><span class="n">Mock</span><span class="p">()</span>
+        <span class="n">globals_fn</span> <span class="o">=</span> <span class="n">mocker</span><span class="o">.</span><span class="n">Mock</span><span class="p">()</span>
+        <span class="n">globals_fn</span><span class="o">.</span><span class="n">return_value</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"NonExistentLocale"</span><span class="p">:</span> <span class="n">mock_locale_cls</span><span class="p">}</span>
+        <span class="k">with</span> <span class="n">pytest</span><span class="o">.</span><span class="n">raises</span><span class="p">(</span><span class="ne">ValueError</span><span class="p">):</span>
+            <span class="n">arrow</span><span class="o">.</span><span class="n">locales</span><span class="o">.</span><span class="n">get_locale_by_class_name</span><span class="p">(</span><span class="s2">"NonExistentLocale"</span><span class="p">)</span>
+        <span class="n">mocker</span><span class="o">.</span><span class="n">patch</span><span class="o">.</span><span class="n">object</span><span class="p">(</span><span class="n">locales</span><span class="p">,</span> <span class="s2">"globals"</span><span class="p">,</span> <span class="n">globals_fn</span><span class="p">)</span>
+        <span class="n">result</span> <span class="o">=</span> <span class="n">arrow</span><span class="o">.</span><span class="n">locales</span><span class="o">.</span><span class="n">get_locale_by_class_name</span><span class="p">(</span><span class="s2">"NonExistentLocale"</span><span class="p">)</span>
+        <span class="n">mock_locale_cls</span><span class="o">.</span><span class="n">assert_called_once_with</span><span class="p">()</span>
+        <span class="k">assert</span> <span class="n">result</span> <span class="o">==</span> <span class="n">mock_locale_obj</span>
+</pre></div>
+                    <span><a href="index.html">Home</a></span>
+                </div>
+            </div>
+            <hr>
+            <h3 id="call-1">arrow.locales.get_locale_by_class_name (1)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.99 (81/82)
+                </button>
+                <button>
+                    Path pos: 1 out of 2
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">get_locale_by_class_name</span><span class="p">(</span><span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">"Locale"</span><span class="p">:</span></span>
+<span class="num"><a href="#2">2</a></span><span><span class="w">    </span><span class="sd">"""Returns an appropriate :class:`Locale &lt;arrow.locales.Locale&gt;`</span></span>
+<span class="num"><a href="#3">3</a></span><span><span class="sd">    corresponding to an locale class name.</span></span>
+<span class="num"><a href="#4">4</a></span><span></span>
+<span class="num"><a href="#5">5</a></span><span><span class="sd">    :param name: the name of the locale class.</span></span>
+<span class="num"><a href="#6">6</a></span><span></span>
+<span class="num"><a href="#7">7</a></span><span><span class="sd">    """</span></span>
+<span class="num"><a href="#8">8</a></span><span class="full run">    <span class="n">locale_cls</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Type</span><span class="p">[</span><span class="n">Locale</span><span class="p">]]</span> <span class="o">=</span> <span class="nb">globals</span><span class="p">()</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">name</span><span class="p">)</span></span>
+<span class="num"><a href="#9">9</a></span><span></span>
+<span class="num"><a href="#10">10</a></span><span class="full run">    <span class="k">if</span> <span class="n">locale_cls</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span></span>
+<span class="num"><a href="#11">11</a></span><span class="full not_run">        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Unsupported locale </span><span class="si">{</span><span class="n">name</span><span class="si">!r}</span><span class="s2">."</span><span class="p">)</span></span>
+<span class="num"><a href="#12">12</a></span><span></span>
+<span class="num"><a href="#13">13</a></span><span class="full run">    <span class="k">return</span> <span class="n">locale_cls</span><span class="p">()</span></span>
+            </pre>
+            <hr>
+            <h3 id="call-2">arrow.locales.get_locale_by_class_name (1)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.01 (1/82)
+                </button>
+                <button>
+                    Path pos: 2 out of 2
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">get_locale_by_class_name</span><span class="p">(</span><span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">"Locale"</span><span class="p">:</span></span>
+<span class="num"><a href="#2">2</a></span><span><span class="w">    </span><span class="sd">"""Returns an appropriate :class:`Locale &lt;arrow.locales.Locale&gt;`</span></span>
+<span class="num"><a href="#3">3</a></span><span><span class="sd">    corresponding to an locale class name.</span></span>
+<span class="num"><a href="#4">4</a></span><span></span>
+<span class="num"><a href="#5">5</a></span><span><span class="sd">    :param name: the name of the locale class.</span></span>
+<span class="num"><a href="#6">6</a></span><span></span>
+<span class="num"><a href="#7">7</a></span><span><span class="sd">    """</span></span>
+<span class="num"><a href="#8">8</a></span><span class="full run">    <span class="n">locale_cls</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Type</span><span class="p">[</span><span class="n">Locale</span><span class="p">]]</span> <span class="o">=</span> <span class="nb">globals</span><span class="p">()</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">name</span><span class="p">)</span></span>
+<span class="num"><a href="#9">9</a></span><span></span>
+<span class="num"><a href="#10">10</a></span><span class="full run">    <span class="k">if</span> <span class="n">locale_cls</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span></span>
+<span class="num"><a href="#11">11</a></span><span class="full run">        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Unsupported locale </span><span class="si">{</span><span class="n">name</span><span class="si">!r}</span><span class="s2">."</span><span class="p">)</span></span>
+<span class="num"><a href="#12">12</a></span><span></span>
+<span class="num"><a href="#13">13</a></span><span class="full not_run">    <span class="k">return</span> <span class="n">locale_cls</span><span class="p">()</span></span>
+            </pre>
+        </div>
+    </div>
+</body>
+</html>

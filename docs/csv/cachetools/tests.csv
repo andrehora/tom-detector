@@ -1,0 +1,7 @@
+"test_name","methods","paths","calls"
+"tests.test_cachedmethod.DictMethodTest.test_decorator_repr","1","2","6"
+"tests.test_keys.CacheKeysTest.test_hashkey","1","2","25"
+"tests.test_keys.CacheKeysTest.test_methodkey","1","2","29"
+"tests.test_keys.CacheKeysTest.test_pickle","1","2","4"
+"tests.test_keys.CacheKeysTest.test_typedkey","1","2","27"
+"tests.test_keys.CacheKeysTest.test_typedmethodkey","1","2","31"

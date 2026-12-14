@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <title>tests.test_parser.TestDateTimeParserParse.test_parse_timestamp</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=emulateIE7" />
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>&#128270;</text></svg>">
+    <link rel="stylesheet" href="highlight.css" type="text/css">
+</head>
+<body class="pyfile">
+    <div id="source">
+        <div class="highlight">
+            <div id="header">
+                <div class="content">
+                    <h1>Test: tests.test_parser.TestDateTimeParserParse.test_parse_timestamp</h1>
+                    <span>Methods: 1, </span>
+                    <span>Paths: 2, </span>
+                    <span>Calls: 7</span>
+                    <p>
+                        <button title="arrow.parser.DateTimeParser.parse: path 1" onclick="location.hash = 'call-1'">1</button>
+                        <button title="arrow.parser.DateTimeParser.parse: path 2" onclick="location.hash = 'call-2'">2</button>
+                    </p>
+                    <div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">test_parse_timestamp</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">tz_utc</span> <span class="o">=</span> <span class="n">tz</span><span class="o">.</span><span class="n">tzutc</span><span class="p">()</span>
+        <span class="n">float_timestamp</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span>
+        <span class="n">int_timestamp</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">float_timestamp</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">expected</span> <span class="o">=</span> <span class="n">datetime</span><span class="o">.</span><span class="n">fromtimestamp</span><span class="p">(</span><span class="n">int_timestamp</span><span class="p">,</span> <span class="n">tz</span><span class="o">=</span><span class="n">tz_utc</span><span class="p">)</span>
+        <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">parser</span><span class="o">.</span><span class="n">parse</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">int_timestamp</span><span class="si">:</span><span class="s2">d</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="s2">"X"</span><span class="p">)</span> <span class="o">==</span> <span class="bp">self</span><span class="o">.</span><span class="n">expected</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">expected</span> <span class="o">=</span> <span class="n">datetime</span><span class="o">.</span><span class="n">fromtimestamp</span><span class="p">(</span><span class="n">float_timestamp</span><span class="p">,</span> <span class="n">tz</span><span class="o">=</span><span class="n">tz_utc</span><span class="p">)</span>
+        <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">parser</span><span class="o">.</span><span class="n">parse</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">float_timestamp</span><span class="si">:</span><span class="s2">f</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="s2">"X"</span><span class="p">)</span> <span class="o">==</span> <span class="bp">self</span><span class="o">.</span><span class="n">expected</span>
+        <span class="c1"># test handling of ns timestamp (arrow will round to 6 digits regardless)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">expected</span> <span class="o">=</span> <span class="n">datetime</span><span class="o">.</span><span class="n">fromtimestamp</span><span class="p">(</span><span class="n">float_timestamp</span><span class="p">,</span> <span class="n">tz</span><span class="o">=</span><span class="n">tz_utc</span><span class="p">)</span>
+        <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">parser</span><span class="o">.</span><span class="n">parse</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">float_timestamp</span><span class="si">:</span><span class="s2">f</span><span class="si">}</span><span class="s2">123"</span><span class="p">,</span> <span class="s2">"X"</span><span class="p">)</span> <span class="o">==</span> <span class="bp">self</span><span class="o">.</span><span class="n">expected</span>
+        <span class="c1"># test ps timestamp (arrow will round to 6 digits regardless)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">expected</span> <span class="o">=</span> <span class="n">datetime</span><span class="o">.</span><span class="n">fromtimestamp</span><span class="p">(</span><span class="n">float_timestamp</span><span class="p">,</span> <span class="n">tz</span><span class="o">=</span><span class="n">tz_utc</span><span class="p">)</span>
+        <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">parser</span><span class="o">.</span><span class="n">parse</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">float_timestamp</span><span class="si">:</span><span class="s2">f</span><span class="si">}</span><span class="s2">123456"</span><span class="p">,</span> <span class="s2">"X"</span><span class="p">)</span> <span class="o">==</span> <span class="bp">self</span><span class="o">.</span><span class="n">expected</span>
+        <span class="c1"># NOTE: timestamps cannot be parsed from natural language strings (by removing the ^...$) because it will</span>
+        <span class="c1"># break cases like "15 Jul 2000" and a format list (see issue #447)</span>
+        <span class="k">with</span> <span class="n">pytest</span><span class="o">.</span><span class="n">raises</span><span class="p">(</span><span class="n">ParserError</span><span class="p">):</span>
+            <span class="n">natural_lang_string</span> <span class="o">=</span> <span class="s2">"Meet me at </span><span class="si">{}</span><span class="s2"> at the restaurant."</span><span class="o">.</span><span class="n">format</span><span class="p">(</span>
+                <span class="n">float_timestamp</span>
+            <span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">parser</span><span class="o">.</span><span class="n">parse</span><span class="p">(</span><span class="n">natural_lang_string</span><span class="p">,</span> <span class="s2">"X"</span><span class="p">)</span>
+        <span class="k">with</span> <span class="n">pytest</span><span class="o">.</span><span class="n">raises</span><span class="p">(</span><span class="n">ParserError</span><span class="p">):</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">parser</span><span class="o">.</span><span class="n">parse</span><span class="p">(</span><span class="s2">"1565982019."</span><span class="p">,</span> <span class="s2">"X"</span><span class="p">)</span>
+        <span class="k">with</span> <span class="n">pytest</span><span class="o">.</span><span class="n">raises</span><span class="p">(</span><span class="n">ParserError</span><span class="p">):</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">parser</span><span class="o">.</span><span class="n">parse</span><span class="p">(</span><span class="s2">".1565982019"</span><span class="p">,</span> <span class="s2">"X"</span><span class="p">)</span>
+</pre></div>
+                    <span><a href="index.html">Home</a></span>
+                </div>
+            </div>
+            <hr>
+            <h3 id="call-1">arrow.parser.DateTimeParser.parse (3)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.74 (2468/3349)
+                </button>
+                <button>
+                    Path pos: 1 out of 12
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">parse</span><span class="p">(</span></span>
+<span class="num"><a href="#2">2</a></span><span>        <span class="bp">self</span><span class="p">,</span></span>
+<span class="num"><a href="#3">3</a></span><span>        <span class="n">datetime_string</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span></span>
+<span class="num"><a href="#4">4</a></span><span>        <span class="n">fmt</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="nb">str</span><span class="p">],</span></span>
+<span class="num"><a href="#5">5</a></span><span>        <span class="n">normalize_whitespace</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span></span>
+<span class="num"><a href="#6">6</a></span><span>    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">datetime</span><span class="p">:</span></span>
+<span class="num"><a href="#7">7</a></span><span><span class="w">        </span><span class="sd">"""</span></span>
+<span class="num"><a href="#8">8</a></span><span><span class="sd">        Parses a datetime string using a specified format.</span></span>
+<span class="num"><a href="#9">9</a></span><span></span>
+<span class="num"><a href="#10">10</a></span><span><span class="sd">        :param datetime_string: The datetime string to parse.</span></span>
+<span class="num"><a href="#11">11</a></span><span><span class="sd">        :param fmt: The format string or list of format strings to use for parsing.</span></span>
+<span class="num"><a href="#12">12</a></span><span><span class="sd">        :param normalize_whitespace: Whether to normalize whitespace in the datetime string (default is False).</span></span>
+<span class="num"><a href="#13">13</a></span><span><span class="sd">        :type datetime_string: str</span></span>
+<span class="num"><a href="#14">14</a></span><span><span class="sd">        :type fmt: Union[List[str], str]</span></span>
+<span class="num"><a href="#15">15</a></span><span><span class="sd">        :type normalize_whitespace: bool</span></span>
+<span class="num"><a href="#16">16</a></span><span><span class="sd">        :returns: The parsed datetime object.</span></span>
+<span class="num"><a href="#17">17</a></span><span><span class="sd">        :rtype: datetime</span></span>
+<span class="num"><a href="#18">18</a></span><span><span class="sd">        :raises ParserMatchError: If the datetime string does not match the specified format.</span></span>
+<span class="num"><a href="#19">19</a></span><span></span>
+<span class="num"><a href="#20">20</a></span><span><span class="sd">        Usage::</span></span>
+<span class="num"><a href="#21">21</a></span><span></span>
+<span class="num"><a href="#22">22</a></span><span><span class="sd">        &gt;&gt;&gt; import arrow.parser</span></span>
+<span class="num"><a href="#23">23</a></span><span><span class="sd">        &gt;&gt;&gt; arrow.parser.DateTimeParser().parse('2021-10-12 14:30:00', 'YYYY-MM-DD HH:mm:ss')</span></span>
+<span class="num"><a href="#24">24</a></span><span><span class="sd">        datetime.datetime(2021, 10, 12, 14, 30)</span></span>
+<span class="num"><a href="#25">25</a></span><span></span>
+<span class="num"><a href="#26">26</a></span><span></span>
+<span class="num"><a href="#27">27</a></span><span><span class="sd">        """</span></span>
+<span class="num"><a href="#28">28</a></span><span class="full run">        <span class="k">if</span> <span class="n">normalize_whitespace</span><span class="p">:</span></span>
+<span class="num"><a href="#29">29</a></span><span class="full not_run">            <span class="n">datetime_string</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span><span class="sa">r</span><span class="s2">"\s+"</span><span class="p">,</span> <span class="s2">" "</span><span class="p">,</span> <span class="n">datetime_string</span><span class="p">)</span></span>
+<span class="num"><a href="#30">30</a></span><span></span>
+<span class="num"><a href="#31">31</a></span><span class="full run">        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">fmt</span><span class="p">,</span> <span class="nb">list</span><span class="p">):</span></span>
+<span class="num"><a href="#32">32</a></span><span class="full not_run">            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_parse_multiformat</span><span class="p">(</span><span class="n">datetime_string</span><span class="p">,</span> <span class="n">fmt</span><span class="p">)</span></span>
+<span class="num"><a href="#33">33</a></span><span></span>
+<span class="num"><a href="#34">34</a></span><span class="full run">        <span class="k">try</span><span class="p">:</span></span>
+<span class="num"><a href="#35">35</a></span><span>            <span class="n">fmt_tokens</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">_FORMAT_TYPE</span><span class="p">]</span></span>
+<span class="num"><a href="#36">36</a></span><span>            <span class="n">fmt_pattern_re</span><span class="p">:</span> <span class="n">Pattern</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span></span>
+<span class="num"><a href="#37">37</a></span><span class="full run">            <span class="n">fmt_tokens</span><span class="p">,</span> <span class="n">fmt_pattern_re</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_generate_pattern_re</span><span class="p">(</span><span class="n">fmt</span><span class="p">)</span></span>
+<span class="num"><a href="#38">38</a></span><span class="full not_run">        <span class="k">except</span> <span class="n">re</span><span class="o">.</span><span class="n">error</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span></span>
+<span class="num"><a href="#39">39</a></span><span class="full not_run">            <span class="k">raise</span> <span class="n">ParserMatchError</span><span class="p">(</span></span>
+<span class="num"><a href="#40">40</a></span><span class="full not_run">                <span class="sa">f</span><span class="s2">"Failed to generate regular expression pattern: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">."</span></span>
+<span class="num"><a href="#41">41</a></span><span>            <span class="p">)</span></span>
+<span class="num"><a href="#42">42</a></span><span></span>
+<span class="num"><a href="#43">43</a></span><span class="full run">        <span class="n">match</span> <span class="o">=</span> <span class="n">fmt_pattern_re</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="n">datetime_string</span><span class="p">)</span></span>
+<span class="num"><a href="#44">44</a></span><span></span>
+<span class="num"><a href="#45">45</a></span><span class="full run">        <span class="k">if</span> <span class="n">match</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span></span>
+<span class="num"><a href="#46">46</a></span><span class="full run">            <span class="k">raise</span> <span class="n">ParserMatchError</span><span class="p">(</span></span>
+<span class="num"><a href="#47">47</a></span><span class="full run">                <span class="sa">f</span><span class="s2">"Failed to match </span><span class="si">{</span><span class="n">fmt</span><span class="si">!r}</span><span class="s2"> when parsing </span><span class="si">{</span><span class="n">datetime_string</span><span class="si">!r}</span><span class="s2">."</span></span>
+<span class="num"><a href="#48">48</a></span><span>            <span class="p">)</span></span>
+<span class="num"><a href="#49">49</a></span><span></span>
+<span class="num"><a href="#50">50</a></span><span class="full not_run">        <span class="n">parts</span><span class="p">:</span> <span class="n">_Parts</span> <span class="o">=</span> <span class="p">{}</span></span>
+<span class="num"><a href="#51">51</a></span><span class="full not_run">        <span class="k">for</span> <span class="n">token</span> <span class="ow">in</span> <span class="n">fmt_tokens</span><span class="p">:</span></span>
+<span class="num"><a href="#52">52</a></span><span>            <span class="n">value</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="n">Tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">],</span> <span class="nb">str</span><span class="p">]</span></span>
+<span class="num"><a href="#53">53</a></span><span class="full not_run">            <span class="k">if</span> <span class="n">token</span> <span class="o">==</span> <span class="s2">"Do"</span><span class="p">:</span></span>
+<span class="num"><a href="#54">54</a></span><span class="full not_run">                <span class="n">value</span> <span class="o">=</span> <span class="n">match</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="s2">"value"</span><span class="p">)</span></span>
+<span class="num"><a href="#55">55</a></span><span class="full not_run">            <span class="k">elif</span> <span class="n">token</span> <span class="o">==</span> <span class="s2">"W"</span><span class="p">:</span></span>
+<span class="num"><a href="#56">56</a></span><span class="full not_run">                <span class="n">value</span> <span class="o">=</span> <span class="p">(</span><span class="n">match</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="s2">"year"</span><span class="p">),</span> <span class="n">match</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="s2">"week"</span><span class="p">),</span> <span class="n">match</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="s2">"day"</span><span class="p">))</span></span>
+<span class="num"><a href="#57">57</a></span><span>            <span class="k">else</span><span class="p">:</span></span>
+<span class="num"><a href="#58">58</a></span><span class="full not_run">                <span class="n">value</span> <span class="o">=</span> <span class="n">match</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="n">token</span><span class="p">)</span></span>
+<span class="num"><a href="#59">59</a></span><span></span>
+<span class="num"><a href="#60">60</a></span><span class="full not_run">            <span class="k">if</span> <span class="n">value</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span></span>
+<span class="num"><a href="#61">61</a></span><span class="full not_run">                <span class="k">raise</span> <span class="n">ParserMatchError</span><span class="p">(</span></span>
+<span class="num"><a href="#62">62</a></span><span class="full not_run">                    <span class="sa">f</span><span class="s2">"Unable to find a match group for the specified token </span><span class="si">{</span><span class="n">token</span><span class="si">!r}</span><span class="s2">."</span></span>
+<span class="num"><a href="#63">63</a></span><span>                <span class="p">)</span></span>
+<span class="num"><a href="#64">64</a></span><span></span>
+<span class="num"><a href="#65">65</a></span><span class="full not_run">            <span class="bp">self</span><span class="o">.</span><span class="n">_parse_token</span><span class="p">(</span><span class="n">token</span><span class="p">,</span> <span class="n">value</span><span class="p">,</span> <span class="n">parts</span><span class="p">)</span>  <span class="c1"># type: ignore[arg-type]</span></span>
+<span class="num"><a href="#66">66</a></span><span></span>
+<span class="num"><a href="#67">67</a></span><span class="full not_run">        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_build_datetime</span><span class="p">(</span><span class="n">parts</span><span class="p">)</span></span>
+            </pre>
+            <hr>
+            <h3 id="call-2">arrow.parser.DateTimeParser.parse (4)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.25 (836/3349)
+                </button>
+                <button>
+                    Path pos: 2 out of 12
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">parse</span><span class="p">(</span></span>
+<span class="num"><a href="#2">2</a></span><span>        <span class="bp">self</span><span class="p">,</span></span>
+<span class="num"><a href="#3">3</a></span><span>        <span class="n">datetime_string</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span></span>
+<span class="num"><a href="#4">4</a></span><span>        <span class="n">fmt</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="nb">str</span><span class="p">],</span></span>
+<span class="num"><a href="#5">5</a></span><span>        <span class="n">normalize_whitespace</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span></span>
+<span class="num"><a href="#6">6</a></span><span>    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">datetime</span><span class="p">:</span></span>
+<span class="num"><a href="#7">7</a></span><span><span class="w">        </span><span class="sd">"""</span></span>
+<span class="num"><a href="#8">8</a></span><span><span class="sd">        Parses a datetime string using a specified format.</span></span>
+<span class="num"><a href="#9">9</a></span><span></span>
+<span class="num"><a href="#10">10</a></span><span><span class="sd">        :param datetime_string: The datetime string to parse.</span></span>
+<span class="num"><a href="#11">11</a></span><span><span class="sd">        :param fmt: The format string or list of format strings to use for parsing.</span></span>
+<span class="num"><a href="#12">12</a></span><span><span class="sd">        :param normalize_whitespace: Whether to normalize whitespace in the datetime string (default is False).</span></span>
+<span class="num"><a href="#13">13</a></span><span><span class="sd">        :type datetime_string: str</span></span>
+<span class="num"><a href="#14">14</a></span><span><span class="sd">        :type fmt: Union[List[str], str]</span></span>
+<span class="num"><a href="#15">15</a></span><span><span class="sd">        :type normalize_whitespace: bool</span></span>
+<span class="num"><a href="#16">16</a></span><span><span class="sd">        :returns: The parsed datetime object.</span></span>
+<span class="num"><a href="#17">17</a></span><span><span class="sd">        :rtype: datetime</span></span>
+<span class="num"><a href="#18">18</a></span><span><span class="sd">        :raises ParserMatchError: If the datetime string does not match the specified format.</span></span>
+<span class="num"><a href="#19">19</a></span><span></span>
+<span class="num"><a href="#20">20</a></span><span><span class="sd">        Usage::</span></span>
+<span class="num"><a href="#21">21</a></span><span></span>
+<span class="num"><a href="#22">22</a></span><span><span class="sd">        &gt;&gt;&gt; import arrow.parser</span></span>
+<span class="num"><a href="#23">23</a></span><span><span class="sd">        &gt;&gt;&gt; arrow.parser.DateTimeParser().parse('2021-10-12 14:30:00', 'YYYY-MM-DD HH:mm:ss')</span></span>
+<span class="num"><a href="#24">24</a></span><span><span class="sd">        datetime.datetime(2021, 10, 12, 14, 30)</span></span>
+<span class="num"><a href="#25">25</a></span><span></span>
+<span class="num"><a href="#26">26</a></span><span></span>
+<span class="num"><a href="#27">27</a></span><span><span class="sd">        """</span></span>
+<span class="num"><a href="#28">28</a></span><span class="full run">        <span class="k">if</span> <span class="n">normalize_whitespace</span><span class="p">:</span></span>
+<span class="num"><a href="#29">29</a></span><span class="full not_run">            <span class="n">datetime_string</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span><span class="sa">r</span><span class="s2">"\s+"</span><span class="p">,</span> <span class="s2">" "</span><span class="p">,</span> <span class="n">datetime_string</span><span class="p">)</span></span>
+<span class="num"><a href="#30">30</a></span><span></span>
+<span class="num"><a href="#31">31</a></span><span class="full run">        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">fmt</span><span class="p">,</span> <span class="nb">list</span><span class="p">):</span></span>
+<span class="num"><a href="#32">32</a></span><span class="full not_run">            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_parse_multiformat</span><span class="p">(</span><span class="n">datetime_string</span><span class="p">,</span> <span class="n">fmt</span><span class="p">)</span></span>
+<span class="num"><a href="#33">33</a></span><span></span>
+<span class="num"><a href="#34">34</a></span><span class="full run">        <span class="k">try</span><span class="p">:</span></span>
+<span class="num"><a href="#35">35</a></span><span>            <span class="n">fmt_tokens</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">_FORMAT_TYPE</span><span class="p">]</span></span>
+<span class="num"><a href="#36">36</a></span><span>            <span class="n">fmt_pattern_re</span><span class="p">:</span> <span class="n">Pattern</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span></span>
+<span class="num"><a href="#37">37</a></span><span class="full run">            <span class="n">fmt_tokens</span><span class="p">,</span> <span class="n">fmt_pattern_re</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_generate_pattern_re</span><span class="p">(</span><span class="n">fmt</span><span class="p">)</span></span>
+<span class="num"><a href="#38">38</a></span><span class="full not_run">        <span class="k">except</span> <span class="n">re</span><span class="o">.</span><span class="n">error</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span></span>
+<span class="num"><a href="#39">39</a></span><span class="full not_run">            <span class="k">raise</span> <span class="n">ParserMatchError</span><span class="p">(</span></span>
+<span class="num"><a href="#40">40</a></span><span class="full not_run">                <span class="sa">f</span><span class="s2">"Failed to generate regular expression pattern: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">."</span></span>
+<span class="num"><a href="#41">41</a></span><span>            <span class="p">)</span></span>
+<span class="num"><a href="#42">42</a></span><span></span>
+<span class="num"><a href="#43">43</a></span><span class="full run">        <span class="n">match</span> <span class="o">=</span> <span class="n">fmt_pattern_re</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="n">datetime_string</span><span class="p">)</span></span>
+<span class="num"><a href="#44">44</a></span><span></span>
+<span class="num"><a href="#45">45</a></span><span class="full run">        <span class="k">if</span> <span class="n">match</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span></span>
+<span class="num"><a href="#46">46</a></span><span class="full not_run">            <span class="k">raise</span> <span class="n">ParserMatchError</span><span class="p">(</span></span>
+<span class="num"><a href="#47">47</a></span><span class="full not_run">                <span class="sa">f</span><span class="s2">"Failed to match </span><span class="si">{</span><span class="n">fmt</span><span class="si">!r}</span><span class="s2"> when parsing </span><span class="si">{</span><span class="n">datetime_string</span><span class="si">!r}</span><span class="s2">."</span></span>
+<span class="num"><a href="#48">48</a></span><span>            <span class="p">)</span></span>
+<span class="num"><a href="#49">49</a></span><span></span>
+<span class="num"><a href="#50">50</a></span><span class="full run">        <span class="n">parts</span><span class="p">:</span> <span class="n">_Parts</span> <span class="o">=</span> <span class="p">{}</span></span>
+<span class="num"><a href="#51">51</a></span><span class="full run">        <span class="k">for</span> <span class="n">token</span> <span class="ow">in</span> <span class="n">fmt_tokens</span><span class="p">:</span></span>
+<span class="num"><a href="#52">52</a></span><span>            <span class="n">value</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="n">Tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">],</span> <span class="nb">str</span><span class="p">]</span></span>
+<span class="num"><a href="#53">53</a></span><span class="full run">            <span class="k">if</span> <span class="n">token</span> <span class="o">==</span> <span class="s2">"Do"</span><span class="p">:</span></span>
+<span class="num"><a href="#54">54</a></span><span class="full not_run">                <span class="n">value</span> <span class="o">=</span> <span class="n">match</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="s2">"value"</span><span class="p">)</span></span>
+<span class="num"><a href="#55">55</a></span><span class="full run">            <span class="k">elif</span> <span class="n">token</span> <span class="o">==</span> <span class="s2">"W"</span><span class="p">:</span></span>
+<span class="num"><a href="#56">56</a></span><span class="full not_run">                <span class="n">value</span> <span class="o">=</span> <span class="p">(</span><span class="n">match</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="s2">"year"</span><span class="p">),</span> <span class="n">match</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="s2">"week"</span><span class="p">),</span> <span class="n">match</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="s2">"day"</span><span class="p">))</span></span>
+<span class="num"><a href="#57">57</a></span><span>            <span class="k">else</span><span class="p">:</span></span>
+<span class="num"><a href="#58">58</a></span><span class="full run">                <span class="n">value</span> <span class="o">=</span> <span class="n">match</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="n">token</span><span class="p">)</span></span>
+<span class="num"><a href="#59">59</a></span><span></span>
+<span class="num"><a href="#60">60</a></span><span class="full run">            <span class="k">if</span> <span class="n">value</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span></span>
+<span class="num"><a href="#61">61</a></span><span class="full not_run">                <span class="k">raise</span> <span class="n">ParserMatchError</span><span class="p">(</span></span>
+<span class="num"><a href="#62">62</a></span><span class="full not_run">                    <span class="sa">f</span><span class="s2">"Unable to find a match group for the specified token </span><span class="si">{</span><span class="n">token</span><span class="si">!r}</span><span class="s2">."</span></span>
+<span class="num"><a href="#63">63</a></span><span>                <span class="p">)</span></span>
+<span class="num"><a href="#64">64</a></span><span></span>
+<span class="num"><a href="#65">65</a></span><span class="full run">            <span class="bp">self</span><span class="o">.</span><span class="n">_parse_token</span><span class="p">(</span><span class="n">token</span><span class="p">,</span> <span class="n">value</span><span class="p">,</span> <span class="n">parts</span><span class="p">)</span>  <span class="c1"># type: ignore[arg-type]</span></span>
+<span class="num"><a href="#66">66</a></span><span></span>
+<span class="num"><a href="#67">67</a></span><span class="full run">        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_build_datetime</span><span class="p">(</span><span class="n">parts</span><span class="p">)</span></span>
+            </pre>
+        </div>
+    </div>
+</body>
+</html>

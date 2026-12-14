@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <title>__main__.TestCloseMatches.test_invalid_inputs</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=emulateIE7" />
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>&#128270;</text></svg>">
+    <link rel="stylesheet" href="highlight.css" type="text/css">
+</head>
+<body class="pyfile">
+    <div id="source">
+        <div class="highlight">
+            <div id="header">
+                <div class="content">
+                    <h1>Test: __main__.TestCloseMatches.test_invalid_inputs</h1>
+                    <span>Methods: 1, </span>
+                    <span>Paths: 2, </span>
+                    <span>Calls: 4</span>
+                    <p>
+                        <button title="difflib.get_close_matches: path 2" onclick="location.hash = 'call-1'">2</button>
+                        <button title="difflib.get_close_matches: path 2" onclick="location.hash = 'call-2'">2</button>
+                    </p>
+                    <div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">test_invalid_inputs</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertRaises</span><span class="p">(</span><span class="ne">ValueError</span><span class="p">,</span> <span class="n">difflib</span><span class="o">.</span><span class="n">get_close_matches</span><span class="p">,</span> <span class="s2">"spam"</span><span class="p">,</span> <span class="p">[</span><span class="s1">'egg'</span><span class="p">],</span> <span class="n">n</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertRaises</span><span class="p">(</span><span class="ne">ValueError</span><span class="p">,</span> <span class="n">difflib</span><span class="o">.</span><span class="n">get_close_matches</span><span class="p">,</span> <span class="s2">"spam"</span><span class="p">,</span> <span class="p">[</span><span class="s1">'egg'</span><span class="p">],</span> <span class="n">n</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertRaises</span><span class="p">(</span><span class="ne">ValueError</span><span class="p">,</span> <span class="n">difflib</span><span class="o">.</span><span class="n">get_close_matches</span><span class="p">,</span> <span class="s2">"spam"</span><span class="p">,</span> <span class="p">[</span><span class="s1">'egg'</span><span class="p">],</span> <span class="n">cutoff</span><span class="o">=</span><span class="mf">1.1</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertRaises</span><span class="p">(</span><span class="ne">ValueError</span><span class="p">,</span> <span class="n">difflib</span><span class="o">.</span><span class="n">get_close_matches</span><span class="p">,</span> <span class="s2">"spam"</span><span class="p">,</span> <span class="p">[</span><span class="s1">'egg'</span><span class="p">],</span> <span class="n">cutoff</span><span class="o">=-</span><span class="mf">0.1</span><span class="p">)</span>
+</pre></div>
+                    <span><a href="index.html">Home</a></span>
+                </div>
+            </div>
+            <hr>
+            <h3 id="call-1">difflib.get_close_matches (2)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.25 (2/8)
+                </button>
+                <button>
+                    Path pos: 2 out of 4
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">get_close_matches</span><span class="p">(</span><span class="n">word</span><span class="p">,</span> <span class="n">possibilities</span><span class="p">,</span> <span class="n">n</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">cutoff</span><span class="o">=</span><span class="mf">0.6</span><span class="p">):</span></span>
+<span class="num"><a href="#2">2</a></span><span><span class="w">    </span><span class="sd">"""Use SequenceMatcher to return list of the best "good enough" matches.</span></span>
+<span class="num"><a href="#3">3</a></span><span></span>
+<span class="num"><a href="#4">4</a></span><span><span class="sd">    word is a sequence for which close matches are desired (typically a</span></span>
+<span class="num"><a href="#5">5</a></span><span><span class="sd">    string).</span></span>
+<span class="num"><a href="#6">6</a></span><span></span>
+<span class="num"><a href="#7">7</a></span><span><span class="sd">    possibilities is a list of sequences against which to match word</span></span>
+<span class="num"><a href="#8">8</a></span><span><span class="sd">    (typically a list of strings).</span></span>
+<span class="num"><a href="#9">9</a></span><span></span>
+<span class="num"><a href="#10">10</a></span><span><span class="sd">    Optional arg n (default 3) is the maximum number of close matches to</span></span>
+<span class="num"><a href="#11">11</a></span><span><span class="sd">    return.  n must be &gt; 0.</span></span>
+<span class="num"><a href="#12">12</a></span><span></span>
+<span class="num"><a href="#13">13</a></span><span><span class="sd">    Optional arg cutoff (default 0.6) is a float in [0, 1].  Possibilities</span></span>
+<span class="num"><a href="#14">14</a></span><span><span class="sd">    that don't score at least that similar to word are ignored.</span></span>
+<span class="num"><a href="#15">15</a></span><span></span>
+<span class="num"><a href="#16">16</a></span><span><span class="sd">    The best (no more than n) matches among the possibilities are returned</span></span>
+<span class="num"><a href="#17">17</a></span><span><span class="sd">    in a list, sorted by similarity score, most similar first.</span></span>
+<span class="num"><a href="#18">18</a></span><span></span>
+<span class="num"><a href="#19">19</a></span><span><span class="sd">    &gt;&gt;&gt; get_close_matches("appel", ["ape", "apple", "peach", "puppy"])</span></span>
+<span class="num"><a href="#20">20</a></span><span><span class="sd">    ['apple', 'ape']</span></span>
+<span class="num"><a href="#21">21</a></span><span><span class="sd">    &gt;&gt;&gt; import keyword as _keyword</span></span>
+<span class="num"><a href="#22">22</a></span><span><span class="sd">    &gt;&gt;&gt; get_close_matches("wheel", _keyword.kwlist)</span></span>
+<span class="num"><a href="#23">23</a></span><span><span class="sd">    ['while']</span></span>
+<span class="num"><a href="#24">24</a></span><span><span class="sd">    &gt;&gt;&gt; get_close_matches("Apple", _keyword.kwlist)</span></span>
+<span class="num"><a href="#25">25</a></span><span><span class="sd">    []</span></span>
+<span class="num"><a href="#26">26</a></span><span><span class="sd">    &gt;&gt;&gt; get_close_matches("accept", _keyword.kwlist)</span></span>
+<span class="num"><a href="#27">27</a></span><span><span class="sd">    ['except']</span></span>
+<span class="num"><a href="#28">28</a></span><span><span class="sd">    """</span></span>
+<span class="num"><a href="#29">29</a></span><span></span>
+<span class="num"><a href="#30">30</a></span><span class="full run">    <span class="k">if</span> <span class="ow">not</span> <span class="n">n</span> <span class="o">&gt;</span>  <span class="mi">0</span><span class="p">:</span></span>
+<span class="num"><a href="#31">31</a></span><span class="full run">        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"n must be &gt; 0: </span><span class="si">%r</span><span class="s2">"</span> <span class="o">%</span> <span class="p">(</span><span class="n">n</span><span class="p">,))</span></span>
+<span class="num"><a href="#32">32</a></span><span class="full not_run">    <span class="k">if</span> <span class="ow">not</span> <span class="mf">0.0</span> <span class="o">&lt;=</span> <span class="n">cutoff</span> <span class="o">&lt;=</span> <span class="mf">1.0</span><span class="p">:</span></span>
+<span class="num"><a href="#33">33</a></span><span class="full not_run">        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"cutoff must be in [0.0, 1.0]: </span><span class="si">%r</span><span class="s2">"</span> <span class="o">%</span> <span class="p">(</span><span class="n">cutoff</span><span class="p">,))</span></span>
+<span class="num"><a href="#34">34</a></span><span class="full not_run">    <span class="n">result</span> <span class="o">=</span> <span class="p">[]</span></span>
+<span class="num"><a href="#35">35</a></span><span class="full not_run">    <span class="n">s</span> <span class="o">=</span> <span class="n">SequenceMatcher</span><span class="p">()</span></span>
+<span class="num"><a href="#36">36</a></span><span class="full not_run">    <span class="n">s</span><span class="o">.</span><span class="n">set_seq2</span><span class="p">(</span><span class="n">word</span><span class="p">)</span></span>
+<span class="num"><a href="#37">37</a></span><span class="full not_run">    <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">possibilities</span><span class="p">:</span></span>
+<span class="num"><a href="#38">38</a></span><span class="full not_run">        <span class="n">s</span><span class="o">.</span><span class="n">set_seq1</span><span class="p">(</span><span class="n">x</span><span class="p">)</span></span>
+<span class="num"><a href="#39">39</a></span><span class="full not_run">        <span class="k">if</span> <span class="n">s</span><span class="o">.</span><span class="n">real_quick_ratio</span><span class="p">()</span> <span class="o">&lt;</span> <span class="n">cutoff</span> <span class="ow">or</span> <span class="n">s</span><span class="o">.</span><span class="n">quick_ratio</span><span class="p">()</span> <span class="o">&lt;</span> <span class="n">cutoff</span><span class="p">:</span></span>
+<span class="num"><a href="#40">40</a></span><span class="full not_run">            <span class="k">continue</span></span>
+<span class="num"><a href="#41">41</a></span><span></span>
+<span class="num"><a href="#42">42</a></span><span class="full not_run">        <span class="n">ratio</span> <span class="o">=</span> <span class="n">s</span><span class="o">.</span><span class="n">ratio</span><span class="p">()</span></span>
+<span class="num"><a href="#43">43</a></span><span class="full not_run">        <span class="k">if</span> <span class="n">ratio</span> <span class="o">&gt;=</span> <span class="n">cutoff</span><span class="p">:</span></span>
+<span class="num"><a href="#44">44</a></span><span class="full not_run">            <span class="n">result</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">ratio</span><span class="p">,</span> <span class="n">x</span><span class="p">))</span></span>
+<span class="num"><a href="#45">45</a></span><span></span>
+<span class="num"><a href="#46">46</a></span><span>    <span class="c1"># Move the best scorers to head of list</span></span>
+<span class="num"><a href="#47">47</a></span><span class="full not_run">    <span class="n">result</span> <span class="o">=</span> <span class="n">_nlargest</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">result</span><span class="p">)</span></span>
+<span class="num"><a href="#48">48</a></span><span>    <span class="c1"># Strip scores for the best n matches</span></span>
+<span class="num"><a href="#49">49</a></span><span class="full not_run">    <span class="k">return</span> <span class="p">[</span><span class="n">x</span> <span class="k">for</span> <span class="n">score</span><span class="p">,</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">result</span><span class="p">]</span></span>
+            </pre>
+            <hr>
+            <h3 id="call-2">difflib.get_close_matches (2)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.25 (2/8)
+                </button>
+                <button>
+                    Path pos: 2 out of 4
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">get_close_matches</span><span class="p">(</span><span class="n">word</span><span class="p">,</span> <span class="n">possibilities</span><span class="p">,</span> <span class="n">n</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">cutoff</span><span class="o">=</span><span class="mf">0.6</span><span class="p">):</span></span>
+<span class="num"><a href="#2">2</a></span><span><span class="w">    </span><span class="sd">"""Use SequenceMatcher to return list of the best "good enough" matches.</span></span>
+<span class="num"><a href="#3">3</a></span><span></span>
+<span class="num"><a href="#4">4</a></span><span><span class="sd">    word is a sequence for which close matches are desired (typically a</span></span>
+<span class="num"><a href="#5">5</a></span><span><span class="sd">    string).</span></span>
+<span class="num"><a href="#6">6</a></span><span></span>
+<span class="num"><a href="#7">7</a></span><span><span class="sd">    possibilities is a list of sequences against which to match word</span></span>
+<span class="num"><a href="#8">8</a></span><span><span class="sd">    (typically a list of strings).</span></span>
+<span class="num"><a href="#9">9</a></span><span></span>
+<span class="num"><a href="#10">10</a></span><span><span class="sd">    Optional arg n (default 3) is the maximum number of close matches to</span></span>
+<span class="num"><a href="#11">11</a></span><span><span class="sd">    return.  n must be &gt; 0.</span></span>
+<span class="num"><a href="#12">12</a></span><span></span>
+<span class="num"><a href="#13">13</a></span><span><span class="sd">    Optional arg cutoff (default 0.6) is a float in [0, 1].  Possibilities</span></span>
+<span class="num"><a href="#14">14</a></span><span><span class="sd">    that don't score at least that similar to word are ignored.</span></span>
+<span class="num"><a href="#15">15</a></span><span></span>
+<span class="num"><a href="#16">16</a></span><span><span class="sd">    The best (no more than n) matches among the possibilities are returned</span></span>
+<span class="num"><a href="#17">17</a></span><span><span class="sd">    in a list, sorted by similarity score, most similar first.</span></span>
+<span class="num"><a href="#18">18</a></span><span></span>
+<span class="num"><a href="#19">19</a></span><span><span class="sd">    &gt;&gt;&gt; get_close_matches("appel", ["ape", "apple", "peach", "puppy"])</span></span>
+<span class="num"><a href="#20">20</a></span><span><span class="sd">    ['apple', 'ape']</span></span>
+<span class="num"><a href="#21">21</a></span><span><span class="sd">    &gt;&gt;&gt; import keyword as _keyword</span></span>
+<span class="num"><a href="#22">22</a></span><span><span class="sd">    &gt;&gt;&gt; get_close_matches("wheel", _keyword.kwlist)</span></span>
+<span class="num"><a href="#23">23</a></span><span><span class="sd">    ['while']</span></span>
+<span class="num"><a href="#24">24</a></span><span><span class="sd">    &gt;&gt;&gt; get_close_matches("Apple", _keyword.kwlist)</span></span>
+<span class="num"><a href="#25">25</a></span><span><span class="sd">    []</span></span>
+<span class="num"><a href="#26">26</a></span><span><span class="sd">    &gt;&gt;&gt; get_close_matches("accept", _keyword.kwlist)</span></span>
+<span class="num"><a href="#27">27</a></span><span><span class="sd">    ['except']</span></span>
+<span class="num"><a href="#28">28</a></span><span><span class="sd">    """</span></span>
+<span class="num"><a href="#29">29</a></span><span></span>
+<span class="num"><a href="#30">30</a></span><span class="full run">    <span class="k">if</span> <span class="ow">not</span> <span class="n">n</span> <span class="o">&gt;</span>  <span class="mi">0</span><span class="p">:</span></span>
+<span class="num"><a href="#31">31</a></span><span class="full not_run">        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"n must be &gt; 0: </span><span class="si">%r</span><span class="s2">"</span> <span class="o">%</span> <span class="p">(</span><span class="n">n</span><span class="p">,))</span></span>
+<span class="num"><a href="#32">32</a></span><span class="full run">    <span class="k">if</span> <span class="ow">not</span> <span class="mf">0.0</span> <span class="o">&lt;=</span> <span class="n">cutoff</span> <span class="o">&lt;=</span> <span class="mf">1.0</span><span class="p">:</span></span>
+<span class="num"><a href="#33">33</a></span><span class="full run">        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"cutoff must be in [0.0, 1.0]: </span><span class="si">%r</span><span class="s2">"</span> <span class="o">%</span> <span class="p">(</span><span class="n">cutoff</span><span class="p">,))</span></span>
+<span class="num"><a href="#34">34</a></span><span class="full not_run">    <span class="n">result</span> <span class="o">=</span> <span class="p">[]</span></span>
+<span class="num"><a href="#35">35</a></span><span class="full not_run">    <span class="n">s</span> <span class="o">=</span> <span class="n">SequenceMatcher</span><span class="p">()</span></span>
+<span class="num"><a href="#36">36</a></span><span class="full not_run">    <span class="n">s</span><span class="o">.</span><span class="n">set_seq2</span><span class="p">(</span><span class="n">word</span><span class="p">)</span></span>
+<span class="num"><a href="#37">37</a></span><span class="full not_run">    <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">possibilities</span><span class="p">:</span></span>
+<span class="num"><a href="#38">38</a></span><span class="full not_run">        <span class="n">s</span><span class="o">.</span><span class="n">set_seq1</span><span class="p">(</span><span class="n">x</span><span class="p">)</span></span>
+<span class="num"><a href="#39">39</a></span><span class="full not_run">        <span class="k">if</span> <span class="n">s</span><span class="o">.</span><span class="n">real_quick_ratio</span><span class="p">()</span> <span class="o">&lt;</span> <span class="n">cutoff</span> <span class="ow">or</span> <span class="n">s</span><span class="o">.</span><span class="n">quick_ratio</span><span class="p">()</span> <span class="o">&lt;</span> <span class="n">cutoff</span><span class="p">:</span></span>
+<span class="num"><a href="#40">40</a></span><span class="full not_run">            <span class="k">continue</span></span>
+<span class="num"><a href="#41">41</a></span><span></span>
+<span class="num"><a href="#42">42</a></span><span class="full not_run">        <span class="n">ratio</span> <span class="o">=</span> <span class="n">s</span><span class="o">.</span><span class="n">ratio</span><span class="p">()</span></span>
+<span class="num"><a href="#43">43</a></span><span class="full not_run">        <span class="k">if</span> <span class="n">ratio</span> <span class="o">&gt;=</span> <span class="n">cutoff</span><span class="p">:</span></span>
+<span class="num"><a href="#44">44</a></span><span class="full not_run">            <span class="n">result</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">ratio</span><span class="p">,</span> <span class="n">x</span><span class="p">))</span></span>
+<span class="num"><a href="#45">45</a></span><span></span>
+<span class="num"><a href="#46">46</a></span><span>    <span class="c1"># Move the best scorers to head of list</span></span>
+<span class="num"><a href="#47">47</a></span><span class="full not_run">    <span class="n">result</span> <span class="o">=</span> <span class="n">_nlargest</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">result</span><span class="p">)</span></span>
+<span class="num"><a href="#48">48</a></span><span>    <span class="c1"># Strip scores for the best n matches</span></span>
+<span class="num"><a href="#49">49</a></span><span class="full not_run">    <span class="k">return</span> <span class="p">[</span><span class="n">x</span> <span class="k">for</span> <span class="n">score</span><span class="p">,</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">result</span><span class="p">]</span></span>
+            </pre>
+        </div>
+    </div>
+</body>
+</html>

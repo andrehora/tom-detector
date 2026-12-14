@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <title>tests.test_formatutils.test_split_fstr</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=emulateIE7" />
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>&#128270;</text></svg>">
+    <link rel="stylesheet" href="highlight.css" type="text/css">
+</head>
+<body class="pyfile">
+    <div id="source">
+        <div class="highlight">
+            <div id="header">
+                <div class="content">
+                    <h1>Test: tests.test_formatutils.test_split_fstr</h1>
+                    <span>Methods: 1, </span>
+                    <span>Paths: 2, </span>
+                    <span>Calls: 6</span>
+                    <p>
+                        <button title="boltons.formatutils.split_format_str: path 1" onclick="location.hash = 'call-1'">1</button>
+                        <button title="boltons.formatutils.split_format_str: path 2" onclick="location.hash = 'call-2'">2</button>
+                    </p>
+                    <div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">test_split_fstr</span><span class="p">():</span>
+    <span class="n">results</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">_TEST_TMPLS</span><span class="p">:</span>
+        <span class="n">res</span> <span class="o">=</span> <span class="n">split_format_str</span><span class="p">(</span><span class="n">t</span><span class="p">)</span>
+        <span class="n">results</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">res</span><span class="p">)</span>
+        <span class="k">assert</span> <span class="n">res</span>
+</pre></div>
+                    <span><a href="index.html">Home</a></span>
+                </div>
+            </div>
+            <hr>
+            <h3 id="call-1">boltons.formatutils.split_format_str (5)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.83 (5/6)
+                </button>
+                <button>
+                    Path pos: 1 out of 2
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">split_format_str</span><span class="p">(</span><span class="n">fstr</span><span class="p">):</span></span>
+<span class="num"><a href="#2">2</a></span><span><span class="w">    </span><span class="sd">"""Does very basic splitting of a format string, returns a list of</span></span>
+<span class="num"><a href="#3">3</a></span><span><span class="sd">    strings. For full tokenization, see :func:`tokenize_format_str`.</span></span>
+<span class="num"><a href="#4">4</a></span><span></span>
+<span class="num"><a href="#5">5</a></span><span><span class="sd">    """</span></span>
+<span class="num"><a href="#6">6</a></span><span class="full run">    <span class="n">ret</span> <span class="o">=</span> <span class="p">[]</span></span>
+<span class="num"><a href="#7">7</a></span><span></span>
+<span class="num"><a href="#8">8</a></span><span class="full run">    <span class="k">for</span> <span class="n">lit</span><span class="p">,</span> <span class="n">fname</span><span class="p">,</span> <span class="n">fspec</span><span class="p">,</span> <span class="n">conv</span> <span class="ow">in</span> <span class="n">Formatter</span><span class="p">()</span><span class="o">.</span><span class="n">parse</span><span class="p">(</span><span class="n">fstr</span><span class="p">):</span></span>
+<span class="num"><a href="#9">9</a></span><span class="full run">        <span class="k">if</span> <span class="n">fname</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span></span>
+<span class="num"><a href="#10">10</a></span><span class="full not_run">            <span class="n">ret</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">lit</span><span class="p">,</span> <span class="kc">None</span><span class="p">))</span></span>
+<span class="num"><a href="#11">11</a></span><span class="full not_run">            <span class="k">continue</span></span>
+<span class="num"><a href="#12">12</a></span><span class="full run">        <span class="n">field_str</span> <span class="o">=</span> <span class="n">construct_format_field_str</span><span class="p">(</span><span class="n">fname</span><span class="p">,</span> <span class="n">fspec</span><span class="p">,</span> <span class="n">conv</span><span class="p">)</span></span>
+<span class="num"><a href="#13">13</a></span><span class="full run">        <span class="n">ret</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">lit</span><span class="p">,</span> <span class="n">field_str</span><span class="p">))</span></span>
+<span class="num"><a href="#14">14</a></span><span class="full run">    <span class="k">return</span> <span class="n">ret</span></span>
+            </pre>
+            <hr>
+            <h3 id="call-2">boltons.formatutils.split_format_str (1)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.17 (1/6)
+                </button>
+                <button>
+                    Path pos: 2 out of 2
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">split_format_str</span><span class="p">(</span><span class="n">fstr</span><span class="p">):</span></span>
+<span class="num"><a href="#2">2</a></span><span><span class="w">    </span><span class="sd">"""Does very basic splitting of a format string, returns a list of</span></span>
+<span class="num"><a href="#3">3</a></span><span><span class="sd">    strings. For full tokenization, see :func:`tokenize_format_str`.</span></span>
+<span class="num"><a href="#4">4</a></span><span></span>
+<span class="num"><a href="#5">5</a></span><span><span class="sd">    """</span></span>
+<span class="num"><a href="#6">6</a></span><span class="full run">    <span class="n">ret</span> <span class="o">=</span> <span class="p">[]</span></span>
+<span class="num"><a href="#7">7</a></span><span></span>
+<span class="num"><a href="#8">8</a></span><span class="full run">    <span class="k">for</span> <span class="n">lit</span><span class="p">,</span> <span class="n">fname</span><span class="p">,</span> <span class="n">fspec</span><span class="p">,</span> <span class="n">conv</span> <span class="ow">in</span> <span class="n">Formatter</span><span class="p">()</span><span class="o">.</span><span class="n">parse</span><span class="p">(</span><span class="n">fstr</span><span class="p">):</span></span>
+<span class="num"><a href="#9">9</a></span><span class="full run">        <span class="k">if</span> <span class="n">fname</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span></span>
+<span class="num"><a href="#10">10</a></span><span class="full run">            <span class="n">ret</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">lit</span><span class="p">,</span> <span class="kc">None</span><span class="p">))</span></span>
+<span class="num"><a href="#11">11</a></span><span class="full run">            <span class="k">continue</span></span>
+<span class="num"><a href="#12">12</a></span><span class="full run">        <span class="n">field_str</span> <span class="o">=</span> <span class="n">construct_format_field_str</span><span class="p">(</span><span class="n">fname</span><span class="p">,</span> <span class="n">fspec</span><span class="p">,</span> <span class="n">conv</span><span class="p">)</span></span>
+<span class="num"><a href="#13">13</a></span><span class="full run">        <span class="n">ret</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">lit</span><span class="p">,</span> <span class="n">field_str</span><span class="p">))</span></span>
+<span class="num"><a href="#14">14</a></span><span class="full run">    <span class="k">return</span> <span class="n">ret</span></span>
+            </pre>
+        </div>
+    </div>
+</body>
+</html>

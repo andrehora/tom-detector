@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <title>__main__.TestSuppress.test_exception_groups</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=emulateIE7" />
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>&#128270;</text></svg>">
+    <link rel="stylesheet" href="highlight.css" type="text/css">
+</head>
+<body class="pyfile">
+    <div id="source">
+        <div class="highlight">
+            <div id="header">
+                <div class="content">
+                    <h1>Test: __main__.TestSuppress.test_exception_groups</h1>
+                    <span>Methods: 1, </span>
+                    <span>Paths: 2, </span>
+                    <span>Calls: 6</span>
+                    <p>
+                        <button title="contextlib.suppress.__exit__: path 2" onclick="location.hash = 'call-1'">2</button>
+                        <button title="contextlib.suppress.__exit__: path 2" onclick="location.hash = 'call-2'">2</button>
+                    </p>
+                    <div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">test_exception_groups</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">eg_ve</span> <span class="o">=</span> <span class="k">lambda</span><span class="p">:</span> <span class="n">ExceptionGroup</span><span class="p">(</span>
+            <span class="s2">"EG with ValueErrors only"</span><span class="p">,</span>
+            <span class="p">[</span><span class="ne">ValueError</span><span class="p">(</span><span class="s2">"ve1"</span><span class="p">),</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"ve2"</span><span class="p">),</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"ve3"</span><span class="p">)],</span>
+        <span class="p">)</span>
+        <span class="n">eg_all</span> <span class="o">=</span> <span class="k">lambda</span><span class="p">:</span> <span class="n">ExceptionGroup</span><span class="p">(</span>
+            <span class="s2">"EG with many types of exceptions"</span><span class="p">,</span>
+            <span class="p">[</span><span class="ne">ValueError</span><span class="p">(</span><span class="s2">"ve1"</span><span class="p">),</span> <span class="ne">KeyError</span><span class="p">(</span><span class="s2">"ke1"</span><span class="p">),</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"ve2"</span><span class="p">),</span> <span class="ne">KeyError</span><span class="p">(</span><span class="s2">"ke2"</span><span class="p">)],</span>
+        <span class="p">)</span>
+        <span class="k">with</span> <span class="n">suppress</span><span class="p">(</span><span class="ne">ValueError</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="n">eg_ve</span><span class="p">()</span>
+        <span class="k">with</span> <span class="n">suppress</span><span class="p">(</span><span class="ne">ValueError</span><span class="p">,</span> <span class="ne">KeyError</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="n">eg_all</span><span class="p">()</span>
+        <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">assertRaises</span><span class="p">(</span><span class="n">ExceptionGroup</span><span class="p">)</span> <span class="k">as</span> <span class="n">eg1</span><span class="p">:</span>
+            <span class="k">with</span> <span class="n">suppress</span><span class="p">(</span><span class="ne">ValueError</span><span class="p">):</span>
+                <span class="k">raise</span> <span class="n">eg_all</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertExceptionIsLike</span><span class="p">(</span>
+            <span class="n">eg1</span><span class="o">.</span><span class="n">exception</span><span class="p">,</span>
+            <span class="n">ExceptionGroup</span><span class="p">(</span>
+                <span class="s2">"EG with many types of exceptions"</span><span class="p">,</span>
+                <span class="p">[</span><span class="ne">KeyError</span><span class="p">(</span><span class="s2">"ke1"</span><span class="p">),</span> <span class="ne">KeyError</span><span class="p">(</span><span class="s2">"ke2"</span><span class="p">)],</span>
+            <span class="p">),</span>
+        <span class="p">)</span>
+        <span class="c1"># Check handling of BaseExceptionGroup, using GeneratorExit so that</span>
+        <span class="c1"># we don't accidentally discard a ctrl-c with KeyboardInterrupt.</span>
+        <span class="k">with</span> <span class="n">suppress</span><span class="p">(</span><span class="ne">GeneratorExit</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="n">BaseExceptionGroup</span><span class="p">(</span><span class="s2">"message"</span><span class="p">,</span> <span class="p">[</span><span class="ne">GeneratorExit</span><span class="p">()])</span>
+        <span class="c1"># If we raise a BaseException group, we can still suppress parts</span>
+        <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">assertRaises</span><span class="p">(</span><span class="n">BaseExceptionGroup</span><span class="p">)</span> <span class="k">as</span> <span class="n">eg1</span><span class="p">:</span>
+            <span class="k">with</span> <span class="n">suppress</span><span class="p">(</span><span class="ne">KeyError</span><span class="p">):</span>
+                <span class="k">raise</span> <span class="n">BaseExceptionGroup</span><span class="p">(</span><span class="s2">"message"</span><span class="p">,</span> <span class="p">[</span><span class="ne">GeneratorExit</span><span class="p">(</span><span class="s2">"g"</span><span class="p">),</span> <span class="ne">KeyError</span><span class="p">(</span><span class="s2">"k"</span><span class="p">)])</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertExceptionIsLike</span><span class="p">(</span>
+            <span class="n">eg1</span><span class="o">.</span><span class="n">exception</span><span class="p">,</span> <span class="n">BaseExceptionGroup</span><span class="p">(</span><span class="s2">"message"</span><span class="p">,</span> <span class="p">[</span><span class="ne">GeneratorExit</span><span class="p">(</span><span class="s2">"g"</span><span class="p">)]),</span>
+        <span class="p">)</span>
+        <span class="c1"># If we suppress all the leaf BaseExceptions, we get a non-base ExceptionGroup</span>
+        <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">assertRaises</span><span class="p">(</span><span class="n">ExceptionGroup</span><span class="p">)</span> <span class="k">as</span> <span class="n">eg1</span><span class="p">:</span>
+            <span class="k">with</span> <span class="n">suppress</span><span class="p">(</span><span class="ne">GeneratorExit</span><span class="p">):</span>
+                <span class="k">raise</span> <span class="n">BaseExceptionGroup</span><span class="p">(</span><span class="s2">"message"</span><span class="p">,</span> <span class="p">[</span><span class="ne">GeneratorExit</span><span class="p">(</span><span class="s2">"g"</span><span class="p">),</span> <span class="ne">KeyError</span><span class="p">(</span><span class="s2">"k"</span><span class="p">)])</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertExceptionIsLike</span><span class="p">(</span>
+            <span class="n">eg1</span><span class="o">.</span><span class="n">exception</span><span class="p">,</span> <span class="n">ExceptionGroup</span><span class="p">(</span><span class="s2">"message"</span><span class="p">,</span> <span class="p">[</span><span class="ne">KeyError</span><span class="p">(</span><span class="s2">"k"</span><span class="p">)]),</span>
+        <span class="p">)</span>
+</pre></div>
+                    <span><a href="index.html">Home</a></span>
+                </div>
+            </div>
+            <hr>
+            <h3 id="call-1">contextlib.suppress.__exit__ (3)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.17 (3/18)
+                </button>
+                <button>
+                    Path pos: 2 out of 5
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="fm">__exit__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">exctype</span><span class="p">,</span> <span class="n">excinst</span><span class="p">,</span> <span class="n">exctb</span><span class="p">):</span></span>
+<span class="num"><a href="#2">2</a></span><span>        <span class="c1"># Unlike isinstance and issubclass, CPython exception handling</span></span>
+<span class="num"><a href="#3">3</a></span><span>        <span class="c1"># currently only looks at the concrete type hierarchy (ignoring</span></span>
+<span class="num"><a href="#4">4</a></span><span>        <span class="c1"># the instance and subclass checking hooks). While Guido considers</span></span>
+<span class="num"><a href="#5">5</a></span><span>        <span class="c1"># that a bug rather than a feature, it's a fairly hard one to fix</span></span>
+<span class="num"><a href="#6">6</a></span><span>        <span class="c1"># due to various internal implementation details. suppress provides</span></span>
+<span class="num"><a href="#7">7</a></span><span>        <span class="c1"># the simpler issubclass based semantics, rather than trying to</span></span>
+<span class="num"><a href="#8">8</a></span><span>        <span class="c1"># exactly reproduce the limitations of the CPython interpreter.</span></span>
+<span class="num"><a href="#9">9</a></span><span>        <span class="c1">#</span></span>
+<span class="num"><a href="#10">10</a></span><span>        <span class="c1"># See http://bugs.python.org/issue12029 for more details</span></span>
+<span class="num"><a href="#11">11</a></span><span class="full run">        <span class="k">if</span> <span class="n">exctype</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span></span>
+<span class="num"><a href="#12">12</a></span><span class="full not_run">            <span class="k">return</span></span>
+<span class="num"><a href="#13">13</a></span><span class="full run">        <span class="k">if</span> <span class="nb">issubclass</span><span class="p">(</span><span class="n">exctype</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_exceptions</span><span class="p">):</span></span>
+<span class="num"><a href="#14">14</a></span><span class="full not_run">            <span class="k">return</span> <span class="kc">True</span></span>
+<span class="num"><a href="#15">15</a></span><span class="full run">        <span class="k">if</span> <span class="nb">issubclass</span><span class="p">(</span><span class="n">exctype</span><span class="p">,</span> <span class="n">BaseExceptionGroup</span><span class="p">):</span></span>
+<span class="num"><a href="#16">16</a></span><span class="full run">            <span class="n">match</span><span class="p">,</span> <span class="n">rest</span> <span class="o">=</span> <span class="n">excinst</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_exceptions</span><span class="p">)</span></span>
+<span class="num"><a href="#17">17</a></span><span class="full run">            <span class="k">if</span> <span class="n">rest</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span></span>
+<span class="num"><a href="#18">18</a></span><span class="full run">                <span class="k">return</span> <span class="kc">True</span></span>
+<span class="num"><a href="#19">19</a></span><span class="full not_run">            <span class="k">raise</span> <span class="n">rest</span></span>
+<span class="num"><a href="#20">20</a></span><span class="full not_run">        <span class="k">return</span> <span class="kc">False</span></span>
+            </pre>
+            <hr>
+            <h3 id="call-2">contextlib.suppress.__exit__ (3)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.17 (3/18)
+                </button>
+                <button>
+                    Path pos: 2 out of 5
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="fm">__exit__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">exctype</span><span class="p">,</span> <span class="n">excinst</span><span class="p">,</span> <span class="n">exctb</span><span class="p">):</span></span>
+<span class="num"><a href="#2">2</a></span><span>        <span class="c1"># Unlike isinstance and issubclass, CPython exception handling</span></span>
+<span class="num"><a href="#3">3</a></span><span>        <span class="c1"># currently only looks at the concrete type hierarchy (ignoring</span></span>
+<span class="num"><a href="#4">4</a></span><span>        <span class="c1"># the instance and subclass checking hooks). While Guido considers</span></span>
+<span class="num"><a href="#5">5</a></span><span>        <span class="c1"># that a bug rather than a feature, it's a fairly hard one to fix</span></span>
+<span class="num"><a href="#6">6</a></span><span>        <span class="c1"># due to various internal implementation details. suppress provides</span></span>
+<span class="num"><a href="#7">7</a></span><span>        <span class="c1"># the simpler issubclass based semantics, rather than trying to</span></span>
+<span class="num"><a href="#8">8</a></span><span>        <span class="c1"># exactly reproduce the limitations of the CPython interpreter.</span></span>
+<span class="num"><a href="#9">9</a></span><span>        <span class="c1">#</span></span>
+<span class="num"><a href="#10">10</a></span><span>        <span class="c1"># See http://bugs.python.org/issue12029 for more details</span></span>
+<span class="num"><a href="#11">11</a></span><span class="full run">        <span class="k">if</span> <span class="n">exctype</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span></span>
+<span class="num"><a href="#12">12</a></span><span class="full not_run">            <span class="k">return</span></span>
+<span class="num"><a href="#13">13</a></span><span class="full run">        <span class="k">if</span> <span class="nb">issubclass</span><span class="p">(</span><span class="n">exctype</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_exceptions</span><span class="p">):</span></span>
+<span class="num"><a href="#14">14</a></span><span class="full not_run">            <span class="k">return</span> <span class="kc">True</span></span>
+<span class="num"><a href="#15">15</a></span><span class="full run">        <span class="k">if</span> <span class="nb">issubclass</span><span class="p">(</span><span class="n">exctype</span><span class="p">,</span> <span class="n">BaseExceptionGroup</span><span class="p">):</span></span>
+<span class="num"><a href="#16">16</a></span><span class="full run">            <span class="n">match</span><span class="p">,</span> <span class="n">rest</span> <span class="o">=</span> <span class="n">excinst</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_exceptions</span><span class="p">)</span></span>
+<span class="num"><a href="#17">17</a></span><span class="full run">            <span class="k">if</span> <span class="n">rest</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span></span>
+<span class="num"><a href="#18">18</a></span><span class="full not_run">                <span class="k">return</span> <span class="kc">True</span></span>
+<span class="num"><a href="#19">19</a></span><span class="full run">            <span class="k">raise</span> <span class="n">rest</span></span>
+<span class="num"><a href="#20">20</a></span><span class="full not_run">        <span class="k">return</span> <span class="kc">False</span></span>
+            </pre>
+        </div>
+    </div>
+</body>
+</html>

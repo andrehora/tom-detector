@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <title>tests.test_iterutils.test_research</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=emulateIE7" />
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>&#128270;</text></svg>">
+    <link rel="stylesheet" href="highlight.css" type="text/css">
+</head>
+<body class="pyfile">
+    <div id="source">
+        <div class="highlight">
+            <div id="header">
+                <div class="content">
+                    <h1>Test: tests.test_iterutils.test_research</h1>
+                    <span>Methods: 1, </span>
+                    <span>Paths: 3, </span>
+                    <span>Calls: 5</span>
+                    <p>
+                        <button title="boltons.iterutils.research: path 1" onclick="location.hash = 'call-1'">1</button>
+                        <button title="boltons.iterutils.research: path 2" onclick="location.hash = 'call-2'">2</button>
+                        <button title="boltons.iterutils.research: path 3" onclick="location.hash = 'call-3'">3</button>
+                    </p>
+                    <div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">test_research</span><span class="p">():</span>
+    <span class="n">root</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="k">with</span> <span class="n">pytest</span><span class="o">.</span><span class="n">raises</span><span class="p">(</span><span class="ne">TypeError</span><span class="p">):</span>
+        <span class="n">research</span><span class="p">(</span><span class="n">root</span><span class="p">,</span> <span class="n">query</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+    <span class="n">root</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'a'</span><span class="p">:</span> <span class="s1">'a'</span><span class="p">}</span>
+    <span class="n">res</span> <span class="o">=</span> <span class="n">research</span><span class="p">(</span><span class="n">root</span><span class="p">,</span> <span class="n">query</span><span class="o">=</span><span class="k">lambda</span> <span class="n">p</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span><span class="p">:</span> <span class="n">v</span> <span class="o">==</span> <span class="s1">'a'</span><span class="p">)</span>
+    <span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">res</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span>
+    <span class="k">assert</span> <span class="n">res</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="p">((</span><span class="s1">'a'</span><span class="p">,),</span> <span class="s1">'a'</span><span class="p">)</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">broken_query</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">()</span>
+    <span class="k">with</span> <span class="n">pytest</span><span class="o">.</span><span class="n">raises</span><span class="p">(</span><span class="ne">RuntimeError</span><span class="p">):</span>
+        <span class="n">research</span><span class="p">(</span><span class="n">root</span><span class="p">,</span> <span class="n">broken_query</span><span class="p">,</span> <span class="n">reraise</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="c1"># empty results with default, reraise=False</span>
+    <span class="k">assert</span> <span class="n">research</span><span class="p">(</span><span class="n">root</span><span class="p">,</span> <span class="n">broken_query</span><span class="p">)</span> <span class="o">==</span> <span class="p">[]</span>
+    <span class="c1"># test that different branches with object identical values are</span>
+    <span class="c1"># still traversed and returned</span>
+    <span class="n">literal_tree</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="s2">"maybe"</span> <span class="p">:</span> <span class="p">(</span><span class="s2">"hello"</span><span class="p">,),</span>
+            <span class="s2">"another"</span> <span class="p">:</span> <span class="p">(</span><span class="s2">"hello"</span><span class="p">,),</span>
+        <span class="p">}</span>
+    <span class="k">assert</span> <span class="nb">id</span><span class="p">(</span><span class="n">literal_tree</span><span class="p">[</span><span class="s2">"maybe"</span><span class="p">])</span> <span class="o">==</span> <span class="nb">id</span><span class="p">(</span><span class="n">literal_tree</span><span class="p">[</span><span class="s2">"another"</span><span class="p">])</span>
+    <span class="k">assert</span> <span class="n">research</span><span class="p">(</span>
+        <span class="n">root</span><span class="o">=</span><span class="n">literal_tree</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">==</span> <span class="p">[</span>
+        <span class="p">((</span><span class="kc">None</span><span class="p">,),</span> <span class="n">literal_tree</span><span class="p">),</span>
+        <span class="p">((</span><span class="s2">"maybe"</span><span class="p">,),</span> <span class="p">(</span><span class="s2">"hello"</span><span class="p">,)),</span>
+        <span class="p">((</span><span class="s2">"maybe"</span><span class="p">,</span> <span class="mi">0</span><span class="p">,),</span> <span class="s2">"hello"</span><span class="p">),</span>
+        <span class="p">((</span><span class="s2">"another"</span><span class="p">,),</span> <span class="p">(</span><span class="s2">"hello"</span><span class="p">,)),</span>
+        <span class="p">((</span><span class="s2">"another"</span><span class="p">,</span> <span class="mi">0</span><span class="p">,),</span> <span class="s2">"hello"</span><span class="p">),</span>
+    <span class="p">]</span>
+</pre></div>
+                    <span><a href="index.html">Home</a></span>
+                </div>
+            </div>
+            <hr>
+            <h3 id="call-1">boltons.iterutils.research (3)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.57 (4/7)
+                </button>
+                <button>
+                    Path pos: 1 out of 3
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">research</span><span class="p">(</span><span class="n">root</span><span class="p">,</span> <span class="n">query</span><span class="o">=</span><span class="k">lambda</span> <span class="n">p</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="n">reraise</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">enter</span><span class="o">=</span><span class="n">default_enter</span><span class="p">):</span></span>
+<span class="num"><a href="#2">2</a></span><span><span class="w">    </span><span class="sd">"""The :func:`research` function uses :func:`remap` to recurse over</span></span>
+<span class="num"><a href="#3">3</a></span><span><span class="sd">    any data nested in *root*, and find values which match a given</span></span>
+<span class="num"><a href="#4">4</a></span><span><span class="sd">    criterion, specified by the *query* callable.</span></span>
+<span class="num"><a href="#5">5</a></span><span></span>
+<span class="num"><a href="#6">6</a></span><span><span class="sd">    Results are returned as a list of ``(path, value)`` pairs. The</span></span>
+<span class="num"><a href="#7">7</a></span><span><span class="sd">    paths are tuples in the same format accepted by</span></span>
+<span class="num"><a href="#8">8</a></span><span><span class="sd">    :func:`get_path`. This can be useful for comparing values nested</span></span>
+<span class="num"><a href="#9">9</a></span><span><span class="sd">    in two or more different structures.</span></span>
+<span class="num"><a href="#10">10</a></span><span></span>
+<span class="num"><a href="#11">11</a></span><span><span class="sd">    Here's a simple example that finds all integers:</span></span>
+<span class="num"><a href="#12">12</a></span><span></span>
+<span class="num"><a href="#13">13</a></span><span><span class="sd">    &gt;&gt;&gt; root = {'a': {'b': 1, 'c': (2, 'd', 3)}, 'e': None}</span></span>
+<span class="num"><a href="#14">14</a></span><span><span class="sd">    &gt;&gt;&gt; res = research(root, query=lambda p, k, v: isinstance(v, int))</span></span>
+<span class="num"><a href="#15">15</a></span><span><span class="sd">    &gt;&gt;&gt; print(sorted(res))</span></span>
+<span class="num"><a href="#16">16</a></span><span><span class="sd">    [(('a', 'b'), 1), (('a', 'c', 0), 2), (('a', 'c', 2), 3)]</span></span>
+<span class="num"><a href="#17">17</a></span><span></span>
+<span class="num"><a href="#18">18</a></span><span><span class="sd">    Note how *query* follows the same, familiar ``path, key, value``</span></span>
+<span class="num"><a href="#19">19</a></span><span><span class="sd">    signature as the ``visit`` and ``enter`` functions on</span></span>
+<span class="num"><a href="#20">20</a></span><span><span class="sd">    :func:`remap`, and returns a :class:`bool`.</span></span>
+<span class="num"><a href="#21">21</a></span><span></span>
+<span class="num"><a href="#22">22</a></span><span><span class="sd">    Args:</span></span>
+<span class="num"><a href="#23">23</a></span><span><span class="sd">       root: The target object to search. Supports the same types of</span></span>
+<span class="num"><a href="#24">24</a></span><span><span class="sd">          objects as :func:`remap`, including :class:`list`,</span></span>
+<span class="num"><a href="#25">25</a></span><span><span class="sd">          :class:`tuple`, :class:`dict`, and :class:`set`.</span></span>
+<span class="num"><a href="#26">26</a></span><span><span class="sd">       query (callable): The function called on every object to</span></span>
+<span class="num"><a href="#27">27</a></span><span><span class="sd">          determine whether to include it in the search results. The</span></span>
+<span class="num"><a href="#28">28</a></span><span><span class="sd">          callable must accept three arguments, *path*, *key*, and</span></span>
+<span class="num"><a href="#29">29</a></span><span><span class="sd">          *value*, commonly abbreviated *p*, *k*, and *v*, same as</span></span>
+<span class="num"><a href="#30">30</a></span><span><span class="sd">          *enter* and *visit* from :func:`remap`.</span></span>
+<span class="num"><a href="#31">31</a></span><span><span class="sd">       reraise (bool): Whether to reraise exceptions raised by *query*</span></span>
+<span class="num"><a href="#32">32</a></span><span><span class="sd">          or to simply drop the result that caused the error.</span></span>
+<span class="num"><a href="#33">33</a></span><span></span>
+<span class="num"><a href="#34">34</a></span><span></span>
+<span class="num"><a href="#35">35</a></span><span><span class="sd">    With :func:`research` it's easy to inspect the details of a data</span></span>
+<span class="num"><a href="#36">36</a></span><span><span class="sd">    structure, like finding values that are at a certain depth (using</span></span>
+<span class="num"><a href="#37">37</a></span><span><span class="sd">    ``len(p)``) and much more. If more advanced functionality is</span></span>
+<span class="num"><a href="#38">38</a></span><span><span class="sd">    needed, check out the code and make your own :func:`remap`</span></span>
+<span class="num"><a href="#39">39</a></span><span><span class="sd">    wrapper, and consider `submitting a patch`_!</span></span>
+<span class="num"><a href="#40">40</a></span><span></span>
+<span class="num"><a href="#41">41</a></span><span><span class="sd">    .. _submitting a patch: https://github.com/mahmoud/boltons/pulls</span></span>
+<span class="num"><a href="#42">42</a></span><span><span class="sd">    """</span></span>
+<span class="num"><a href="#43">43</a></span><span class="full run">    <span class="n">ret</span> <span class="o">=</span> <span class="p">[]</span></span>
+<span class="num"><a href="#44">44</a></span><span></span>
+<span class="num"><a href="#45">45</a></span><span class="full run">    <span class="k">if</span> <span class="ow">not</span> <span class="nb">callable</span><span class="p">(</span><span class="n">query</span><span class="p">):</span></span>
+<span class="num"><a href="#46">46</a></span><span class="full not_run">        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s1">'query expected callable, not: </span><span class="si">%r</span><span class="s1">'</span> <span class="o">%</span> <span class="n">query</span><span class="p">)</span></span>
+<span class="num"><a href="#47">47</a></span><span></span>
+<span class="num"><a href="#48">48</a></span><span class="full run">    <span class="k">def</span><span class="w"> </span><span class="nf">_enter</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span><span class="p">):</span></span>
+<span class="num"><a href="#49">49</a></span><span class="full not_run">        <span class="k">try</span><span class="p">:</span></span>
+<span class="num"><a href="#50">50</a></span><span class="full not_run">            <span class="k">if</span> <span class="n">query</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span><span class="p">):</span></span>
+<span class="num"><a href="#51">51</a></span><span class="full not_run">                <span class="n">ret</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">path</span> <span class="o">+</span> <span class="p">(</span><span class="n">key</span><span class="p">,),</span> <span class="n">value</span><span class="p">))</span></span>
+<span class="num"><a href="#52">52</a></span><span class="full not_run">        <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span></span>
+<span class="num"><a href="#53">53</a></span><span class="full not_run">            <span class="k">if</span> <span class="n">reraise</span><span class="p">:</span></span>
+<span class="num"><a href="#54">54</a></span><span class="full not_run">                <span class="k">raise</span></span>
+<span class="num"><a href="#55">55</a></span><span class="full not_run">        <span class="k">return</span> <span class="n">enter</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span><span class="p">)</span></span>
+<span class="num"><a href="#56">56</a></span><span></span>
+<span class="num"><a href="#57">57</a></span><span class="full run">    <span class="n">remap</span><span class="p">(</span><span class="n">root</span><span class="p">,</span> <span class="n">enter</span><span class="o">=</span><span class="n">_enter</span><span class="p">,</span> <span class="n">cache</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span></span>
+<span class="num"><a href="#58">58</a></span><span class="full run">    <span class="k">return</span> <span class="n">ret</span></span>
+            </pre>
+            <hr>
+            <h3 id="call-2">boltons.iterutils.research (1)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.29 (2/7)
+                </button>
+                <button>
+                    Path pos: 2 out of 3
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">research</span><span class="p">(</span><span class="n">root</span><span class="p">,</span> <span class="n">query</span><span class="o">=</span><span class="k">lambda</span> <span class="n">p</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="n">reraise</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">enter</span><span class="o">=</span><span class="n">default_enter</span><span class="p">):</span></span>
+<span class="num"><a href="#2">2</a></span><span><span class="w">    </span><span class="sd">"""The :func:`research` function uses :func:`remap` to recurse over</span></span>
+<span class="num"><a href="#3">3</a></span><span><span class="sd">    any data nested in *root*, and find values which match a given</span></span>
+<span class="num"><a href="#4">4</a></span><span><span class="sd">    criterion, specified by the *query* callable.</span></span>
+<span class="num"><a href="#5">5</a></span><span></span>
+<span class="num"><a href="#6">6</a></span><span><span class="sd">    Results are returned as a list of ``(path, value)`` pairs. The</span></span>
+<span class="num"><a href="#7">7</a></span><span><span class="sd">    paths are tuples in the same format accepted by</span></span>
+<span class="num"><a href="#8">8</a></span><span><span class="sd">    :func:`get_path`. This can be useful for comparing values nested</span></span>
+<span class="num"><a href="#9">9</a></span><span><span class="sd">    in two or more different structures.</span></span>
+<span class="num"><a href="#10">10</a></span><span></span>
+<span class="num"><a href="#11">11</a></span><span><span class="sd">    Here's a simple example that finds all integers:</span></span>
+<span class="num"><a href="#12">12</a></span><span></span>
+<span class="num"><a href="#13">13</a></span><span><span class="sd">    &gt;&gt;&gt; root = {'a': {'b': 1, 'c': (2, 'd', 3)}, 'e': None}</span></span>
+<span class="num"><a href="#14">14</a></span><span><span class="sd">    &gt;&gt;&gt; res = research(root, query=lambda p, k, v: isinstance(v, int))</span></span>
+<span class="num"><a href="#15">15</a></span><span><span class="sd">    &gt;&gt;&gt; print(sorted(res))</span></span>
+<span class="num"><a href="#16">16</a></span><span><span class="sd">    [(('a', 'b'), 1), (('a', 'c', 0), 2), (('a', 'c', 2), 3)]</span></span>
+<span class="num"><a href="#17">17</a></span><span></span>
+<span class="num"><a href="#18">18</a></span><span><span class="sd">    Note how *query* follows the same, familiar ``path, key, value``</span></span>
+<span class="num"><a href="#19">19</a></span><span><span class="sd">    signature as the ``visit`` and ``enter`` functions on</span></span>
+<span class="num"><a href="#20">20</a></span><span><span class="sd">    :func:`remap`, and returns a :class:`bool`.</span></span>
+<span class="num"><a href="#21">21</a></span><span></span>
+<span class="num"><a href="#22">22</a></span><span><span class="sd">    Args:</span></span>
+<span class="num"><a href="#23">23</a></span><span><span class="sd">       root: The target object to search. Supports the same types of</span></span>
+<span class="num"><a href="#24">24</a></span><span><span class="sd">          objects as :func:`remap`, including :class:`list`,</span></span>
+<span class="num"><a href="#25">25</a></span><span><span class="sd">          :class:`tuple`, :class:`dict`, and :class:`set`.</span></span>
+<span class="num"><a href="#26">26</a></span><span><span class="sd">       query (callable): The function called on every object to</span></span>
+<span class="num"><a href="#27">27</a></span><span><span class="sd">          determine whether to include it in the search results. The</span></span>
+<span class="num"><a href="#28">28</a></span><span><span class="sd">          callable must accept three arguments, *path*, *key*, and</span></span>
+<span class="num"><a href="#29">29</a></span><span><span class="sd">          *value*, commonly abbreviated *p*, *k*, and *v*, same as</span></span>
+<span class="num"><a href="#30">30</a></span><span><span class="sd">          *enter* and *visit* from :func:`remap`.</span></span>
+<span class="num"><a href="#31">31</a></span><span><span class="sd">       reraise (bool): Whether to reraise exceptions raised by *query*</span></span>
+<span class="num"><a href="#32">32</a></span><span><span class="sd">          or to simply drop the result that caused the error.</span></span>
+<span class="num"><a href="#33">33</a></span><span></span>
+<span class="num"><a href="#34">34</a></span><span></span>
+<span class="num"><a href="#35">35</a></span><span><span class="sd">    With :func:`research` it's easy to inspect the details of a data</span></span>
+<span class="num"><a href="#36">36</a></span><span><span class="sd">    structure, like finding values that are at a certain depth (using</span></span>
+<span class="num"><a href="#37">37</a></span><span><span class="sd">    ``len(p)``) and much more. If more advanced functionality is</span></span>
+<span class="num"><a href="#38">38</a></span><span><span class="sd">    needed, check out the code and make your own :func:`remap`</span></span>
+<span class="num"><a href="#39">39</a></span><span><span class="sd">    wrapper, and consider `submitting a patch`_!</span></span>
+<span class="num"><a href="#40">40</a></span><span></span>
+<span class="num"><a href="#41">41</a></span><span><span class="sd">    .. _submitting a patch: https://github.com/mahmoud/boltons/pulls</span></span>
+<span class="num"><a href="#42">42</a></span><span><span class="sd">    """</span></span>
+<span class="num"><a href="#43">43</a></span><span class="full run">    <span class="n">ret</span> <span class="o">=</span> <span class="p">[]</span></span>
+<span class="num"><a href="#44">44</a></span><span></span>
+<span class="num"><a href="#45">45</a></span><span class="full run">    <span class="k">if</span> <span class="ow">not</span> <span class="nb">callable</span><span class="p">(</span><span class="n">query</span><span class="p">):</span></span>
+<span class="num"><a href="#46">46</a></span><span class="full not_run">        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s1">'query expected callable, not: </span><span class="si">%r</span><span class="s1">'</span> <span class="o">%</span> <span class="n">query</span><span class="p">)</span></span>
+<span class="num"><a href="#47">47</a></span><span></span>
+<span class="num"><a href="#48">48</a></span><span class="full run">    <span class="k">def</span><span class="w"> </span><span class="nf">_enter</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span><span class="p">):</span></span>
+<span class="num"><a href="#49">49</a></span><span class="full not_run">        <span class="k">try</span><span class="p">:</span></span>
+<span class="num"><a href="#50">50</a></span><span class="full not_run">            <span class="k">if</span> <span class="n">query</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span><span class="p">):</span></span>
+<span class="num"><a href="#51">51</a></span><span class="full not_run">                <span class="n">ret</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">path</span> <span class="o">+</span> <span class="p">(</span><span class="n">key</span><span class="p">,),</span> <span class="n">value</span><span class="p">))</span></span>
+<span class="num"><a href="#52">52</a></span><span class="full not_run">        <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span></span>
+<span class="num"><a href="#53">53</a></span><span class="full not_run">            <span class="k">if</span> <span class="n">reraise</span><span class="p">:</span></span>
+<span class="num"><a href="#54">54</a></span><span class="full not_run">                <span class="k">raise</span></span>
+<span class="num"><a href="#55">55</a></span><span class="full not_run">        <span class="k">return</span> <span class="n">enter</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span><span class="p">)</span></span>
+<span class="num"><a href="#56">56</a></span><span></span>
+<span class="num"><a href="#57">57</a></span><span class="full run">    <span class="n">remap</span><span class="p">(</span><span class="n">root</span><span class="p">,</span> <span class="n">enter</span><span class="o">=</span><span class="n">_enter</span><span class="p">,</span> <span class="n">cache</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span></span>
+<span class="num"><a href="#58">58</a></span><span class="full not_run">    <span class="k">return</span> <span class="n">ret</span></span>
+            </pre>
+            <hr>
+            <h3 id="call-3">boltons.iterutils.research (1)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.14 (1/7)
+                </button>
+                <button>
+                    Path pos: 3 out of 3
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">research</span><span class="p">(</span><span class="n">root</span><span class="p">,</span> <span class="n">query</span><span class="o">=</span><span class="k">lambda</span> <span class="n">p</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="n">reraise</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">enter</span><span class="o">=</span><span class="n">default_enter</span><span class="p">):</span></span>
+<span class="num"><a href="#2">2</a></span><span><span class="w">    </span><span class="sd">"""The :func:`research` function uses :func:`remap` to recurse over</span></span>
+<span class="num"><a href="#3">3</a></span><span><span class="sd">    any data nested in *root*, and find values which match a given</span></span>
+<span class="num"><a href="#4">4</a></span><span><span class="sd">    criterion, specified by the *query* callable.</span></span>
+<span class="num"><a href="#5">5</a></span><span></span>
+<span class="num"><a href="#6">6</a></span><span><span class="sd">    Results are returned as a list of ``(path, value)`` pairs. The</span></span>
+<span class="num"><a href="#7">7</a></span><span><span class="sd">    paths are tuples in the same format accepted by</span></span>
+<span class="num"><a href="#8">8</a></span><span><span class="sd">    :func:`get_path`. This can be useful for comparing values nested</span></span>
+<span class="num"><a href="#9">9</a></span><span><span class="sd">    in two or more different structures.</span></span>
+<span class="num"><a href="#10">10</a></span><span></span>
+<span class="num"><a href="#11">11</a></span><span><span class="sd">    Here's a simple example that finds all integers:</span></span>
+<span class="num"><a href="#12">12</a></span><span></span>
+<span class="num"><a href="#13">13</a></span><span><span class="sd">    &gt;&gt;&gt; root = {'a': {'b': 1, 'c': (2, 'd', 3)}, 'e': None}</span></span>
+<span class="num"><a href="#14">14</a></span><span><span class="sd">    &gt;&gt;&gt; res = research(root, query=lambda p, k, v: isinstance(v, int))</span></span>
+<span class="num"><a href="#15">15</a></span><span><span class="sd">    &gt;&gt;&gt; print(sorted(res))</span></span>
+<span class="num"><a href="#16">16</a></span><span><span class="sd">    [(('a', 'b'), 1), (('a', 'c', 0), 2), (('a', 'c', 2), 3)]</span></span>
+<span class="num"><a href="#17">17</a></span><span></span>
+<span class="num"><a href="#18">18</a></span><span><span class="sd">    Note how *query* follows the same, familiar ``path, key, value``</span></span>
+<span class="num"><a href="#19">19</a></span><span><span class="sd">    signature as the ``visit`` and ``enter`` functions on</span></span>
+<span class="num"><a href="#20">20</a></span><span><span class="sd">    :func:`remap`, and returns a :class:`bool`.</span></span>
+<span class="num"><a href="#21">21</a></span><span></span>
+<span class="num"><a href="#22">22</a></span><span><span class="sd">    Args:</span></span>
+<span class="num"><a href="#23">23</a></span><span><span class="sd">       root: The target object to search. Supports the same types of</span></span>
+<span class="num"><a href="#24">24</a></span><span><span class="sd">          objects as :func:`remap`, including :class:`list`,</span></span>
+<span class="num"><a href="#25">25</a></span><span><span class="sd">          :class:`tuple`, :class:`dict`, and :class:`set`.</span></span>
+<span class="num"><a href="#26">26</a></span><span><span class="sd">       query (callable): The function called on every object to</span></span>
+<span class="num"><a href="#27">27</a></span><span><span class="sd">          determine whether to include it in the search results. The</span></span>
+<span class="num"><a href="#28">28</a></span><span><span class="sd">          callable must accept three arguments, *path*, *key*, and</span></span>
+<span class="num"><a href="#29">29</a></span><span><span class="sd">          *value*, commonly abbreviated *p*, *k*, and *v*, same as</span></span>
+<span class="num"><a href="#30">30</a></span><span><span class="sd">          *enter* and *visit* from :func:`remap`.</span></span>
+<span class="num"><a href="#31">31</a></span><span><span class="sd">       reraise (bool): Whether to reraise exceptions raised by *query*</span></span>
+<span class="num"><a href="#32">32</a></span><span><span class="sd">          or to simply drop the result that caused the error.</span></span>
+<span class="num"><a href="#33">33</a></span><span></span>
+<span class="num"><a href="#34">34</a></span><span></span>
+<span class="num"><a href="#35">35</a></span><span><span class="sd">    With :func:`research` it's easy to inspect the details of a data</span></span>
+<span class="num"><a href="#36">36</a></span><span><span class="sd">    structure, like finding values that are at a certain depth (using</span></span>
+<span class="num"><a href="#37">37</a></span><span><span class="sd">    ``len(p)``) and much more. If more advanced functionality is</span></span>
+<span class="num"><a href="#38">38</a></span><span><span class="sd">    needed, check out the code and make your own :func:`remap`</span></span>
+<span class="num"><a href="#39">39</a></span><span><span class="sd">    wrapper, and consider `submitting a patch`_!</span></span>
+<span class="num"><a href="#40">40</a></span><span></span>
+<span class="num"><a href="#41">41</a></span><span><span class="sd">    .. _submitting a patch: https://github.com/mahmoud/boltons/pulls</span></span>
+<span class="num"><a href="#42">42</a></span><span><span class="sd">    """</span></span>
+<span class="num"><a href="#43">43</a></span><span class="full run">    <span class="n">ret</span> <span class="o">=</span> <span class="p">[]</span></span>
+<span class="num"><a href="#44">44</a></span><span></span>
+<span class="num"><a href="#45">45</a></span><span class="full run">    <span class="k">if</span> <span class="ow">not</span> <span class="nb">callable</span><span class="p">(</span><span class="n">query</span><span class="p">):</span></span>
+<span class="num"><a href="#46">46</a></span><span class="full run">        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s1">'query expected callable, not: </span><span class="si">%r</span><span class="s1">'</span> <span class="o">%</span> <span class="n">query</span><span class="p">)</span></span>
+<span class="num"><a href="#47">47</a></span><span></span>
+<span class="num"><a href="#48">48</a></span><span class="full not_run">    <span class="k">def</span><span class="w"> </span><span class="nf">_enter</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span><span class="p">):</span></span>
+<span class="num"><a href="#49">49</a></span><span class="full not_run">        <span class="k">try</span><span class="p">:</span></span>
+<span class="num"><a href="#50">50</a></span><span class="full not_run">            <span class="k">if</span> <span class="n">query</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span><span class="p">):</span></span>
+<span class="num"><a href="#51">51</a></span><span class="full not_run">                <span class="n">ret</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">path</span> <span class="o">+</span> <span class="p">(</span><span class="n">key</span><span class="p">,),</span> <span class="n">value</span><span class="p">))</span></span>
+<span class="num"><a href="#52">52</a></span><span class="full not_run">        <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span></span>
+<span class="num"><a href="#53">53</a></span><span class="full not_run">            <span class="k">if</span> <span class="n">reraise</span><span class="p">:</span></span>
+<span class="num"><a href="#54">54</a></span><span class="full not_run">                <span class="k">raise</span></span>
+<span class="num"><a href="#55">55</a></span><span class="full not_run">        <span class="k">return</span> <span class="n">enter</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span><span class="p">)</span></span>
+<span class="num"><a href="#56">56</a></span><span></span>
+<span class="num"><a href="#57">57</a></span><span class="full not_run">    <span class="n">remap</span><span class="p">(</span><span class="n">root</span><span class="p">,</span> <span class="n">enter</span><span class="o">=</span><span class="n">_enter</span><span class="p">,</span> <span class="n">cache</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span></span>
+<span class="num"><a href="#58">58</a></span><span class="full not_run">    <span class="k">return</span> <span class="n">ret</span></span>
+            </pre>
+        </div>
+    </div>
+</body>
+</html>

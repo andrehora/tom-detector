@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <title>test_debug.TestDebugHelpers.test_debug_dump</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=emulateIE7" />
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>&#128270;</text></svg>">
+    <link rel="stylesheet" href="highlight.css" type="text/css">
+</head>
+<body class="pyfile">
+    <div id="source">
+        <div class="highlight">
+            <div id="header">
+                <div class="content">
+                    <h1>Test: test_debug.TestDebugHelpers.test_debug_dump</h1>
+                    <span>Methods: 1, </span>
+                    <span>Paths: 2, </span>
+                    <span>Calls: 2</span>
+                    <p>
+                        <button title="werkzeug.debug.repr.dump: path 1" onclick="location.hash = 'call-1'">1</button>
+                        <button title="werkzeug.debug.repr.dump: path 1" onclick="location.hash = 'call-2'">1</button>
+                    </p>
+                    <div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">test_debug_dump</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">old</span> <span class="o">=</span> <span class="n">sys</span><span class="o">.</span><span class="n">stdout</span>
+        <span class="n">sys</span><span class="o">.</span><span class="n">stdout</span> <span class="o">=</span> <span class="n">HTMLStringO</span><span class="p">()</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">dump</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">])</span>
+            <span class="n">x</span> <span class="o">=</span> <span class="n">sys</span><span class="o">.</span><span class="n">stdout</span><span class="o">.</span><span class="n">reset</span><span class="p">()</span>
+            <span class="n">dump</span><span class="p">()</span>
+            <span class="n">y</span> <span class="o">=</span> <span class="n">sys</span><span class="o">.</span><span class="n">stdout</span><span class="o">.</span><span class="n">reset</span><span class="p">()</span>
+        <span class="k">finally</span><span class="p">:</span>
+            <span class="n">sys</span><span class="o">.</span><span class="n">stdout</span> <span class="o">=</span> <span class="n">old</span>
+        <span class="k">assert</span> <span class="s2">"Details for list object at"</span> <span class="ow">in</span> <span class="n">x</span>
+        <span class="k">assert</span> <span class="s1">'&lt;span class="number"&gt;1&lt;/span&gt;'</span> <span class="ow">in</span> <span class="n">x</span>
+        <span class="k">assert</span> <span class="s2">"Local variables in frame"</span> <span class="ow">in</span> <span class="n">y</span>
+        <span class="k">assert</span> <span class="s2">"&lt;th&gt;x"</span> <span class="ow">in</span> <span class="n">y</span>
+        <span class="k">assert</span> <span class="s2">"&lt;th&gt;old"</span> <span class="ow">in</span> <span class="n">y</span>
+</pre></div>
+                    <span><a href="index.html">Home</a></span>
+                </div>
+            </div>
+            <hr>
+            <h3 id="call-1">werkzeug.debug.repr.dump (1)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.50 (1/2)
+                </button>
+                <button>
+                    Path pos: 1 out of 2
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">dump</span><span class="p">(</span><span class="n">obj</span><span class="p">:</span> <span class="nb">object</span> <span class="o">=</span> <span class="n">missing</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span></span>
+<span class="num"><a href="#2">2</a></span><span><span class="w">    </span><span class="sd">"""Print the object details to stdout._write (for the interactive</span></span>
+<span class="num"><a href="#3">3</a></span><span><span class="sd">    console of the web debugger.</span></span>
+<span class="num"><a href="#4">4</a></span><span><span class="sd">    """</span></span>
+<span class="num"><a href="#5">5</a></span><span class="full run">    <span class="n">gen</span> <span class="o">=</span> <span class="n">DebugReprGenerator</span><span class="p">()</span></span>
+<span class="num"><a href="#6">6</a></span><span class="full run">    <span class="k">if</span> <span class="n">obj</span> <span class="ow">is</span> <span class="n">missing</span><span class="p">:</span></span>
+<span class="num"><a href="#7">7</a></span><span class="full not_run">        <span class="n">rv</span> <span class="o">=</span> <span class="n">gen</span><span class="o">.</span><span class="n">dump_locals</span><span class="p">(</span><span class="n">sys</span><span class="o">.</span><span class="n">_getframe</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">f_locals</span><span class="p">)</span></span>
+<span class="num"><a href="#8">8</a></span><span>    <span class="k">else</span><span class="p">:</span></span>
+<span class="num"><a href="#9">9</a></span><span class="full run">        <span class="n">rv</span> <span class="o">=</span> <span class="n">gen</span><span class="o">.</span><span class="n">dump_object</span><span class="p">(</span><span class="n">obj</span><span class="p">)</span></span>
+<span class="num"><a href="#10">10</a></span><span class="full run">    <span class="n">sys</span><span class="o">.</span><span class="n">stdout</span><span class="o">.</span><span class="n">_write</span><span class="p">(</span><span class="n">rv</span><span class="p">)</span>  <span class="c1"># type: ignore[union-attr]</span></span>
+            </pre>
+            <hr>
+            <h3 id="call-2">werkzeug.debug.repr.dump (1)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.50 (1/2)
+                </button>
+                <button>
+                    Path pos: 1 out of 2
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">dump</span><span class="p">(</span><span class="n">obj</span><span class="p">:</span> <span class="nb">object</span> <span class="o">=</span> <span class="n">missing</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span></span>
+<span class="num"><a href="#2">2</a></span><span><span class="w">    </span><span class="sd">"""Print the object details to stdout._write (for the interactive</span></span>
+<span class="num"><a href="#3">3</a></span><span><span class="sd">    console of the web debugger.</span></span>
+<span class="num"><a href="#4">4</a></span><span><span class="sd">    """</span></span>
+<span class="num"><a href="#5">5</a></span><span class="full run">    <span class="n">gen</span> <span class="o">=</span> <span class="n">DebugReprGenerator</span><span class="p">()</span></span>
+<span class="num"><a href="#6">6</a></span><span class="full run">    <span class="k">if</span> <span class="n">obj</span> <span class="ow">is</span> <span class="n">missing</span><span class="p">:</span></span>
+<span class="num"><a href="#7">7</a></span><span class="full run">        <span class="n">rv</span> <span class="o">=</span> <span class="n">gen</span><span class="o">.</span><span class="n">dump_locals</span><span class="p">(</span><span class="n">sys</span><span class="o">.</span><span class="n">_getframe</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">f_locals</span><span class="p">)</span></span>
+<span class="num"><a href="#8">8</a></span><span>    <span class="k">else</span><span class="p">:</span></span>
+<span class="num"><a href="#9">9</a></span><span class="full not_run">        <span class="n">rv</span> <span class="o">=</span> <span class="n">gen</span><span class="o">.</span><span class="n">dump_object</span><span class="p">(</span><span class="n">obj</span><span class="p">)</span></span>
+<span class="num"><a href="#10">10</a></span><span class="full run">    <span class="n">sys</span><span class="o">.</span><span class="n">stdout</span><span class="o">.</span><span class="n">_write</span><span class="p">(</span><span class="n">rv</span><span class="p">)</span>  <span class="c1"># type: ignore[union-attr]</span></span>
+            </pre>
+        </div>
+    </div>
+</body>
+</html>

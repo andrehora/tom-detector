@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <title>tests.test_dictutils.test_subdict</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=emulateIE7" />
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>&#128270;</text></svg>">
+    <link rel="stylesheet" href="highlight.css" type="text/css">
+</head>
+<body class="pyfile">
+    <div id="source">
+        <div class="highlight">
+            <div id="header">
+                <div class="content">
+                    <h1>Test: tests.test_dictutils.test_subdict</h1>
+                    <span>Methods: 1, </span>
+                    <span>Paths: 2, </span>
+                    <span>Calls: 3</span>
+                    <p>
+                        <button title="boltons.dictutils.subdict: path 1" onclick="location.hash = 'call-1'">1</button>
+                        <button title="boltons.dictutils.subdict: path 2" onclick="location.hash = 'call-2'">2</button>
+                    </p>
+                    <div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">test_subdict</span><span class="p">():</span>
+    <span class="n">cap_map</span> <span class="o">=</span> <span class="p">{</span><span class="n">x</span><span class="p">:</span> <span class="n">x</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">string</span><span class="o">.</span><span class="n">hexdigits</span><span class="p">}</span>
+    <span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">cap_map</span><span class="p">)</span> <span class="o">==</span> <span class="mi">22</span>
+    <span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">subdict</span><span class="p">(</span><span class="n">cap_map</span><span class="p">,</span> <span class="n">drop</span><span class="o">=</span><span class="p">[</span><span class="s1">'a'</span><span class="p">]))</span> <span class="o">==</span> <span class="mi">21</span>
+    <span class="k">assert</span> <span class="s1">'a'</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">subdict</span><span class="p">(</span><span class="n">cap_map</span><span class="p">,</span> <span class="n">drop</span><span class="o">=</span><span class="p">[</span><span class="s1">'a'</span><span class="p">])</span>
+    <span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">subdict</span><span class="p">(</span><span class="n">cap_map</span><span class="p">,</span> <span class="n">keep</span><span class="o">=</span><span class="p">[</span><span class="s1">'a'</span><span class="p">,</span> <span class="s1">'b'</span><span class="p">]))</span> <span class="o">==</span> <span class="mi">2</span>
+</pre></div>
+                    <span><a href="index.html">Home</a></span>
+                </div>
+            </div>
+            <hr>
+            <h3 id="call-1">boltons.dictutils.subdict (2)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.40 (2/5)
+                </button>
+                <button>
+                    Path pos: 1 out of 3
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">subdict</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">keep</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">drop</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span></span>
+<span class="num"><a href="#2">2</a></span><span><span class="w">    </span><span class="sd">"""Compute the "subdictionary" of a dict, *d*.</span></span>
+<span class="num"><a href="#3">3</a></span><span></span>
+<span class="num"><a href="#4">4</a></span><span><span class="sd">    A subdict is to a dict what a subset is a to set. If *A* is a</span></span>
+<span class="num"><a href="#5">5</a></span><span><span class="sd">    subdict of *B*, that means that all keys of *A* are present in</span></span>
+<span class="num"><a href="#6">6</a></span><span><span class="sd">    *B*.</span></span>
+<span class="num"><a href="#7">7</a></span><span></span>
+<span class="num"><a href="#8">8</a></span><span><span class="sd">    Returns a new dict with any keys in *drop* removed, and any keys</span></span>
+<span class="num"><a href="#9">9</a></span><span><span class="sd">    in *keep* still present, provided they were in the original</span></span>
+<span class="num"><a href="#10">10</a></span><span><span class="sd">    dict. *keep* defaults to all keys, *drop* defaults to empty, so</span></span>
+<span class="num"><a href="#11">11</a></span><span><span class="sd">    without one of these arguments, calling this function is</span></span>
+<span class="num"><a href="#12">12</a></span><span><span class="sd">    equivalent to calling ``dict()``.</span></span>
+<span class="num"><a href="#13">13</a></span><span></span>
+<span class="num"><a href="#14">14</a></span><span><span class="sd">    &gt;&gt;&gt; from pprint import pprint as pp</span></span>
+<span class="num"><a href="#15">15</a></span><span><span class="sd">    &gt;&gt;&gt; pp(subdict({'a': 1, 'b': 2}))</span></span>
+<span class="num"><a href="#16">16</a></span><span><span class="sd">    {'a': 1, 'b': 2}</span></span>
+<span class="num"><a href="#17">17</a></span><span><span class="sd">    &gt;&gt;&gt; subdict({'a': 1, 'b': 2, 'c': 3}, drop=['b', 'c'])</span></span>
+<span class="num"><a href="#18">18</a></span><span><span class="sd">    {'a': 1}</span></span>
+<span class="num"><a href="#19">19</a></span><span><span class="sd">    &gt;&gt;&gt; pp(subdict({'a': 1, 'b': 2, 'c': 3}, keep=['a', 'c']))</span></span>
+<span class="num"><a href="#20">20</a></span><span><span class="sd">    {'a': 1, 'c': 3}</span></span>
+<span class="num"><a href="#21">21</a></span><span></span>
+<span class="num"><a href="#22">22</a></span><span><span class="sd">    """</span></span>
+<span class="num"><a href="#23">23</a></span><span class="full run">    <span class="k">if</span> <span class="n">keep</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span></span>
+<span class="num"><a href="#24">24</a></span><span class="full run">        <span class="n">keep</span> <span class="o">=</span> <span class="n">d</span><span class="o">.</span><span class="n">keys</span><span class="p">()</span></span>
+<span class="num"><a href="#25">25</a></span><span class="full run">    <span class="k">if</span> <span class="n">drop</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span></span>
+<span class="num"><a href="#26">26</a></span><span class="full not_run">        <span class="n">drop</span> <span class="o">=</span> <span class="p">[]</span></span>
+<span class="num"><a href="#27">27</a></span><span></span>
+<span class="num"><a href="#28">28</a></span><span class="full run">    <span class="n">keys</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">keep</span><span class="p">)</span> <span class="o">-</span> <span class="nb">set</span><span class="p">(</span><span class="n">drop</span><span class="p">)</span></span>
+<span class="num"><a href="#29">29</a></span><span></span>
+<span class="num"><a href="#30">30</a></span><span class="full run">    <span class="k">return</span> <span class="nb">type</span><span class="p">(</span><span class="n">d</span><span class="p">)([(</span><span class="n">k</span><span class="p">,</span> <span class="n">v</span><span class="p">)</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">d</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">keys</span><span class="p">])</span></span>
+            </pre>
+            <hr>
+            <h3 id="call-2">boltons.dictutils.subdict (1)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.20 (1/5)
+                </button>
+                <button>
+                    Path pos: 2 out of 3
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">subdict</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">keep</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">drop</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span></span>
+<span class="num"><a href="#2">2</a></span><span><span class="w">    </span><span class="sd">"""Compute the "subdictionary" of a dict, *d*.</span></span>
+<span class="num"><a href="#3">3</a></span><span></span>
+<span class="num"><a href="#4">4</a></span><span><span class="sd">    A subdict is to a dict what a subset is a to set. If *A* is a</span></span>
+<span class="num"><a href="#5">5</a></span><span><span class="sd">    subdict of *B*, that means that all keys of *A* are present in</span></span>
+<span class="num"><a href="#6">6</a></span><span><span class="sd">    *B*.</span></span>
+<span class="num"><a href="#7">7</a></span><span></span>
+<span class="num"><a href="#8">8</a></span><span><span class="sd">    Returns a new dict with any keys in *drop* removed, and any keys</span></span>
+<span class="num"><a href="#9">9</a></span><span><span class="sd">    in *keep* still present, provided they were in the original</span></span>
+<span class="num"><a href="#10">10</a></span><span><span class="sd">    dict. *keep* defaults to all keys, *drop* defaults to empty, so</span></span>
+<span class="num"><a href="#11">11</a></span><span><span class="sd">    without one of these arguments, calling this function is</span></span>
+<span class="num"><a href="#12">12</a></span><span><span class="sd">    equivalent to calling ``dict()``.</span></span>
+<span class="num"><a href="#13">13</a></span><span></span>
+<span class="num"><a href="#14">14</a></span><span><span class="sd">    &gt;&gt;&gt; from pprint import pprint as pp</span></span>
+<span class="num"><a href="#15">15</a></span><span><span class="sd">    &gt;&gt;&gt; pp(subdict({'a': 1, 'b': 2}))</span></span>
+<span class="num"><a href="#16">16</a></span><span><span class="sd">    {'a': 1, 'b': 2}</span></span>
+<span class="num"><a href="#17">17</a></span><span><span class="sd">    &gt;&gt;&gt; subdict({'a': 1, 'b': 2, 'c': 3}, drop=['b', 'c'])</span></span>
+<span class="num"><a href="#18">18</a></span><span><span class="sd">    {'a': 1}</span></span>
+<span class="num"><a href="#19">19</a></span><span><span class="sd">    &gt;&gt;&gt; pp(subdict({'a': 1, 'b': 2, 'c': 3}, keep=['a', 'c']))</span></span>
+<span class="num"><a href="#20">20</a></span><span><span class="sd">    {'a': 1, 'c': 3}</span></span>
+<span class="num"><a href="#21">21</a></span><span></span>
+<span class="num"><a href="#22">22</a></span><span><span class="sd">    """</span></span>
+<span class="num"><a href="#23">23</a></span><span class="full run">    <span class="k">if</span> <span class="n">keep</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span></span>
+<span class="num"><a href="#24">24</a></span><span class="full not_run">        <span class="n">keep</span> <span class="o">=</span> <span class="n">d</span><span class="o">.</span><span class="n">keys</span><span class="p">()</span></span>
+<span class="num"><a href="#25">25</a></span><span class="full run">    <span class="k">if</span> <span class="n">drop</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span></span>
+<span class="num"><a href="#26">26</a></span><span class="full run">        <span class="n">drop</span> <span class="o">=</span> <span class="p">[]</span></span>
+<span class="num"><a href="#27">27</a></span><span></span>
+<span class="num"><a href="#28">28</a></span><span class="full run">    <span class="n">keys</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">keep</span><span class="p">)</span> <span class="o">-</span> <span class="nb">set</span><span class="p">(</span><span class="n">drop</span><span class="p">)</span></span>
+<span class="num"><a href="#29">29</a></span><span></span>
+<span class="num"><a href="#30">30</a></span><span class="full run">    <span class="k">return</span> <span class="nb">type</span><span class="p">(</span><span class="n">d</span><span class="p">)([(</span><span class="n">k</span><span class="p">,</span> <span class="n">v</span><span class="p">)</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">d</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">keys</span><span class="p">])</span></span>
+            </pre>
+        </div>
+    </div>
+</body>
+</html>

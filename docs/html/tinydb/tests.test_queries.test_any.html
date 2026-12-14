@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <title>tests.test_queries.test_any</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=emulateIE7" />
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>&#128270;</text></svg>">
+    <link rel="stylesheet" href="highlight.css" type="text/css">
+</head>
+<body class="pyfile">
+    <div id="source">
+        <div class="highlight">
+            <div id="header">
+                <div class="content">
+                    <h1>Test: tests.test_queries.test_any</h1>
+                    <span>Methods: 1, </span>
+                    <span>Paths: 2, </span>
+                    <span>Calls: 5</span>
+                    <p>
+                        <button title="tinydb.queries.Query.any: path 1" onclick="location.hash = 'call-1'">1</button>
+                        <button title="tinydb.queries.Query.any: path 2" onclick="location.hash = 'call-2'">2</button>
+                    </p>
+                    <div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">test_any</span><span class="p">():</span>
+    <span class="n">query</span> <span class="o">=</span> <span class="n">Query</span><span class="p">()</span><span class="o">.</span><span class="n">followers</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">Query</span><span class="p">()</span><span class="o">.</span><span class="n">name</span> <span class="o">==</span> <span class="s1">'don'</span><span class="p">)</span>
+    <span class="k">assert</span> <span class="n">query</span><span class="p">({</span><span class="s1">'followers'</span><span class="p">:</span> <span class="p">[{</span><span class="s1">'name'</span><span class="p">:</span> <span class="s1">'don'</span><span class="p">},</span> <span class="p">{</span><span class="s1">'name'</span><span class="p">:</span> <span class="s1">'john'</span><span class="p">}]})</span>
+    <span class="k">assert</span> <span class="ow">not</span> <span class="n">query</span><span class="p">({</span><span class="s1">'followers'</span><span class="p">:</span> <span class="mi">1</span><span class="p">})</span>
+    <span class="k">assert</span> <span class="ow">not</span> <span class="n">query</span><span class="p">({})</span>
+    <span class="k">assert</span> <span class="nb">hash</span><span class="p">(</span><span class="n">query</span><span class="p">)</span>
+    <span class="n">query</span> <span class="o">=</span> <span class="n">Query</span><span class="p">()</span><span class="o">.</span><span class="n">followers</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">Query</span><span class="p">()</span><span class="o">.</span><span class="n">num</span><span class="o">.</span><span class="n">matches</span><span class="p">(</span><span class="s1">'</span><span class="se">\\</span><span class="s1">d+'</span><span class="p">))</span>
+    <span class="k">assert</span> <span class="n">query</span><span class="p">({</span><span class="s1">'followers'</span><span class="p">:</span> <span class="p">[{</span><span class="s1">'num'</span><span class="p">:</span> <span class="s1">'12'</span><span class="p">},</span> <span class="p">{</span><span class="s1">'num'</span><span class="p">:</span> <span class="s1">'abc'</span><span class="p">}]})</span>
+    <span class="k">assert</span> <span class="ow">not</span> <span class="n">query</span><span class="p">({</span><span class="s1">'followers'</span><span class="p">:</span> <span class="p">[{</span><span class="s1">'num'</span><span class="p">:</span> <span class="s1">'abc'</span><span class="p">}]})</span>
+    <span class="k">assert</span> <span class="nb">hash</span><span class="p">(</span><span class="n">query</span><span class="p">)</span>
+    <span class="n">query</span> <span class="o">=</span> <span class="n">Query</span><span class="p">()</span><span class="o">.</span><span class="n">followers</span><span class="o">.</span><span class="n">any</span><span class="p">([</span><span class="s1">'don'</span><span class="p">,</span> <span class="s1">'jon'</span><span class="p">])</span>
+    <span class="k">assert</span> <span class="n">query</span><span class="p">({</span><span class="s1">'followers'</span><span class="p">:</span> <span class="p">[</span><span class="s1">'don'</span><span class="p">,</span> <span class="s1">'greg'</span><span class="p">,</span> <span class="s1">'bill'</span><span class="p">]})</span>
+    <span class="k">assert</span> <span class="ow">not</span> <span class="n">query</span><span class="p">({</span><span class="s1">'followers'</span><span class="p">:</span> <span class="p">[</span><span class="s1">'greg'</span><span class="p">,</span> <span class="s1">'bill'</span><span class="p">]})</span>
+    <span class="k">assert</span> <span class="ow">not</span> <span class="n">query</span><span class="p">({})</span>
+    <span class="k">assert</span> <span class="nb">hash</span><span class="p">(</span><span class="n">query</span><span class="p">)</span>
+    <span class="n">query</span> <span class="o">=</span> <span class="n">Query</span><span class="p">()</span><span class="o">.</span><span class="n">followers</span><span class="o">.</span><span class="n">any</span><span class="p">([{</span><span class="s1">'name'</span><span class="p">:</span> <span class="s1">'don'</span><span class="p">},</span> <span class="p">{</span><span class="s1">'name'</span><span class="p">:</span> <span class="s1">'john'</span><span class="p">}])</span>
+    <span class="k">assert</span> <span class="n">query</span><span class="p">({</span><span class="s1">'followers'</span><span class="p">:</span> <span class="p">[{</span><span class="s1">'name'</span><span class="p">:</span> <span class="s1">'don'</span><span class="p">},</span> <span class="p">{</span><span class="s1">'name'</span><span class="p">:</span> <span class="s1">'greg'</span><span class="p">}]})</span>
+    <span class="k">assert</span> <span class="ow">not</span> <span class="n">query</span><span class="p">({</span><span class="s1">'followers'</span><span class="p">:</span> <span class="p">[{</span><span class="s1">'name'</span><span class="p">:</span> <span class="s1">'greg'</span><span class="p">}]})</span>
+    <span class="k">assert</span> <span class="nb">hash</span><span class="p">(</span><span class="n">query</span><span class="p">)</span>
+    <span class="c1"># String fields must not be treated as character sequences (issue #638)</span>
+    <span class="n">query</span> <span class="o">=</span> <span class="n">Query</span><span class="p">()</span><span class="o">.</span><span class="n">name</span><span class="o">.</span><span class="n">any</span><span class="p">([</span><span class="s1">'a'</span><span class="p">,</span> <span class="s1">'b'</span><span class="p">])</span>
+    <span class="k">assert</span> <span class="ow">not</span> <span class="n">query</span><span class="p">({</span><span class="s1">'name'</span><span class="p">:</span> <span class="s1">'abc'</span><span class="p">})</span>
+    <span class="k">assert</span> <span class="ow">not</span> <span class="n">query</span><span class="p">({</span><span class="s1">'name'</span><span class="p">:</span> <span class="s1">'a'</span><span class="p">})</span>
+</pre></div>
+                    <span><a href="index.html">Home</a></span>
+                </div>
+            </div>
+            <hr>
+            <h3 id="call-1">tinydb.queries.Query.any (2)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.67 (6/9)
+                </button>
+                <button>
+                    Path pos: 1 out of 2
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">any</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">cond</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="n">QueryInstance</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="n">Any</span><span class="p">]])</span> <span class="o">-&gt;</span> <span class="n">QueryInstance</span><span class="p">:</span></span>
+<span class="num"><a href="#2">2</a></span><span><span class="w">        </span><span class="sd">"""</span></span>
+<span class="num"><a href="#3">3</a></span><span><span class="sd">        Check if a condition is met by any document in a list,</span></span>
+<span class="num"><a href="#4">4</a></span><span><span class="sd">        where a condition can also be a sequence (e.g. list).</span></span>
+<span class="num"><a href="#5">5</a></span><span></span>
+<span class="num"><a href="#6">6</a></span><span><span class="sd">        &gt;&gt;&gt; Query().f1.any(Query().f2 == 1)</span></span>
+<span class="num"><a href="#7">7</a></span><span></span>
+<span class="num"><a href="#8">8</a></span><span><span class="sd">        Matches::</span></span>
+<span class="num"><a href="#9">9</a></span><span></span>
+<span class="num"><a href="#10">10</a></span><span><span class="sd">            {'f1': [{'f2': 1}, {'f2': 0}]}</span></span>
+<span class="num"><a href="#11">11</a></span><span></span>
+<span class="num"><a href="#12">12</a></span><span><span class="sd">        &gt;&gt;&gt; Query().f1.any([1, 2, 3])</span></span>
+<span class="num"><a href="#13">13</a></span><span></span>
+<span class="num"><a href="#14">14</a></span><span><span class="sd">        Matches::</span></span>
+<span class="num"><a href="#15">15</a></span><span></span>
+<span class="num"><a href="#16">16</a></span><span><span class="sd">            {'f1': [1, 2]}</span></span>
+<span class="num"><a href="#17">17</a></span><span><span class="sd">            {'f1': [3, 4, 5]}</span></span>
+<span class="num"><a href="#18">18</a></span><span></span>
+<span class="num"><a href="#19">19</a></span><span><span class="sd">        :param cond: Either a query that at least one document has to match or</span></span>
+<span class="num"><a href="#20">20</a></span><span><span class="sd">                     a list of which at least one document has to be contained</span></span>
+<span class="num"><a href="#21">21</a></span><span><span class="sd">                     in the tested document.</span></span>
+<span class="num"><a href="#22">22</a></span><span><span class="sd">        """</span></span>
+<span class="num"><a href="#23">23</a></span><span class="full run">        <span class="k">if</span> <span class="nb">callable</span><span class="p">(</span><span class="n">cond</span><span class="p">):</span></span>
+<span class="num"><a href="#24">24</a></span><span class="full run">            <span class="k">def</span><span class="w"> </span><span class="nf">test</span><span class="p">(</span><span class="n">value</span><span class="p">):</span></span>
+<span class="num"><a href="#25">25</a></span><span class="full not_run">                <span class="k">return</span> <span class="n">is_sequence</span><span class="p">(</span><span class="n">value</span><span class="p">)</span> <span class="ow">and</span> <span class="nb">any</span><span class="p">(</span><span class="n">cond</span><span class="p">(</span><span class="n">e</span><span class="p">)</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">value</span><span class="p">)</span></span>
+<span class="num"><a href="#26">26</a></span><span></span>
+<span class="num"><a href="#27">27</a></span><span>        <span class="k">else</span><span class="p">:</span></span>
+<span class="num"><a href="#28">28</a></span><span class="full not_run">            <span class="k">def</span><span class="w"> </span><span class="nf">test</span><span class="p">(</span><span class="n">value</span><span class="p">):</span></span>
+<span class="num"><a href="#29">29</a></span><span class="full not_run">                <span class="k">return</span> <span class="n">is_sequence</span><span class="p">(</span><span class="n">value</span><span class="p">)</span> <span class="ow">and</span> <span class="nb">any</span><span class="p">(</span><span class="n">e</span> <span class="ow">in</span> <span class="n">cond</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">value</span><span class="p">)</span></span>
+<span class="num"><a href="#30">30</a></span><span></span>
+<span class="num"><a href="#31">31</a></span><span class="full run">        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_generate_test</span><span class="p">(</span></span>
+<span class="num"><a href="#32">32</a></span><span class="full run">            <span class="k">lambda</span> <span class="n">value</span><span class="p">:</span> <span class="n">test</span><span class="p">(</span><span class="n">value</span><span class="p">),</span></span>
+<span class="num"><a href="#33">33</a></span><span class="full run">            <span class="p">(</span><span class="s1">'any'</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_path</span><span class="p">,</span> <span class="n">freeze</span><span class="p">(</span><span class="n">cond</span><span class="p">))</span> <span class="k">if</span> <span class="n">_is_cacheable</span><span class="p">(</span><span class="n">cond</span><span class="p">)</span> <span class="k">else</span> <span class="kc">None</span></span>
+<span class="num"><a href="#34">34</a></span><span>        <span class="p">)</span></span>
+            </pre>
+            <hr>
+            <h3 id="call-2">tinydb.queries.Query.any (3)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.33 (3/9)
+                </button>
+                <button>
+                    Path pos: 2 out of 2
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">any</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">cond</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="n">QueryInstance</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="n">Any</span><span class="p">]])</span> <span class="o">-&gt;</span> <span class="n">QueryInstance</span><span class="p">:</span></span>
+<span class="num"><a href="#2">2</a></span><span><span class="w">        </span><span class="sd">"""</span></span>
+<span class="num"><a href="#3">3</a></span><span><span class="sd">        Check if a condition is met by any document in a list,</span></span>
+<span class="num"><a href="#4">4</a></span><span><span class="sd">        where a condition can also be a sequence (e.g. list).</span></span>
+<span class="num"><a href="#5">5</a></span><span></span>
+<span class="num"><a href="#6">6</a></span><span><span class="sd">        &gt;&gt;&gt; Query().f1.any(Query().f2 == 1)</span></span>
+<span class="num"><a href="#7">7</a></span><span></span>
+<span class="num"><a href="#8">8</a></span><span><span class="sd">        Matches::</span></span>
+<span class="num"><a href="#9">9</a></span><span></span>
+<span class="num"><a href="#10">10</a></span><span><span class="sd">            {'f1': [{'f2': 1}, {'f2': 0}]}</span></span>
+<span class="num"><a href="#11">11</a></span><span></span>
+<span class="num"><a href="#12">12</a></span><span><span class="sd">        &gt;&gt;&gt; Query().f1.any([1, 2, 3])</span></span>
+<span class="num"><a href="#13">13</a></span><span></span>
+<span class="num"><a href="#14">14</a></span><span><span class="sd">        Matches::</span></span>
+<span class="num"><a href="#15">15</a></span><span></span>
+<span class="num"><a href="#16">16</a></span><span><span class="sd">            {'f1': [1, 2]}</span></span>
+<span class="num"><a href="#17">17</a></span><span><span class="sd">            {'f1': [3, 4, 5]}</span></span>
+<span class="num"><a href="#18">18</a></span><span></span>
+<span class="num"><a href="#19">19</a></span><span><span class="sd">        :param cond: Either a query that at least one document has to match or</span></span>
+<span class="num"><a href="#20">20</a></span><span><span class="sd">                     a list of which at least one document has to be contained</span></span>
+<span class="num"><a href="#21">21</a></span><span><span class="sd">                     in the tested document.</span></span>
+<span class="num"><a href="#22">22</a></span><span><span class="sd">        """</span></span>
+<span class="num"><a href="#23">23</a></span><span class="full run">        <span class="k">if</span> <span class="nb">callable</span><span class="p">(</span><span class="n">cond</span><span class="p">):</span></span>
+<span class="num"><a href="#24">24</a></span><span class="full not_run">            <span class="k">def</span><span class="w"> </span><span class="nf">test</span><span class="p">(</span><span class="n">value</span><span class="p">):</span></span>
+<span class="num"><a href="#25">25</a></span><span class="full not_run">                <span class="k">return</span> <span class="n">is_sequence</span><span class="p">(</span><span class="n">value</span><span class="p">)</span> <span class="ow">and</span> <span class="nb">any</span><span class="p">(</span><span class="n">cond</span><span class="p">(</span><span class="n">e</span><span class="p">)</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">value</span><span class="p">)</span></span>
+<span class="num"><a href="#26">26</a></span><span></span>
+<span class="num"><a href="#27">27</a></span><span>        <span class="k">else</span><span class="p">:</span></span>
+<span class="num"><a href="#28">28</a></span><span class="full run">            <span class="k">def</span><span class="w"> </span><span class="nf">test</span><span class="p">(</span><span class="n">value</span><span class="p">):</span></span>
+<span class="num"><a href="#29">29</a></span><span class="full not_run">                <span class="k">return</span> <span class="n">is_sequence</span><span class="p">(</span><span class="n">value</span><span class="p">)</span> <span class="ow">and</span> <span class="nb">any</span><span class="p">(</span><span class="n">e</span> <span class="ow">in</span> <span class="n">cond</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">value</span><span class="p">)</span></span>
+<span class="num"><a href="#30">30</a></span><span></span>
+<span class="num"><a href="#31">31</a></span><span class="full run">        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_generate_test</span><span class="p">(</span></span>
+<span class="num"><a href="#32">32</a></span><span class="full run">            <span class="k">lambda</span> <span class="n">value</span><span class="p">:</span> <span class="n">test</span><span class="p">(</span><span class="n">value</span><span class="p">),</span></span>
+<span class="num"><a href="#33">33</a></span><span class="full run">            <span class="p">(</span><span class="s1">'any'</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_path</span><span class="p">,</span> <span class="n">freeze</span><span class="p">(</span><span class="n">cond</span><span class="p">))</span> <span class="k">if</span> <span class="n">_is_cacheable</span><span class="p">(</span><span class="n">cond</span><span class="p">)</span> <span class="k">else</span> <span class="kc">None</span></span>
+<span class="num"><a href="#34">34</a></span><span>        <span class="p">)</span></span>
+            </pre>
+        </div>
+    </div>
+</body>
+</html>

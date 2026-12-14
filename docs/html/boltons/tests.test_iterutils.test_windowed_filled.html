@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <title>tests.test_iterutils.test_windowed_filled</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=emulateIE7" />
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>&#128270;</text></svg>">
+    <link rel="stylesheet" href="highlight.css" type="text/css">
+</head>
+<body class="pyfile">
+    <div id="source">
+        <div class="highlight">
+            <div id="header">
+                <div class="content">
+                    <h1>Test: tests.test_iterutils.test_windowed_filled</h1>
+                    <span>Methods: 1, </span>
+                    <span>Paths: 2, </span>
+                    <span>Calls: 2</span>
+                    <p>
+                        <button title="boltons.iterutils.windowed_iter: path 1" onclick="location.hash = 'call-1'">1</button>
+                        <button title="boltons.iterutils.windowed_iter: path 2" onclick="location.hash = 'call-2'">2</button>
+                    </p>
+                    <div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">test_windowed_filled</span><span class="p">():</span>
+    <span class="k">assert</span> <span class="n">windowed</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">4</span><span class="p">),</span> <span class="mi">3</span><span class="p">)</span> <span class="o">==</span> <span class="p">[(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">)]</span>
+    <span class="k">assert</span> <span class="n">windowed</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">4</span><span class="p">),</span> <span class="mi">3</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span> <span class="o">==</span> <span class="p">[(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span> <span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">)]</span>
+    <span class="k">assert</span> <span class="n">windowed</span><span class="p">([],</span> <span class="mi">3</span><span class="p">)</span> <span class="o">==</span> <span class="p">[]</span>
+    <span class="k">assert</span> <span class="n">windowed</span><span class="p">([],</span> <span class="mi">3</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span> <span class="o">==</span> <span class="p">[]</span>
+    <span class="k">assert</span> <span class="n">windowed</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span> <span class="mi">3</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span> <span class="o">==</span> <span class="p">[(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span> <span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">)]</span>
+    <span class="k">assert</span> <span class="nb">list</span><span class="p">(</span><span class="n">windowed_iter</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">4</span><span class="p">),</span> <span class="mi">3</span><span class="p">))</span> <span class="o">==</span> <span class="p">[(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">)]</span>
+    <span class="k">assert</span> <span class="nb">list</span><span class="p">(</span><span class="n">windowed_iter</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">4</span><span class="p">),</span> <span class="mi">3</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="kc">None</span><span class="p">))</span> <span class="o">==</span> <span class="p">[(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span> <span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">)]</span>
+</pre></div>
+                    <span><a href="index.html">Home</a></span>
+                </div>
+            </div>
+            <hr>
+            <h3 id="call-1">boltons.iterutils.windowed_iter (1)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.46 (6/13)
+                </button>
+                <button>
+                    Path pos: 1 out of 4
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">windowed_iter</span><span class="p">(</span><span class="n">src</span><span class="p">,</span> <span class="n">size</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">_UNSET</span><span class="p">):</span></span>
+<span class="num"><a href="#2">2</a></span><span><span class="w">    </span><span class="sd">"""Returns tuples with length *size* which represent a sliding</span></span>
+<span class="num"><a href="#3">3</a></span><span><span class="sd">    window over iterable *src*.</span></span>
+<span class="num"><a href="#4">4</a></span><span></span>
+<span class="num"><a href="#5">5</a></span><span><span class="sd">    &gt;&gt;&gt; list(windowed_iter(range(7), 3))</span></span>
+<span class="num"><a href="#6">6</a></span><span><span class="sd">    [(0, 1, 2), (1, 2, 3), (2, 3, 4), (3, 4, 5), (4, 5, 6)]</span></span>
+<span class="num"><a href="#7">7</a></span><span></span>
+<span class="num"><a href="#8">8</a></span><span><span class="sd">    If *fill* is unset, and the iterable is too short to make a window </span></span>
+<span class="num"><a href="#9">9</a></span><span><span class="sd">    of length *size*, then no window tuples are returned.</span></span>
+<span class="num"><a href="#10">10</a></span><span></span>
+<span class="num"><a href="#11">11</a></span><span><span class="sd">    &gt;&gt;&gt; list(windowed_iter(range(3), 5))</span></span>
+<span class="num"><a href="#12">12</a></span><span><span class="sd">    []</span></span>
+<span class="num"><a href="#13">13</a></span><span></span>
+<span class="num"><a href="#14">14</a></span><span><span class="sd">    With *fill* set, the iterator always yields a number of windows</span></span>
+<span class="num"><a href="#15">15</a></span><span><span class="sd">    equal to the length of the *src* iterable.</span></span>
+<span class="num"><a href="#16">16</a></span><span></span>
+<span class="num"><a href="#17">17</a></span><span><span class="sd">    &gt;&gt;&gt; windowed(range(4), 3, fill=None)</span></span>
+<span class="num"><a href="#18">18</a></span><span><span class="sd">    [(0, 1, 2), (1, 2, 3), (2, 3, None), (3, None, None)]</span></span>
+<span class="num"><a href="#19">19</a></span><span></span>
+<span class="num"><a href="#20">20</a></span><span><span class="sd">    This way, *fill* values can be useful to signal the end of the iterable.</span></span>
+<span class="num"><a href="#21">21</a></span><span><span class="sd">    For infinite iterators, setting *fill* has no effect.</span></span>
+<span class="num"><a href="#22">22</a></span><span><span class="sd">    """</span></span>
+<span class="num"><a href="#23">23</a></span><span class="full run">    <span class="n">tees</span> <span class="o">=</span> <span class="n">itertools</span><span class="o">.</span><span class="n">tee</span><span class="p">(</span><span class="n">src</span><span class="p">,</span> <span class="n">size</span><span class="p">)</span></span>
+<span class="num"><a href="#24">24</a></span><span class="full run">    <span class="k">if</span> <span class="n">fill</span> <span class="ow">is</span> <span class="n">_UNSET</span><span class="p">:</span></span>
+<span class="num"><a href="#25">25</a></span><span class="full not_run">        <span class="k">try</span><span class="p">:</span></span>
+<span class="num"><a href="#26">26</a></span><span class="full not_run">            <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">t</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">tees</span><span class="p">):</span></span>
+<span class="num"><a href="#27">27</a></span><span class="full not_run">                <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">i</span><span class="p">):</span></span>
+<span class="num"><a href="#28">28</a></span><span class="full not_run">                    <span class="nb">next</span><span class="p">(</span><span class="n">t</span><span class="p">)</span></span>
+<span class="num"><a href="#29">29</a></span><span class="full not_run">        <span class="k">except</span> <span class="ne">StopIteration</span><span class="p">:</span></span>
+<span class="num"><a href="#30">30</a></span><span class="full not_run">            <span class="k">return</span> <span class="nb">zip</span><span class="p">([])</span></span>
+<span class="num"><a href="#31">31</a></span><span class="full not_run">        <span class="k">return</span> <span class="nb">zip</span><span class="p">(</span><span class="o">*</span><span class="n">tees</span><span class="p">)</span></span>
+<span class="num"><a href="#32">32</a></span><span></span>
+<span class="num"><a href="#33">33</a></span><span class="full run">    <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">t</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">tees</span><span class="p">):</span></span>
+<span class="num"><a href="#34">34</a></span><span class="full run">        <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">i</span><span class="p">):</span></span>
+<span class="num"><a href="#35">35</a></span><span class="full run">            <span class="k">try</span><span class="p">:</span></span>
+<span class="num"><a href="#36">36</a></span><span class="full run">                <span class="nb">next</span><span class="p">(</span><span class="n">t</span><span class="p">)</span></span>
+<span class="num"><a href="#37">37</a></span><span class="full not_run">            <span class="k">except</span> <span class="ne">StopIteration</span><span class="p">:</span></span>
+<span class="num"><a href="#38">38</a></span><span class="full not_run">                <span class="k">continue</span></span>
+<span class="num"><a href="#39">39</a></span><span class="full run">    <span class="k">return</span> <span class="n">zip_longest</span><span class="p">(</span><span class="o">*</span><span class="n">tees</span><span class="p">,</span> <span class="n">fillvalue</span><span class="o">=</span><span class="n">fill</span><span class="p">)</span></span>
+            </pre>
+            <hr>
+            <h3 id="call-2">boltons.iterutils.windowed_iter (1)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.31 (4/13)
+                </button>
+                <button>
+                    Path pos: 2 out of 4
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">windowed_iter</span><span class="p">(</span><span class="n">src</span><span class="p">,</span> <span class="n">size</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">_UNSET</span><span class="p">):</span></span>
+<span class="num"><a href="#2">2</a></span><span><span class="w">    </span><span class="sd">"""Returns tuples with length *size* which represent a sliding</span></span>
+<span class="num"><a href="#3">3</a></span><span><span class="sd">    window over iterable *src*.</span></span>
+<span class="num"><a href="#4">4</a></span><span></span>
+<span class="num"><a href="#5">5</a></span><span><span class="sd">    &gt;&gt;&gt; list(windowed_iter(range(7), 3))</span></span>
+<span class="num"><a href="#6">6</a></span><span><span class="sd">    [(0, 1, 2), (1, 2, 3), (2, 3, 4), (3, 4, 5), (4, 5, 6)]</span></span>
+<span class="num"><a href="#7">7</a></span><span></span>
+<span class="num"><a href="#8">8</a></span><span><span class="sd">    If *fill* is unset, and the iterable is too short to make a window </span></span>
+<span class="num"><a href="#9">9</a></span><span><span class="sd">    of length *size*, then no window tuples are returned.</span></span>
+<span class="num"><a href="#10">10</a></span><span></span>
+<span class="num"><a href="#11">11</a></span><span><span class="sd">    &gt;&gt;&gt; list(windowed_iter(range(3), 5))</span></span>
+<span class="num"><a href="#12">12</a></span><span><span class="sd">    []</span></span>
+<span class="num"><a href="#13">13</a></span><span></span>
+<span class="num"><a href="#14">14</a></span><span><span class="sd">    With *fill* set, the iterator always yields a number of windows</span></span>
+<span class="num"><a href="#15">15</a></span><span><span class="sd">    equal to the length of the *src* iterable.</span></span>
+<span class="num"><a href="#16">16</a></span><span></span>
+<span class="num"><a href="#17">17</a></span><span><span class="sd">    &gt;&gt;&gt; windowed(range(4), 3, fill=None)</span></span>
+<span class="num"><a href="#18">18</a></span><span><span class="sd">    [(0, 1, 2), (1, 2, 3), (2, 3, None), (3, None, None)]</span></span>
+<span class="num"><a href="#19">19</a></span><span></span>
+<span class="num"><a href="#20">20</a></span><span><span class="sd">    This way, *fill* values can be useful to signal the end of the iterable.</span></span>
+<span class="num"><a href="#21">21</a></span><span><span class="sd">    For infinite iterators, setting *fill* has no effect.</span></span>
+<span class="num"><a href="#22">22</a></span><span><span class="sd">    """</span></span>
+<span class="num"><a href="#23">23</a></span><span class="full run">    <span class="n">tees</span> <span class="o">=</span> <span class="n">itertools</span><span class="o">.</span><span class="n">tee</span><span class="p">(</span><span class="n">src</span><span class="p">,</span> <span class="n">size</span><span class="p">)</span></span>
+<span class="num"><a href="#24">24</a></span><span class="full run">    <span class="k">if</span> <span class="n">fill</span> <span class="ow">is</span> <span class="n">_UNSET</span><span class="p">:</span></span>
+<span class="num"><a href="#25">25</a></span><span class="full run">        <span class="k">try</span><span class="p">:</span></span>
+<span class="num"><a href="#26">26</a></span><span class="full run">            <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">t</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">tees</span><span class="p">):</span></span>
+<span class="num"><a href="#27">27</a></span><span class="full run">                <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">i</span><span class="p">):</span></span>
+<span class="num"><a href="#28">28</a></span><span class="full run">                    <span class="nb">next</span><span class="p">(</span><span class="n">t</span><span class="p">)</span></span>
+<span class="num"><a href="#29">29</a></span><span class="full not_run">        <span class="k">except</span> <span class="ne">StopIteration</span><span class="p">:</span></span>
+<span class="num"><a href="#30">30</a></span><span class="full not_run">            <span class="k">return</span> <span class="nb">zip</span><span class="p">([])</span></span>
+<span class="num"><a href="#31">31</a></span><span class="full run">        <span class="k">return</span> <span class="nb">zip</span><span class="p">(</span><span class="o">*</span><span class="n">tees</span><span class="p">)</span></span>
+<span class="num"><a href="#32">32</a></span><span></span>
+<span class="num"><a href="#33">33</a></span><span class="full not_run">    <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">t</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">tees</span><span class="p">):</span></span>
+<span class="num"><a href="#34">34</a></span><span class="full not_run">        <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">i</span><span class="p">):</span></span>
+<span class="num"><a href="#35">35</a></span><span class="full not_run">            <span class="k">try</span><span class="p">:</span></span>
+<span class="num"><a href="#36">36</a></span><span class="full not_run">                <span class="nb">next</span><span class="p">(</span><span class="n">t</span><span class="p">)</span></span>
+<span class="num"><a href="#37">37</a></span><span class="full not_run">            <span class="k">except</span> <span class="ne">StopIteration</span><span class="p">:</span></span>
+<span class="num"><a href="#38">38</a></span><span class="full not_run">                <span class="k">continue</span></span>
+<span class="num"><a href="#39">39</a></span><span class="full not_run">    <span class="k">return</span> <span class="n">zip_longest</span><span class="p">(</span><span class="o">*</span><span class="n">tees</span><span class="p">,</span> <span class="n">fillvalue</span><span class="o">=</span><span class="n">fill</span><span class="p">)</span></span>
+            </pre>
+        </div>
+    </div>
+</body>
+</html>

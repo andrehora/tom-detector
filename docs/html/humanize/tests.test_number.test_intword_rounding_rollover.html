@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <title>tests.test_number.test_intword_rounding_rollover</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=emulateIE7" />
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>&#128270;</text></svg>">
+    <link rel="stylesheet" href="highlight.css" type="text/css">
+</head>
+<body class="pyfile">
+    <div id="source">
+        <div class="highlight">
+            <div id="header">
+                <div class="content">
+                    <h1>Test: tests.test_number.test_intword_rounding_rollover</h1>
+                    <span>Methods: 1, </span>
+                    <span>Paths: 2, </span>
+                    <span>Calls: 32</span>
+                    <p>
+                        <button title="humanize.number.intword: path 1" onclick="location.hash = 'call-1'">1</button>
+                        <button title="humanize.number.intword: path 2" onclick="location.hash = 'call-2'">2</button>
+                    </p>
+                    <div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">test_intword_rounding_rollover</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Values that round up to the next power must carry to the next unit.</span>
+<span class="sd">    Regression: for magnitudes above ~10**22 the carry was checked in floating</span>
+<span class="sd">    point (``rounded_value * power == powers[ordinal + 1]``) and no longer</span>
+<span class="sd">    matched the exact integer power, so e.g. ``10**24 - 1`` was rendered as</span>
+<span class="sd">    "1000.0 sextillion" instead of "1.0 septillion".</span>
+<span class="sd">    """</span>
+    <span class="n">units</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="s2">"thousand"</span><span class="p">,</span>
+        <span class="s2">"million"</span><span class="p">,</span>
+        <span class="s2">"billion"</span><span class="p">,</span>
+        <span class="s2">"trillion"</span><span class="p">,</span>
+        <span class="s2">"quadrillion"</span><span class="p">,</span>
+        <span class="s2">"quintillion"</span><span class="p">,</span>
+        <span class="s2">"sextillion"</span><span class="p">,</span>
+        <span class="s2">"septillion"</span><span class="p">,</span>
+        <span class="s2">"octillion"</span><span class="p">,</span>
+        <span class="s2">"nonillion"</span><span class="p">,</span>
+        <span class="s2">"decillion"</span><span class="p">,</span>
+    <span class="p">]</span>
+    <span class="c1"># value = 10**e - 1 rounds up to 10**e with "%.1f"/"%.0f", i.e. exactly 1.0</span>
+    <span class="c1"># of the unit sitting at 10**e (units[i] where 10**e == powers[i]).</span>
+    <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">exponent</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="mi">34</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="n">start</span><span class="o">=</span><span class="mi">1</span><span class="p">):</span>
+        <span class="n">value</span> <span class="o">=</span> <span class="mi">10</span><span class="o">**</span><span class="n">exponent</span> <span class="o">-</span> <span class="mi">1</span>
+        <span class="k">assert</span> <span class="n">humanize</span><span class="o">.</span><span class="n">intword</span><span class="p">(</span><span class="n">value</span><span class="p">)</span> <span class="o">==</span> <span class="sa">f</span><span class="s2">"1.0 </span><span class="si">{</span><span class="n">units</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span>
+        <span class="k">assert</span> <span class="n">humanize</span><span class="o">.</span><span class="n">intword</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="s2">"</span><span class="si">%.0f</span><span class="s2">"</span><span class="p">)</span> <span class="o">==</span> <span class="sa">f</span><span class="s2">"1 </span><span class="si">{</span><span class="n">units</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span>
+    <span class="c1"># The mantissa must never render at or above 1000 for values below a</span>
+    <span class="c1"># decillion; a bare "1000.0" is only expected in the sparse gap between</span>
+    <span class="c1"># decillion and googol, which has no dedicated unit.</span>
+    <span class="k">for</span> <span class="n">exponent</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="mi">34</span><span class="p">,</span> <span class="mi">3</span><span class="p">):</span>
+        <span class="n">rendered</span> <span class="o">=</span> <span class="n">humanize</span><span class="o">.</span><span class="n">intword</span><span class="p">(</span><span class="mi">10</span><span class="o">**</span><span class="n">exponent</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>
+        <span class="n">mantissa</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">rendered</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">" "</span><span class="p">,</span> <span class="mi">1</span><span class="p">)[</span><span class="mi">0</span><span class="p">])</span>
+        <span class="k">assert</span> <span class="n">mantissa</span> <span class="o">&lt;</span> <span class="mi">1000</span>
+    <span class="c1"># The documented decillion..googol gap must be left untouched.</span>
+    <span class="k">assert</span> <span class="n">humanize</span><span class="o">.</span><span class="n">intword</span><span class="p">(</span><span class="mi">10</span><span class="o">**</span><span class="mi">36</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"1000.0 decillion"</span>
+    <span class="k">assert</span> <span class="n">humanize</span><span class="o">.</span><span class="n">intword</span><span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="mi">10</span><span class="o">**</span><span class="mi">100</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"2.0 googol"</span>
+</pre></div>
+                    <span><a href="index.html">Home</a></span>
+                </div>
+            </div>
+            <hr>
+            <h3 id="call-1">humanize.number.intword (30)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.44 (34/78)
+                </button>
+                <button>
+                    Path pos: 1 out of 7
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">intword</span><span class="p">(</span><span class="n">value</span><span class="p">:</span> <span class="n">NumberOrString</span><span class="p">,</span> <span class="nb">format</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"</span><span class="si">%.1f</span><span class="s2">"</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span></span>
+<span class="num"><a href="#2">2</a></span><span><span class="w">    </span><span class="sd">"""Converts a large integer to a friendly text representation.</span></span>
+<span class="num"><a href="#3">3</a></span><span></span>
+<span class="num"><a href="#4">4</a></span><span><span class="sd">    Works best for numbers over 1 million. For example, 1_000_000 becomes "1.0 million",</span></span>
+<span class="num"><a href="#5">5</a></span><span><span class="sd">    1_200_000 becomes "1.2 million" and "1_200_000_000" becomes "1.2 billion". Supports</span></span>
+<span class="num"><a href="#6">6</a></span><span><span class="sd">    up to decillion (33 digits) and googol (100 digits).</span></span>
+<span class="num"><a href="#7">7</a></span><span></span>
+<span class="num"><a href="#8">8</a></span><span><span class="sd">    Examples:</span></span>
+<span class="num"><a href="#9">9</a></span><span><span class="sd">        ```pycon</span></span>
+<span class="num"><a href="#10">10</a></span><span><span class="sd">        &gt;&gt;&gt; intword("100")</span></span>
+<span class="num"><a href="#11">11</a></span><span><span class="sd">        '100'</span></span>
+<span class="num"><a href="#12">12</a></span><span><span class="sd">        &gt;&gt;&gt; intword("12400")</span></span>
+<span class="num"><a href="#13">13</a></span><span><span class="sd">        '12.4 thousand'</span></span>
+<span class="num"><a href="#14">14</a></span><span><span class="sd">        &gt;&gt;&gt; intword("1000000")</span></span>
+<span class="num"><a href="#15">15</a></span><span><span class="sd">        '1.0 million'</span></span>
+<span class="num"><a href="#16">16</a></span><span><span class="sd">        &gt;&gt;&gt; intword(1_200_000_000)</span></span>
+<span class="num"><a href="#17">17</a></span><span><span class="sd">        '1.2 billion'</span></span>
+<span class="num"><a href="#18">18</a></span><span><span class="sd">        &gt;&gt;&gt; intword(8100000000000000000000000000000000)</span></span>
+<span class="num"><a href="#19">19</a></span><span><span class="sd">        '8.1 decillion'</span></span>
+<span class="num"><a href="#20">20</a></span><span><span class="sd">        &gt;&gt;&gt; intword(None)</span></span>
+<span class="num"><a href="#21">21</a></span><span><span class="sd">        'None'</span></span>
+<span class="num"><a href="#22">22</a></span><span><span class="sd">        &gt;&gt;&gt; intword("1234000", "%0.3f")</span></span>
+<span class="num"><a href="#23">23</a></span><span><span class="sd">        '1.234 million'</span></span>
+<span class="num"><a href="#24">24</a></span><span></span>
+<span class="num"><a href="#25">25</a></span><span><span class="sd">        ```</span></span>
+<span class="num"><a href="#26">26</a></span><span></span>
+<span class="num"><a href="#27">27</a></span><span><span class="sd">    Args:</span></span>
+<span class="num"><a href="#28">28</a></span><span><span class="sd">        value (int, float, str): Integer to convert.</span></span>
+<span class="num"><a href="#29">29</a></span><span><span class="sd">        format (str): To change the number of decimal or general format of the number</span></span>
+<span class="num"><a href="#30">30</a></span><span><span class="sd">            portion.</span></span>
+<span class="num"><a href="#31">31</a></span><span></span>
+<span class="num"><a href="#32">32</a></span><span><span class="sd">    Returns:</span></span>
+<span class="num"><a href="#33">33</a></span><span><span class="sd">        str: Friendly text representation as a string, unless the value passed could not</span></span>
+<span class="num"><a href="#34">34</a></span><span><span class="sd">            be coaxed into an `int`.</span></span>
+<span class="num"><a href="#35">35</a></span><span><span class="sd">    """</span></span>
+<span class="num"><a href="#36">36</a></span><span class="full run">    <span class="kn">import</span><span class="w"> </span><span class="nn">math</span></span>
+<span class="num"><a href="#37">37</a></span><span></span>
+<span class="num"><a href="#38">38</a></span><span class="full run">    <span class="k">try</span><span class="p">:</span></span>
+<span class="num"><a href="#39">39</a></span><span class="full run">        <span class="k">if</span> <span class="ow">not</span> <span class="n">math</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">value</span><span class="p">)):</span></span>
+<span class="num"><a href="#40">40</a></span><span class="full not_run">            <span class="k">return</span> <span class="n">_format_not_finite</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">value</span><span class="p">))</span></span>
+<span class="num"><a href="#41">41</a></span><span class="full run">        <span class="n">value</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">value</span><span class="p">)</span></span>
+<span class="num"><a href="#42">42</a></span><span class="full not_run">    <span class="k">except</span> <span class="p">(</span><span class="ne">TypeError</span><span class="p">,</span> <span class="ne">ValueError</span><span class="p">):</span></span>
+<span class="num"><a href="#43">43</a></span><span class="full not_run">        <span class="k">return</span> <span class="nb">str</span><span class="p">(</span><span class="n">value</span><span class="p">)</span></span>
+<span class="num"><a href="#44">44</a></span><span></span>
+<span class="num"><a href="#45">45</a></span><span class="full run">    <span class="k">if</span> <span class="n">value</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span></span>
+<span class="num"><a href="#46">46</a></span><span class="full not_run">        <span class="n">value</span> <span class="o">*=</span> <span class="o">-</span><span class="mi">1</span></span>
+<span class="num"><a href="#47">47</a></span><span class="full not_run">        <span class="n">negative_prefix</span> <span class="o">=</span> <span class="s2">"-"</span></span>
+<span class="num"><a href="#48">48</a></span><span>    <span class="k">else</span><span class="p">:</span></span>
+<span class="num"><a href="#49">49</a></span><span class="full run">        <span class="n">negative_prefix</span> <span class="o">=</span> <span class="s2">""</span></span>
+<span class="num"><a href="#50">50</a></span><span></span>
+<span class="num"><a href="#51">51</a></span><span class="full run">    <span class="k">if</span> <span class="n">value</span> <span class="o">&lt;</span> <span class="n">powers</span><span class="p">[</span><span class="mi">0</span><span class="p">]:</span></span>
+<span class="num"><a href="#52">52</a></span><span class="full not_run">        <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">negative_prefix</span><span class="si">}{</span><span class="n">value</span><span class="si">}</span><span class="s2">"</span></span>
+<span class="num"><a href="#53">53</a></span><span></span>
+<span class="num"><a href="#54">54</a></span><span class="full run">    <span class="n">ordinal</span> <span class="o">=</span> <span class="n">bisect</span><span class="o">.</span><span class="n">bisect_right</span><span class="p">(</span><span class="n">powers</span><span class="p">,</span> <span class="n">value</span><span class="p">)</span></span>
+<span class="num"><a href="#55">55</a></span><span class="full run">    <span class="n">largest_ordinal</span> <span class="o">=</span> <span class="n">ordinal</span> <span class="o">==</span> <span class="nb">len</span><span class="p">(</span><span class="n">powers</span><span class="p">)</span></span>
+<span class="num"><a href="#56">56</a></span><span></span>
+<span class="num"><a href="#57">57</a></span><span>    <span class="c1"># Consider the biggest power of 10 that is smaller than value</span></span>
+<span class="num"><a href="#58">58</a></span><span class="full run">    <span class="n">ordinal</span> <span class="o">-=</span> <span class="mi">1</span></span>
+<span class="num"><a href="#59">59</a></span><span class="full run">    <span class="n">power</span> <span class="o">=</span> <span class="n">powers</span><span class="p">[</span><span class="n">ordinal</span><span class="p">]</span></span>
+<span class="num"><a href="#60">60</a></span><span class="full run">    <span class="n">chopped</span> <span class="o">=</span> <span class="n">value</span> <span class="o">/</span> <span class="n">power</span></span>
+<span class="num"><a href="#61">61</a></span><span class="full run">    <span class="n">rounded_value</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="nb">format</span> <span class="o">%</span> <span class="n">chopped</span><span class="p">)</span></span>
+<span class="num"><a href="#62">62</a></span><span></span>
+<span class="num"><a href="#63">63</a></span><span class="full run">    <span class="k">if</span> <span class="ow">not</span> <span class="n">largest_ordinal</span> <span class="ow">and</span> <span class="n">rounded_value</span> <span class="o">==</span> <span class="n">powers</span><span class="p">[</span><span class="n">ordinal</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span> <span class="o">//</span> <span class="n">power</span><span class="p">:</span></span>
+<span class="num"><a href="#64">64</a></span><span>        <span class="c1"># After rounding, we end up just at the next power. Compare against the</span></span>
+<span class="num"><a href="#65">65</a></span><span>        <span class="c1"># integer ratio between the two powers instead of ``rounded_value * power``:</span></span>
+<span class="num"><a href="#66">66</a></span><span>        <span class="c1"># for values above ~10**22 the latter is evaluated in floating point and</span></span>
+<span class="num"><a href="#67">67</a></span><span>        <span class="c1"># no longer equals the exact ``powers[ordinal + 1]``, so the carry was</span></span>
+<span class="num"><a href="#68">68</a></span><span>        <span class="c1"># silently skipped (e.g. 10**24 - 1 rendered as "1000.0 sextillion").</span></span>
+<span class="num"><a href="#69">69</a></span><span class="full run">        <span class="n">ordinal</span> <span class="o">+=</span> <span class="mi">1</span></span>
+<span class="num"><a href="#70">70</a></span><span class="full run">        <span class="n">rounded_value</span> <span class="o">=</span> <span class="mf">1.0</span></span>
+<span class="num"><a href="#71">71</a></span><span></span>
+<span class="num"><a href="#72">72</a></span><span class="full run">    <span class="n">singular</span><span class="p">,</span> <span class="n">plural</span> <span class="o">=</span> <span class="n">human_powers</span><span class="p">[</span><span class="n">ordinal</span><span class="p">]</span></span>
+<span class="num"><a href="#73">73</a></span><span class="full run">    <span class="n">unit</span> <span class="o">=</span> <span class="n">_ngettext</span><span class="p">(</span><span class="n">singular</span><span class="p">,</span> <span class="n">plural</span><span class="p">,</span> <span class="n">math</span><span class="o">.</span><span class="n">ceil</span><span class="p">(</span><span class="n">rounded_value</span><span class="p">))</span></span>
+<span class="num"><a href="#74">74</a></span><span class="full run">    <span class="n">decimal_sep</span> <span class="o">=</span> <span class="n">decimal_separator</span><span class="p">()</span></span>
+<span class="num"><a href="#75">75</a></span><span class="full run">    <span class="n">number</span> <span class="o">=</span> <span class="p">(</span><span class="nb">format</span> <span class="o">%</span> <span class="n">rounded_value</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">"."</span><span class="p">,</span> <span class="n">decimal_sep</span><span class="p">)</span></span>
+<span class="num"><a href="#76">76</a></span><span class="full run">    <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">negative_prefix</span><span class="si">}{</span><span class="n">number</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">unit</span><span class="si">}</span><span class="s2">"</span></span>
+            </pre>
+            <hr>
+            <h3 id="call-2">humanize.number.intword (2)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.38 (30/78)
+                </button>
+                <button>
+                    Path pos: 2 out of 7
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">intword</span><span class="p">(</span><span class="n">value</span><span class="p">:</span> <span class="n">NumberOrString</span><span class="p">,</span> <span class="nb">format</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"</span><span class="si">%.1f</span><span class="s2">"</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span></span>
+<span class="num"><a href="#2">2</a></span><span><span class="w">    </span><span class="sd">"""Converts a large integer to a friendly text representation.</span></span>
+<span class="num"><a href="#3">3</a></span><span></span>
+<span class="num"><a href="#4">4</a></span><span><span class="sd">    Works best for numbers over 1 million. For example, 1_000_000 becomes "1.0 million",</span></span>
+<span class="num"><a href="#5">5</a></span><span><span class="sd">    1_200_000 becomes "1.2 million" and "1_200_000_000" becomes "1.2 billion". Supports</span></span>
+<span class="num"><a href="#6">6</a></span><span><span class="sd">    up to decillion (33 digits) and googol (100 digits).</span></span>
+<span class="num"><a href="#7">7</a></span><span></span>
+<span class="num"><a href="#8">8</a></span><span><span class="sd">    Examples:</span></span>
+<span class="num"><a href="#9">9</a></span><span><span class="sd">        ```pycon</span></span>
+<span class="num"><a href="#10">10</a></span><span><span class="sd">        &gt;&gt;&gt; intword("100")</span></span>
+<span class="num"><a href="#11">11</a></span><span><span class="sd">        '100'</span></span>
+<span class="num"><a href="#12">12</a></span><span><span class="sd">        &gt;&gt;&gt; intword("12400")</span></span>
+<span class="num"><a href="#13">13</a></span><span><span class="sd">        '12.4 thousand'</span></span>
+<span class="num"><a href="#14">14</a></span><span><span class="sd">        &gt;&gt;&gt; intword("1000000")</span></span>
+<span class="num"><a href="#15">15</a></span><span><span class="sd">        '1.0 million'</span></span>
+<span class="num"><a href="#16">16</a></span><span><span class="sd">        &gt;&gt;&gt; intword(1_200_000_000)</span></span>
+<span class="num"><a href="#17">17</a></span><span><span class="sd">        '1.2 billion'</span></span>
+<span class="num"><a href="#18">18</a></span><span><span class="sd">        &gt;&gt;&gt; intword(8100000000000000000000000000000000)</span></span>
+<span class="num"><a href="#19">19</a></span><span><span class="sd">        '8.1 decillion'</span></span>
+<span class="num"><a href="#20">20</a></span><span><span class="sd">        &gt;&gt;&gt; intword(None)</span></span>
+<span class="num"><a href="#21">21</a></span><span><span class="sd">        'None'</span></span>
+<span class="num"><a href="#22">22</a></span><span><span class="sd">        &gt;&gt;&gt; intword("1234000", "%0.3f")</span></span>
+<span class="num"><a href="#23">23</a></span><span><span class="sd">        '1.234 million'</span></span>
+<span class="num"><a href="#24">24</a></span><span></span>
+<span class="num"><a href="#25">25</a></span><span><span class="sd">        ```</span></span>
+<span class="num"><a href="#26">26</a></span><span></span>
+<span class="num"><a href="#27">27</a></span><span><span class="sd">    Args:</span></span>
+<span class="num"><a href="#28">28</a></span><span><span class="sd">        value (int, float, str): Integer to convert.</span></span>
+<span class="num"><a href="#29">29</a></span><span><span class="sd">        format (str): To change the number of decimal or general format of the number</span></span>
+<span class="num"><a href="#30">30</a></span><span><span class="sd">            portion.</span></span>
+<span class="num"><a href="#31">31</a></span><span></span>
+<span class="num"><a href="#32">32</a></span><span><span class="sd">    Returns:</span></span>
+<span class="num"><a href="#33">33</a></span><span><span class="sd">        str: Friendly text representation as a string, unless the value passed could not</span></span>
+<span class="num"><a href="#34">34</a></span><span><span class="sd">            be coaxed into an `int`.</span></span>
+<span class="num"><a href="#35">35</a></span><span><span class="sd">    """</span></span>
+<span class="num"><a href="#36">36</a></span><span class="full run">    <span class="kn">import</span><span class="w"> </span><span class="nn">math</span></span>
+<span class="num"><a href="#37">37</a></span><span></span>
+<span class="num"><a href="#38">38</a></span><span class="full run">    <span class="k">try</span><span class="p">:</span></span>
+<span class="num"><a href="#39">39</a></span><span class="full run">        <span class="k">if</span> <span class="ow">not</span> <span class="n">math</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">value</span><span class="p">)):</span></span>
+<span class="num"><a href="#40">40</a></span><span class="full not_run">            <span class="k">return</span> <span class="n">_format_not_finite</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">value</span><span class="p">))</span></span>
+<span class="num"><a href="#41">41</a></span><span class="full run">        <span class="n">value</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">value</span><span class="p">)</span></span>
+<span class="num"><a href="#42">42</a></span><span class="full not_run">    <span class="k">except</span> <span class="p">(</span><span class="ne">TypeError</span><span class="p">,</span> <span class="ne">ValueError</span><span class="p">):</span></span>
+<span class="num"><a href="#43">43</a></span><span class="full not_run">        <span class="k">return</span> <span class="nb">str</span><span class="p">(</span><span class="n">value</span><span class="p">)</span></span>
+<span class="num"><a href="#44">44</a></span><span></span>
+<span class="num"><a href="#45">45</a></span><span class="full run">    <span class="k">if</span> <span class="n">value</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span></span>
+<span class="num"><a href="#46">46</a></span><span class="full not_run">        <span class="n">value</span> <span class="o">*=</span> <span class="o">-</span><span class="mi">1</span></span>
+<span class="num"><a href="#47">47</a></span><span class="full not_run">        <span class="n">negative_prefix</span> <span class="o">=</span> <span class="s2">"-"</span></span>
+<span class="num"><a href="#48">48</a></span><span>    <span class="k">else</span><span class="p">:</span></span>
+<span class="num"><a href="#49">49</a></span><span class="full run">        <span class="n">negative_prefix</span> <span class="o">=</span> <span class="s2">""</span></span>
+<span class="num"><a href="#50">50</a></span><span></span>
+<span class="num"><a href="#51">51</a></span><span class="full run">    <span class="k">if</span> <span class="n">value</span> <span class="o">&lt;</span> <span class="n">powers</span><span class="p">[</span><span class="mi">0</span><span class="p">]:</span></span>
+<span class="num"><a href="#52">52</a></span><span class="full not_run">        <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">negative_prefix</span><span class="si">}{</span><span class="n">value</span><span class="si">}</span><span class="s2">"</span></span>
+<span class="num"><a href="#53">53</a></span><span></span>
+<span class="num"><a href="#54">54</a></span><span class="full run">    <span class="n">ordinal</span> <span class="o">=</span> <span class="n">bisect</span><span class="o">.</span><span class="n">bisect_right</span><span class="p">(</span><span class="n">powers</span><span class="p">,</span> <span class="n">value</span><span class="p">)</span></span>
+<span class="num"><a href="#55">55</a></span><span class="full run">    <span class="n">largest_ordinal</span> <span class="o">=</span> <span class="n">ordinal</span> <span class="o">==</span> <span class="nb">len</span><span class="p">(</span><span class="n">powers</span><span class="p">)</span></span>
+<span class="num"><a href="#56">56</a></span><span></span>
+<span class="num"><a href="#57">57</a></span><span>    <span class="c1"># Consider the biggest power of 10 that is smaller than value</span></span>
+<span class="num"><a href="#58">58</a></span><span class="full run">    <span class="n">ordinal</span> <span class="o">-=</span> <span class="mi">1</span></span>
+<span class="num"><a href="#59">59</a></span><span class="full run">    <span class="n">power</span> <span class="o">=</span> <span class="n">powers</span><span class="p">[</span><span class="n">ordinal</span><span class="p">]</span></span>
+<span class="num"><a href="#60">60</a></span><span class="full run">    <span class="n">chopped</span> <span class="o">=</span> <span class="n">value</span> <span class="o">/</span> <span class="n">power</span></span>
+<span class="num"><a href="#61">61</a></span><span class="full run">    <span class="n">rounded_value</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="nb">format</span> <span class="o">%</span> <span class="n">chopped</span><span class="p">)</span></span>
+<span class="num"><a href="#62">62</a></span><span></span>
+<span class="num"><a href="#63">63</a></span><span class="full run">    <span class="k">if</span> <span class="ow">not</span> <span class="n">largest_ordinal</span> <span class="ow">and</span> <span class="n">rounded_value</span> <span class="o">==</span> <span class="n">powers</span><span class="p">[</span><span class="n">ordinal</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span> <span class="o">//</span> <span class="n">power</span><span class="p">:</span></span>
+<span class="num"><a href="#64">64</a></span><span>        <span class="c1"># After rounding, we end up just at the next power. Compare against the</span></span>
+<span class="num"><a href="#65">65</a></span><span>        <span class="c1"># integer ratio between the two powers instead of ``rounded_value * power``:</span></span>
+<span class="num"><a href="#66">66</a></span><span>        <span class="c1"># for values above ~10**22 the latter is evaluated in floating point and</span></span>
+<span class="num"><a href="#67">67</a></span><span>        <span class="c1"># no longer equals the exact ``powers[ordinal + 1]``, so the carry was</span></span>
+<span class="num"><a href="#68">68</a></span><span>        <span class="c1"># silently skipped (e.g. 10**24 - 1 rendered as "1000.0 sextillion").</span></span>
+<span class="num"><a href="#69">69</a></span><span class="full not_run">        <span class="n">ordinal</span> <span class="o">+=</span> <span class="mi">1</span></span>
+<span class="num"><a href="#70">70</a></span><span class="full not_run">        <span class="n">rounded_value</span> <span class="o">=</span> <span class="mf">1.0</span></span>
+<span class="num"><a href="#71">71</a></span><span></span>
+<span class="num"><a href="#72">72</a></span><span class="full run">    <span class="n">singular</span><span class="p">,</span> <span class="n">plural</span> <span class="o">=</span> <span class="n">human_powers</span><span class="p">[</span><span class="n">ordinal</span><span class="p">]</span></span>
+<span class="num"><a href="#73">73</a></span><span class="full run">    <span class="n">unit</span> <span class="o">=</span> <span class="n">_ngettext</span><span class="p">(</span><span class="n">singular</span><span class="p">,</span> <span class="n">plural</span><span class="p">,</span> <span class="n">math</span><span class="o">.</span><span class="n">ceil</span><span class="p">(</span><span class="n">rounded_value</span><span class="p">))</span></span>
+<span class="num"><a href="#74">74</a></span><span class="full run">    <span class="n">decimal_sep</span> <span class="o">=</span> <span class="n">decimal_separator</span><span class="p">()</span></span>
+<span class="num"><a href="#75">75</a></span><span class="full run">    <span class="n">number</span> <span class="o">=</span> <span class="p">(</span><span class="nb">format</span> <span class="o">%</span> <span class="n">rounded_value</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">"."</span><span class="p">,</span> <span class="n">decimal_sep</span><span class="p">)</span></span>
+<span class="num"><a href="#76">76</a></span><span class="full run">    <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">negative_prefix</span><span class="si">}{</span><span class="n">number</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">unit</span><span class="si">}</span><span class="s2">"</span></span>
+            </pre>
+        </div>
+    </div>
+</body>
+</html>

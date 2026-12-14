@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <title>tests.test_formatutils.test_pos_infer</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=emulateIE7" />
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>&#128270;</text></svg>">
+    <link rel="stylesheet" href="highlight.css" type="text/css">
+</head>
+<body class="pyfile">
+    <div id="source">
+        <div class="highlight">
+            <div id="header">
+                <div class="content">
+                    <h1>Test: tests.test_formatutils.test_pos_infer</h1>
+                    <span>Methods: 1, </span>
+                    <span>Paths: 2, </span>
+                    <span>Calls: 5</span>
+                    <p>
+                        <button title="boltons.formatutils.infer_positional_format_args: path 1" onclick="location.hash = 'call-1'">1</button>
+                        <button title="boltons.formatutils.infer_positional_format_args: path 3" onclick="location.hash = 'call-2'">3</button>
+                    </p>
+                    <div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">test_pos_infer</span><span class="p">():</span>
+    <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="p">(</span><span class="n">tmpl</span><span class="p">,</span> <span class="n">args</span><span class="p">,</span> <span class="n">res</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">_PFATS</span><span class="p">):</span>
+        <span class="n">converted</span> <span class="o">=</span> <span class="n">infer_positional_format_args</span><span class="p">(</span><span class="n">tmpl</span><span class="p">)</span>
+        <span class="k">assert</span> <span class="n">converted</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">)</span> <span class="o">==</span> <span class="n">res</span>
+</pre></div>
+                    <span><a href="index.html">Home</a></span>
+                </div>
+            </div>
+            <hr>
+            <h3 id="call-1">boltons.formatutils.infer_positional_format_args (4)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.35 (6/17)
+                </button>
+                <button>
+                    Path pos: 1 out of 4
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">infer_positional_format_args</span><span class="p">(</span><span class="n">fstr</span><span class="p">):</span></span>
+<span class="num"><a href="#2">2</a></span><span><span class="w">    </span><span class="sd">"""Takes format strings with anonymous positional arguments, (e.g.,</span></span>
+<span class="num"><a href="#3">3</a></span><span><span class="sd">    "{}" and {:d}), and converts them into numbered ones for explicitness and</span></span>
+<span class="num"><a href="#4">4</a></span><span><span class="sd">    compatibility with 2.6.</span></span>
+<span class="num"><a href="#5">5</a></span><span></span>
+<span class="num"><a href="#6">6</a></span><span><span class="sd">    Returns a string with the inferred positional arguments.</span></span>
+<span class="num"><a href="#7">7</a></span><span><span class="sd">    """</span></span>
+<span class="num"><a href="#8">8</a></span><span>    <span class="c1"># TODO: memoize</span></span>
+<span class="num"><a href="#9">9</a></span><span class="full run">    <span class="n">ret</span><span class="p">,</span> <span class="n">max_anon</span> <span class="o">=</span> <span class="s1">''</span><span class="p">,</span> <span class="mi">0</span></span>
+<span class="num"><a href="#10">10</a></span><span>    <span class="c1"># look for {: or {! or {. or {[ or {}</span></span>
+<span class="num"><a href="#11">11</a></span><span class="full run">    <span class="n">start</span><span class="p">,</span> <span class="n">end</span><span class="p">,</span> <span class="n">prev_end</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span></span>
+<span class="num"><a href="#12">12</a></span><span class="full run">    <span class="k">for</span> <span class="n">match</span> <span class="ow">in</span> <span class="n">_pos_farg_re</span><span class="o">.</span><span class="n">finditer</span><span class="p">(</span><span class="n">fstr</span><span class="p">):</span></span>
+<span class="num"><a href="#13">13</a></span><span class="full run">        <span class="n">start</span><span class="p">,</span> <span class="n">end</span><span class="p">,</span> <span class="n">group</span> <span class="o">=</span> <span class="n">match</span><span class="o">.</span><span class="n">start</span><span class="p">(),</span> <span class="n">match</span><span class="o">.</span><span class="n">end</span><span class="p">(),</span> <span class="n">match</span><span class="o">.</span><span class="n">group</span><span class="p">()</span></span>
+<span class="num"><a href="#14">14</a></span><span class="full run">        <span class="k">if</span> <span class="n">prev_end</span> <span class="o">&lt;</span> <span class="n">start</span><span class="p">:</span></span>
+<span class="num"><a href="#15">15</a></span><span class="full run">            <span class="n">ret</span> <span class="o">+=</span> <span class="n">fstr</span><span class="p">[</span><span class="n">prev_end</span><span class="p">:</span><span class="n">start</span><span class="p">]</span></span>
+<span class="num"><a href="#16">16</a></span><span class="full run">        <span class="n">prev_end</span> <span class="o">=</span> <span class="n">end</span></span>
+<span class="num"><a href="#17">17</a></span><span class="full run">        <span class="k">if</span> <span class="n">group</span> <span class="o">==</span> <span class="s1">'{{'</span> <span class="ow">or</span> <span class="n">group</span> <span class="o">==</span> <span class="s1">'}}'</span><span class="p">:</span></span>
+<span class="num"><a href="#18">18</a></span><span class="full not_run">            <span class="n">ret</span> <span class="o">+=</span> <span class="n">group</span></span>
+<span class="num"><a href="#19">19</a></span><span class="full not_run">            <span class="k">continue</span></span>
+<span class="num"><a href="#20">20</a></span><span class="full run">        <span class="n">ret</span> <span class="o">+=</span> <span class="sa">f</span><span class="s1">'</span><span class="se">{{</span><span class="si">{</span><span class="n">max_anon</span><span class="si">}{</span><span class="n">group</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span><span class="si">}</span><span class="s1">'</span></span>
+<span class="num"><a href="#21">21</a></span><span class="full run">        <span class="n">max_anon</span> <span class="o">+=</span> <span class="mi">1</span></span>
+<span class="num"><a href="#22">22</a></span><span class="full run">    <span class="n">ret</span> <span class="o">+=</span> <span class="n">fstr</span><span class="p">[</span><span class="n">prev_end</span><span class="p">:]</span></span>
+<span class="num"><a href="#23">23</a></span><span class="full run">    <span class="k">return</span> <span class="n">ret</span></span>
+            </pre>
+            <hr>
+            <h3 id="call-2">boltons.formatutils.infer_positional_format_args (1)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.06 (1/17)
+                </button>
+                <button>
+                    Path pos: 3 out of 4
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">infer_positional_format_args</span><span class="p">(</span><span class="n">fstr</span><span class="p">):</span></span>
+<span class="num"><a href="#2">2</a></span><span><span class="w">    </span><span class="sd">"""Takes format strings with anonymous positional arguments, (e.g.,</span></span>
+<span class="num"><a href="#3">3</a></span><span><span class="sd">    "{}" and {:d}), and converts them into numbered ones for explicitness and</span></span>
+<span class="num"><a href="#4">4</a></span><span><span class="sd">    compatibility with 2.6.</span></span>
+<span class="num"><a href="#5">5</a></span><span></span>
+<span class="num"><a href="#6">6</a></span><span><span class="sd">    Returns a string with the inferred positional arguments.</span></span>
+<span class="num"><a href="#7">7</a></span><span><span class="sd">    """</span></span>
+<span class="num"><a href="#8">8</a></span><span>    <span class="c1"># TODO: memoize</span></span>
+<span class="num"><a href="#9">9</a></span><span class="full run">    <span class="n">ret</span><span class="p">,</span> <span class="n">max_anon</span> <span class="o">=</span> <span class="s1">''</span><span class="p">,</span> <span class="mi">0</span></span>
+<span class="num"><a href="#10">10</a></span><span>    <span class="c1"># look for {: or {! or {. or {[ or {}</span></span>
+<span class="num"><a href="#11">11</a></span><span class="full run">    <span class="n">start</span><span class="p">,</span> <span class="n">end</span><span class="p">,</span> <span class="n">prev_end</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span></span>
+<span class="num"><a href="#12">12</a></span><span class="full run">    <span class="k">for</span> <span class="n">match</span> <span class="ow">in</span> <span class="n">_pos_farg_re</span><span class="o">.</span><span class="n">finditer</span><span class="p">(</span><span class="n">fstr</span><span class="p">):</span></span>
+<span class="num"><a href="#13">13</a></span><span class="full run">        <span class="n">start</span><span class="p">,</span> <span class="n">end</span><span class="p">,</span> <span class="n">group</span> <span class="o">=</span> <span class="n">match</span><span class="o">.</span><span class="n">start</span><span class="p">(),</span> <span class="n">match</span><span class="o">.</span><span class="n">end</span><span class="p">(),</span> <span class="n">match</span><span class="o">.</span><span class="n">group</span><span class="p">()</span></span>
+<span class="num"><a href="#14">14</a></span><span class="full run">        <span class="k">if</span> <span class="n">prev_end</span> <span class="o">&lt;</span> <span class="n">start</span><span class="p">:</span></span>
+<span class="num"><a href="#15">15</a></span><span class="full run">            <span class="n">ret</span> <span class="o">+=</span> <span class="n">fstr</span><span class="p">[</span><span class="n">prev_end</span><span class="p">:</span><span class="n">start</span><span class="p">]</span></span>
+<span class="num"><a href="#16">16</a></span><span class="full run">        <span class="n">prev_end</span> <span class="o">=</span> <span class="n">end</span></span>
+<span class="num"><a href="#17">17</a></span><span class="full run">        <span class="k">if</span> <span class="n">group</span> <span class="o">==</span> <span class="s1">'{{'</span> <span class="ow">or</span> <span class="n">group</span> <span class="o">==</span> <span class="s1">'}}'</span><span class="p">:</span></span>
+<span class="num"><a href="#18">18</a></span><span class="full run">            <span class="n">ret</span> <span class="o">+=</span> <span class="n">group</span></span>
+<span class="num"><a href="#19">19</a></span><span class="full run">            <span class="k">continue</span></span>
+<span class="num"><a href="#20">20</a></span><span class="full run">        <span class="n">ret</span> <span class="o">+=</span> <span class="sa">f</span><span class="s1">'</span><span class="se">{{</span><span class="si">{</span><span class="n">max_anon</span><span class="si">}{</span><span class="n">group</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span><span class="si">}</span><span class="s1">'</span></span>
+<span class="num"><a href="#21">21</a></span><span class="full run">        <span class="n">max_anon</span> <span class="o">+=</span> <span class="mi">1</span></span>
+<span class="num"><a href="#22">22</a></span><span class="full run">    <span class="n">ret</span> <span class="o">+=</span> <span class="n">fstr</span><span class="p">[</span><span class="n">prev_end</span><span class="p">:]</span></span>
+<span class="num"><a href="#23">23</a></span><span class="full run">    <span class="k">return</span> <span class="n">ret</span></span>
+            </pre>
+        </div>
+    </div>
+</body>
+</html>

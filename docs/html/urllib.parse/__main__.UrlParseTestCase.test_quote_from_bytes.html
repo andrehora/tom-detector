@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <title>__main__.UrlParseTestCase.test_quote_from_bytes</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=emulateIE7" />
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>&#128270;</text></svg>">
+    <link rel="stylesheet" href="highlight.css" type="text/css">
+</head>
+<body class="pyfile">
+    <div id="source">
+        <div class="highlight">
+            <div id="header">
+                <div class="content">
+                    <h1>Test: __main__.UrlParseTestCase.test_quote_from_bytes</h1>
+                    <span>Methods: 1, </span>
+                    <span>Paths: 5, </span>
+                    <span>Calls: 5</span>
+                    <p>
+                        <button title="urllib.parse.quote_from_bytes: path 1" onclick="location.hash = 'call-1'">1</button>
+                        <button title="urllib.parse.quote_from_bytes: path 2" onclick="location.hash = 'call-2'">2</button>
+                        <button title="urllib.parse.quote_from_bytes: path 3" onclick="location.hash = 'call-3'">3</button>
+                        <button title="urllib.parse.quote_from_bytes: path 3" onclick="location.hash = 'call-4'">3</button>
+                        <button title="urllib.parse.quote_from_bytes: path 3" onclick="location.hash = 'call-5'">3</button>
+                    </p>
+                    <div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">test_quote_from_bytes</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertRaises</span><span class="p">(</span><span class="ne">TypeError</span><span class="p">,</span> <span class="n">urllib</span><span class="o">.</span><span class="n">parse</span><span class="o">.</span><span class="n">quote_from_bytes</span><span class="p">,</span> <span class="s1">'foo'</span><span class="p">)</span>
+        <span class="n">result</span> <span class="o">=</span> <span class="n">urllib</span><span class="o">.</span><span class="n">parse</span><span class="o">.</span><span class="n">quote_from_bytes</span><span class="p">(</span><span class="sa">b</span><span class="s1">'archaeological arcana'</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">result</span><span class="p">,</span> <span class="s1">'archaeological</span><span class="si">%20a</span><span class="s1">rcana'</span><span class="p">)</span>
+        <span class="n">result</span> <span class="o">=</span> <span class="n">urllib</span><span class="o">.</span><span class="n">parse</span><span class="o">.</span><span class="n">quote_from_bytes</span><span class="p">(</span><span class="sa">b</span><span class="s1">''</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">result</span><span class="p">,</span> <span class="s1">''</span><span class="p">)</span>
+        <span class="n">result</span> <span class="o">=</span> <span class="n">urllib</span><span class="o">.</span><span class="n">parse</span><span class="o">.</span><span class="n">quote_from_bytes</span><span class="p">(</span><span class="sa">b</span><span class="s1">'A'</span><span class="o">*</span><span class="mi">10_000</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">result</span><span class="p">,</span> <span class="s1">'A'</span><span class="o">*</span><span class="mi">10_000</span><span class="p">)</span>
+        <span class="n">result</span> <span class="o">=</span> <span class="n">urllib</span><span class="o">.</span><span class="n">parse</span><span class="o">.</span><span class="n">quote_from_bytes</span><span class="p">(</span><span class="sa">b</span><span class="s1">'z</span><span class="se">\x01</span><span class="s1">/ '</span><span class="o">*</span><span class="mi">253_183</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">result</span><span class="p">,</span> <span class="s1">'z%01/%20'</span><span class="o">*</span><span class="mi">253_183</span><span class="p">)</span>
+</pre></div>
+                    <span><a href="index.html">Home</a></span>
+                </div>
+            </div>
+            <hr>
+            <h3 id="call-1">urllib.parse.quote_from_bytes (1)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.70 (14/20)
+                </button>
+                <button>
+                    Path pos: 1 out of 5
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">quote_from_bytes</span><span class="p">(</span><span class="n">bs</span><span class="p">,</span> <span class="n">safe</span><span class="o">=</span><span class="s1">'/'</span><span class="p">):</span></span>
+<span class="num"><a href="#2">2</a></span><span><span class="w">    </span><span class="sd">"""Like quote(), but accepts a bytes object rather than a str, and does</span></span>
+<span class="num"><a href="#3">3</a></span><span><span class="sd">    not perform string-to-bytes encoding.  It always returns an ASCII string.</span></span>
+<span class="num"><a href="#4">4</a></span><span><span class="sd">    quote_from_bytes(b'abc def\x3f') -&gt; 'abc%20def%3f'</span></span>
+<span class="num"><a href="#5">5</a></span><span><span class="sd">    """</span></span>
+<span class="num"><a href="#6">6</a></span><span class="full run">    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">bs</span><span class="p">,</span> <span class="p">(</span><span class="nb">bytes</span><span class="p">,</span> <span class="nb">bytearray</span><span class="p">)):</span></span>
+<span class="num"><a href="#7">7</a></span><span class="full not_run">        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s2">"quote_from_bytes() expected bytes"</span><span class="p">)</span></span>
+<span class="num"><a href="#8">8</a></span><span class="full run">    <span class="k">if</span> <span class="ow">not</span> <span class="n">bs</span><span class="p">:</span></span>
+<span class="num"><a href="#9">9</a></span><span class="full not_run">        <span class="k">return</span> <span class="s1">''</span></span>
+<span class="num"><a href="#10">10</a></span><span class="full run">    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">safe</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span></span>
+<span class="num"><a href="#11">11</a></span><span>        <span class="c1"># Normalize 'safe' by converting to bytes and removing non-ASCII chars</span></span>
+<span class="num"><a href="#12">12</a></span><span class="full run">        <span class="n">safe</span> <span class="o">=</span> <span class="n">safe</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="s1">'ascii'</span><span class="p">,</span> <span class="s1">'ignore'</span><span class="p">)</span></span>
+<span class="num"><a href="#13">13</a></span><span>    <span class="k">else</span><span class="p">:</span></span>
+<span class="num"><a href="#14">14</a></span><span>        <span class="c1"># List comprehensions are faster than generator expressions.</span></span>
+<span class="num"><a href="#15">15</a></span><span class="full not_run">        <span class="n">safe</span> <span class="o">=</span> <span class="nb">bytes</span><span class="p">([</span><span class="n">c</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">safe</span> <span class="k">if</span> <span class="n">c</span> <span class="o">&lt;</span> <span class="mi">128</span><span class="p">])</span></span>
+<span class="num"><a href="#16">16</a></span><span class="full run">    <span class="k">if</span> <span class="ow">not</span> <span class="n">bs</span><span class="o">.</span><span class="n">rstrip</span><span class="p">(</span><span class="n">_ALWAYS_SAFE_BYTES</span> <span class="o">+</span> <span class="n">safe</span><span class="p">):</span></span>
+<span class="num"><a href="#17">17</a></span><span class="full run">        <span class="k">return</span> <span class="n">bs</span><span class="o">.</span><span class="n">decode</span><span class="p">()</span></span>
+<span class="num"><a href="#18">18</a></span><span class="full not_run">    <span class="n">quoter</span> <span class="o">=</span> <span class="n">_byte_quoter_factory</span><span class="p">(</span><span class="n">safe</span><span class="p">)</span></span>
+<span class="num"><a href="#19">19</a></span><span class="full not_run">    <span class="k">if</span> <span class="p">(</span><span class="n">bs_len</span> <span class="o">:=</span> <span class="nb">len</span><span class="p">(</span><span class="n">bs</span><span class="p">))</span> <span class="o">&lt;</span> <span class="mi">200_000</span><span class="p">:</span></span>
+<span class="num"><a href="#20">20</a></span><span class="full not_run">        <span class="k">return</span> <span class="s1">''</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="n">quoter</span><span class="p">,</span> <span class="n">bs</span><span class="p">))</span></span>
+<span class="num"><a href="#21">21</a></span><span>    <span class="k">else</span><span class="p">:</span></span>
+<span class="num"><a href="#22">22</a></span><span>        <span class="c1"># This saves memory - https://github.com/python/cpython/issues/95865</span></span>
+<span class="num"><a href="#23">23</a></span><span class="full not_run">        <span class="n">chunk_size</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">isqrt</span><span class="p">(</span><span class="n">bs_len</span><span class="p">)</span></span>
+<span class="num"><a href="#24">24</a></span><span class="full not_run">        <span class="n">chunks</span> <span class="o">=</span> <span class="p">[</span><span class="s1">''</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="n">quoter</span><span class="p">,</span> <span class="n">bs</span><span class="p">[</span><span class="n">i</span><span class="p">:</span><span class="n">i</span><span class="o">+</span><span class="n">chunk_size</span><span class="p">]))</span></span>
+<span class="num"><a href="#25">25</a></span><span class="full not_run">                  <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">bs_len</span><span class="p">,</span> <span class="n">chunk_size</span><span class="p">)]</span></span>
+<span class="num"><a href="#26">26</a></span><span class="full not_run">        <span class="k">return</span> <span class="s1">''</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">chunks</span><span class="p">)</span></span>
+            </pre>
+            <hr>
+            <h3 id="call-2">urllib.parse.quote_from_bytes (1)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.15 (3/20)
+                </button>
+                <button>
+                    Path pos: 2 out of 5
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">quote_from_bytes</span><span class="p">(</span><span class="n">bs</span><span class="p">,</span> <span class="n">safe</span><span class="o">=</span><span class="s1">'/'</span><span class="p">):</span></span>
+<span class="num"><a href="#2">2</a></span><span><span class="w">    </span><span class="sd">"""Like quote(), but accepts a bytes object rather than a str, and does</span></span>
+<span class="num"><a href="#3">3</a></span><span><span class="sd">    not perform string-to-bytes encoding.  It always returns an ASCII string.</span></span>
+<span class="num"><a href="#4">4</a></span><span><span class="sd">    quote_from_bytes(b'abc def\x3f') -&gt; 'abc%20def%3f'</span></span>
+<span class="num"><a href="#5">5</a></span><span><span class="sd">    """</span></span>
+<span class="num"><a href="#6">6</a></span><span class="full run">    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">bs</span><span class="p">,</span> <span class="p">(</span><span class="nb">bytes</span><span class="p">,</span> <span class="nb">bytearray</span><span class="p">)):</span></span>
+<span class="num"><a href="#7">7</a></span><span class="full not_run">        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s2">"quote_from_bytes() expected bytes"</span><span class="p">)</span></span>
+<span class="num"><a href="#8">8</a></span><span class="full run">    <span class="k">if</span> <span class="ow">not</span> <span class="n">bs</span><span class="p">:</span></span>
+<span class="num"><a href="#9">9</a></span><span class="full not_run">        <span class="k">return</span> <span class="s1">''</span></span>
+<span class="num"><a href="#10">10</a></span><span class="full run">    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">safe</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span></span>
+<span class="num"><a href="#11">11</a></span><span>        <span class="c1"># Normalize 'safe' by converting to bytes and removing non-ASCII chars</span></span>
+<span class="num"><a href="#12">12</a></span><span class="full run">        <span class="n">safe</span> <span class="o">=</span> <span class="n">safe</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="s1">'ascii'</span><span class="p">,</span> <span class="s1">'ignore'</span><span class="p">)</span></span>
+<span class="num"><a href="#13">13</a></span><span>    <span class="k">else</span><span class="p">:</span></span>
+<span class="num"><a href="#14">14</a></span><span>        <span class="c1"># List comprehensions are faster than generator expressions.</span></span>
+<span class="num"><a href="#15">15</a></span><span class="full not_run">        <span class="n">safe</span> <span class="o">=</span> <span class="nb">bytes</span><span class="p">([</span><span class="n">c</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">safe</span> <span class="k">if</span> <span class="n">c</span> <span class="o">&lt;</span> <span class="mi">128</span><span class="p">])</span></span>
+<span class="num"><a href="#16">16</a></span><span class="full run">    <span class="k">if</span> <span class="ow">not</span> <span class="n">bs</span><span class="o">.</span><span class="n">rstrip</span><span class="p">(</span><span class="n">_ALWAYS_SAFE_BYTES</span> <span class="o">+</span> <span class="n">safe</span><span class="p">):</span></span>
+<span class="num"><a href="#17">17</a></span><span class="full not_run">        <span class="k">return</span> <span class="n">bs</span><span class="o">.</span><span class="n">decode</span><span class="p">()</span></span>
+<span class="num"><a href="#18">18</a></span><span class="full run">    <span class="n">quoter</span> <span class="o">=</span> <span class="n">_byte_quoter_factory</span><span class="p">(</span><span class="n">safe</span><span class="p">)</span></span>
+<span class="num"><a href="#19">19</a></span><span class="full run">    <span class="k">if</span> <span class="p">(</span><span class="n">bs_len</span> <span class="o">:=</span> <span class="nb">len</span><span class="p">(</span><span class="n">bs</span><span class="p">))</span> <span class="o">&lt;</span> <span class="mi">200_000</span><span class="p">:</span></span>
+<span class="num"><a href="#20">20</a></span><span class="full run">        <span class="k">return</span> <span class="s1">''</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="n">quoter</span><span class="p">,</span> <span class="n">bs</span><span class="p">))</span></span>
+<span class="num"><a href="#21">21</a></span><span>    <span class="k">else</span><span class="p">:</span></span>
+<span class="num"><a href="#22">22</a></span><span>        <span class="c1"># This saves memory - https://github.com/python/cpython/issues/95865</span></span>
+<span class="num"><a href="#23">23</a></span><span class="full not_run">        <span class="n">chunk_size</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">isqrt</span><span class="p">(</span><span class="n">bs_len</span><span class="p">)</span></span>
+<span class="num"><a href="#24">24</a></span><span class="full not_run">        <span class="n">chunks</span> <span class="o">=</span> <span class="p">[</span><span class="s1">''</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="n">quoter</span><span class="p">,</span> <span class="n">bs</span><span class="p">[</span><span class="n">i</span><span class="p">:</span><span class="n">i</span><span class="o">+</span><span class="n">chunk_size</span><span class="p">]))</span></span>
+<span class="num"><a href="#25">25</a></span><span class="full not_run">                  <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">bs_len</span><span class="p">,</span> <span class="n">chunk_size</span><span class="p">)]</span></span>
+<span class="num"><a href="#26">26</a></span><span class="full not_run">        <span class="k">return</span> <span class="s1">''</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">chunks</span><span class="p">)</span></span>
+            </pre>
+            <hr>
+            <h3 id="call-3">urllib.parse.quote_from_bytes (1)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.05 (1/20)
+                </button>
+                <button>
+                    Path pos: 3 out of 5
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">quote_from_bytes</span><span class="p">(</span><span class="n">bs</span><span class="p">,</span> <span class="n">safe</span><span class="o">=</span><span class="s1">'/'</span><span class="p">):</span></span>
+<span class="num"><a href="#2">2</a></span><span><span class="w">    </span><span class="sd">"""Like quote(), but accepts a bytes object rather than a str, and does</span></span>
+<span class="num"><a href="#3">3</a></span><span><span class="sd">    not perform string-to-bytes encoding.  It always returns an ASCII string.</span></span>
+<span class="num"><a href="#4">4</a></span><span><span class="sd">    quote_from_bytes(b'abc def\x3f') -&gt; 'abc%20def%3f'</span></span>
+<span class="num"><a href="#5">5</a></span><span><span class="sd">    """</span></span>
+<span class="num"><a href="#6">6</a></span><span class="full run">    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">bs</span><span class="p">,</span> <span class="p">(</span><span class="nb">bytes</span><span class="p">,</span> <span class="nb">bytearray</span><span class="p">)):</span></span>
+<span class="num"><a href="#7">7</a></span><span class="full run">        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s2">"quote_from_bytes() expected bytes"</span><span class="p">)</span></span>
+<span class="num"><a href="#8">8</a></span><span class="full not_run">    <span class="k">if</span> <span class="ow">not</span> <span class="n">bs</span><span class="p">:</span></span>
+<span class="num"><a href="#9">9</a></span><span class="full not_run">        <span class="k">return</span> <span class="s1">''</span></span>
+<span class="num"><a href="#10">10</a></span><span class="full not_run">    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">safe</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span></span>
+<span class="num"><a href="#11">11</a></span><span>        <span class="c1"># Normalize 'safe' by converting to bytes and removing non-ASCII chars</span></span>
+<span class="num"><a href="#12">12</a></span><span class="full not_run">        <span class="n">safe</span> <span class="o">=</span> <span class="n">safe</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="s1">'ascii'</span><span class="p">,</span> <span class="s1">'ignore'</span><span class="p">)</span></span>
+<span class="num"><a href="#13">13</a></span><span>    <span class="k">else</span><span class="p">:</span></span>
+<span class="num"><a href="#14">14</a></span><span>        <span class="c1"># List comprehensions are faster than generator expressions.</span></span>
+<span class="num"><a href="#15">15</a></span><span class="full not_run">        <span class="n">safe</span> <span class="o">=</span> <span class="nb">bytes</span><span class="p">([</span><span class="n">c</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">safe</span> <span class="k">if</span> <span class="n">c</span> <span class="o">&lt;</span> <span class="mi">128</span><span class="p">])</span></span>
+<span class="num"><a href="#16">16</a></span><span class="full not_run">    <span class="k">if</span> <span class="ow">not</span> <span class="n">bs</span><span class="o">.</span><span class="n">rstrip</span><span class="p">(</span><span class="n">_ALWAYS_SAFE_BYTES</span> <span class="o">+</span> <span class="n">safe</span><span class="p">):</span></span>
+<span class="num"><a href="#17">17</a></span><span class="full not_run">        <span class="k">return</span> <span class="n">bs</span><span class="o">.</span><span class="n">decode</span><span class="p">()</span></span>
+<span class="num"><a href="#18">18</a></span><span class="full not_run">    <span class="n">quoter</span> <span class="o">=</span> <span class="n">_byte_quoter_factory</span><span class="p">(</span><span class="n">safe</span><span class="p">)</span></span>
+<span class="num"><a href="#19">19</a></span><span class="full not_run">    <span class="k">if</span> <span class="p">(</span><span class="n">bs_len</span> <span class="o">:=</span> <span class="nb">len</span><span class="p">(</span><span class="n">bs</span><span class="p">))</span> <span class="o">&lt;</span> <span class="mi">200_000</span><span class="p">:</span></span>
+<span class="num"><a href="#20">20</a></span><span class="full not_run">        <span class="k">return</span> <span class="s1">''</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="n">quoter</span><span class="p">,</span> <span class="n">bs</span><span class="p">))</span></span>
+<span class="num"><a href="#21">21</a></span><span>    <span class="k">else</span><span class="p">:</span></span>
+<span class="num"><a href="#22">22</a></span><span>        <span class="c1"># This saves memory - https://github.com/python/cpython/issues/95865</span></span>
+<span class="num"><a href="#23">23</a></span><span class="full not_run">        <span class="n">chunk_size</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">isqrt</span><span class="p">(</span><span class="n">bs_len</span><span class="p">)</span></span>
+<span class="num"><a href="#24">24</a></span><span class="full not_run">        <span class="n">chunks</span> <span class="o">=</span> <span class="p">[</span><span class="s1">''</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="n">quoter</span><span class="p">,</span> <span class="n">bs</span><span class="p">[</span><span class="n">i</span><span class="p">:</span><span class="n">i</span><span class="o">+</span><span class="n">chunk_size</span><span class="p">]))</span></span>
+<span class="num"><a href="#25">25</a></span><span class="full not_run">                  <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">bs_len</span><span class="p">,</span> <span class="n">chunk_size</span><span class="p">)]</span></span>
+<span class="num"><a href="#26">26</a></span><span class="full not_run">        <span class="k">return</span> <span class="s1">''</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">chunks</span><span class="p">)</span></span>
+            </pre>
+            <hr>
+            <h3 id="call-4">urllib.parse.quote_from_bytes (1)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.05 (1/20)
+                </button>
+                <button>
+                    Path pos: 3 out of 5
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">quote_from_bytes</span><span class="p">(</span><span class="n">bs</span><span class="p">,</span> <span class="n">safe</span><span class="o">=</span><span class="s1">'/'</span><span class="p">):</span></span>
+<span class="num"><a href="#2">2</a></span><span><span class="w">    </span><span class="sd">"""Like quote(), but accepts a bytes object rather than a str, and does</span></span>
+<span class="num"><a href="#3">3</a></span><span><span class="sd">    not perform string-to-bytes encoding.  It always returns an ASCII string.</span></span>
+<span class="num"><a href="#4">4</a></span><span><span class="sd">    quote_from_bytes(b'abc def\x3f') -&gt; 'abc%20def%3f'</span></span>
+<span class="num"><a href="#5">5</a></span><span><span class="sd">    """</span></span>
+<span class="num"><a href="#6">6</a></span><span class="full run">    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">bs</span><span class="p">,</span> <span class="p">(</span><span class="nb">bytes</span><span class="p">,</span> <span class="nb">bytearray</span><span class="p">)):</span></span>
+<span class="num"><a href="#7">7</a></span><span class="full not_run">        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s2">"quote_from_bytes() expected bytes"</span><span class="p">)</span></span>
+<span class="num"><a href="#8">8</a></span><span class="full run">    <span class="k">if</span> <span class="ow">not</span> <span class="n">bs</span><span class="p">:</span></span>
+<span class="num"><a href="#9">9</a></span><span class="full run">        <span class="k">return</span> <span class="s1">''</span></span>
+<span class="num"><a href="#10">10</a></span><span class="full not_run">    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">safe</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span></span>
+<span class="num"><a href="#11">11</a></span><span>        <span class="c1"># Normalize 'safe' by converting to bytes and removing non-ASCII chars</span></span>
+<span class="num"><a href="#12">12</a></span><span class="full not_run">        <span class="n">safe</span> <span class="o">=</span> <span class="n">safe</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="s1">'ascii'</span><span class="p">,</span> <span class="s1">'ignore'</span><span class="p">)</span></span>
+<span class="num"><a href="#13">13</a></span><span>    <span class="k">else</span><span class="p">:</span></span>
+<span class="num"><a href="#14">14</a></span><span>        <span class="c1"># List comprehensions are faster than generator expressions.</span></span>
+<span class="num"><a href="#15">15</a></span><span class="full not_run">        <span class="n">safe</span> <span class="o">=</span> <span class="nb">bytes</span><span class="p">([</span><span class="n">c</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">safe</span> <span class="k">if</span> <span class="n">c</span> <span class="o">&lt;</span> <span class="mi">128</span><span class="p">])</span></span>
+<span class="num"><a href="#16">16</a></span><span class="full not_run">    <span class="k">if</span> <span class="ow">not</span> <span class="n">bs</span><span class="o">.</span><span class="n">rstrip</span><span class="p">(</span><span class="n">_ALWAYS_SAFE_BYTES</span> <span class="o">+</span> <span class="n">safe</span><span class="p">):</span></span>
+<span class="num"><a href="#17">17</a></span><span class="full not_run">        <span class="k">return</span> <span class="n">bs</span><span class="o">.</span><span class="n">decode</span><span class="p">()</span></span>
+<span class="num"><a href="#18">18</a></span><span class="full not_run">    <span class="n">quoter</span> <span class="o">=</span> <span class="n">_byte_quoter_factory</span><span class="p">(</span><span class="n">safe</span><span class="p">)</span></span>
+<span class="num"><a href="#19">19</a></span><span class="full not_run">    <span class="k">if</span> <span class="p">(</span><span class="n">bs_len</span> <span class="o">:=</span> <span class="nb">len</span><span class="p">(</span><span class="n">bs</span><span class="p">))</span> <span class="o">&lt;</span> <span class="mi">200_000</span><span class="p">:</span></span>
+<span class="num"><a href="#20">20</a></span><span class="full not_run">        <span class="k">return</span> <span class="s1">''</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="n">quoter</span><span class="p">,</span> <span class="n">bs</span><span class="p">))</span></span>
+<span class="num"><a href="#21">21</a></span><span>    <span class="k">else</span><span class="p">:</span></span>
+<span class="num"><a href="#22">22</a></span><span>        <span class="c1"># This saves memory - https://github.com/python/cpython/issues/95865</span></span>
+<span class="num"><a href="#23">23</a></span><span class="full not_run">        <span class="n">chunk_size</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">isqrt</span><span class="p">(</span><span class="n">bs_len</span><span class="p">)</span></span>
+<span class="num"><a href="#24">24</a></span><span class="full not_run">        <span class="n">chunks</span> <span class="o">=</span> <span class="p">[</span><span class="s1">''</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="n">quoter</span><span class="p">,</span> <span class="n">bs</span><span class="p">[</span><span class="n">i</span><span class="p">:</span><span class="n">i</span><span class="o">+</span><span class="n">chunk_size</span><span class="p">]))</span></span>
+<span class="num"><a href="#25">25</a></span><span class="full not_run">                  <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">bs_len</span><span class="p">,</span> <span class="n">chunk_size</span><span class="p">)]</span></span>
+<span class="num"><a href="#26">26</a></span><span class="full not_run">        <span class="k">return</span> <span class="s1">''</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">chunks</span><span class="p">)</span></span>
+            </pre>
+            <hr>
+            <h3 id="call-5">urllib.parse.quote_from_bytes (1)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.05 (1/20)
+                </button>
+                <button>
+                    Path pos: 3 out of 5
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">quote_from_bytes</span><span class="p">(</span><span class="n">bs</span><span class="p">,</span> <span class="n">safe</span><span class="o">=</span><span class="s1">'/'</span><span class="p">):</span></span>
+<span class="num"><a href="#2">2</a></span><span><span class="w">    </span><span class="sd">"""Like quote(), but accepts a bytes object rather than a str, and does</span></span>
+<span class="num"><a href="#3">3</a></span><span><span class="sd">    not perform string-to-bytes encoding.  It always returns an ASCII string.</span></span>
+<span class="num"><a href="#4">4</a></span><span><span class="sd">    quote_from_bytes(b'abc def\x3f') -&gt; 'abc%20def%3f'</span></span>
+<span class="num"><a href="#5">5</a></span><span><span class="sd">    """</span></span>
+<span class="num"><a href="#6">6</a></span><span class="full run">    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">bs</span><span class="p">,</span> <span class="p">(</span><span class="nb">bytes</span><span class="p">,</span> <span class="nb">bytearray</span><span class="p">)):</span></span>
+<span class="num"><a href="#7">7</a></span><span class="full not_run">        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s2">"quote_from_bytes() expected bytes"</span><span class="p">)</span></span>
+<span class="num"><a href="#8">8</a></span><span class="full run">    <span class="k">if</span> <span class="ow">not</span> <span class="n">bs</span><span class="p">:</span></span>
+<span class="num"><a href="#9">9</a></span><span class="full not_run">        <span class="k">return</span> <span class="s1">''</span></span>
+<span class="num"><a href="#10">10</a></span><span class="full run">    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">safe</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span></span>
+<span class="num"><a href="#11">11</a></span><span>        <span class="c1"># Normalize 'safe' by converting to bytes and removing non-ASCII chars</span></span>
+<span class="num"><a href="#12">12</a></span><span class="full run">        <span class="n">safe</span> <span class="o">=</span> <span class="n">safe</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="s1">'ascii'</span><span class="p">,</span> <span class="s1">'ignore'</span><span class="p">)</span></span>
+<span class="num"><a href="#13">13</a></span><span>    <span class="k">else</span><span class="p">:</span></span>
+<span class="num"><a href="#14">14</a></span><span>        <span class="c1"># List comprehensions are faster than generator expressions.</span></span>
+<span class="num"><a href="#15">15</a></span><span class="full not_run">        <span class="n">safe</span> <span class="o">=</span> <span class="nb">bytes</span><span class="p">([</span><span class="n">c</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">safe</span> <span class="k">if</span> <span class="n">c</span> <span class="o">&lt;</span> <span class="mi">128</span><span class="p">])</span></span>
+<span class="num"><a href="#16">16</a></span><span class="full run">    <span class="k">if</span> <span class="ow">not</span> <span class="n">bs</span><span class="o">.</span><span class="n">rstrip</span><span class="p">(</span><span class="n">_ALWAYS_SAFE_BYTES</span> <span class="o">+</span> <span class="n">safe</span><span class="p">):</span></span>
+<span class="num"><a href="#17">17</a></span><span class="full not_run">        <span class="k">return</span> <span class="n">bs</span><span class="o">.</span><span class="n">decode</span><span class="p">()</span></span>
+<span class="num"><a href="#18">18</a></span><span class="full run">    <span class="n">quoter</span> <span class="o">=</span> <span class="n">_byte_quoter_factory</span><span class="p">(</span><span class="n">safe</span><span class="p">)</span></span>
+<span class="num"><a href="#19">19</a></span><span class="full run">    <span class="k">if</span> <span class="p">(</span><span class="n">bs_len</span> <span class="o">:=</span> <span class="nb">len</span><span class="p">(</span><span class="n">bs</span><span class="p">))</span> <span class="o">&lt;</span> <span class="mi">200_000</span><span class="p">:</span></span>
+<span class="num"><a href="#20">20</a></span><span class="full not_run">        <span class="k">return</span> <span class="s1">''</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="n">quoter</span><span class="p">,</span> <span class="n">bs</span><span class="p">))</span></span>
+<span class="num"><a href="#21">21</a></span><span>    <span class="k">else</span><span class="p">:</span></span>
+<span class="num"><a href="#22">22</a></span><span>        <span class="c1"># This saves memory - https://github.com/python/cpython/issues/95865</span></span>
+<span class="num"><a href="#23">23</a></span><span class="full run">        <span class="n">chunk_size</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">isqrt</span><span class="p">(</span><span class="n">bs_len</span><span class="p">)</span></span>
+<span class="num"><a href="#24">24</a></span><span class="full run">        <span class="n">chunks</span> <span class="o">=</span> <span class="p">[</span><span class="s1">''</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="n">quoter</span><span class="p">,</span> <span class="n">bs</span><span class="p">[</span><span class="n">i</span><span class="p">:</span><span class="n">i</span><span class="o">+</span><span class="n">chunk_size</span><span class="p">]))</span></span>
+<span class="num"><a href="#25">25</a></span><span class="full run">                  <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">bs_len</span><span class="p">,</span> <span class="n">chunk_size</span><span class="p">)]</span></span>
+<span class="num"><a href="#26">26</a></span><span class="full run">        <span class="k">return</span> <span class="s1">''</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">chunks</span><span class="p">)</span></span>
+            </pre>
+        </div>
+    </div>
+</body>
+</html>

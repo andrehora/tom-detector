@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <title>tests.test_locales.TestRussianLocale.test_plurals2</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=emulateIE7" />
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>&#128270;</text></svg>">
+    <link rel="stylesheet" href="highlight.css" type="text/css">
+</head>
+<body class="pyfile">
+    <div id="source">
+        <div class="highlight">
+            <div id="header">
+                <div class="content">
+                    <h1>Test: tests.test_locales.TestRussianLocale.test_plurals2</h1>
+                    <span>Methods: 1, </span>
+                    <span>Paths: 3, </span>
+                    <span>Calls: 16</span>
+                    <p>
+                        <button title="arrow.locales.SlavicBaseLocale._format_timeframe: path 2" onclick="location.hash = 'call-1'">2</button>
+                        <button title="arrow.locales.SlavicBaseLocale._format_timeframe: path 3" onclick="location.hash = 'call-2'">3</button>
+                        <button title="arrow.locales.SlavicBaseLocale._format_timeframe: path 4" onclick="location.hash = 'call-3'">4</button>
+                    </p>
+                    <div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">test_plurals2</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">locale</span><span class="o">.</span><span class="n">_format_timeframe</span><span class="p">(</span><span class="s2">"hours"</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"0 &#1095;&#1072;&#1089;&#1086;&#1074;"</span>
+        <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">locale</span><span class="o">.</span><span class="n">_format_timeframe</span><span class="p">(</span><span class="s2">"hours"</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"1 &#1095;&#1072;&#1089;"</span>
+        <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">locale</span><span class="o">.</span><span class="n">_format_timeframe</span><span class="p">(</span><span class="s2">"hours"</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"2 &#1095;&#1072;&#1089;&#1072;"</span>
+        <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">locale</span><span class="o">.</span><span class="n">_format_timeframe</span><span class="p">(</span><span class="s2">"hours"</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"4 &#1095;&#1072;&#1089;&#1072;"</span>
+        <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">locale</span><span class="o">.</span><span class="n">_format_timeframe</span><span class="p">(</span><span class="s2">"hours"</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"5 &#1095;&#1072;&#1089;&#1086;&#1074;"</span>
+        <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">locale</span><span class="o">.</span><span class="n">_format_timeframe</span><span class="p">(</span><span class="s2">"hours"</span><span class="p">,</span> <span class="mi">21</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"21 &#1095;&#1072;&#1089;"</span>
+        <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">locale</span><span class="o">.</span><span class="n">_format_timeframe</span><span class="p">(</span><span class="s2">"hours"</span><span class="p">,</span> <span class="mi">22</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"22 &#1095;&#1072;&#1089;&#1072;"</span>
+        <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">locale</span><span class="o">.</span><span class="n">_format_timeframe</span><span class="p">(</span><span class="s2">"hours"</span><span class="p">,</span> <span class="mi">25</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"25 &#1095;&#1072;&#1089;&#1086;&#1074;"</span>
+        <span class="c1"># feminine grammatical gender should be tested separately</span>
+        <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">locale</span><span class="o">.</span><span class="n">_format_timeframe</span><span class="p">(</span><span class="s2">"minutes"</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"0 &#1084;&#1080;&#1085;&#1091;&#1090;"</span>
+        <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">locale</span><span class="o">.</span><span class="n">_format_timeframe</span><span class="p">(</span><span class="s2">"minutes"</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"1 &#1084;&#1080;&#1085;&#1091;&#1090;&#1091;"</span>
+        <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">locale</span><span class="o">.</span><span class="n">_format_timeframe</span><span class="p">(</span><span class="s2">"minutes"</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"2 &#1084;&#1080;&#1085;&#1091;&#1090;&#1099;"</span>
+        <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">locale</span><span class="o">.</span><span class="n">_format_timeframe</span><span class="p">(</span><span class="s2">"minutes"</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"4 &#1084;&#1080;&#1085;&#1091;&#1090;&#1099;"</span>
+        <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">locale</span><span class="o">.</span><span class="n">_format_timeframe</span><span class="p">(</span><span class="s2">"minutes"</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"5 &#1084;&#1080;&#1085;&#1091;&#1090;"</span>
+        <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">locale</span><span class="o">.</span><span class="n">_format_timeframe</span><span class="p">(</span><span class="s2">"minutes"</span><span class="p">,</span> <span class="mi">21</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"21 &#1084;&#1080;&#1085;&#1091;&#1090;&#1091;"</span>
+        <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">locale</span><span class="o">.</span><span class="n">_format_timeframe</span><span class="p">(</span><span class="s2">"minutes"</span><span class="p">,</span> <span class="mi">22</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"22 &#1084;&#1080;&#1085;&#1091;&#1090;&#1099;"</span>
+        <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">locale</span><span class="o">.</span><span class="n">_format_timeframe</span><span class="p">(</span><span class="s2">"minutes"</span><span class="p">,</span> <span class="mi">25</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"25 &#1084;&#1080;&#1085;&#1091;&#1090;"</span>
+</pre></div>
+                    <span><a href="index.html">Home</a></span>
+                </div>
+            </div>
+            <hr>
+            <h3 id="call-1">arrow.locales.SlavicBaseLocale._format_timeframe (6)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.26 (342/1306)
+                </button>
+                <button>
+                    Path pos: 2 out of 4
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">_format_timeframe</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">timeframe</span><span class="p">:</span> <span class="n">TimeFrameLiteral</span><span class="p">,</span> <span class="n">delta</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span></span>
+<span class="num"><a href="#2">2</a></span><span class="full run">        <span class="n">form</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">timeframes</span><span class="p">[</span><span class="n">timeframe</span><span class="p">]</span></span>
+<span class="num"><a href="#3">3</a></span><span class="full run">        <span class="n">delta</span> <span class="o">=</span> <span class="nb">abs</span><span class="p">(</span><span class="n">delta</span><span class="p">)</span></span>
+<span class="num"><a href="#4">4</a></span><span></span>
+<span class="num"><a href="#5">5</a></span><span class="full run">        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">form</span><span class="p">,</span> <span class="n">Mapping</span><span class="p">):</span></span>
+<span class="num"><a href="#6">6</a></span><span class="full run">            <span class="k">if</span> <span class="n">delta</span> <span class="o">%</span> <span class="mi">10</span> <span class="o">==</span> <span class="mi">1</span> <span class="ow">and</span> <span class="n">delta</span> <span class="o">%</span> <span class="mi">100</span> <span class="o">!=</span> <span class="mi">11</span><span class="p">:</span></span>
+<span class="num"><a href="#7">7</a></span><span class="full not_run">                <span class="n">form</span> <span class="o">=</span> <span class="n">form</span><span class="p">[</span><span class="s2">"singular"</span><span class="p">]</span></span>
+<span class="num"><a href="#8">8</a></span><span class="full run">            <span class="k">elif</span> <span class="mi">2</span> <span class="o">&lt;=</span> <span class="n">delta</span> <span class="o">%</span> <span class="mi">10</span> <span class="o">&lt;=</span> <span class="mi">4</span> <span class="ow">and</span> <span class="p">(</span><span class="n">delta</span> <span class="o">%</span> <span class="mi">100</span> <span class="o">&lt;</span> <span class="mi">10</span> <span class="ow">or</span> <span class="n">delta</span> <span class="o">%</span> <span class="mi">100</span> <span class="o">&gt;=</span> <span class="mi">20</span><span class="p">):</span></span>
+<span class="num"><a href="#9">9</a></span><span class="full not_run">                <span class="n">form</span> <span class="o">=</span> <span class="n">form</span><span class="p">[</span><span class="s2">"dual"</span><span class="p">]</span></span>
+<span class="num"><a href="#10">10</a></span><span>            <span class="k">else</span><span class="p">:</span></span>
+<span class="num"><a href="#11">11</a></span><span class="full run">                <span class="n">form</span> <span class="o">=</span> <span class="n">form</span><span class="p">[</span><span class="s2">"plural"</span><span class="p">]</span></span>
+<span class="num"><a href="#12">12</a></span><span></span>
+<span class="num"><a href="#13">13</a></span><span class="full run">        <span class="k">return</span> <span class="n">form</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">delta</span><span class="p">)</span></span>
+            </pre>
+            <hr>
+            <h3 id="call-2">arrow.locales.SlavicBaseLocale._format_timeframe (6)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.19 (253/1306)
+                </button>
+                <button>
+                    Path pos: 3 out of 4
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">_format_timeframe</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">timeframe</span><span class="p">:</span> <span class="n">TimeFrameLiteral</span><span class="p">,</span> <span class="n">delta</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span></span>
+<span class="num"><a href="#2">2</a></span><span class="full run">        <span class="n">form</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">timeframes</span><span class="p">[</span><span class="n">timeframe</span><span class="p">]</span></span>
+<span class="num"><a href="#3">3</a></span><span class="full run">        <span class="n">delta</span> <span class="o">=</span> <span class="nb">abs</span><span class="p">(</span><span class="n">delta</span><span class="p">)</span></span>
+<span class="num"><a href="#4">4</a></span><span></span>
+<span class="num"><a href="#5">5</a></span><span class="full run">        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">form</span><span class="p">,</span> <span class="n">Mapping</span><span class="p">):</span></span>
+<span class="num"><a href="#6">6</a></span><span class="full run">            <span class="k">if</span> <span class="n">delta</span> <span class="o">%</span> <span class="mi">10</span> <span class="o">==</span> <span class="mi">1</span> <span class="ow">and</span> <span class="n">delta</span> <span class="o">%</span> <span class="mi">100</span> <span class="o">!=</span> <span class="mi">11</span><span class="p">:</span></span>
+<span class="num"><a href="#7">7</a></span><span class="full not_run">                <span class="n">form</span> <span class="o">=</span> <span class="n">form</span><span class="p">[</span><span class="s2">"singular"</span><span class="p">]</span></span>
+<span class="num"><a href="#8">8</a></span><span class="full run">            <span class="k">elif</span> <span class="mi">2</span> <span class="o">&lt;=</span> <span class="n">delta</span> <span class="o">%</span> <span class="mi">10</span> <span class="o">&lt;=</span> <span class="mi">4</span> <span class="ow">and</span> <span class="p">(</span><span class="n">delta</span> <span class="o">%</span> <span class="mi">100</span> <span class="o">&lt;</span> <span class="mi">10</span> <span class="ow">or</span> <span class="n">delta</span> <span class="o">%</span> <span class="mi">100</span> <span class="o">&gt;=</span> <span class="mi">20</span><span class="p">):</span></span>
+<span class="num"><a href="#9">9</a></span><span class="full run">                <span class="n">form</span> <span class="o">=</span> <span class="n">form</span><span class="p">[</span><span class="s2">"dual"</span><span class="p">]</span></span>
+<span class="num"><a href="#10">10</a></span><span>            <span class="k">else</span><span class="p">:</span></span>
+<span class="num"><a href="#11">11</a></span><span class="full not_run">                <span class="n">form</span> <span class="o">=</span> <span class="n">form</span><span class="p">[</span><span class="s2">"plural"</span><span class="p">]</span></span>
+<span class="num"><a href="#12">12</a></span><span></span>
+<span class="num"><a href="#13">13</a></span><span class="full run">        <span class="k">return</span> <span class="n">form</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">delta</span><span class="p">)</span></span>
+            </pre>
+            <hr>
+            <h3 id="call-3">arrow.locales.SlavicBaseLocale._format_timeframe (4)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.07 (92/1306)
+                </button>
+                <button>
+                    Path pos: 4 out of 4
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">_format_timeframe</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">timeframe</span><span class="p">:</span> <span class="n">TimeFrameLiteral</span><span class="p">,</span> <span class="n">delta</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span></span>
+<span class="num"><a href="#2">2</a></span><span class="full run">        <span class="n">form</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">timeframes</span><span class="p">[</span><span class="n">timeframe</span><span class="p">]</span></span>
+<span class="num"><a href="#3">3</a></span><span class="full run">        <span class="n">delta</span> <span class="o">=</span> <span class="nb">abs</span><span class="p">(</span><span class="n">delta</span><span class="p">)</span></span>
+<span class="num"><a href="#4">4</a></span><span></span>
+<span class="num"><a href="#5">5</a></span><span class="full run">        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">form</span><span class="p">,</span> <span class="n">Mapping</span><span class="p">):</span></span>
+<span class="num"><a href="#6">6</a></span><span class="full run">            <span class="k">if</span> <span class="n">delta</span> <span class="o">%</span> <span class="mi">10</span> <span class="o">==</span> <span class="mi">1</span> <span class="ow">and</span> <span class="n">delta</span> <span class="o">%</span> <span class="mi">100</span> <span class="o">!=</span> <span class="mi">11</span><span class="p">:</span></span>
+<span class="num"><a href="#7">7</a></span><span class="full run">                <span class="n">form</span> <span class="o">=</span> <span class="n">form</span><span class="p">[</span><span class="s2">"singular"</span><span class="p">]</span></span>
+<span class="num"><a href="#8">8</a></span><span class="full not_run">            <span class="k">elif</span> <span class="mi">2</span> <span class="o">&lt;=</span> <span class="n">delta</span> <span class="o">%</span> <span class="mi">10</span> <span class="o">&lt;=</span> <span class="mi">4</span> <span class="ow">and</span> <span class="p">(</span><span class="n">delta</span> <span class="o">%</span> <span class="mi">100</span> <span class="o">&lt;</span> <span class="mi">10</span> <span class="ow">or</span> <span class="n">delta</span> <span class="o">%</span> <span class="mi">100</span> <span class="o">&gt;=</span> <span class="mi">20</span><span class="p">):</span></span>
+<span class="num"><a href="#9">9</a></span><span class="full not_run">                <span class="n">form</span> <span class="o">=</span> <span class="n">form</span><span class="p">[</span><span class="s2">"dual"</span><span class="p">]</span></span>
+<span class="num"><a href="#10">10</a></span><span>            <span class="k">else</span><span class="p">:</span></span>
+<span class="num"><a href="#11">11</a></span><span class="full not_run">                <span class="n">form</span> <span class="o">=</span> <span class="n">form</span><span class="p">[</span><span class="s2">"plural"</span><span class="p">]</span></span>
+<span class="num"><a href="#12">12</a></span><span></span>
+<span class="num"><a href="#13">13</a></span><span class="full run">        <span class="k">return</span> <span class="n">form</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">delta</span><span class="p">)</span></span>
+            </pre>
+        </div>
+    </div>
+</body>
+</html>

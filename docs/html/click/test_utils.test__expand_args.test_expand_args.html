@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <title>test_utils.test__expand_args.test_expand_args</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=emulateIE7" />
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>&#128270;</text></svg>">
+    <link rel="stylesheet" href="highlight.css" type="text/css">
+</head>
+<body class="pyfile">
+    <div id="source">
+        <div class="highlight">
+            <div id="header">
+                <div class="content">
+                    <h1>Test: test_utils.test__expand_args.test_expand_args</h1>
+                    <span>Methods: 1, </span>
+                    <span>Paths: 2, </span>
+                    <span>Calls: 6</span>
+                    <p>
+                        <button title="click.utils._expand_args: path 1" onclick="location.hash = 'call-1'">1</button>
+                        <button title="click.utils._expand_args: path 1" onclick="location.hash = 'call-2'">1</button>
+                    </p>
+                    <div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">test_expand_args</span><span class="p">(</span><span class="n">monkeypatch</span><span class="p">):</span>
+    <span class="n">user</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">expanduser</span><span class="p">(</span><span class="s2">"~"</span><span class="p">)</span>
+    <span class="k">assert</span> <span class="n">user</span> <span class="ow">in</span> <span class="n">click</span><span class="o">.</span><span class="n">utils</span><span class="o">.</span><span class="n">_expand_args</span><span class="p">([</span><span class="s2">"~"</span><span class="p">])</span>
+    <span class="n">monkeypatch</span><span class="o">.</span><span class="n">setenv</span><span class="p">(</span><span class="s2">"CLICK_TEST"</span><span class="p">,</span> <span class="s2">"hello"</span><span class="p">)</span>
+    <span class="k">assert</span> <span class="s2">"hello"</span> <span class="ow">in</span> <span class="n">click</span><span class="o">.</span><span class="n">utils</span><span class="o">.</span><span class="n">_expand_args</span><span class="p">([</span><span class="s2">"$CLICK_TEST"</span><span class="p">])</span>
+    <span class="k">assert</span> <span class="s2">"pyproject.toml"</span> <span class="ow">in</span> <span class="n">click</span><span class="o">.</span><span class="n">utils</span><span class="o">.</span><span class="n">_expand_args</span><span class="p">([</span><span class="s2">"*.toml"</span><span class="p">])</span>
+    <span class="k">assert</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="s2">"tests"</span><span class="p">,</span> <span class="s2">"conftest.py"</span><span class="p">)</span> <span class="ow">in</span> <span class="n">click</span><span class="o">.</span><span class="n">utils</span><span class="o">.</span><span class="n">_expand_args</span><span class="p">(</span>
+        <span class="p">[</span><span class="s2">"**/conftest.py"</span><span class="p">]</span>
+    <span class="p">)</span>
+    <span class="k">assert</span> <span class="s2">"*.not-found"</span> <span class="ow">in</span> <span class="n">click</span><span class="o">.</span><span class="n">utils</span><span class="o">.</span><span class="n">_expand_args</span><span class="p">([</span><span class="s2">"*.not-found"</span><span class="p">])</span>
+    <span class="c1"># a bad glob pattern, such as a pytest identifier, should return itself</span>
+    <span class="k">assert</span> <span class="n">click</span><span class="o">.</span><span class="n">utils</span><span class="o">.</span><span class="n">_expand_args</span><span class="p">([</span><span class="s2">"test.py::test_bad"</span><span class="p">])[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"test.py::test_bad"</span>
+</pre></div>
+                    <span><a href="index.html">Home</a></span>
+                </div>
+            </div>
+            <hr>
+            <h3 id="call-1">click.utils._expand_args (3)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.50 (3/6)
+                </button>
+                <button>
+                    Path pos: 1 out of 2
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">_expand_args</span><span class="p">(</span></span>
+<span class="num"><a href="#2">2</a></span><span>    <span class="n">args</span><span class="p">:</span> <span class="n">cabc</span><span class="o">.</span><span class="n">Iterable</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span></span>
+<span class="num"><a href="#3">3</a></span><span>    <span class="o">*</span><span class="p">,</span></span>
+<span class="num"><a href="#4">4</a></span><span>    <span class="n">user</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span></span>
+<span class="num"><a href="#5">5</a></span><span>    <span class="n">env</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span></span>
+<span class="num"><a href="#6">6</a></span><span>    <span class="n">glob_recursive</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span></span>
+<span class="num"><a href="#7">7</a></span><span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span></span>
+<span class="num"><a href="#8">8</a></span><span><span class="w">    </span><span class="sd">"""Simulate Unix shell expansion with Python functions.</span></span>
+<span class="num"><a href="#9">9</a></span><span></span>
+<span class="num"><a href="#10">10</a></span><span><span class="sd">    See :func:`glob.glob`, :func:`os.path.expanduser`, and</span></span>
+<span class="num"><a href="#11">11</a></span><span><span class="sd">    :func:`os.path.expandvars`.</span></span>
+<span class="num"><a href="#12">12</a></span><span></span>
+<span class="num"><a href="#13">13</a></span><span><span class="sd">    This is intended for use on Windows, where the shell does not do any</span></span>
+<span class="num"><a href="#14">14</a></span><span><span class="sd">    expansion. It may not exactly match what a Unix shell would do.</span></span>
+<span class="num"><a href="#15">15</a></span><span></span>
+<span class="num"><a href="#16">16</a></span><span><span class="sd">    :param args: List of command line arguments to expand.</span></span>
+<span class="num"><a href="#17">17</a></span><span><span class="sd">    :param user: Expand user home directory.</span></span>
+<span class="num"><a href="#18">18</a></span><span><span class="sd">    :param env: Expand environment variables.</span></span>
+<span class="num"><a href="#19">19</a></span><span><span class="sd">    :param glob_recursive: ``**`` matches directories recursively.</span></span>
+<span class="num"><a href="#20">20</a></span><span></span>
+<span class="num"><a href="#21">21</a></span><span><span class="sd">    .. versionchanged:: 8.1</span></span>
+<span class="num"><a href="#22">22</a></span><span><span class="sd">        Invalid glob patterns are treated as empty expansions rather</span></span>
+<span class="num"><a href="#23">23</a></span><span><span class="sd">        than raising an error.</span></span>
+<span class="num"><a href="#24">24</a></span><span></span>
+<span class="num"><a href="#25">25</a></span><span><span class="sd">    .. versionadded:: 8.0</span></span>
+<span class="num"><a href="#26">26</a></span><span></span>
+<span class="num"><a href="#27">27</a></span><span><span class="sd">    :meta private:</span></span>
+<span class="num"><a href="#28">28</a></span><span><span class="sd">    """</span></span>
+<span class="num"><a href="#29">29</a></span><span class="full run">    <span class="kn">from</span><span class="w"> </span><span class="nn">glob</span><span class="w"> </span><span class="kn">import</span> <span class="n">glob</span></span>
+<span class="num"><a href="#30">30</a></span><span></span>
+<span class="num"><a href="#31">31</a></span><span class="full run">    <span class="n">out</span> <span class="o">=</span> <span class="p">[]</span></span>
+<span class="num"><a href="#32">32</a></span><span></span>
+<span class="num"><a href="#33">33</a></span><span class="full run">    <span class="k">for</span> <span class="n">arg</span> <span class="ow">in</span> <span class="n">args</span><span class="p">:</span></span>
+<span class="num"><a href="#34">34</a></span><span class="full run">        <span class="k">if</span> <span class="n">user</span><span class="p">:</span></span>
+<span class="num"><a href="#35">35</a></span><span class="full run">            <span class="n">arg</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">expanduser</span><span class="p">(</span><span class="n">arg</span><span class="p">)</span></span>
+<span class="num"><a href="#36">36</a></span><span></span>
+<span class="num"><a href="#37">37</a></span><span class="full run">        <span class="k">if</span> <span class="n">env</span><span class="p">:</span></span>
+<span class="num"><a href="#38">38</a></span><span class="full run">            <span class="n">arg</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">expandvars</span><span class="p">(</span><span class="n">arg</span><span class="p">)</span></span>
+<span class="num"><a href="#39">39</a></span><span></span>
+<span class="num"><a href="#40">40</a></span><span class="full run">        <span class="k">try</span><span class="p">:</span></span>
+<span class="num"><a href="#41">41</a></span><span class="full run">            <span class="n">matches</span> <span class="o">=</span> <span class="n">glob</span><span class="p">(</span><span class="n">arg</span><span class="p">,</span> <span class="n">recursive</span><span class="o">=</span><span class="n">glob_recursive</span><span class="p">)</span></span>
+<span class="num"><a href="#42">42</a></span><span class="full not_run">        <span class="k">except</span> <span class="n">re</span><span class="o">.</span><span class="n">error</span><span class="p">:</span></span>
+<span class="num"><a href="#43">43</a></span><span class="full not_run">            <span class="n">matches</span> <span class="o">=</span> <span class="p">[]</span></span>
+<span class="num"><a href="#44">44</a></span><span></span>
+<span class="num"><a href="#45">45</a></span><span class="full run">        <span class="k">if</span> <span class="ow">not</span> <span class="n">matches</span><span class="p">:</span></span>
+<span class="num"><a href="#46">46</a></span><span class="full not_run">            <span class="n">out</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">arg</span><span class="p">)</span></span>
+<span class="num"><a href="#47">47</a></span><span>        <span class="k">else</span><span class="p">:</span></span>
+<span class="num"><a href="#48">48</a></span><span class="full run">            <span class="n">out</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">matches</span><span class="p">)</span></span>
+<span class="num"><a href="#49">49</a></span><span></span>
+<span class="num"><a href="#50">50</a></span><span class="full run">    <span class="k">return</span> <span class="n">out</span></span>
+            </pre>
+            <hr>
+            <h3 id="call-2">click.utils._expand_args (3)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.50 (3/6)
+                </button>
+                <button>
+                    Path pos: 1 out of 2
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">_expand_args</span><span class="p">(</span></span>
+<span class="num"><a href="#2">2</a></span><span>    <span class="n">args</span><span class="p">:</span> <span class="n">cabc</span><span class="o">.</span><span class="n">Iterable</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span></span>
+<span class="num"><a href="#3">3</a></span><span>    <span class="o">*</span><span class="p">,</span></span>
+<span class="num"><a href="#4">4</a></span><span>    <span class="n">user</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span></span>
+<span class="num"><a href="#5">5</a></span><span>    <span class="n">env</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span></span>
+<span class="num"><a href="#6">6</a></span><span>    <span class="n">glob_recursive</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span></span>
+<span class="num"><a href="#7">7</a></span><span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span></span>
+<span class="num"><a href="#8">8</a></span><span><span class="w">    </span><span class="sd">"""Simulate Unix shell expansion with Python functions.</span></span>
+<span class="num"><a href="#9">9</a></span><span></span>
+<span class="num"><a href="#10">10</a></span><span><span class="sd">    See :func:`glob.glob`, :func:`os.path.expanduser`, and</span></span>
+<span class="num"><a href="#11">11</a></span><span><span class="sd">    :func:`os.path.expandvars`.</span></span>
+<span class="num"><a href="#12">12</a></span><span></span>
+<span class="num"><a href="#13">13</a></span><span><span class="sd">    This is intended for use on Windows, where the shell does not do any</span></span>
+<span class="num"><a href="#14">14</a></span><span><span class="sd">    expansion. It may not exactly match what a Unix shell would do.</span></span>
+<span class="num"><a href="#15">15</a></span><span></span>
+<span class="num"><a href="#16">16</a></span><span><span class="sd">    :param args: List of command line arguments to expand.</span></span>
+<span class="num"><a href="#17">17</a></span><span><span class="sd">    :param user: Expand user home directory.</span></span>
+<span class="num"><a href="#18">18</a></span><span><span class="sd">    :param env: Expand environment variables.</span></span>
+<span class="num"><a href="#19">19</a></span><span><span class="sd">    :param glob_recursive: ``**`` matches directories recursively.</span></span>
+<span class="num"><a href="#20">20</a></span><span></span>
+<span class="num"><a href="#21">21</a></span><span><span class="sd">    .. versionchanged:: 8.1</span></span>
+<span class="num"><a href="#22">22</a></span><span><span class="sd">        Invalid glob patterns are treated as empty expansions rather</span></span>
+<span class="num"><a href="#23">23</a></span><span><span class="sd">        than raising an error.</span></span>
+<span class="num"><a href="#24">24</a></span><span></span>
+<span class="num"><a href="#25">25</a></span><span><span class="sd">    .. versionadded:: 8.0</span></span>
+<span class="num"><a href="#26">26</a></span><span></span>
+<span class="num"><a href="#27">27</a></span><span><span class="sd">    :meta private:</span></span>
+<span class="num"><a href="#28">28</a></span><span><span class="sd">    """</span></span>
+<span class="num"><a href="#29">29</a></span><span class="full run">    <span class="kn">from</span><span class="w"> </span><span class="nn">glob</span><span class="w"> </span><span class="kn">import</span> <span class="n">glob</span></span>
+<span class="num"><a href="#30">30</a></span><span></span>
+<span class="num"><a href="#31">31</a></span><span class="full run">    <span class="n">out</span> <span class="o">=</span> <span class="p">[]</span></span>
+<span class="num"><a href="#32">32</a></span><span></span>
+<span class="num"><a href="#33">33</a></span><span class="full run">    <span class="k">for</span> <span class="n">arg</span> <span class="ow">in</span> <span class="n">args</span><span class="p">:</span></span>
+<span class="num"><a href="#34">34</a></span><span class="full run">        <span class="k">if</span> <span class="n">user</span><span class="p">:</span></span>
+<span class="num"><a href="#35">35</a></span><span class="full run">            <span class="n">arg</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">expanduser</span><span class="p">(</span><span class="n">arg</span><span class="p">)</span></span>
+<span class="num"><a href="#36">36</a></span><span></span>
+<span class="num"><a href="#37">37</a></span><span class="full run">        <span class="k">if</span> <span class="n">env</span><span class="p">:</span></span>
+<span class="num"><a href="#38">38</a></span><span class="full run">            <span class="n">arg</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">expandvars</span><span class="p">(</span><span class="n">arg</span><span class="p">)</span></span>
+<span class="num"><a href="#39">39</a></span><span></span>
+<span class="num"><a href="#40">40</a></span><span class="full run">        <span class="k">try</span><span class="p">:</span></span>
+<span class="num"><a href="#41">41</a></span><span class="full run">            <span class="n">matches</span> <span class="o">=</span> <span class="n">glob</span><span class="p">(</span><span class="n">arg</span><span class="p">,</span> <span class="n">recursive</span><span class="o">=</span><span class="n">glob_recursive</span><span class="p">)</span></span>
+<span class="num"><a href="#42">42</a></span><span class="full not_run">        <span class="k">except</span> <span class="n">re</span><span class="o">.</span><span class="n">error</span><span class="p">:</span></span>
+<span class="num"><a href="#43">43</a></span><span class="full not_run">            <span class="n">matches</span> <span class="o">=</span> <span class="p">[]</span></span>
+<span class="num"><a href="#44">44</a></span><span></span>
+<span class="num"><a href="#45">45</a></span><span class="full run">        <span class="k">if</span> <span class="ow">not</span> <span class="n">matches</span><span class="p">:</span></span>
+<span class="num"><a href="#46">46</a></span><span class="full run">            <span class="n">out</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">arg</span><span class="p">)</span></span>
+<span class="num"><a href="#47">47</a></span><span>        <span class="k">else</span><span class="p">:</span></span>
+<span class="num"><a href="#48">48</a></span><span class="full not_run">            <span class="n">out</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">matches</span><span class="p">)</span></span>
+<span class="num"><a href="#49">49</a></span><span></span>
+<span class="num"><a href="#50">50</a></span><span class="full run">    <span class="k">return</span> <span class="n">out</span></span>
+            </pre>
+        </div>
+    </div>
+</body>
+</html>

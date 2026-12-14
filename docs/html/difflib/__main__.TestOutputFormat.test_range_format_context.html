@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <title>__main__.TestOutputFormat.test_range_format_context</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=emulateIE7" />
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>&#128270;</text></svg>">
+    <link rel="stylesheet" href="highlight.css" type="text/css">
+</head>
+<body class="pyfile">
+    <div id="source">
+        <div class="highlight">
+            <div id="header">
+                <div class="content">
+                    <h1>Test: __main__.TestOutputFormat.test_range_format_context</h1>
+                    <span>Methods: 1, </span>
+                    <span>Paths: 3, </span>
+                    <span>Calls: 5</span>
+                    <p>
+                        <button title="difflib._format_range_context: path 1" onclick="location.hash = 'call-1'">1</button>
+                        <button title="difflib._format_range_context: path 2" onclick="location.hash = 'call-2'">2</button>
+                        <button title="difflib._format_range_context: path 3" onclick="location.hash = 'call-3'">3</button>
+                    </p>
+                    <div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">test_range_format_context</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="c1"># Per the diff spec at http://www.unix.org/single_unix_specification/</span>
+        <span class="n">spec</span> <span class="o">=</span> <span class="s1">'''</span><span class="se">\</span>
+<span class="s1">           The range of lines in file1 shall be written in the following format</span>
+<span class="s1">           if the range contains two or more lines:</span>
+<span class="s1">               "*** </span><span class="si">%d</span><span class="s1">,</span><span class="si">%d</span><span class="s1"> ****</span><span class="se">\n</span><span class="s1">", &lt;beginning line number&gt;, &lt;ending line number&gt;</span>
+<span class="s1">           and the following format otherwise:</span>
+<span class="s1">               "*** </span><span class="si">%d</span><span class="s1"> ****</span><span class="se">\n</span><span class="s1">", &lt;ending line number&gt;</span>
+<span class="s1">           The ending line number of an empty range shall be the number of the preceding line,</span>
+<span class="s1">           or 0 if the range is at the start of the file.</span>
+<span class="s1">           Next, the range of lines in file2 shall be written in the following format</span>
+<span class="s1">           if the range contains two or more lines:</span>
+<span class="s1">               "--- </span><span class="si">%d</span><span class="s1">,</span><span class="si">%d</span><span class="s1"> ----</span><span class="se">\n</span><span class="s1">", &lt;beginning line number&gt;, &lt;ending line number&gt;</span>
+<span class="s1">           and the following format otherwise:</span>
+<span class="s1">               "--- </span><span class="si">%d</span><span class="s1"> ----</span><span class="se">\n</span><span class="s1">", &lt;ending line number&gt;</span>
+<span class="s1">        '''</span>
+        <span class="n">fmt</span> <span class="o">=</span> <span class="n">difflib</span><span class="o">.</span><span class="n">_format_range_context</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">fmt</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="mi">3</span><span class="p">),</span> <span class="s1">'3'</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">fmt</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="mi">4</span><span class="p">),</span> <span class="s1">'4'</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">fmt</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="mi">5</span><span class="p">),</span> <span class="s1">'4,5'</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">fmt</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="mi">6</span><span class="p">),</span> <span class="s1">'4,6'</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">fmt</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">),</span> <span class="s1">'0'</span><span class="p">)</span>
+</pre></div>
+                    <span><a href="index.html">Home</a></span>
+                </div>
+            </div>
+            <hr>
+            <h3 id="call-1">difflib._format_range_context (2)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.48 (10/21)
+                </button>
+                <button>
+                    Path pos: 1 out of 3
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">_format_range_context</span><span class="p">(</span><span class="n">start</span><span class="p">,</span> <span class="n">stop</span><span class="p">):</span></span>
+<span class="num"><a href="#2">2</a></span><span>    <span class="s1">'Convert range to the "ed" format'</span></span>
+<span class="num"><a href="#3">3</a></span><span>    <span class="c1"># Per the diff spec at http://www.unix.org/single_unix_specification/</span></span>
+<span class="num"><a href="#4">4</a></span><span class="full run">    <span class="n">beginning</span> <span class="o">=</span> <span class="n">start</span> <span class="o">+</span> <span class="mi">1</span>     <span class="c1"># lines start numbering with one</span></span>
+<span class="num"><a href="#5">5</a></span><span class="full run">    <span class="n">length</span> <span class="o">=</span> <span class="n">stop</span> <span class="o">-</span> <span class="n">start</span></span>
+<span class="num"><a href="#6">6</a></span><span class="full run">    <span class="k">if</span> <span class="ow">not</span> <span class="n">length</span><span class="p">:</span></span>
+<span class="num"><a href="#7">7</a></span><span class="full not_run">        <span class="n">beginning</span> <span class="o">-=</span> <span class="mi">1</span>        <span class="c1"># empty ranges begin at line just before the range</span></span>
+<span class="num"><a href="#8">8</a></span><span class="full run">    <span class="k">if</span> <span class="n">length</span> <span class="o">&lt;=</span> <span class="mi">1</span><span class="p">:</span></span>
+<span class="num"><a href="#9">9</a></span><span class="full not_run">        <span class="k">return</span> <span class="s1">'</span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">beginning</span><span class="p">)</span></span>
+<span class="num"><a href="#10">10</a></span><span class="full run">    <span class="k">return</span> <span class="s1">'</span><span class="si">{}</span><span class="s1">,</span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">beginning</span><span class="p">,</span> <span class="n">beginning</span> <span class="o">+</span> <span class="n">length</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span></span>
+            </pre>
+            <hr>
+            <h3 id="call-2">difflib._format_range_context (1)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.43 (9/21)
+                </button>
+                <button>
+                    Path pos: 2 out of 3
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">_format_range_context</span><span class="p">(</span><span class="n">start</span><span class="p">,</span> <span class="n">stop</span><span class="p">):</span></span>
+<span class="num"><a href="#2">2</a></span><span>    <span class="s1">'Convert range to the "ed" format'</span></span>
+<span class="num"><a href="#3">3</a></span><span>    <span class="c1"># Per the diff spec at http://www.unix.org/single_unix_specification/</span></span>
+<span class="num"><a href="#4">4</a></span><span class="full run">    <span class="n">beginning</span> <span class="o">=</span> <span class="n">start</span> <span class="o">+</span> <span class="mi">1</span>     <span class="c1"># lines start numbering with one</span></span>
+<span class="num"><a href="#5">5</a></span><span class="full run">    <span class="n">length</span> <span class="o">=</span> <span class="n">stop</span> <span class="o">-</span> <span class="n">start</span></span>
+<span class="num"><a href="#6">6</a></span><span class="full run">    <span class="k">if</span> <span class="ow">not</span> <span class="n">length</span><span class="p">:</span></span>
+<span class="num"><a href="#7">7</a></span><span class="full not_run">        <span class="n">beginning</span> <span class="o">-=</span> <span class="mi">1</span>        <span class="c1"># empty ranges begin at line just before the range</span></span>
+<span class="num"><a href="#8">8</a></span><span class="full run">    <span class="k">if</span> <span class="n">length</span> <span class="o">&lt;=</span> <span class="mi">1</span><span class="p">:</span></span>
+<span class="num"><a href="#9">9</a></span><span class="full run">        <span class="k">return</span> <span class="s1">'</span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">beginning</span><span class="p">)</span></span>
+<span class="num"><a href="#10">10</a></span><span class="full not_run">    <span class="k">return</span> <span class="s1">'</span><span class="si">{}</span><span class="s1">,</span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">beginning</span><span class="p">,</span> <span class="n">beginning</span> <span class="o">+</span> <span class="n">length</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span></span>
+            </pre>
+            <hr>
+            <h3 id="call-3">difflib._format_range_context (2)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.10 (2/21)
+                </button>
+                <button>
+                    Path pos: 3 out of 3
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">_format_range_context</span><span class="p">(</span><span class="n">start</span><span class="p">,</span> <span class="n">stop</span><span class="p">):</span></span>
+<span class="num"><a href="#2">2</a></span><span>    <span class="s1">'Convert range to the "ed" format'</span></span>
+<span class="num"><a href="#3">3</a></span><span>    <span class="c1"># Per the diff spec at http://www.unix.org/single_unix_specification/</span></span>
+<span class="num"><a href="#4">4</a></span><span class="full run">    <span class="n">beginning</span> <span class="o">=</span> <span class="n">start</span> <span class="o">+</span> <span class="mi">1</span>     <span class="c1"># lines start numbering with one</span></span>
+<span class="num"><a href="#5">5</a></span><span class="full run">    <span class="n">length</span> <span class="o">=</span> <span class="n">stop</span> <span class="o">-</span> <span class="n">start</span></span>
+<span class="num"><a href="#6">6</a></span><span class="full run">    <span class="k">if</span> <span class="ow">not</span> <span class="n">length</span><span class="p">:</span></span>
+<span class="num"><a href="#7">7</a></span><span class="full run">        <span class="n">beginning</span> <span class="o">-=</span> <span class="mi">1</span>        <span class="c1"># empty ranges begin at line just before the range</span></span>
+<span class="num"><a href="#8">8</a></span><span class="full run">    <span class="k">if</span> <span class="n">length</span> <span class="o">&lt;=</span> <span class="mi">1</span><span class="p">:</span></span>
+<span class="num"><a href="#9">9</a></span><span class="full run">        <span class="k">return</span> <span class="s1">'</span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">beginning</span><span class="p">)</span></span>
+<span class="num"><a href="#10">10</a></span><span class="full not_run">    <span class="k">return</span> <span class="s1">'</span><span class="si">{}</span><span class="s1">,</span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">beginning</span><span class="p">,</span> <span class="n">beginning</span> <span class="o">+</span> <span class="n">length</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span></span>
+            </pre>
+        </div>
+    </div>
+</body>
+</html>

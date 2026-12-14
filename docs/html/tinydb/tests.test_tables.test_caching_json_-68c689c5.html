@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <title>tests.test_tables.test_caching[json]</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=emulateIE7" />
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>&#128270;</text></svg>">
+    <link rel="stylesheet" href="highlight.css" type="text/css">
+</head>
+<body class="pyfile">
+    <div id="source">
+        <div class="highlight">
+            <div id="header">
+                <div class="content">
+                    <h1>Test: tests.test_tables.test_caching[json]</h1>
+                    <span>Methods: 1, </span>
+                    <span>Paths: 2, </span>
+                    <span>Calls: 2</span>
+                    <p>
+                        <button title="tinydb.database.TinyDB.table: path 1" onclick="location.hash = 'call-1'">1</button>
+                        <button title="tinydb.database.TinyDB.table: path 2" onclick="location.hash = 'call-2'">2</button>
+                    </p>
+                    <div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">test_caching</span><span class="p">(</span><span class="n">db</span><span class="p">):</span>
+    <span class="n">table1</span> <span class="o">=</span> <span class="n">db</span><span class="o">.</span><span class="n">table</span><span class="p">(</span><span class="s1">'table1'</span><span class="p">)</span>
+    <span class="n">table2</span> <span class="o">=</span> <span class="n">db</span><span class="o">.</span><span class="n">table</span><span class="p">(</span><span class="s1">'table1'</span><span class="p">)</span>
+    <span class="k">assert</span> <span class="n">table1</span> <span class="ow">is</span> <span class="n">table2</span>
+</pre></div>
+                    <span><a href="index.html">Home</a></span>
+                </div>
+            </div>
+            <hr>
+            <h3 id="call-1">tinydb.database.TinyDB.table (1)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.63 (434/688)
+                </button>
+                <button>
+                    Path pos: 1 out of 2
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">table</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Table</span><span class="p">:</span></span>
+<span class="num"><a href="#2">2</a></span><span><span class="w">        </span><span class="sd">"""</span></span>
+<span class="num"><a href="#3">3</a></span><span><span class="sd">        Get access to a specific table.</span></span>
+<span class="num"><a href="#4">4</a></span><span></span>
+<span class="num"><a href="#5">5</a></span><span><span class="sd">        If the table hasn't been accessed yet, a new table instance will be</span></span>
+<span class="num"><a href="#6">6</a></span><span><span class="sd">        created using the :attr:`~tinydb.database.TinyDB.table_class` class.</span></span>
+<span class="num"><a href="#7">7</a></span><span><span class="sd">        Otherwise, the previously created table instance will be returned.</span></span>
+<span class="num"><a href="#8">8</a></span><span></span>
+<span class="num"><a href="#9">9</a></span><span><span class="sd">        All further options besides the name are passed to the table class which</span></span>
+<span class="num"><a href="#10">10</a></span><span><span class="sd">        by default is :class:`~tinydb.table.Table`. Check its documentation</span></span>
+<span class="num"><a href="#11">11</a></span><span><span class="sd">        for further parameters you can pass.</span></span>
+<span class="num"><a href="#12">12</a></span><span></span>
+<span class="num"><a href="#13">13</a></span><span><span class="sd">        :param name: The name of the table.</span></span>
+<span class="num"><a href="#14">14</a></span><span><span class="sd">        :param kwargs: Keyword arguments to pass to the table class constructor</span></span>
+<span class="num"><a href="#15">15</a></span><span><span class="sd">        """</span></span>
+<span class="num"><a href="#16">16</a></span><span></span>
+<span class="num"><a href="#17">17</a></span><span class="full run">        <span class="k">if</span> <span class="n">name</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_tables</span><span class="p">:</span></span>
+<span class="num"><a href="#18">18</a></span><span class="full run">            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_tables</span><span class="p">[</span><span class="n">name</span><span class="p">]</span></span>
+<span class="num"><a href="#19">19</a></span><span></span>
+<span class="num"><a href="#20">20</a></span><span class="full not_run">        <span class="n">table</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">table_class</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">storage</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span></span>
+<span class="num"><a href="#21">21</a></span><span class="full not_run">        <span class="bp">self</span><span class="o">.</span><span class="n">_tables</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">table</span></span>
+<span class="num"><a href="#22">22</a></span><span></span>
+<span class="num"><a href="#23">23</a></span><span class="full not_run">        <span class="k">return</span> <span class="n">table</span></span>
+            </pre>
+            <hr>
+            <h3 id="call-2">tinydb.database.TinyDB.table (1)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.37 (254/688)
+                </button>
+                <button>
+                    Path pos: 2 out of 2
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">table</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Table</span><span class="p">:</span></span>
+<span class="num"><a href="#2">2</a></span><span><span class="w">        </span><span class="sd">"""</span></span>
+<span class="num"><a href="#3">3</a></span><span><span class="sd">        Get access to a specific table.</span></span>
+<span class="num"><a href="#4">4</a></span><span></span>
+<span class="num"><a href="#5">5</a></span><span><span class="sd">        If the table hasn't been accessed yet, a new table instance will be</span></span>
+<span class="num"><a href="#6">6</a></span><span><span class="sd">        created using the :attr:`~tinydb.database.TinyDB.table_class` class.</span></span>
+<span class="num"><a href="#7">7</a></span><span><span class="sd">        Otherwise, the previously created table instance will be returned.</span></span>
+<span class="num"><a href="#8">8</a></span><span></span>
+<span class="num"><a href="#9">9</a></span><span><span class="sd">        All further options besides the name are passed to the table class which</span></span>
+<span class="num"><a href="#10">10</a></span><span><span class="sd">        by default is :class:`~tinydb.table.Table`. Check its documentation</span></span>
+<span class="num"><a href="#11">11</a></span><span><span class="sd">        for further parameters you can pass.</span></span>
+<span class="num"><a href="#12">12</a></span><span></span>
+<span class="num"><a href="#13">13</a></span><span><span class="sd">        :param name: The name of the table.</span></span>
+<span class="num"><a href="#14">14</a></span><span><span class="sd">        :param kwargs: Keyword arguments to pass to the table class constructor</span></span>
+<span class="num"><a href="#15">15</a></span><span><span class="sd">        """</span></span>
+<span class="num"><a href="#16">16</a></span><span></span>
+<span class="num"><a href="#17">17</a></span><span class="full run">        <span class="k">if</span> <span class="n">name</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_tables</span><span class="p">:</span></span>
+<span class="num"><a href="#18">18</a></span><span class="full not_run">            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_tables</span><span class="p">[</span><span class="n">name</span><span class="p">]</span></span>
+<span class="num"><a href="#19">19</a></span><span></span>
+<span class="num"><a href="#20">20</a></span><span class="full run">        <span class="n">table</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">table_class</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">storage</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span></span>
+<span class="num"><a href="#21">21</a></span><span class="full run">        <span class="bp">self</span><span class="o">.</span><span class="n">_tables</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">table</span></span>
+<span class="num"><a href="#22">22</a></span><span></span>
+<span class="num"><a href="#23">23</a></span><span class="full run">        <span class="k">return</span> <span class="n">table</span></span>
+            </pre>
+        </div>
+    </div>
+</body>
+</html>

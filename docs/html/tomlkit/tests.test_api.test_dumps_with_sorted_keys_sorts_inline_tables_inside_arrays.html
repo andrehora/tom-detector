@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <title>tests.test_api.test_dumps_with_sorted_keys_sorts_inline_tables_inside_arrays</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=emulateIE7" />
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>&#128270;</text></svg>">
+    <link rel="stylesheet" href="highlight.css" type="text/css">
+</head>
+<body class="pyfile">
+    <div id="source">
+        <div class="highlight">
+            <div id="header">
+                <div class="content">
+                    <h1>Test: tests.test_api.test_dumps_with_sorted_keys_sorts_inline_tables_inside_arrays</h1>
+                    <span>Methods: 1, </span>
+                    <span>Paths: 2, </span>
+                    <span>Calls: 4</span>
+                    <p>
+                        <button title="tomlkit.api.dumps: path 1" onclick="location.hash = 'call-1'">1</button>
+                        <button title="tomlkit.api.dumps: path 3" onclick="location.hash = 'call-2'">3</button>
+                    </p>
+                    <div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">test_dumps_with_sorted_keys_sorts_inline_tables_inside_arrays</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="c1"># sort_keys must reach inline tables nested inside an ordinary array, not</span>
+    <span class="c1"># just tables, inline tables and arrays of tables, while keeping the</span>
+    <span class="c1"># array's element ORDER (a list is ordered data, not a key set). And</span>
+    <span class="c1"># reordering a tight inline table's keys must not leave a stray separator</span>
+    <span class="c1"># space on the new first key (#617 review).</span>
+    <span class="n">doc</span> <span class="o">=</span> <span class="n">loads</span><span class="p">(</span>
+<span class="w">        </span><span class="sd">"""\</span>
+<span class="sd">arr = [{z = 2, a = 1}, {y = 3, b = 4}]</span>
+<span class="sd">mix = [1, {n = 1, m = 2}, "s"]</span>
+<span class="sd">"""</span>
+    <span class="p">)</span>
+    <span class="n">original</span> <span class="o">=</span> <span class="n">dumps</span><span class="p">(</span><span class="n">doc</span><span class="p">)</span>
+    <span class="k">assert</span> <span class="n">dumps</span><span class="p">(</span><span class="n">doc</span><span class="p">,</span> <span class="n">sort_keys</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span> <span class="o">==</span> <span class="p">(</span>
+<span class="w">        </span><span class="sd">"""\</span>
+<span class="sd">arr = [{a = 1, z = 2}, {b = 4, y = 3}]</span>
+<span class="sd">mix = [1, {m = 2, n = 1}, "s"]</span>
+<span class="sd">"""</span>
+    <span class="p">)</span>
+    <span class="c1"># A tight inline table keeps its compact spacing after sorting -- the</span>
+    <span class="c1"># reordered first key must not gain a leading separator space.</span>
+    <span class="k">assert</span> <span class="p">(</span>
+        <span class="n">dumps</span><span class="p">(</span>
+            <span class="n">loads</span><span class="p">(</span><span class="s2">"""</span><span class="se">\</span>
+<span class="s2">t = {z=2, a=1}</span>
+<span class="s2">"""</span><span class="p">),</span>
+            <span class="n">sort_keys</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="o">==</span> <span class="s2">"""</span><span class="se">\</span>
+<span class="s2">t = {a=1, z=2}</span>
+<span class="s2">"""</span>
+    <span class="p">)</span>
+    <span class="c1"># Sorting must not mutate the document.</span>
+    <span class="k">assert</span> <span class="n">dumps</span><span class="p">(</span><span class="n">doc</span><span class="p">)</span> <span class="o">==</span> <span class="n">original</span>
+</pre></div>
+                    <span><a href="index.html">Home</a></span>
+                </div>
+            </div>
+            <hr>
+            <h3 id="call-1">tomlkit.api.dumps (2)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.57 (44/77)
+                </button>
+                <button>
+                    Path pos: 1 out of 5
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">dumps</span><span class="p">(</span><span class="n">data</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span> <span class="n">sort_keys</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span></span>
+<span class="num"><a href="#2">2</a></span><span><span class="w">    </span><span class="sd">"""</span></span>
+<span class="num"><a href="#3">3</a></span><span><span class="sd">    Dumps a TOMLDocument into a string.</span></span>
+<span class="num"><a href="#4">4</a></span><span><span class="sd">    """</span></span>
+<span class="num"><a href="#5">5</a></span><span class="full run">    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="p">(</span><span class="n">Table</span><span class="p">,</span> <span class="n">InlineTable</span><span class="p">,</span> <span class="n">Container</span><span class="p">)):</span></span>
+<span class="num"><a href="#6">6</a></span><span class="full run">        <span class="k">if</span> <span class="ow">not</span> <span class="n">sort_keys</span><span class="p">:</span></span>
+<span class="num"><a href="#7">7</a></span><span class="full run">            <span class="k">return</span> <span class="n">data</span><span class="o">.</span><span class="n">as_string</span><span class="p">()</span></span>
+<span class="num"><a href="#8">8</a></span><span></span>
+<span class="num"><a href="#9">9</a></span><span class="full not_run">        <span class="k">return</span> <span class="n">item</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">_sort_keys</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">as_string</span><span class="p">()</span></span>
+<span class="num"><a href="#10">10</a></span><span></span>
+<span class="num"><a href="#11">11</a></span><span class="full not_run">    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">Mapping</span><span class="p">):</span></span>
+<span class="num"><a href="#12">12</a></span><span class="full not_run">        <span class="k">return</span> <span class="n">item</span><span class="p">(</span><span class="nb">dict</span><span class="p">(</span><span class="n">data</span><span class="p">),</span> <span class="n">_sort_keys</span><span class="o">=</span><span class="n">sort_keys</span><span class="p">)</span><span class="o">.</span><span class="n">as_string</span><span class="p">()</span></span>
+<span class="num"><a href="#13">13</a></span><span></span>
+<span class="num"><a href="#14">14</a></span><span class="full not_run">    <span class="k">try</span><span class="p">:</span></span>
+<span class="num"><a href="#15">15</a></span><span>        <span class="c1"># mapping-like wrappers (e.g. dotty_dict's Dotty) delegate</span></span>
+<span class="num"><a href="#16">16</a></span><span>        <span class="c1"># ``as_string`` to the document they wrap; rendering it directly</span></span>
+<span class="num"><a href="#17">17</a></span><span>        <span class="c1"># preserves the original layout, which re-encoding through a plain</span></span>
+<span class="num"><a href="#18">18</a></span><span>        <span class="c1"># dict would lose</span></span>
+<span class="num"><a href="#19">19</a></span><span class="full not_run">        <span class="k">return</span> <span class="n">data</span><span class="o">.</span><span class="n">as_string</span><span class="p">()</span>  <span class="c1"># type: ignore[attr-defined]</span></span>
+<span class="num"><a href="#20">20</a></span><span class="full not_run">    <span class="k">except</span> <span class="ne">AttributeError</span> <span class="k">as</span> <span class="n">ex</span><span class="p">:</span></span>
+<span class="num"><a href="#21">21</a></span><span class="full not_run">        <span class="n">msg</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"Expecting Mapping or TOML Table or Container, </span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">data</span><span class="p">)</span><span class="si">}</span><span class="s2"> given"</span></span>
+<span class="num"><a href="#22">22</a></span><span class="full not_run">        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">ex</span></span>
+            </pre>
+            <hr>
+            <h3 id="call-2">tomlkit.api.dumps (2)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.06 (5/77)
+                </button>
+                <button>
+                    Path pos: 3 out of 5
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">dumps</span><span class="p">(</span><span class="n">data</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span> <span class="n">sort_keys</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span></span>
+<span class="num"><a href="#2">2</a></span><span><span class="w">    </span><span class="sd">"""</span></span>
+<span class="num"><a href="#3">3</a></span><span><span class="sd">    Dumps a TOMLDocument into a string.</span></span>
+<span class="num"><a href="#4">4</a></span><span><span class="sd">    """</span></span>
+<span class="num"><a href="#5">5</a></span><span class="full run">    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="p">(</span><span class="n">Table</span><span class="p">,</span> <span class="n">InlineTable</span><span class="p">,</span> <span class="n">Container</span><span class="p">)):</span></span>
+<span class="num"><a href="#6">6</a></span><span class="full run">        <span class="k">if</span> <span class="ow">not</span> <span class="n">sort_keys</span><span class="p">:</span></span>
+<span class="num"><a href="#7">7</a></span><span class="full not_run">            <span class="k">return</span> <span class="n">data</span><span class="o">.</span><span class="n">as_string</span><span class="p">()</span></span>
+<span class="num"><a href="#8">8</a></span><span></span>
+<span class="num"><a href="#9">9</a></span><span class="full run">        <span class="k">return</span> <span class="n">item</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">_sort_keys</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">as_string</span><span class="p">()</span></span>
+<span class="num"><a href="#10">10</a></span><span></span>
+<span class="num"><a href="#11">11</a></span><span class="full not_run">    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">Mapping</span><span class="p">):</span></span>
+<span class="num"><a href="#12">12</a></span><span class="full not_run">        <span class="k">return</span> <span class="n">item</span><span class="p">(</span><span class="nb">dict</span><span class="p">(</span><span class="n">data</span><span class="p">),</span> <span class="n">_sort_keys</span><span class="o">=</span><span class="n">sort_keys</span><span class="p">)</span><span class="o">.</span><span class="n">as_string</span><span class="p">()</span></span>
+<span class="num"><a href="#13">13</a></span><span></span>
+<span class="num"><a href="#14">14</a></span><span class="full not_run">    <span class="k">try</span><span class="p">:</span></span>
+<span class="num"><a href="#15">15</a></span><span>        <span class="c1"># mapping-like wrappers (e.g. dotty_dict's Dotty) delegate</span></span>
+<span class="num"><a href="#16">16</a></span><span>        <span class="c1"># ``as_string`` to the document they wrap; rendering it directly</span></span>
+<span class="num"><a href="#17">17</a></span><span>        <span class="c1"># preserves the original layout, which re-encoding through a plain</span></span>
+<span class="num"><a href="#18">18</a></span><span>        <span class="c1"># dict would lose</span></span>
+<span class="num"><a href="#19">19</a></span><span class="full not_run">        <span class="k">return</span> <span class="n">data</span><span class="o">.</span><span class="n">as_string</span><span class="p">()</span>  <span class="c1"># type: ignore[attr-defined]</span></span>
+<span class="num"><a href="#20">20</a></span><span class="full not_run">    <span class="k">except</span> <span class="ne">AttributeError</span> <span class="k">as</span> <span class="n">ex</span><span class="p">:</span></span>
+<span class="num"><a href="#21">21</a></span><span class="full not_run">        <span class="n">msg</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"Expecting Mapping or TOML Table or Container, </span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">data</span><span class="p">)</span><span class="si">}</span><span class="s2"> given"</span></span>
+<span class="num"><a href="#22">22</a></span><span class="full not_run">        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">ex</span></span>
+            </pre>
+        </div>
+    </div>
+</body>
+</html>

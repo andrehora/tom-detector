@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <title>__main__.GettextTestCase1.test_some_translations</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=emulateIE7" />
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>&#128270;</text></svg>">
+    <link rel="stylesheet" href="highlight.css" type="text/css">
+</head>
+<body class="pyfile">
+    <div id="source">
+        <div class="highlight">
+            <div id="header">
+                <div class="content">
+                    <h1>Test: __main__.GettextTestCase1.test_some_translations</h1>
+                    <span>Methods: 1, </span>
+                    <span>Paths: 2, </span>
+                    <span>Calls: 4</span>
+                    <p>
+                        <button title="gettext.GNUTranslations.gettext: path 1" onclick="location.hash = 'call-1'">1</button>
+                        <button title="gettext.GNUTranslations.gettext: path 2" onclick="location.hash = 'call-2'">2</button>
+                    </p>
+                    <div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">test_some_translations</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">eq</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span>
+        <span class="c1"># test some translations</span>
+        <span class="n">eq</span><span class="p">(</span><span class="n">_</span><span class="p">(</span><span class="s1">'albatross'</span><span class="p">),</span> <span class="s1">'albatross'</span><span class="p">)</span>
+        <span class="n">eq</span><span class="p">(</span><span class="n">_</span><span class="p">(</span><span class="s1">'mullusk'</span><span class="p">),</span> <span class="s1">'bacon'</span><span class="p">)</span>
+        <span class="n">eq</span><span class="p">(</span><span class="n">_</span><span class="p">(</span><span class="sa">r</span><span class="s1">'Raymond Luxury Yach-t'</span><span class="p">),</span> <span class="s1">'Throatwobbler Mangrove'</span><span class="p">)</span>
+        <span class="n">eq</span><span class="p">(</span><span class="n">_</span><span class="p">(</span><span class="sa">r</span><span class="s1">'nudge nudge'</span><span class="p">),</span> <span class="s1">'wink wink'</span><span class="p">)</span>
+</pre></div>
+                    <span><a href="index.html">Home</a></span>
+                </div>
+            </div>
+            <hr>
+            <h3 id="call-1">gettext.GNUTranslations.gettext (3)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.59 (13/22)
+                </button>
+                <button>
+                    Path pos: 1 out of 4
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">gettext</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">message</span><span class="p">):</span></span>
+<span class="num"><a href="#2">2</a></span><span class="full run">        <span class="n">missing</span> <span class="o">=</span> <span class="nb">object</span><span class="p">()</span></span>
+<span class="num"><a href="#3">3</a></span><span class="full run">        <span class="n">tmsg</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_catalog</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">message</span><span class="p">,</span> <span class="n">missing</span><span class="p">)</span></span>
+<span class="num"><a href="#4">4</a></span><span class="full run">        <span class="k">if</span> <span class="n">tmsg</span> <span class="ow">is</span> <span class="n">missing</span><span class="p">:</span></span>
+<span class="num"><a href="#5">5</a></span><span class="full not_run">            <span class="n">tmsg</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_catalog</span><span class="o">.</span><span class="n">get</span><span class="p">((</span><span class="n">message</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">plural</span><span class="p">(</span><span class="mi">1</span><span class="p">)),</span> <span class="n">missing</span><span class="p">)</span></span>
+<span class="num"><a href="#6">6</a></span><span class="full run">        <span class="k">if</span> <span class="n">tmsg</span> <span class="ow">is</span> <span class="ow">not</span> <span class="n">missing</span><span class="p">:</span></span>
+<span class="num"><a href="#7">7</a></span><span class="full run">            <span class="k">return</span> <span class="n">tmsg</span></span>
+<span class="num"><a href="#8">8</a></span><span class="full not_run">        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_fallback</span><span class="p">:</span></span>
+<span class="num"><a href="#9">9</a></span><span class="full not_run">            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_fallback</span><span class="o">.</span><span class="n">gettext</span><span class="p">(</span><span class="n">message</span><span class="p">)</span></span>
+<span class="num"><a href="#10">10</a></span><span class="full not_run">        <span class="k">return</span> <span class="n">message</span></span>
+            </pre>
+            <hr>
+            <h3 id="call-2">gettext.GNUTranslations.gettext (1)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.23 (5/22)
+                </button>
+                <button>
+                    Path pos: 2 out of 4
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">gettext</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">message</span><span class="p">):</span></span>
+<span class="num"><a href="#2">2</a></span><span class="full run">        <span class="n">missing</span> <span class="o">=</span> <span class="nb">object</span><span class="p">()</span></span>
+<span class="num"><a href="#3">3</a></span><span class="full run">        <span class="n">tmsg</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_catalog</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">message</span><span class="p">,</span> <span class="n">missing</span><span class="p">)</span></span>
+<span class="num"><a href="#4">4</a></span><span class="full run">        <span class="k">if</span> <span class="n">tmsg</span> <span class="ow">is</span> <span class="n">missing</span><span class="p">:</span></span>
+<span class="num"><a href="#5">5</a></span><span class="full run">            <span class="n">tmsg</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_catalog</span><span class="o">.</span><span class="n">get</span><span class="p">((</span><span class="n">message</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">plural</span><span class="p">(</span><span class="mi">1</span><span class="p">)),</span> <span class="n">missing</span><span class="p">)</span></span>
+<span class="num"><a href="#6">6</a></span><span class="full run">        <span class="k">if</span> <span class="n">tmsg</span> <span class="ow">is</span> <span class="ow">not</span> <span class="n">missing</span><span class="p">:</span></span>
+<span class="num"><a href="#7">7</a></span><span class="full not_run">            <span class="k">return</span> <span class="n">tmsg</span></span>
+<span class="num"><a href="#8">8</a></span><span class="full run">        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_fallback</span><span class="p">:</span></span>
+<span class="num"><a href="#9">9</a></span><span class="full not_run">            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_fallback</span><span class="o">.</span><span class="n">gettext</span><span class="p">(</span><span class="n">message</span><span class="p">)</span></span>
+<span class="num"><a href="#10">10</a></span><span class="full run">        <span class="k">return</span> <span class="n">message</span></span>
+            </pre>
+        </div>
+    </div>
+</body>
+</html>

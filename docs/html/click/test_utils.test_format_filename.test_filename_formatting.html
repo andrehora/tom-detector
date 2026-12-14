@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <title>test_utils.test_format_filename.test_filename_formatting</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=emulateIE7" />
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>&#128270;</text></svg>">
+    <link rel="stylesheet" href="highlight.css" type="text/css">
+</head>
+<body class="pyfile">
+    <div id="source">
+        <div class="highlight">
+            <div id="header">
+                <div class="content">
+                    <h1>Test: test_utils.test_format_filename.test_filename_formatting</h1>
+                    <span>Methods: 1, </span>
+                    <span>Paths: 3, </span>
+                    <span>Calls: 5</span>
+                    <p>
+                        <button title="click.utils.format_filename: path 1" onclick="location.hash = 'call-1'">1</button>
+                        <button title="click.utils.format_filename: path 2" onclick="location.hash = 'call-2'">2</button>
+                        <button title="click.utils.format_filename: path 2" onclick="location.hash = 'call-3'">2</button>
+                    </p>
+                    <div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">test_filename_formatting</span><span class="p">():</span>
+    <span class="k">assert</span> <span class="n">click</span><span class="o">.</span><span class="n">format_filename</span><span class="p">(</span><span class="sa">b</span><span class="s2">"foo.txt"</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"foo.txt"</span>
+    <span class="k">assert</span> <span class="n">click</span><span class="o">.</span><span class="n">format_filename</span><span class="p">(</span><span class="sa">b</span><span class="s2">"/x/foo.txt"</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"/x/foo.txt"</span>
+    <span class="k">assert</span> <span class="n">click</span><span class="o">.</span><span class="n">format_filename</span><span class="p">(</span><span class="s2">"/x/foo.txt"</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"/x/foo.txt"</span>
+    <span class="k">assert</span> <span class="n">click</span><span class="o">.</span><span class="n">format_filename</span><span class="p">(</span><span class="s2">"/x/foo.txt"</span><span class="p">,</span> <span class="n">shorten</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"foo.txt"</span>
+    <span class="k">assert</span> <span class="n">click</span><span class="o">.</span><span class="n">format_filename</span><span class="p">(</span><span class="s2">"/x/</span><span class="se">\ufffd</span><span class="s2">.txt"</span><span class="p">,</span> <span class="n">shorten</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"&#65533;.txt"</span>
+</pre></div>
+                    <span><a href="index.html">Home</a></span>
+                </div>
+            </div>
+            <hr>
+            <h3 id="call-1">click.utils.format_filename (1)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.80 (16/20)
+                </button>
+                <button>
+                    Path pos: 1 out of 3
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">format_filename</span><span class="p">(</span></span>
+<span class="num"><a href="#2">2</a></span><span>    <span class="n">filename</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="nb">bytes</span> <span class="o">|</span> <span class="n">os</span><span class="o">.</span><span class="n">PathLike</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="n">os</span><span class="o">.</span><span class="n">PathLike</span><span class="p">[</span><span class="nb">bytes</span><span class="p">],</span></span>
+<span class="num"><a href="#3">3</a></span><span>    <span class="n">shorten</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span></span>
+<span class="num"><a href="#4">4</a></span><span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span></span>
+<span class="num"><a href="#5">5</a></span><span><span class="w">    </span><span class="sd">"""Format a filename as a string for display. Ensures the filename can be</span></span>
+<span class="num"><a href="#6">6</a></span><span><span class="sd">    displayed by replacing any invalid bytes or surrogate escapes in the name</span></span>
+<span class="num"><a href="#7">7</a></span><span><span class="sd">    with the replacement character ``&#65533;``.</span></span>
+<span class="num"><a href="#8">8</a></span><span></span>
+<span class="num"><a href="#9">9</a></span><span><span class="sd">    Invalid bytes or surrogate escapes will raise an error when written to a</span></span>
+<span class="num"><a href="#10">10</a></span><span><span class="sd">    stream with ``errors="strict"``. This will typically happen with ``stdout``</span></span>
+<span class="num"><a href="#11">11</a></span><span><span class="sd">    when the locale is something like ``en_GB.UTF-8``.</span></span>
+<span class="num"><a href="#12">12</a></span><span></span>
+<span class="num"><a href="#13">13</a></span><span><span class="sd">    Many scenarios *are* safe to write surrogates though, due to PEP 538 and</span></span>
+<span class="num"><a href="#14">14</a></span><span><span class="sd">    PEP 540, including:</span></span>
+<span class="num"><a href="#15">15</a></span><span></span>
+<span class="num"><a href="#16">16</a></span><span><span class="sd">    -   Writing to ``stderr``, which uses ``errors="backslashreplace"``.</span></span>
+<span class="num"><a href="#17">17</a></span><span><span class="sd">    -   The system has ``LANG=C.UTF-8``, ``C``, or ``POSIX``. Python opens</span></span>
+<span class="num"><a href="#18">18</a></span><span><span class="sd">        stdout and stderr with ``errors="surrogateescape"``.</span></span>
+<span class="num"><a href="#19">19</a></span><span><span class="sd">    -   None of ``LANG/LC_*`` are set. Python assumes ``LANG=C.UTF-8``.</span></span>
+<span class="num"><a href="#20">20</a></span><span><span class="sd">    -   Python is started in UTF-8 mode  with  ``PYTHONUTF8=1`` or ``-X utf8``.</span></span>
+<span class="num"><a href="#21">21</a></span><span><span class="sd">        Python opens stdout and stderr with ``errors="surrogateescape"``.</span></span>
+<span class="num"><a href="#22">22</a></span><span></span>
+<span class="num"><a href="#23">23</a></span><span><span class="sd">    :param filename: formats a filename for UI display.  This will also convert</span></span>
+<span class="num"><a href="#24">24</a></span><span><span class="sd">                     the filename into unicode without failing.</span></span>
+<span class="num"><a href="#25">25</a></span><span><span class="sd">    :param shorten: this optionally shortens the filename to strip of the</span></span>
+<span class="num"><a href="#26">26</a></span><span><span class="sd">                    path that leads up to it.</span></span>
+<span class="num"><a href="#27">27</a></span><span><span class="sd">    """</span></span>
+<span class="num"><a href="#28">28</a></span><span class="full run">    <span class="k">if</span> <span class="n">shorten</span><span class="p">:</span></span>
+<span class="num"><a href="#29">29</a></span><span class="full not_run">        <span class="n">filename</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">basename</span><span class="p">(</span><span class="n">filename</span><span class="p">)</span></span>
+<span class="num"><a href="#30">30</a></span><span>    <span class="k">else</span><span class="p">:</span></span>
+<span class="num"><a href="#31">31</a></span><span class="full run">        <span class="n">filename</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">fspath</span><span class="p">(</span><span class="n">filename</span><span class="p">)</span></span>
+<span class="num"><a href="#32">32</a></span><span></span>
+<span class="num"><a href="#33">33</a></span><span class="full run">    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">filename</span><span class="p">,</span> <span class="nb">bytes</span><span class="p">):</span></span>
+<span class="num"><a href="#34">34</a></span><span class="full not_run">        <span class="n">filename</span> <span class="o">=</span> <span class="n">filename</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="n">sys</span><span class="o">.</span><span class="n">getfilesystemencoding</span><span class="p">(),</span> <span class="s2">"replace"</span><span class="p">)</span></span>
+<span class="num"><a href="#35">35</a></span><span>    <span class="k">else</span><span class="p">:</span></span>
+<span class="num"><a href="#36">36</a></span><span class="full run">        <span class="n">filename</span> <span class="o">=</span> <span class="n">filename</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="s2">"utf-8"</span><span class="p">,</span> <span class="s2">"surrogateescape"</span><span class="p">)</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span></span>
+<span class="num"><a href="#37">37</a></span><span class="full run">            <span class="s2">"utf-8"</span><span class="p">,</span> <span class="s2">"replace"</span></span>
+<span class="num"><a href="#38">38</a></span><span>        <span class="p">)</span></span>
+<span class="num"><a href="#39">39</a></span><span></span>
+<span class="num"><a href="#40">40</a></span><span class="full run">    <span class="k">return</span> <span class="n">filename</span></span>
+            </pre>
+            <hr>
+            <h3 id="call-2">click.utils.format_filename (2)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.10 (2/20)
+                </button>
+                <button>
+                    Path pos: 2 out of 3
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">format_filename</span><span class="p">(</span></span>
+<span class="num"><a href="#2">2</a></span><span>    <span class="n">filename</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="nb">bytes</span> <span class="o">|</span> <span class="n">os</span><span class="o">.</span><span class="n">PathLike</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="n">os</span><span class="o">.</span><span class="n">PathLike</span><span class="p">[</span><span class="nb">bytes</span><span class="p">],</span></span>
+<span class="num"><a href="#3">3</a></span><span>    <span class="n">shorten</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span></span>
+<span class="num"><a href="#4">4</a></span><span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span></span>
+<span class="num"><a href="#5">5</a></span><span><span class="w">    </span><span class="sd">"""Format a filename as a string for display. Ensures the filename can be</span></span>
+<span class="num"><a href="#6">6</a></span><span><span class="sd">    displayed by replacing any invalid bytes or surrogate escapes in the name</span></span>
+<span class="num"><a href="#7">7</a></span><span><span class="sd">    with the replacement character ``&#65533;``.</span></span>
+<span class="num"><a href="#8">8</a></span><span></span>
+<span class="num"><a href="#9">9</a></span><span><span class="sd">    Invalid bytes or surrogate escapes will raise an error when written to a</span></span>
+<span class="num"><a href="#10">10</a></span><span><span class="sd">    stream with ``errors="strict"``. This will typically happen with ``stdout``</span></span>
+<span class="num"><a href="#11">11</a></span><span><span class="sd">    when the locale is something like ``en_GB.UTF-8``.</span></span>
+<span class="num"><a href="#12">12</a></span><span></span>
+<span class="num"><a href="#13">13</a></span><span><span class="sd">    Many scenarios *are* safe to write surrogates though, due to PEP 538 and</span></span>
+<span class="num"><a href="#14">14</a></span><span><span class="sd">    PEP 540, including:</span></span>
+<span class="num"><a href="#15">15</a></span><span></span>
+<span class="num"><a href="#16">16</a></span><span><span class="sd">    -   Writing to ``stderr``, which uses ``errors="backslashreplace"``.</span></span>
+<span class="num"><a href="#17">17</a></span><span><span class="sd">    -   The system has ``LANG=C.UTF-8``, ``C``, or ``POSIX``. Python opens</span></span>
+<span class="num"><a href="#18">18</a></span><span><span class="sd">        stdout and stderr with ``errors="surrogateescape"``.</span></span>
+<span class="num"><a href="#19">19</a></span><span><span class="sd">    -   None of ``LANG/LC_*`` are set. Python assumes ``LANG=C.UTF-8``.</span></span>
+<span class="num"><a href="#20">20</a></span><span><span class="sd">    -   Python is started in UTF-8 mode  with  ``PYTHONUTF8=1`` or ``-X utf8``.</span></span>
+<span class="num"><a href="#21">21</a></span><span><span class="sd">        Python opens stdout and stderr with ``errors="surrogateescape"``.</span></span>
+<span class="num"><a href="#22">22</a></span><span></span>
+<span class="num"><a href="#23">23</a></span><span><span class="sd">    :param filename: formats a filename for UI display.  This will also convert</span></span>
+<span class="num"><a href="#24">24</a></span><span><span class="sd">                     the filename into unicode without failing.</span></span>
+<span class="num"><a href="#25">25</a></span><span><span class="sd">    :param shorten: this optionally shortens the filename to strip of the</span></span>
+<span class="num"><a href="#26">26</a></span><span><span class="sd">                    path that leads up to it.</span></span>
+<span class="num"><a href="#27">27</a></span><span><span class="sd">    """</span></span>
+<span class="num"><a href="#28">28</a></span><span class="full run">    <span class="k">if</span> <span class="n">shorten</span><span class="p">:</span></span>
+<span class="num"><a href="#29">29</a></span><span class="full not_run">        <span class="n">filename</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">basename</span><span class="p">(</span><span class="n">filename</span><span class="p">)</span></span>
+<span class="num"><a href="#30">30</a></span><span>    <span class="k">else</span><span class="p">:</span></span>
+<span class="num"><a href="#31">31</a></span><span class="full run">        <span class="n">filename</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">fspath</span><span class="p">(</span><span class="n">filename</span><span class="p">)</span></span>
+<span class="num"><a href="#32">32</a></span><span></span>
+<span class="num"><a href="#33">33</a></span><span class="full run">    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">filename</span><span class="p">,</span> <span class="nb">bytes</span><span class="p">):</span></span>
+<span class="num"><a href="#34">34</a></span><span class="full run">        <span class="n">filename</span> <span class="o">=</span> <span class="n">filename</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="n">sys</span><span class="o">.</span><span class="n">getfilesystemencoding</span><span class="p">(),</span> <span class="s2">"replace"</span><span class="p">)</span></span>
+<span class="num"><a href="#35">35</a></span><span>    <span class="k">else</span><span class="p">:</span></span>
+<span class="num"><a href="#36">36</a></span><span class="full not_run">        <span class="n">filename</span> <span class="o">=</span> <span class="n">filename</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="s2">"utf-8"</span><span class="p">,</span> <span class="s2">"surrogateescape"</span><span class="p">)</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span></span>
+<span class="num"><a href="#37">37</a></span><span class="full not_run">            <span class="s2">"utf-8"</span><span class="p">,</span> <span class="s2">"replace"</span></span>
+<span class="num"><a href="#38">38</a></span><span>        <span class="p">)</span></span>
+<span class="num"><a href="#39">39</a></span><span></span>
+<span class="num"><a href="#40">40</a></span><span class="full run">    <span class="k">return</span> <span class="n">filename</span></span>
+            </pre>
+            <hr>
+            <h3 id="call-3">click.utils.format_filename (2)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.10 (2/20)
+                </button>
+                <button>
+                    Path pos: 2 out of 3
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">format_filename</span><span class="p">(</span></span>
+<span class="num"><a href="#2">2</a></span><span>    <span class="n">filename</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="nb">bytes</span> <span class="o">|</span> <span class="n">os</span><span class="o">.</span><span class="n">PathLike</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="n">os</span><span class="o">.</span><span class="n">PathLike</span><span class="p">[</span><span class="nb">bytes</span><span class="p">],</span></span>
+<span class="num"><a href="#3">3</a></span><span>    <span class="n">shorten</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span></span>
+<span class="num"><a href="#4">4</a></span><span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span></span>
+<span class="num"><a href="#5">5</a></span><span><span class="w">    </span><span class="sd">"""Format a filename as a string for display. Ensures the filename can be</span></span>
+<span class="num"><a href="#6">6</a></span><span><span class="sd">    displayed by replacing any invalid bytes or surrogate escapes in the name</span></span>
+<span class="num"><a href="#7">7</a></span><span><span class="sd">    with the replacement character ``&#65533;``.</span></span>
+<span class="num"><a href="#8">8</a></span><span></span>
+<span class="num"><a href="#9">9</a></span><span><span class="sd">    Invalid bytes or surrogate escapes will raise an error when written to a</span></span>
+<span class="num"><a href="#10">10</a></span><span><span class="sd">    stream with ``errors="strict"``. This will typically happen with ``stdout``</span></span>
+<span class="num"><a href="#11">11</a></span><span><span class="sd">    when the locale is something like ``en_GB.UTF-8``.</span></span>
+<span class="num"><a href="#12">12</a></span><span></span>
+<span class="num"><a href="#13">13</a></span><span><span class="sd">    Many scenarios *are* safe to write surrogates though, due to PEP 538 and</span></span>
+<span class="num"><a href="#14">14</a></span><span><span class="sd">    PEP 540, including:</span></span>
+<span class="num"><a href="#15">15</a></span><span></span>
+<span class="num"><a href="#16">16</a></span><span><span class="sd">    -   Writing to ``stderr``, which uses ``errors="backslashreplace"``.</span></span>
+<span class="num"><a href="#17">17</a></span><span><span class="sd">    -   The system has ``LANG=C.UTF-8``, ``C``, or ``POSIX``. Python opens</span></span>
+<span class="num"><a href="#18">18</a></span><span><span class="sd">        stdout and stderr with ``errors="surrogateescape"``.</span></span>
+<span class="num"><a href="#19">19</a></span><span><span class="sd">    -   None of ``LANG/LC_*`` are set. Python assumes ``LANG=C.UTF-8``.</span></span>
+<span class="num"><a href="#20">20</a></span><span><span class="sd">    -   Python is started in UTF-8 mode  with  ``PYTHONUTF8=1`` or ``-X utf8``.</span></span>
+<span class="num"><a href="#21">21</a></span><span><span class="sd">        Python opens stdout and stderr with ``errors="surrogateescape"``.</span></span>
+<span class="num"><a href="#22">22</a></span><span></span>
+<span class="num"><a href="#23">23</a></span><span><span class="sd">    :param filename: formats a filename for UI display.  This will also convert</span></span>
+<span class="num"><a href="#24">24</a></span><span><span class="sd">                     the filename into unicode without failing.</span></span>
+<span class="num"><a href="#25">25</a></span><span><span class="sd">    :param shorten: this optionally shortens the filename to strip of the</span></span>
+<span class="num"><a href="#26">26</a></span><span><span class="sd">                    path that leads up to it.</span></span>
+<span class="num"><a href="#27">27</a></span><span><span class="sd">    """</span></span>
+<span class="num"><a href="#28">28</a></span><span class="full run">    <span class="k">if</span> <span class="n">shorten</span><span class="p">:</span></span>
+<span class="num"><a href="#29">29</a></span><span class="full run">        <span class="n">filename</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">basename</span><span class="p">(</span><span class="n">filename</span><span class="p">)</span></span>
+<span class="num"><a href="#30">30</a></span><span>    <span class="k">else</span><span class="p">:</span></span>
+<span class="num"><a href="#31">31</a></span><span class="full not_run">        <span class="n">filename</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">fspath</span><span class="p">(</span><span class="n">filename</span><span class="p">)</span></span>
+<span class="num"><a href="#32">32</a></span><span></span>
+<span class="num"><a href="#33">33</a></span><span class="full run">    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">filename</span><span class="p">,</span> <span class="nb">bytes</span><span class="p">):</span></span>
+<span class="num"><a href="#34">34</a></span><span class="full not_run">        <span class="n">filename</span> <span class="o">=</span> <span class="n">filename</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="n">sys</span><span class="o">.</span><span class="n">getfilesystemencoding</span><span class="p">(),</span> <span class="s2">"replace"</span><span class="p">)</span></span>
+<span class="num"><a href="#35">35</a></span><span>    <span class="k">else</span><span class="p">:</span></span>
+<span class="num"><a href="#36">36</a></span><span class="full run">        <span class="n">filename</span> <span class="o">=</span> <span class="n">filename</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="s2">"utf-8"</span><span class="p">,</span> <span class="s2">"surrogateescape"</span><span class="p">)</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span></span>
+<span class="num"><a href="#37">37</a></span><span class="full run">            <span class="s2">"utf-8"</span><span class="p">,</span> <span class="s2">"replace"</span></span>
+<span class="num"><a href="#38">38</a></span><span>        <span class="p">)</span></span>
+<span class="num"><a href="#39">39</a></span><span></span>
+<span class="num"><a href="#40">40</a></span><span class="full run">    <span class="k">return</span> <span class="n">filename</span></span>
+            </pre>
+        </div>
+    </div>
+</body>
+</html>

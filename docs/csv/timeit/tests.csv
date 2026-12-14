@@ -1,0 +1,4 @@
+"test_name","methods","paths","calls"
+"__main__.TestTimeit.test_main_with_time_unit","1","2","4"
+"__main__.TestTimeit.test_timer_invalid_setup","1","3","8"
+"__main__.TestTimeit.test_timer_invalid_stmt","1","3","9"

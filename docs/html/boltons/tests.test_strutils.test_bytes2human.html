@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <title>tests.test_strutils.test_bytes2human</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=emulateIE7" />
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>&#128270;</text></svg>">
+    <link rel="stylesheet" href="highlight.css" type="text/css">
+</head>
+<body class="pyfile">
+    <div id="source">
+        <div class="highlight">
+            <div id="header">
+                <div class="content">
+                    <h1>Test: tests.test_strutils.test_bytes2human</h1>
+                    <span>Methods: 1, </span>
+                    <span>Paths: 2, </span>
+                    <span>Calls: 18</span>
+                    <p>
+                        <button title="boltons.strutils.bytes2human: path 1" onclick="location.hash = 'call-1'">1</button>
+                        <button title="boltons.strutils.bytes2human: path 2" onclick="location.hash = 'call-2'">2</button>
+                    </p>
+                    <div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">test_bytes2human</span><span class="p">():</span>
+    <span class="n">b2h</span> <span class="o">=</span> <span class="n">strutils</span><span class="o">.</span><span class="n">bytes2human</span>
+    <span class="c1"># Exact powers of 1024 must roll over to the next unit, not show the</span>
+    <span class="c1"># previous unit times 1024.</span>
+    <span class="k">assert</span> <span class="n">b2h</span><span class="p">(</span><span class="mi">1024</span><span class="p">)</span> <span class="o">==</span> <span class="s1">'1K'</span>
+    <span class="k">assert</span> <span class="n">b2h</span><span class="p">(</span><span class="mi">1024</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span> <span class="o">==</span> <span class="s1">'1M'</span>
+    <span class="k">assert</span> <span class="n">b2h</span><span class="p">(</span><span class="mi">1024</span> <span class="o">**</span> <span class="mi">3</span><span class="p">)</span> <span class="o">==</span> <span class="s1">'1G'</span>
+    <span class="k">assert</span> <span class="n">b2h</span><span class="p">(</span><span class="mi">1024</span> <span class="o">**</span> <span class="mi">4</span><span class="p">)</span> <span class="o">==</span> <span class="s1">'1T'</span>
+    <span class="k">assert</span> <span class="n">b2h</span><span class="p">(</span><span class="mi">1024</span> <span class="o">**</span> <span class="mi">8</span><span class="p">)</span> <span class="o">==</span> <span class="s1">'1Y'</span>
+    <span class="c1"># Just below a boundary stays in the smaller unit.</span>
+    <span class="k">assert</span> <span class="n">b2h</span><span class="p">(</span><span class="mi">1023</span><span class="p">)</span> <span class="o">==</span> <span class="s1">'1023B'</span>
+    <span class="k">assert</span> <span class="n">b2h</span><span class="p">(</span><span class="mi">1024</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span> <span class="o">==</span> <span class="s1">'1.0M'</span>
+    <span class="c1"># The unit is chosen after rounding, so values that round up to 1024 of</span>
+    <span class="c1"># one unit display as 1 of the next.</span>
+    <span class="k">assert</span> <span class="n">b2h</span><span class="p">(</span><span class="mi">1048575</span><span class="p">)</span> <span class="o">==</span> <span class="s1">'1M'</span>
+    <span class="k">assert</span> <span class="n">b2h</span><span class="p">(</span><span class="mf">1023.6</span><span class="p">)</span> <span class="o">==</span> <span class="s1">'1K'</span>
+    <span class="c1"># Ordinary mid-range values are unaffected.</span>
+    <span class="k">assert</span> <span class="n">b2h</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span> <span class="o">==</span> <span class="s1">'0B'</span>
+    <span class="k">assert</span> <span class="n">b2h</span><span class="p">(</span><span class="mi">2048</span><span class="p">)</span> <span class="o">==</span> <span class="s1">'2K'</span>
+    <span class="k">assert</span> <span class="n">b2h</span><span class="p">(</span><span class="mi">128991</span><span class="p">)</span> <span class="o">==</span> <span class="s1">'126K'</span>
+    <span class="c1"># Sign is preserved and negative magnitudes scale like positives.</span>
+    <span class="k">assert</span> <span class="n">b2h</span><span class="p">(</span><span class="o">-</span><span class="mi">1024</span><span class="p">)</span> <span class="o">==</span> <span class="s1">'-1K'</span>
+    <span class="k">assert</span> <span class="n">b2h</span><span class="p">(</span><span class="o">-</span><span class="p">(</span><span class="mi">1024</span> <span class="o">**</span> <span class="mi">2</span><span class="p">))</span> <span class="o">==</span> <span class="s1">'-1M'</span>
+    <span class="c1"># ndigits controls the fractional part.</span>
+    <span class="k">assert</span> <span class="n">b2h</span><span class="p">(</span><span class="mi">1024</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span> <span class="o">==</span> <span class="s1">'1.00K'</span>
+    <span class="c1"># Non-finite floats have no sensible unit.</span>
+    <span class="k">for</span> <span class="n">bad</span> <span class="ow">in</span> <span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="s1">'nan'</span><span class="p">),</span> <span class="nb">float</span><span class="p">(</span><span class="s1">'inf'</span><span class="p">),</span> <span class="nb">float</span><span class="p">(</span><span class="s1">'-inf'</span><span class="p">)):</span>
+        <span class="k">with</span> <span class="n">pytest</span><span class="o">.</span><span class="n">raises</span><span class="p">(</span><span class="ne">ValueError</span><span class="p">):</span>
+            <span class="n">b2h</span><span class="p">(</span><span class="n">bad</span><span class="p">)</span>
+</pre></div>
+                    <span><a href="index.html">Home</a></span>
+                </div>
+            </div>
+            <hr>
+            <h3 id="call-1">boltons.strutils.bytes2human (15)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.83 (15/18)
+                </button>
+                <button>
+                    Path pos: 1 out of 2
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">bytes2human</span><span class="p">(</span><span class="n">nbytes</span><span class="p">,</span> <span class="n">ndigits</span><span class="o">=</span><span class="mi">0</span><span class="p">):</span></span>
+<span class="num"><a href="#2">2</a></span><span><span class="w">    </span><span class="sd">"""Turns an integer value of *nbytes* into a human readable format. Set</span></span>
+<span class="num"><a href="#3">3</a></span><span><span class="sd">    *ndigits* to control how many digits after the decimal point</span></span>
+<span class="num"><a href="#4">4</a></span><span><span class="sd">    should be shown (default ``0``).</span></span>
+<span class="num"><a href="#5">5</a></span><span></span>
+<span class="num"><a href="#6">6</a></span><span><span class="sd">    &gt;&gt;&gt; bytes2human(128991)</span></span>
+<span class="num"><a href="#7">7</a></span><span><span class="sd">    '126K'</span></span>
+<span class="num"><a href="#8">8</a></span><span><span class="sd">    &gt;&gt;&gt; bytes2human(100001221)</span></span>
+<span class="num"><a href="#9">9</a></span><span><span class="sd">    '95M'</span></span>
+<span class="num"><a href="#10">10</a></span><span><span class="sd">    &gt;&gt;&gt; bytes2human(0, 2)</span></span>
+<span class="num"><a href="#11">11</a></span><span><span class="sd">    '0.00B'</span></span>
+<span class="num"><a href="#12">12</a></span><span><span class="sd">    &gt;&gt;&gt; bytes2human(1024)</span></span>
+<span class="num"><a href="#13">13</a></span><span><span class="sd">    '1K'</span></span>
+<span class="num"><a href="#14">14</a></span><span><span class="sd">    &gt;&gt;&gt; bytes2human(1024 ** 8)</span></span>
+<span class="num"><a href="#15">15</a></span><span><span class="sd">    '1Y'</span></span>
+<span class="num"><a href="#16">16</a></span><span><span class="sd">    """</span></span>
+<span class="num"><a href="#17">17</a></span><span class="full run">    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">nbytes</span><span class="p">,</span> <span class="nb">float</span><span class="p">)</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">math</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">nbytes</span><span class="p">):</span></span>
+<span class="num"><a href="#18">18</a></span><span class="full not_run">        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s1">'expected a finite number of bytes, not </span><span class="si">{</span><span class="n">nbytes</span><span class="si">!r}</span><span class="s1">'</span><span class="p">)</span></span>
+<span class="num"><a href="#19">19</a></span><span class="full run">    <span class="n">abs_bytes</span> <span class="o">=</span> <span class="nb">abs</span><span class="p">(</span><span class="n">nbytes</span><span class="p">)</span></span>
+<span class="num"><a href="#20">20</a></span><span>    <span class="c1"># pick the unit after rounding, so e.g. 1023.99K displays as 1M</span></span>
+<span class="num"><a href="#21">21</a></span><span class="full run">    <span class="k">for</span> <span class="p">(</span><span class="n">size</span><span class="p">,</span> <span class="n">symbol</span><span class="p">),</span> <span class="p">(</span><span class="n">next_size</span><span class="p">,</span> <span class="n">next_symbol</span><span class="p">)</span> <span class="ow">in</span> <span class="n">_SIZE_RANGES</span><span class="p">:</span></span>
+<span class="num"><a href="#22">22</a></span><span class="full run">        <span class="k">if</span> <span class="nb">round</span><span class="p">(</span><span class="n">abs_bytes</span> <span class="o">/</span> <span class="n">size</span><span class="p">,</span> <span class="n">ndigits</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">1024</span><span class="p">:</span></span>
+<span class="num"><a href="#23">23</a></span><span class="full run">            <span class="k">break</span></span>
+<span class="num"><a href="#24">24</a></span><span class="full run">    <span class="n">hnbytes</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">nbytes</span><span class="p">)</span> <span class="o">/</span> <span class="n">size</span></span>
+<span class="num"><a href="#25">25</a></span><span class="full run">    <span class="k">return</span> <span class="s1">'{hnbytes:.</span><span class="si">{ndigits}</span><span class="s1">f}</span><span class="si">{symbol}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">hnbytes</span><span class="o">=</span><span class="n">hnbytes</span><span class="p">,</span></span>
+<span class="num"><a href="#26">26</a></span><span class="full run">                                                  <span class="n">ndigits</span><span class="o">=</span><span class="n">ndigits</span><span class="p">,</span></span>
+<span class="num"><a href="#27">27</a></span><span class="full run">                                                  <span class="n">symbol</span><span class="o">=</span><span class="n">symbol</span><span class="p">)</span></span>
+            </pre>
+            <hr>
+            <h3 id="call-2">boltons.strutils.bytes2human (3)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.17 (3/18)
+                </button>
+                <button>
+                    Path pos: 2 out of 2
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">bytes2human</span><span class="p">(</span><span class="n">nbytes</span><span class="p">,</span> <span class="n">ndigits</span><span class="o">=</span><span class="mi">0</span><span class="p">):</span></span>
+<span class="num"><a href="#2">2</a></span><span><span class="w">    </span><span class="sd">"""Turns an integer value of *nbytes* into a human readable format. Set</span></span>
+<span class="num"><a href="#3">3</a></span><span><span class="sd">    *ndigits* to control how many digits after the decimal point</span></span>
+<span class="num"><a href="#4">4</a></span><span><span class="sd">    should be shown (default ``0``).</span></span>
+<span class="num"><a href="#5">5</a></span><span></span>
+<span class="num"><a href="#6">6</a></span><span><span class="sd">    &gt;&gt;&gt; bytes2human(128991)</span></span>
+<span class="num"><a href="#7">7</a></span><span><span class="sd">    '126K'</span></span>
+<span class="num"><a href="#8">8</a></span><span><span class="sd">    &gt;&gt;&gt; bytes2human(100001221)</span></span>
+<span class="num"><a href="#9">9</a></span><span><span class="sd">    '95M'</span></span>
+<span class="num"><a href="#10">10</a></span><span><span class="sd">    &gt;&gt;&gt; bytes2human(0, 2)</span></span>
+<span class="num"><a href="#11">11</a></span><span><span class="sd">    '0.00B'</span></span>
+<span class="num"><a href="#12">12</a></span><span><span class="sd">    &gt;&gt;&gt; bytes2human(1024)</span></span>
+<span class="num"><a href="#13">13</a></span><span><span class="sd">    '1K'</span></span>
+<span class="num"><a href="#14">14</a></span><span><span class="sd">    &gt;&gt;&gt; bytes2human(1024 ** 8)</span></span>
+<span class="num"><a href="#15">15</a></span><span><span class="sd">    '1Y'</span></span>
+<span class="num"><a href="#16">16</a></span><span><span class="sd">    """</span></span>
+<span class="num"><a href="#17">17</a></span><span class="full run">    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">nbytes</span><span class="p">,</span> <span class="nb">float</span><span class="p">)</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">math</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">nbytes</span><span class="p">):</span></span>
+<span class="num"><a href="#18">18</a></span><span class="full run">        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s1">'expected a finite number of bytes, not </span><span class="si">{</span><span class="n">nbytes</span><span class="si">!r}</span><span class="s1">'</span><span class="p">)</span></span>
+<span class="num"><a href="#19">19</a></span><span class="full not_run">    <span class="n">abs_bytes</span> <span class="o">=</span> <span class="nb">abs</span><span class="p">(</span><span class="n">nbytes</span><span class="p">)</span></span>
+<span class="num"><a href="#20">20</a></span><span>    <span class="c1"># pick the unit after rounding, so e.g. 1023.99K displays as 1M</span></span>
+<span class="num"><a href="#21">21</a></span><span class="full not_run">    <span class="k">for</span> <span class="p">(</span><span class="n">size</span><span class="p">,</span> <span class="n">symbol</span><span class="p">),</span> <span class="p">(</span><span class="n">next_size</span><span class="p">,</span> <span class="n">next_symbol</span><span class="p">)</span> <span class="ow">in</span> <span class="n">_SIZE_RANGES</span><span class="p">:</span></span>
+<span class="num"><a href="#22">22</a></span><span class="full not_run">        <span class="k">if</span> <span class="nb">round</span><span class="p">(</span><span class="n">abs_bytes</span> <span class="o">/</span> <span class="n">size</span><span class="p">,</span> <span class="n">ndigits</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">1024</span><span class="p">:</span></span>
+<span class="num"><a href="#23">23</a></span><span class="full not_run">            <span class="k">break</span></span>
+<span class="num"><a href="#24">24</a></span><span class="full not_run">    <span class="n">hnbytes</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">nbytes</span><span class="p">)</span> <span class="o">/</span> <span class="n">size</span></span>
+<span class="num"><a href="#25">25</a></span><span class="full not_run">    <span class="k">return</span> <span class="s1">'{hnbytes:.</span><span class="si">{ndigits}</span><span class="s1">f}</span><span class="si">{symbol}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">hnbytes</span><span class="o">=</span><span class="n">hnbytes</span><span class="p">,</span></span>
+<span class="num"><a href="#26">26</a></span><span class="full not_run">                                                  <span class="n">ndigits</span><span class="o">=</span><span class="n">ndigits</span><span class="p">,</span></span>
+<span class="num"><a href="#27">27</a></span><span class="full not_run">                                                  <span class="n">symbol</span><span class="o">=</span><span class="n">symbol</span><span class="p">)</span></span>
+            </pre>
+        </div>
+    </div>
+</body>
+</html>

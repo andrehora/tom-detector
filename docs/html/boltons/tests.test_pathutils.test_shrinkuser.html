@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <title>tests.test_pathutils.test_shrinkuser</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=emulateIE7" />
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>&#128270;</text></svg>">
+    <link rel="stylesheet" href="highlight.css" type="text/css">
+</head>
+<body class="pyfile">
+    <div id="source">
+        <div class="highlight">
+            <div id="header">
+                <div class="content">
+                    <h1>Test: tests.test_pathutils.test_shrinkuser</h1>
+                    <span>Methods: 1, </span>
+                    <span>Paths: 3, </span>
+                    <span>Calls: 7</span>
+                    <p>
+                        <button title="boltons.pathutils.shrinkuser: path 1" onclick="location.hash = 'call-1'">1</button>
+                        <button title="boltons.pathutils.shrinkuser: path 2" onclick="location.hash = 'call-2'">2</button>
+                        <button title="boltons.pathutils.shrinkuser: path 2" onclick="location.hash = 'call-3'">2</button>
+                    </p>
+                    <div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">test_shrinkuser</span><span class="p">():</span>
+    <span class="n">home</span> <span class="o">=</span> <span class="n">expanduser</span><span class="p">(</span><span class="s1">'~'</span><span class="p">)</span>
+    <span class="k">assert</span> <span class="n">shrinkuser</span><span class="p">(</span><span class="n">home</span><span class="p">)</span> <span class="o">==</span> <span class="s1">'~'</span>
+    <span class="k">assert</span> <span class="n">shrinkuser</span><span class="p">(</span><span class="n">home</span> <span class="o">+</span> <span class="s1">'/projects'</span><span class="p">)</span> <span class="o">==</span> <span class="n">join</span><span class="p">(</span><span class="s1">'~'</span><span class="p">,</span> <span class="s1">'projects'</span><span class="p">)</span>
+    <span class="c1"># a sibling path that merely starts with the home string is not shrunk</span>
+    <span class="k">assert</span> <span class="n">shrinkuser</span><span class="p">(</span><span class="n">home</span> <span class="o">+</span> <span class="s1">'extra'</span><span class="p">)</span> <span class="o">==</span> <span class="n">normpath</span><span class="p">(</span><span class="n">home</span> <span class="o">+</span> <span class="s1">'extra'</span><span class="p">)</span>
+    <span class="k">assert</span> <span class="n">shrinkuser</span><span class="p">(</span><span class="n">home</span> <span class="o">+</span> <span class="s1">'/a//b/../c'</span><span class="p">)</span> <span class="o">==</span> <span class="n">join</span><span class="p">(</span><span class="s1">'~'</span><span class="p">,</span> <span class="s1">'a'</span><span class="p">,</span> <span class="s1">'c'</span><span class="p">)</span>
+    <span class="k">assert</span> <span class="n">shrinkuser</span><span class="p">(</span><span class="n">home</span> <span class="o">+</span> <span class="s1">'/projects'</span><span class="p">,</span> <span class="n">home</span><span class="o">=</span><span class="s1">'$HOME'</span><span class="p">)</span> <span class="o">==</span> <span class="n">join</span><span class="p">(</span><span class="s1">'$HOME'</span><span class="p">,</span> <span class="s1">'projects'</span><span class="p">)</span>
+    <span class="k">assert</span> <span class="n">shrinkuser</span><span class="p">(</span><span class="n">home</span><span class="p">,</span> <span class="n">home</span><span class="o">=</span><span class="s1">'$HOME'</span><span class="p">)</span> <span class="o">==</span> <span class="s1">'$HOME'</span>
+    <span class="k">assert</span> <span class="n">shrinkuser</span><span class="p">(</span><span class="s1">'/etc/passwd'</span><span class="p">)</span> <span class="o">==</span> <span class="n">normpath</span><span class="p">(</span><span class="s1">'/etc/passwd'</span><span class="p">)</span>
+</pre></div>
+                    <span><a href="index.html">Home</a></span>
+                </div>
+            </div>
+            <hr>
+            <h3 id="call-1">boltons.pathutils.shrinkuser (3)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.43 (3/7)
+                </button>
+                <button>
+                    Path pos: 1 out of 3
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">shrinkuser</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">home</span><span class="o">=</span><span class="s1">'~'</span><span class="p">):</span></span>
+<span class="num"><a href="#2">2</a></span><span><span class="w">    </span><span class="sd">"""</span></span>
+<span class="num"><a href="#3">3</a></span><span><span class="sd">    Inverse of :func:`os.path.expanduser`.</span></span>
+<span class="num"><a href="#4">4</a></span><span></span>
+<span class="num"><a href="#5">5</a></span><span><span class="sd">    Args:</span></span>
+<span class="num"><a href="#6">6</a></span><span><span class="sd">        path (str | PathLike): path in system file structure</span></span>
+<span class="num"><a href="#7">7</a></span><span><span class="sd">        home (str, default='~'): symbol used to replace the home path.</span></span>
+<span class="num"><a href="#8">8</a></span><span><span class="sd">            Defaults to '~', but you might want to use '$HOME' or</span></span>
+<span class="num"><a href="#9">9</a></span><span><span class="sd">            '%USERPROFILE%' instead.</span></span>
+<span class="num"><a href="#10">10</a></span><span></span>
+<span class="num"><a href="#11">11</a></span><span><span class="sd">    Returns:</span></span>
+<span class="num"><a href="#12">12</a></span><span><span class="sd">        str: path: shortened path replacing the home directory with a tilde</span></span>
+<span class="num"><a href="#13">13</a></span><span></span>
+<span class="num"><a href="#14">14</a></span><span><span class="sd">    Example:</span></span>
+<span class="num"><a href="#15">15</a></span><span><span class="sd">        &gt;&gt;&gt; path = expanduser('~')</span></span>
+<span class="num"><a href="#16">16</a></span><span><span class="sd">        &gt;&gt;&gt; assert path != '~'</span></span>
+<span class="num"><a href="#17">17</a></span><span><span class="sd">        &gt;&gt;&gt; assert shrinkuser(path) == '~'</span></span>
+<span class="num"><a href="#18">18</a></span><span><span class="sd">        &gt;&gt;&gt; assert shrinkuser(path + '1') == path + '1'</span></span>
+<span class="num"><a href="#19">19</a></span><span><span class="sd">        &gt;&gt;&gt; assert shrinkuser(path + '/1') == join('~', '1')</span></span>
+<span class="num"><a href="#20">20</a></span><span><span class="sd">        &gt;&gt;&gt; assert shrinkuser(path + '/1', '$HOME') == join('$HOME', '1')</span></span>
+<span class="num"><a href="#21">21</a></span><span><span class="sd">    """</span></span>
+<span class="num"><a href="#22">22</a></span><span class="full run">    <span class="n">path</span> <span class="o">=</span> <span class="n">normpath</span><span class="p">(</span><span class="n">path</span><span class="p">)</span></span>
+<span class="num"><a href="#23">23</a></span><span class="full run">    <span class="n">userhome_dpath</span> <span class="o">=</span> <span class="n">normpath</span><span class="p">(</span><span class="n">expanduser</span><span class="p">(</span><span class="s1">'~'</span><span class="p">))</span></span>
+<span class="num"><a href="#24">24</a></span><span class="full run">    <span class="k">if</span> <span class="n">path</span> <span class="o">==</span> <span class="n">userhome_dpath</span><span class="p">:</span></span>
+<span class="num"><a href="#25">25</a></span><span class="full not_run">        <span class="k">return</span> <span class="n">home</span></span>
+<span class="num"><a href="#26">26</a></span><span class="full run">    <span class="n">prefix</span> <span class="o">=</span> <span class="n">userhome_dpath</span><span class="o">.</span><span class="n">rstrip</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">sep</span><span class="p">)</span> <span class="o">+</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">sep</span></span>
+<span class="num"><a href="#27">27</a></span><span class="full run">    <span class="k">if</span> <span class="n">path</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="n">prefix</span><span class="p">):</span></span>
+<span class="num"><a href="#28">28</a></span><span class="full run">        <span class="k">return</span> <span class="n">join</span><span class="p">(</span><span class="n">home</span><span class="p">,</span> <span class="n">path</span><span class="p">[</span><span class="nb">len</span><span class="p">(</span><span class="n">prefix</span><span class="p">):])</span></span>
+<span class="num"><a href="#29">29</a></span><span class="full not_run">    <span class="k">return</span> <span class="n">path</span></span>
+            </pre>
+            <hr>
+            <h3 id="call-2">boltons.pathutils.shrinkuser (2)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.29 (2/7)
+                </button>
+                <button>
+                    Path pos: 2 out of 3
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">shrinkuser</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">home</span><span class="o">=</span><span class="s1">'~'</span><span class="p">):</span></span>
+<span class="num"><a href="#2">2</a></span><span><span class="w">    </span><span class="sd">"""</span></span>
+<span class="num"><a href="#3">3</a></span><span><span class="sd">    Inverse of :func:`os.path.expanduser`.</span></span>
+<span class="num"><a href="#4">4</a></span><span></span>
+<span class="num"><a href="#5">5</a></span><span><span class="sd">    Args:</span></span>
+<span class="num"><a href="#6">6</a></span><span><span class="sd">        path (str | PathLike): path in system file structure</span></span>
+<span class="num"><a href="#7">7</a></span><span><span class="sd">        home (str, default='~'): symbol used to replace the home path.</span></span>
+<span class="num"><a href="#8">8</a></span><span><span class="sd">            Defaults to '~', but you might want to use '$HOME' or</span></span>
+<span class="num"><a href="#9">9</a></span><span><span class="sd">            '%USERPROFILE%' instead.</span></span>
+<span class="num"><a href="#10">10</a></span><span></span>
+<span class="num"><a href="#11">11</a></span><span><span class="sd">    Returns:</span></span>
+<span class="num"><a href="#12">12</a></span><span><span class="sd">        str: path: shortened path replacing the home directory with a tilde</span></span>
+<span class="num"><a href="#13">13</a></span><span></span>
+<span class="num"><a href="#14">14</a></span><span><span class="sd">    Example:</span></span>
+<span class="num"><a href="#15">15</a></span><span><span class="sd">        &gt;&gt;&gt; path = expanduser('~')</span></span>
+<span class="num"><a href="#16">16</a></span><span><span class="sd">        &gt;&gt;&gt; assert path != '~'</span></span>
+<span class="num"><a href="#17">17</a></span><span><span class="sd">        &gt;&gt;&gt; assert shrinkuser(path) == '~'</span></span>
+<span class="num"><a href="#18">18</a></span><span><span class="sd">        &gt;&gt;&gt; assert shrinkuser(path + '1') == path + '1'</span></span>
+<span class="num"><a href="#19">19</a></span><span><span class="sd">        &gt;&gt;&gt; assert shrinkuser(path + '/1') == join('~', '1')</span></span>
+<span class="num"><a href="#20">20</a></span><span><span class="sd">        &gt;&gt;&gt; assert shrinkuser(path + '/1', '$HOME') == join('$HOME', '1')</span></span>
+<span class="num"><a href="#21">21</a></span><span><span class="sd">    """</span></span>
+<span class="num"><a href="#22">22</a></span><span class="full run">    <span class="n">path</span> <span class="o">=</span> <span class="n">normpath</span><span class="p">(</span><span class="n">path</span><span class="p">)</span></span>
+<span class="num"><a href="#23">23</a></span><span class="full run">    <span class="n">userhome_dpath</span> <span class="o">=</span> <span class="n">normpath</span><span class="p">(</span><span class="n">expanduser</span><span class="p">(</span><span class="s1">'~'</span><span class="p">))</span></span>
+<span class="num"><a href="#24">24</a></span><span class="full run">    <span class="k">if</span> <span class="n">path</span> <span class="o">==</span> <span class="n">userhome_dpath</span><span class="p">:</span></span>
+<span class="num"><a href="#25">25</a></span><span class="full run">        <span class="k">return</span> <span class="n">home</span></span>
+<span class="num"><a href="#26">26</a></span><span class="full not_run">    <span class="n">prefix</span> <span class="o">=</span> <span class="n">userhome_dpath</span><span class="o">.</span><span class="n">rstrip</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">sep</span><span class="p">)</span> <span class="o">+</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">sep</span></span>
+<span class="num"><a href="#27">27</a></span><span class="full not_run">    <span class="k">if</span> <span class="n">path</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="n">prefix</span><span class="p">):</span></span>
+<span class="num"><a href="#28">28</a></span><span class="full not_run">        <span class="k">return</span> <span class="n">join</span><span class="p">(</span><span class="n">home</span><span class="p">,</span> <span class="n">path</span><span class="p">[</span><span class="nb">len</span><span class="p">(</span><span class="n">prefix</span><span class="p">):])</span></span>
+<span class="num"><a href="#29">29</a></span><span class="full not_run">    <span class="k">return</span> <span class="n">path</span></span>
+            </pre>
+            <hr>
+            <h3 id="call-3">boltons.pathutils.shrinkuser (2)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.29 (2/7)
+                </button>
+                <button>
+                    Path pos: 2 out of 3
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">shrinkuser</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">home</span><span class="o">=</span><span class="s1">'~'</span><span class="p">):</span></span>
+<span class="num"><a href="#2">2</a></span><span><span class="w">    </span><span class="sd">"""</span></span>
+<span class="num"><a href="#3">3</a></span><span><span class="sd">    Inverse of :func:`os.path.expanduser`.</span></span>
+<span class="num"><a href="#4">4</a></span><span></span>
+<span class="num"><a href="#5">5</a></span><span><span class="sd">    Args:</span></span>
+<span class="num"><a href="#6">6</a></span><span><span class="sd">        path (str | PathLike): path in system file structure</span></span>
+<span class="num"><a href="#7">7</a></span><span><span class="sd">        home (str, default='~'): symbol used to replace the home path.</span></span>
+<span class="num"><a href="#8">8</a></span><span><span class="sd">            Defaults to '~', but you might want to use '$HOME' or</span></span>
+<span class="num"><a href="#9">9</a></span><span><span class="sd">            '%USERPROFILE%' instead.</span></span>
+<span class="num"><a href="#10">10</a></span><span></span>
+<span class="num"><a href="#11">11</a></span><span><span class="sd">    Returns:</span></span>
+<span class="num"><a href="#12">12</a></span><span><span class="sd">        str: path: shortened path replacing the home directory with a tilde</span></span>
+<span class="num"><a href="#13">13</a></span><span></span>
+<span class="num"><a href="#14">14</a></span><span><span class="sd">    Example:</span></span>
+<span class="num"><a href="#15">15</a></span><span><span class="sd">        &gt;&gt;&gt; path = expanduser('~')</span></span>
+<span class="num"><a href="#16">16</a></span><span><span class="sd">        &gt;&gt;&gt; assert path != '~'</span></span>
+<span class="num"><a href="#17">17</a></span><span><span class="sd">        &gt;&gt;&gt; assert shrinkuser(path) == '~'</span></span>
+<span class="num"><a href="#18">18</a></span><span><span class="sd">        &gt;&gt;&gt; assert shrinkuser(path + '1') == path + '1'</span></span>
+<span class="num"><a href="#19">19</a></span><span><span class="sd">        &gt;&gt;&gt; assert shrinkuser(path + '/1') == join('~', '1')</span></span>
+<span class="num"><a href="#20">20</a></span><span><span class="sd">        &gt;&gt;&gt; assert shrinkuser(path + '/1', '$HOME') == join('$HOME', '1')</span></span>
+<span class="num"><a href="#21">21</a></span><span><span class="sd">    """</span></span>
+<span class="num"><a href="#22">22</a></span><span class="full run">    <span class="n">path</span> <span class="o">=</span> <span class="n">normpath</span><span class="p">(</span><span class="n">path</span><span class="p">)</span></span>
+<span class="num"><a href="#23">23</a></span><span class="full run">    <span class="n">userhome_dpath</span> <span class="o">=</span> <span class="n">normpath</span><span class="p">(</span><span class="n">expanduser</span><span class="p">(</span><span class="s1">'~'</span><span class="p">))</span></span>
+<span class="num"><a href="#24">24</a></span><span class="full run">    <span class="k">if</span> <span class="n">path</span> <span class="o">==</span> <span class="n">userhome_dpath</span><span class="p">:</span></span>
+<span class="num"><a href="#25">25</a></span><span class="full not_run">        <span class="k">return</span> <span class="n">home</span></span>
+<span class="num"><a href="#26">26</a></span><span class="full run">    <span class="n">prefix</span> <span class="o">=</span> <span class="n">userhome_dpath</span><span class="o">.</span><span class="n">rstrip</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">sep</span><span class="p">)</span> <span class="o">+</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">sep</span></span>
+<span class="num"><a href="#27">27</a></span><span class="full run">    <span class="k">if</span> <span class="n">path</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="n">prefix</span><span class="p">):</span></span>
+<span class="num"><a href="#28">28</a></span><span class="full not_run">        <span class="k">return</span> <span class="n">join</span><span class="p">(</span><span class="n">home</span><span class="p">,</span> <span class="n">path</span><span class="p">[</span><span class="nb">len</span><span class="p">(</span><span class="n">prefix</span><span class="p">):])</span></span>
+<span class="num"><a href="#29">29</a></span><span class="full run">    <span class="k">return</span> <span class="n">path</span></span>
+            </pre>
+        </div>
+    </div>
+</body>
+</html>

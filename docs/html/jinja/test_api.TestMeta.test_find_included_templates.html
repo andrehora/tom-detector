@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <title>test_api.TestMeta.test_find_included_templates</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=emulateIE7" />
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>&#128270;</text></svg>">
+    <link rel="stylesheet" href="highlight.css" type="text/css">
+</head>
+<body class="pyfile">
+    <div id="source">
+        <div class="highlight">
+            <div id="header">
+                <div class="content">
+                    <h1>Test: test_api.TestMeta.test_find_included_templates</h1>
+                    <span>Methods: 1, </span>
+                    <span>Paths: 2, </span>
+                    <span>Calls: 4</span>
+                    <p>
+                        <button title="jinja2.meta.find_referenced_templates: path 1" onclick="location.hash = 'call-1'">1</button>
+                        <button title="jinja2.meta.find_referenced_templates: path 1" onclick="location.hash = 'call-2'">1</button>
+                    </p>
+                    <div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">test_find_included_templates</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">env</span><span class="p">):</span>
+        <span class="n">ast</span> <span class="o">=</span> <span class="n">env</span><span class="o">.</span><span class="n">parse</span><span class="p">(</span><span class="s1">'{</span><span class="si">% i</span><span class="s1">nclude ["foo.html", "bar.html"] %}'</span><span class="p">)</span>
+        <span class="n">i</span> <span class="o">=</span> <span class="n">meta</span><span class="o">.</span><span class="n">find_referenced_templates</span><span class="p">(</span><span class="n">ast</span><span class="p">)</span>
+        <span class="k">assert</span> <span class="nb">list</span><span class="p">(</span><span class="n">i</span><span class="p">)</span> <span class="o">==</span> <span class="p">[</span><span class="s2">"foo.html"</span><span class="p">,</span> <span class="s2">"bar.html"</span><span class="p">]</span>
+        <span class="n">ast</span> <span class="o">=</span> <span class="n">env</span><span class="o">.</span><span class="n">parse</span><span class="p">(</span><span class="s1">'{</span><span class="si">% i</span><span class="s1">nclude ("foo.html", "bar.html") %}'</span><span class="p">)</span>
+        <span class="n">i</span> <span class="o">=</span> <span class="n">meta</span><span class="o">.</span><span class="n">find_referenced_templates</span><span class="p">(</span><span class="n">ast</span><span class="p">)</span>
+        <span class="k">assert</span> <span class="nb">list</span><span class="p">(</span><span class="n">i</span><span class="p">)</span> <span class="o">==</span> <span class="p">[</span><span class="s2">"foo.html"</span><span class="p">,</span> <span class="s2">"bar.html"</span><span class="p">]</span>
+        <span class="n">ast</span> <span class="o">=</span> <span class="n">env</span><span class="o">.</span><span class="n">parse</span><span class="p">(</span><span class="s1">'{</span><span class="si">% i</span><span class="s1">nclude ["foo.html", "bar.html", foo] %}'</span><span class="p">)</span>
+        <span class="n">i</span> <span class="o">=</span> <span class="n">meta</span><span class="o">.</span><span class="n">find_referenced_templates</span><span class="p">(</span><span class="n">ast</span><span class="p">)</span>
+        <span class="k">assert</span> <span class="nb">list</span><span class="p">(</span><span class="n">i</span><span class="p">)</span> <span class="o">==</span> <span class="p">[</span><span class="s2">"foo.html"</span><span class="p">,</span> <span class="s2">"bar.html"</span><span class="p">,</span> <span class="kc">None</span><span class="p">]</span>
+        <span class="n">ast</span> <span class="o">=</span> <span class="n">env</span><span class="o">.</span><span class="n">parse</span><span class="p">(</span><span class="s1">'{</span><span class="si">% i</span><span class="s1">nclude ("foo.html", "bar.html", foo) %}'</span><span class="p">)</span>
+        <span class="n">i</span> <span class="o">=</span> <span class="n">meta</span><span class="o">.</span><span class="n">find_referenced_templates</span><span class="p">(</span><span class="n">ast</span><span class="p">)</span>
+        <span class="k">assert</span> <span class="nb">list</span><span class="p">(</span><span class="n">i</span><span class="p">)</span> <span class="o">==</span> <span class="p">[</span><span class="s2">"foo.html"</span><span class="p">,</span> <span class="s2">"bar.html"</span><span class="p">,</span> <span class="kc">None</span><span class="p">]</span>
+</pre></div>
+                    <span><a href="index.html">Home</a></span>
+                </div>
+            </div>
+            <hr>
+            <h3 id="call-1">jinja2.meta.find_referenced_templates (2)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.33 (2/6)
+                </button>
+                <button>
+                    Path pos: 1 out of 4
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">find_referenced_templates</span><span class="p">(</span><span class="n">ast</span><span class="p">:</span> <span class="n">nodes</span><span class="o">.</span><span class="n">Template</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">t</span><span class="o">.</span><span class="n">Iterator</span><span class="p">[</span><span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">]:</span></span>
+<span class="num"><a href="#2">2</a></span><span><span class="w">    </span><span class="sd">"""Finds all the referenced templates from the AST.  This will return an</span></span>
+<span class="num"><a href="#3">3</a></span><span><span class="sd">    iterator over all the hardcoded template extensions, inclusions and</span></span>
+<span class="num"><a href="#4">4</a></span><span><span class="sd">    imports.  If dynamic inheritance or inclusion is used, `None` will be</span></span>
+<span class="num"><a href="#5">5</a></span><span><span class="sd">    yielded.</span></span>
+<span class="num"><a href="#6">6</a></span><span></span>
+<span class="num"><a href="#7">7</a></span><span><span class="sd">    &gt;&gt;&gt; from jinja2 import Environment, meta</span></span>
+<span class="num"><a href="#8">8</a></span><span><span class="sd">    &gt;&gt;&gt; env = Environment()</span></span>
+<span class="num"><a href="#9">9</a></span><span><span class="sd">    &gt;&gt;&gt; ast = env.parse('{% extends "layout.html" %}{% include helper %}')</span></span>
+<span class="num"><a href="#10">10</a></span><span><span class="sd">    &gt;&gt;&gt; list(meta.find_referenced_templates(ast))</span></span>
+<span class="num"><a href="#11">11</a></span><span><span class="sd">    ['layout.html', None]</span></span>
+<span class="num"><a href="#12">12</a></span><span></span>
+<span class="num"><a href="#13">13</a></span><span><span class="sd">    This function is useful for dependency tracking.  For example if you want</span></span>
+<span class="num"><a href="#14">14</a></span><span><span class="sd">    to rebuild parts of the website after a layout template has changed.</span></span>
+<span class="num"><a href="#15">15</a></span><span><span class="sd">    """</span></span>
+<span class="num"><a href="#16">16</a></span><span>    <span class="n">template_name</span><span class="p">:</span> <span class="n">t</span><span class="o">.</span><span class="n">Any</span></span>
+<span class="num"><a href="#17">17</a></span><span></span>
+<span class="num"><a href="#18">18</a></span><span class="full run">    <span class="k">for</span> <span class="n">node</span> <span class="ow">in</span> <span class="n">ast</span><span class="o">.</span><span class="n">find_all</span><span class="p">(</span><span class="n">_ref_types</span><span class="p">):</span></span>
+<span class="num"><a href="#19">19</a></span><span class="full run">        <span class="n">template</span><span class="p">:</span> <span class="n">nodes</span><span class="o">.</span><span class="n">Expr</span> <span class="o">=</span> <span class="n">node</span><span class="o">.</span><span class="n">template</span>  <span class="c1"># type: ignore</span></span>
+<span class="num"><a href="#20">20</a></span><span></span>
+<span class="num"><a href="#21">21</a></span><span class="full run">        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">template</span><span class="p">,</span> <span class="n">nodes</span><span class="o">.</span><span class="n">Const</span><span class="p">):</span></span>
+<span class="num"><a href="#22">22</a></span><span>            <span class="c1"># a tuple with some non consts in there</span></span>
+<span class="num"><a href="#23">23</a></span><span class="full run">            <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">template</span><span class="p">,</span> <span class="p">(</span><span class="n">nodes</span><span class="o">.</span><span class="n">Tuple</span><span class="p">,</span> <span class="n">nodes</span><span class="o">.</span><span class="n">List</span><span class="p">)):</span></span>
+<span class="num"><a href="#24">24</a></span><span class="full run">                <span class="k">for</span> <span class="n">template_name</span> <span class="ow">in</span> <span class="n">template</span><span class="o">.</span><span class="n">items</span><span class="p">:</span></span>
+<span class="num"><a href="#25">25</a></span><span>                    <span class="c1"># something const, only yield the strings and ignore</span></span>
+<span class="num"><a href="#26">26</a></span><span>                    <span class="c1"># non-string consts that really just make no sense</span></span>
+<span class="num"><a href="#27">27</a></span><span class="full run">                    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">template_name</span><span class="p">,</span> <span class="n">nodes</span><span class="o">.</span><span class="n">Const</span><span class="p">):</span></span>
+<span class="num"><a href="#28">28</a></span><span class="full run">                        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">template_name</span><span class="o">.</span><span class="n">value</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span></span>
+<span class="num"><a href="#29">29</a></span><span class="full run">                            <span class="k">yield</span> <span class="n">template_name</span><span class="o">.</span><span class="n">value</span></span>
+<span class="num"><a href="#30">30</a></span><span>                    <span class="c1"># something dynamic in there</span></span>
+<span class="num"><a href="#31">31</a></span><span>                    <span class="k">else</span><span class="p">:</span></span>
+<span class="num"><a href="#32">32</a></span><span class="full not_run">                        <span class="k">yield</span> <span class="kc">None</span></span>
+<span class="num"><a href="#33">33</a></span><span>            <span class="c1"># something dynamic we don't know about here</span></span>
+<span class="num"><a href="#34">34</a></span><span>            <span class="k">else</span><span class="p">:</span></span>
+<span class="num"><a href="#35">35</a></span><span class="full not_run">                <span class="k">yield</span> <span class="kc">None</span></span>
+<span class="num"><a href="#36">36</a></span><span class="full run">            <span class="k">continue</span></span>
+<span class="num"><a href="#37">37</a></span><span>        <span class="c1"># constant is a basestring, direct template name</span></span>
+<span class="num"><a href="#38">38</a></span><span class="full not_run">        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">template</span><span class="o">.</span><span class="n">value</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span></span>
+<span class="num"><a href="#39">39</a></span><span class="full not_run">            <span class="k">yield</span> <span class="n">template</span><span class="o">.</span><span class="n">value</span></span>
+<span class="num"><a href="#40">40</a></span><span>        <span class="c1"># a tuple or list (latter *should* not happen) made of consts,</span></span>
+<span class="num"><a href="#41">41</a></span><span>        <span class="c1"># yield the consts that are strings.  We could warn here for</span></span>
+<span class="num"><a href="#42">42</a></span><span>        <span class="c1"># non string values</span></span>
+<span class="num"><a href="#43">43</a></span><span class="full not_run">        <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">node</span><span class="p">,</span> <span class="n">nodes</span><span class="o">.</span><span class="n">Include</span><span class="p">)</span> <span class="ow">and</span> <span class="nb">isinstance</span><span class="p">(</span></span>
+<span class="num"><a href="#44">44</a></span><span class="full not_run">            <span class="n">template</span><span class="o">.</span><span class="n">value</span><span class="p">,</span> <span class="p">(</span><span class="nb">tuple</span><span class="p">,</span> <span class="nb">list</span><span class="p">)</span></span>
+<span class="num"><a href="#45">45</a></span><span>        <span class="p">):</span></span>
+<span class="num"><a href="#46">46</a></span><span class="full not_run">            <span class="k">for</span> <span class="n">template_name</span> <span class="ow">in</span> <span class="n">template</span><span class="o">.</span><span class="n">value</span><span class="p">:</span></span>
+<span class="num"><a href="#47">47</a></span><span class="full not_run">                <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">template_name</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span></span>
+<span class="num"><a href="#48">48</a></span><span class="full not_run">                    <span class="k">yield</span> <span class="n">template_name</span></span>
+<span class="num"><a href="#49">49</a></span><span>        <span class="c1"># something else we don't care about, we could warn here</span></span>
+<span class="num"><a href="#50">50</a></span><span>        <span class="k">else</span><span class="p">:</span></span>
+<span class="num"><a href="#51">51</a></span><span class="full not_run">            <span class="k">yield</span> <span class="kc">None</span></span>
+            </pre>
+            <hr>
+            <h3 id="call-2">jinja2.meta.find_referenced_templates (2)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.33 (2/6)
+                </button>
+                <button>
+                    Path pos: 1 out of 4
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">find_referenced_templates</span><span class="p">(</span><span class="n">ast</span><span class="p">:</span> <span class="n">nodes</span><span class="o">.</span><span class="n">Template</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">t</span><span class="o">.</span><span class="n">Iterator</span><span class="p">[</span><span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">]:</span></span>
+<span class="num"><a href="#2">2</a></span><span><span class="w">    </span><span class="sd">"""Finds all the referenced templates from the AST.  This will return an</span></span>
+<span class="num"><a href="#3">3</a></span><span><span class="sd">    iterator over all the hardcoded template extensions, inclusions and</span></span>
+<span class="num"><a href="#4">4</a></span><span><span class="sd">    imports.  If dynamic inheritance or inclusion is used, `None` will be</span></span>
+<span class="num"><a href="#5">5</a></span><span><span class="sd">    yielded.</span></span>
+<span class="num"><a href="#6">6</a></span><span></span>
+<span class="num"><a href="#7">7</a></span><span><span class="sd">    &gt;&gt;&gt; from jinja2 import Environment, meta</span></span>
+<span class="num"><a href="#8">8</a></span><span><span class="sd">    &gt;&gt;&gt; env = Environment()</span></span>
+<span class="num"><a href="#9">9</a></span><span><span class="sd">    &gt;&gt;&gt; ast = env.parse('{% extends "layout.html" %}{% include helper %}')</span></span>
+<span class="num"><a href="#10">10</a></span><span><span class="sd">    &gt;&gt;&gt; list(meta.find_referenced_templates(ast))</span></span>
+<span class="num"><a href="#11">11</a></span><span><span class="sd">    ['layout.html', None]</span></span>
+<span class="num"><a href="#12">12</a></span><span></span>
+<span class="num"><a href="#13">13</a></span><span><span class="sd">    This function is useful for dependency tracking.  For example if you want</span></span>
+<span class="num"><a href="#14">14</a></span><span><span class="sd">    to rebuild parts of the website after a layout template has changed.</span></span>
+<span class="num"><a href="#15">15</a></span><span><span class="sd">    """</span></span>
+<span class="num"><a href="#16">16</a></span><span>    <span class="n">template_name</span><span class="p">:</span> <span class="n">t</span><span class="o">.</span><span class="n">Any</span></span>
+<span class="num"><a href="#17">17</a></span><span></span>
+<span class="num"><a href="#18">18</a></span><span class="full run">    <span class="k">for</span> <span class="n">node</span> <span class="ow">in</span> <span class="n">ast</span><span class="o">.</span><span class="n">find_all</span><span class="p">(</span><span class="n">_ref_types</span><span class="p">):</span></span>
+<span class="num"><a href="#19">19</a></span><span class="full run">        <span class="n">template</span><span class="p">:</span> <span class="n">nodes</span><span class="o">.</span><span class="n">Expr</span> <span class="o">=</span> <span class="n">node</span><span class="o">.</span><span class="n">template</span>  <span class="c1"># type: ignore</span></span>
+<span class="num"><a href="#20">20</a></span><span></span>
+<span class="num"><a href="#21">21</a></span><span class="full run">        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">template</span><span class="p">,</span> <span class="n">nodes</span><span class="o">.</span><span class="n">Const</span><span class="p">):</span></span>
+<span class="num"><a href="#22">22</a></span><span>            <span class="c1"># a tuple with some non consts in there</span></span>
+<span class="num"><a href="#23">23</a></span><span class="full run">            <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">template</span><span class="p">,</span> <span class="p">(</span><span class="n">nodes</span><span class="o">.</span><span class="n">Tuple</span><span class="p">,</span> <span class="n">nodes</span><span class="o">.</span><span class="n">List</span><span class="p">)):</span></span>
+<span class="num"><a href="#24">24</a></span><span class="full run">                <span class="k">for</span> <span class="n">template_name</span> <span class="ow">in</span> <span class="n">template</span><span class="o">.</span><span class="n">items</span><span class="p">:</span></span>
+<span class="num"><a href="#25">25</a></span><span>                    <span class="c1"># something const, only yield the strings and ignore</span></span>
+<span class="num"><a href="#26">26</a></span><span>                    <span class="c1"># non-string consts that really just make no sense</span></span>
+<span class="num"><a href="#27">27</a></span><span class="full run">                    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">template_name</span><span class="p">,</span> <span class="n">nodes</span><span class="o">.</span><span class="n">Const</span><span class="p">):</span></span>
+<span class="num"><a href="#28">28</a></span><span class="full run">                        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">template_name</span><span class="o">.</span><span class="n">value</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span></span>
+<span class="num"><a href="#29">29</a></span><span class="full run">                            <span class="k">yield</span> <span class="n">template_name</span><span class="o">.</span><span class="n">value</span></span>
+<span class="num"><a href="#30">30</a></span><span>                    <span class="c1"># something dynamic in there</span></span>
+<span class="num"><a href="#31">31</a></span><span>                    <span class="k">else</span><span class="p">:</span></span>
+<span class="num"><a href="#32">32</a></span><span class="full run">                        <span class="k">yield</span> <span class="kc">None</span></span>
+<span class="num"><a href="#33">33</a></span><span>            <span class="c1"># something dynamic we don't know about here</span></span>
+<span class="num"><a href="#34">34</a></span><span>            <span class="k">else</span><span class="p">:</span></span>
+<span class="num"><a href="#35">35</a></span><span class="full not_run">                <span class="k">yield</span> <span class="kc">None</span></span>
+<span class="num"><a href="#36">36</a></span><span class="full run">            <span class="k">continue</span></span>
+<span class="num"><a href="#37">37</a></span><span>        <span class="c1"># constant is a basestring, direct template name</span></span>
+<span class="num"><a href="#38">38</a></span><span class="full not_run">        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">template</span><span class="o">.</span><span class="n">value</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span></span>
+<span class="num"><a href="#39">39</a></span><span class="full not_run">            <span class="k">yield</span> <span class="n">template</span><span class="o">.</span><span class="n">value</span></span>
+<span class="num"><a href="#40">40</a></span><span>        <span class="c1"># a tuple or list (latter *should* not happen) made of consts,</span></span>
+<span class="num"><a href="#41">41</a></span><span>        <span class="c1"># yield the consts that are strings.  We could warn here for</span></span>
+<span class="num"><a href="#42">42</a></span><span>        <span class="c1"># non string values</span></span>
+<span class="num"><a href="#43">43</a></span><span class="full not_run">        <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">node</span><span class="p">,</span> <span class="n">nodes</span><span class="o">.</span><span class="n">Include</span><span class="p">)</span> <span class="ow">and</span> <span class="nb">isinstance</span><span class="p">(</span></span>
+<span class="num"><a href="#44">44</a></span><span class="full not_run">            <span class="n">template</span><span class="o">.</span><span class="n">value</span><span class="p">,</span> <span class="p">(</span><span class="nb">tuple</span><span class="p">,</span> <span class="nb">list</span><span class="p">)</span></span>
+<span class="num"><a href="#45">45</a></span><span>        <span class="p">):</span></span>
+<span class="num"><a href="#46">46</a></span><span class="full not_run">            <span class="k">for</span> <span class="n">template_name</span> <span class="ow">in</span> <span class="n">template</span><span class="o">.</span><span class="n">value</span><span class="p">:</span></span>
+<span class="num"><a href="#47">47</a></span><span class="full not_run">                <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">template_name</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span></span>
+<span class="num"><a href="#48">48</a></span><span class="full not_run">                    <span class="k">yield</span> <span class="n">template_name</span></span>
+<span class="num"><a href="#49">49</a></span><span>        <span class="c1"># something else we don't care about, we could warn here</span></span>
+<span class="num"><a href="#50">50</a></span><span>        <span class="k">else</span><span class="p">:</span></span>
+<span class="num"><a href="#51">51</a></span><span class="full not_run">            <span class="k">yield</span> <span class="kc">None</span></span>
+            </pre>
+        </div>
+    </div>
+</body>
+</html>

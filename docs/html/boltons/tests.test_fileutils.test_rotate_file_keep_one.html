@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <title>tests.test_fileutils.test_rotate_file_keep_one</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=emulateIE7" />
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>&#128270;</text></svg>">
+    <link rel="stylesheet" href="highlight.css" type="text/css">
+</head>
+<body class="pyfile">
+    <div id="source">
+        <div class="highlight">
+            <div id="header">
+                <div class="content">
+                    <h1>Test: tests.test_fileutils.test_rotate_file_keep_one</h1>
+                    <span>Methods: 1, </span>
+                    <span>Paths: 2, </span>
+                    <span>Calls: 3</span>
+                    <p>
+                        <button title="boltons.fileutils.rotate_file: path 1" onclick="location.hash = 'call-1'">1</button>
+                        <button title="boltons.fileutils.rotate_file: path 2" onclick="location.hash = 'call-2'">2</button>
+                    </p>
+                    <div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">test_rotate_file_keep_one</span><span class="p">(</span><span class="n">tmp_path</span><span class="p">):</span>
+    <span class="c1"># keep=1 used to delete the backup it had just made</span>
+    <span class="n">file_path</span> <span class="o">=</span> <span class="n">tmp_path</span> <span class="o">/</span> <span class="s1">'log.txt'</span>
+    <span class="k">for</span> <span class="n">gen</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">):</span>
+        <span class="n">file_path</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span><span class="sa">f</span><span class="s1">'gen </span><span class="si">{</span><span class="n">gen</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+        <span class="n">fileutils</span><span class="o">.</span><span class="n">rotate_file</span><span class="p">(</span><span class="n">file_path</span><span class="p">,</span> <span class="n">keep</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+        <span class="k">assert</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">name</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">tmp_path</span><span class="o">.</span><span class="n">iterdir</span><span class="p">())</span> <span class="o">==</span> <span class="p">[</span><span class="s1">'log.1.txt'</span><span class="p">]</span>
+        <span class="k">assert</span> <span class="p">(</span><span class="n">tmp_path</span> <span class="o">/</span> <span class="s1">'log.1.txt'</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">()</span> <span class="o">==</span> <span class="sa">f</span><span class="s1">'gen </span><span class="si">{</span><span class="n">gen</span><span class="si">}</span><span class="s1">'</span>
+</pre></div>
+                    <span><a href="index.html">Home</a></span>
+                </div>
+            </div>
+            <hr>
+            <h3 id="call-1">boltons.fileutils.rotate_file (2)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.43 (3/7)
+                </button>
+                <button>
+                    Path pos: 1 out of 5
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">rotate_file</span><span class="p">(</span><span class="n">filename</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">keep</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">5</span><span class="p">):</span></span>
+<span class="num"><a href="#2">2</a></span><span><span class="w">    </span><span class="sd">"""</span></span>
+<span class="num"><a href="#3">3</a></span><span><span class="sd">    If *filename.ext* exists, it will be moved to *filename.1.ext*, </span></span>
+<span class="num"><a href="#4">4</a></span><span><span class="sd">    with all conflicting filenames being moved up by one, dropping any files beyond *keep*.</span></span>
+<span class="num"><a href="#5">5</a></span><span></span>
+<span class="num"><a href="#6">6</a></span><span><span class="sd">    After rotation, *filename* will be available for creation as a new file.</span></span>
+<span class="num"><a href="#7">7</a></span><span></span>
+<span class="num"><a href="#8">8</a></span><span><span class="sd">    Fails if *filename* is not a file or if *keep* is not &gt; 0.</span></span>
+<span class="num"><a href="#9">9</a></span><span><span class="sd">    """</span></span>
+<span class="num"><a href="#10">10</a></span><span class="full run">    <span class="k">if</span> <span class="n">keep</span> <span class="o">&lt;</span> <span class="mi">1</span><span class="p">:</span></span>
+<span class="num"><a href="#11">11</a></span><span class="full not_run">        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s1">'expected "keep" to be &gt;=1, not </span><span class="si">{</span><span class="n">keep</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span></span>
+<span class="num"><a href="#12">12</a></span><span class="full run">    <span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">filename</span><span class="p">):</span></span>
+<span class="num"><a href="#13">13</a></span><span class="full not_run">        <span class="k">return</span></span>
+<span class="num"><a href="#14">14</a></span><span class="full run">    <span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isfile</span><span class="p">(</span><span class="n">filename</span><span class="p">):</span></span>
+<span class="num"><a href="#15">15</a></span><span class="full not_run">        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s1">'expected </span><span class="si">{</span><span class="n">filename</span><span class="si">}</span><span class="s1"> to be a file'</span><span class="p">)</span></span>
+<span class="num"><a href="#16">16</a></span><span></span>
+<span class="num"><a href="#17">17</a></span><span class="full run">    <span class="n">fn_root</span><span class="p">,</span> <span class="n">fn_ext</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">splitext</span><span class="p">(</span><span class="n">filename</span><span class="p">)</span></span>
+<span class="num"><a href="#18">18</a></span><span class="full run">    <span class="n">kept_names</span> <span class="o">=</span> <span class="p">[]</span></span>
+<span class="num"><a href="#19">19</a></span><span class="full run">    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">keep</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span></span>
+<span class="num"><a href="#20">20</a></span><span class="full run">        <span class="k">if</span> <span class="n">fn_ext</span><span class="p">:</span></span>
+<span class="num"><a href="#21">21</a></span><span class="full run">            <span class="n">kept_names</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">fn_root</span><span class="si">}</span><span class="s1">.</span><span class="si">{</span><span class="n">i</span><span class="si">}{</span><span class="n">fn_ext</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span></span>
+<span class="num"><a href="#22">22</a></span><span>        <span class="k">else</span><span class="p">:</span></span>
+<span class="num"><a href="#23">23</a></span><span class="full not_run">            <span class="n">kept_names</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">fn_root</span><span class="si">}</span><span class="s1">.</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span></span>
+<span class="num"><a href="#24">24</a></span><span></span>
+<span class="num"><a href="#25">25</a></span><span class="full run">    <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">kept_names</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]):</span></span>
+<span class="num"><a href="#26">26</a></span><span class="full run">        <span class="n">os</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">kept_names</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>  <span class="c1"># make room for the new last generation</span></span>
+<span class="num"><a href="#27">27</a></span><span></span>
+<span class="num"><a href="#28">28</a></span><span class="full run">    <span class="n">fns</span> <span class="o">=</span> <span class="p">[</span><span class="n">filename</span><span class="p">]</span> <span class="o">+</span> <span class="n">kept_names</span></span>
+<span class="num"><a href="#29">29</a></span><span class="full run">    <span class="k">for</span> <span class="n">orig_name</span><span class="p">,</span> <span class="n">kept_name</span> <span class="ow">in</span> <span class="nb">reversed</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="n">fns</span><span class="p">,</span> <span class="n">fns</span><span class="p">[</span><span class="mi">1</span><span class="p">:]))):</span></span>
+<span class="num"><a href="#30">30</a></span><span class="full run">        <span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">orig_name</span><span class="p">):</span></span>
+<span class="num"><a href="#31">31</a></span><span class="full not_run">            <span class="k">continue</span></span>
+<span class="num"><a href="#32">32</a></span><span class="full run">        <span class="n">os</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span><span class="n">orig_name</span><span class="p">,</span> <span class="n">kept_name</span><span class="p">)</span></span>
+<span class="num"><a href="#33">33</a></span><span></span>
+<span class="num"><a href="#34">34</a></span><span class="full run">    <span class="k">return</span></span>
+            </pre>
+            <hr>
+            <h3 id="call-2">boltons.fileutils.rotate_file (1)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.14 (1/7)
+                </button>
+                <button>
+                    Path pos: 2 out of 5
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">rotate_file</span><span class="p">(</span><span class="n">filename</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">keep</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">5</span><span class="p">):</span></span>
+<span class="num"><a href="#2">2</a></span><span><span class="w">    </span><span class="sd">"""</span></span>
+<span class="num"><a href="#3">3</a></span><span><span class="sd">    If *filename.ext* exists, it will be moved to *filename.1.ext*, </span></span>
+<span class="num"><a href="#4">4</a></span><span><span class="sd">    with all conflicting filenames being moved up by one, dropping any files beyond *keep*.</span></span>
+<span class="num"><a href="#5">5</a></span><span></span>
+<span class="num"><a href="#6">6</a></span><span><span class="sd">    After rotation, *filename* will be available for creation as a new file.</span></span>
+<span class="num"><a href="#7">7</a></span><span></span>
+<span class="num"><a href="#8">8</a></span><span><span class="sd">    Fails if *filename* is not a file or if *keep* is not &gt; 0.</span></span>
+<span class="num"><a href="#9">9</a></span><span><span class="sd">    """</span></span>
+<span class="num"><a href="#10">10</a></span><span class="full run">    <span class="k">if</span> <span class="n">keep</span> <span class="o">&lt;</span> <span class="mi">1</span><span class="p">:</span></span>
+<span class="num"><a href="#11">11</a></span><span class="full not_run">        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s1">'expected "keep" to be &gt;=1, not </span><span class="si">{</span><span class="n">keep</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span></span>
+<span class="num"><a href="#12">12</a></span><span class="full run">    <span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">filename</span><span class="p">):</span></span>
+<span class="num"><a href="#13">13</a></span><span class="full not_run">        <span class="k">return</span></span>
+<span class="num"><a href="#14">14</a></span><span class="full run">    <span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isfile</span><span class="p">(</span><span class="n">filename</span><span class="p">):</span></span>
+<span class="num"><a href="#15">15</a></span><span class="full not_run">        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s1">'expected </span><span class="si">{</span><span class="n">filename</span><span class="si">}</span><span class="s1"> to be a file'</span><span class="p">)</span></span>
+<span class="num"><a href="#16">16</a></span><span></span>
+<span class="num"><a href="#17">17</a></span><span class="full run">    <span class="n">fn_root</span><span class="p">,</span> <span class="n">fn_ext</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">splitext</span><span class="p">(</span><span class="n">filename</span><span class="p">)</span></span>
+<span class="num"><a href="#18">18</a></span><span class="full run">    <span class="n">kept_names</span> <span class="o">=</span> <span class="p">[]</span></span>
+<span class="num"><a href="#19">19</a></span><span class="full run">    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">keep</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span></span>
+<span class="num"><a href="#20">20</a></span><span class="full run">        <span class="k">if</span> <span class="n">fn_ext</span><span class="p">:</span></span>
+<span class="num"><a href="#21">21</a></span><span class="full run">            <span class="n">kept_names</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">fn_root</span><span class="si">}</span><span class="s1">.</span><span class="si">{</span><span class="n">i</span><span class="si">}{</span><span class="n">fn_ext</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span></span>
+<span class="num"><a href="#22">22</a></span><span>        <span class="k">else</span><span class="p">:</span></span>
+<span class="num"><a href="#23">23</a></span><span class="full not_run">            <span class="n">kept_names</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">fn_root</span><span class="si">}</span><span class="s1">.</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span></span>
+<span class="num"><a href="#24">24</a></span><span></span>
+<span class="num"><a href="#25">25</a></span><span class="full run">    <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">kept_names</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]):</span></span>
+<span class="num"><a href="#26">26</a></span><span class="full not_run">        <span class="n">os</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">kept_names</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>  <span class="c1"># make room for the new last generation</span></span>
+<span class="num"><a href="#27">27</a></span><span></span>
+<span class="num"><a href="#28">28</a></span><span class="full run">    <span class="n">fns</span> <span class="o">=</span> <span class="p">[</span><span class="n">filename</span><span class="p">]</span> <span class="o">+</span> <span class="n">kept_names</span></span>
+<span class="num"><a href="#29">29</a></span><span class="full run">    <span class="k">for</span> <span class="n">orig_name</span><span class="p">,</span> <span class="n">kept_name</span> <span class="ow">in</span> <span class="nb">reversed</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="n">fns</span><span class="p">,</span> <span class="n">fns</span><span class="p">[</span><span class="mi">1</span><span class="p">:]))):</span></span>
+<span class="num"><a href="#30">30</a></span><span class="full run">        <span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">orig_name</span><span class="p">):</span></span>
+<span class="num"><a href="#31">31</a></span><span class="full not_run">            <span class="k">continue</span></span>
+<span class="num"><a href="#32">32</a></span><span class="full run">        <span class="n">os</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span><span class="n">orig_name</span><span class="p">,</span> <span class="n">kept_name</span><span class="p">)</span></span>
+<span class="num"><a href="#33">33</a></span><span></span>
+<span class="num"><a href="#34">34</a></span><span class="full run">    <span class="k">return</span></span>
+            </pre>
+        </div>
+    </div>
+</body>
+</html>

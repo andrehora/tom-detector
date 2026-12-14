@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <title>tests.test_util.TestUtil.test_normalize_timestamp</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=emulateIE7" />
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>&#128270;</text></svg>">
+    <link rel="stylesheet" href="highlight.css" type="text/css">
+</head>
+<body class="pyfile">
+    <div id="source">
+        <div class="highlight">
+            <div id="header">
+                <div class="content">
+                    <h1>Test: tests.test_util.TestUtil.test_normalize_timestamp</h1>
+                    <span>Methods: 1, </span>
+                    <span>Paths: 4, </span>
+                    <span>Calls: 4</span>
+                    <p>
+                        <button title="arrow.util.normalize_timestamp: path 1" onclick="location.hash = 'call-1'">1</button>
+                        <button title="arrow.util.normalize_timestamp: path 2" onclick="location.hash = 'call-2'">2</button>
+                        <button title="arrow.util.normalize_timestamp: path 2" onclick="location.hash = 'call-3'">2</button>
+                        <button title="arrow.util.normalize_timestamp: path 2" onclick="location.hash = 'call-4'">2</button>
+                    </p>
+                    <div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">test_normalize_timestamp</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">timestamp</span> <span class="o">=</span> <span class="mf">1591161115.194556</span>
+        <span class="n">millisecond_timestamp</span> <span class="o">=</span> <span class="mi">1591161115194</span>
+        <span class="n">microsecond_timestamp</span> <span class="o">=</span> <span class="mi">1591161115194556</span>
+        <span class="k">assert</span> <span class="n">util</span><span class="o">.</span><span class="n">normalize_timestamp</span><span class="p">(</span><span class="n">timestamp</span><span class="p">)</span> <span class="o">==</span> <span class="n">timestamp</span>
+        <span class="k">assert</span> <span class="n">util</span><span class="o">.</span><span class="n">normalize_timestamp</span><span class="p">(</span><span class="n">millisecond_timestamp</span><span class="p">)</span> <span class="o">==</span> <span class="mf">1591161115.194</span>
+        <span class="k">assert</span> <span class="n">util</span><span class="o">.</span><span class="n">normalize_timestamp</span><span class="p">(</span><span class="n">microsecond_timestamp</span><span class="p">)</span> <span class="o">==</span> <span class="mf">1591161115.194556</span>
+        <span class="k">with</span> <span class="n">pytest</span><span class="o">.</span><span class="n">raises</span><span class="p">(</span><span class="ne">ValueError</span><span class="p">):</span>
+            <span class="n">util</span><span class="o">.</span><span class="n">normalize_timestamp</span><span class="p">(</span><span class="mf">3e17</span><span class="p">)</span>
+</pre></div>
+                    <span><a href="index.html">Home</a></span>
+                </div>
+            </div>
+            <hr>
+            <h3 id="call-1">arrow.util.normalize_timestamp (1)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.61 (14/23)
+                </button>
+                <button>
+                    Path pos: 1 out of 4
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">normalize_timestamp</span><span class="p">(</span><span class="n">timestamp</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span></span>
+<span class="num"><a href="#2">2</a></span><span><span class="w">    </span><span class="sd">"""Normalize millisecond and microsecond timestamps into normal timestamps."""</span></span>
+<span class="num"><a href="#3">3</a></span><span class="full run">    <span class="k">if</span> <span class="n">timestamp</span> <span class="o">&gt;</span> <span class="n">MAX_TIMESTAMP</span><span class="p">:</span></span>
+<span class="num"><a href="#4">4</a></span><span class="full not_run">        <span class="k">if</span> <span class="n">timestamp</span> <span class="o">&lt;</span> <span class="n">MAX_TIMESTAMP_MS</span><span class="p">:</span></span>
+<span class="num"><a href="#5">5</a></span><span class="full not_run">            <span class="n">timestamp</span> <span class="o">/=</span> <span class="mi">1000</span></span>
+<span class="num"><a href="#6">6</a></span><span class="full not_run">        <span class="k">elif</span> <span class="n">timestamp</span> <span class="o">&lt;</span> <span class="n">MAX_TIMESTAMP_US</span><span class="p">:</span></span>
+<span class="num"><a href="#7">7</a></span><span class="full not_run">            <span class="n">timestamp</span> <span class="o">/=</span> <span class="mi">1_000_000</span></span>
+<span class="num"><a href="#8">8</a></span><span>        <span class="k">else</span><span class="p">:</span></span>
+<span class="num"><a href="#9">9</a></span><span class="full not_run">            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"The specified timestamp </span><span class="si">{</span><span class="n">timestamp</span><span class="si">!r}</span><span class="s2"> is too large."</span><span class="p">)</span></span>
+<span class="num"><a href="#10">10</a></span><span class="full run">    <span class="k">return</span> <span class="n">timestamp</span></span>
+            </pre>
+            <hr>
+            <h3 id="call-2">arrow.util.normalize_timestamp (1)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.13 (3/23)
+                </button>
+                <button>
+                    Path pos: 2 out of 4
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">normalize_timestamp</span><span class="p">(</span><span class="n">timestamp</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span></span>
+<span class="num"><a href="#2">2</a></span><span><span class="w">    </span><span class="sd">"""Normalize millisecond and microsecond timestamps into normal timestamps."""</span></span>
+<span class="num"><a href="#3">3</a></span><span class="full run">    <span class="k">if</span> <span class="n">timestamp</span> <span class="o">&gt;</span> <span class="n">MAX_TIMESTAMP</span><span class="p">:</span></span>
+<span class="num"><a href="#4">4</a></span><span class="full run">        <span class="k">if</span> <span class="n">timestamp</span> <span class="o">&lt;</span> <span class="n">MAX_TIMESTAMP_MS</span><span class="p">:</span></span>
+<span class="num"><a href="#5">5</a></span><span class="full run">            <span class="n">timestamp</span> <span class="o">/=</span> <span class="mi">1000</span></span>
+<span class="num"><a href="#6">6</a></span><span class="full not_run">        <span class="k">elif</span> <span class="n">timestamp</span> <span class="o">&lt;</span> <span class="n">MAX_TIMESTAMP_US</span><span class="p">:</span></span>
+<span class="num"><a href="#7">7</a></span><span class="full not_run">            <span class="n">timestamp</span> <span class="o">/=</span> <span class="mi">1_000_000</span></span>
+<span class="num"><a href="#8">8</a></span><span>        <span class="k">else</span><span class="p">:</span></span>
+<span class="num"><a href="#9">9</a></span><span class="full not_run">            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"The specified timestamp </span><span class="si">{</span><span class="n">timestamp</span><span class="si">!r}</span><span class="s2"> is too large."</span><span class="p">)</span></span>
+<span class="num"><a href="#10">10</a></span><span class="full run">    <span class="k">return</span> <span class="n">timestamp</span></span>
+            </pre>
+            <hr>
+            <h3 id="call-3">arrow.util.normalize_timestamp (1)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.13 (3/23)
+                </button>
+                <button>
+                    Path pos: 2 out of 4
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">normalize_timestamp</span><span class="p">(</span><span class="n">timestamp</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span></span>
+<span class="num"><a href="#2">2</a></span><span><span class="w">    </span><span class="sd">"""Normalize millisecond and microsecond timestamps into normal timestamps."""</span></span>
+<span class="num"><a href="#3">3</a></span><span class="full run">    <span class="k">if</span> <span class="n">timestamp</span> <span class="o">&gt;</span> <span class="n">MAX_TIMESTAMP</span><span class="p">:</span></span>
+<span class="num"><a href="#4">4</a></span><span class="full run">        <span class="k">if</span> <span class="n">timestamp</span> <span class="o">&lt;</span> <span class="n">MAX_TIMESTAMP_MS</span><span class="p">:</span></span>
+<span class="num"><a href="#5">5</a></span><span class="full not_run">            <span class="n">timestamp</span> <span class="o">/=</span> <span class="mi">1000</span></span>
+<span class="num"><a href="#6">6</a></span><span class="full run">        <span class="k">elif</span> <span class="n">timestamp</span> <span class="o">&lt;</span> <span class="n">MAX_TIMESTAMP_US</span><span class="p">:</span></span>
+<span class="num"><a href="#7">7</a></span><span class="full run">            <span class="n">timestamp</span> <span class="o">/=</span> <span class="mi">1_000_000</span></span>
+<span class="num"><a href="#8">8</a></span><span>        <span class="k">else</span><span class="p">:</span></span>
+<span class="num"><a href="#9">9</a></span><span class="full not_run">            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"The specified timestamp </span><span class="si">{</span><span class="n">timestamp</span><span class="si">!r}</span><span class="s2"> is too large."</span><span class="p">)</span></span>
+<span class="num"><a href="#10">10</a></span><span class="full run">    <span class="k">return</span> <span class="n">timestamp</span></span>
+            </pre>
+            <hr>
+            <h3 id="call-4">arrow.util.normalize_timestamp (1)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.13 (3/23)
+                </button>
+                <button>
+                    Path pos: 2 out of 4
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">normalize_timestamp</span><span class="p">(</span><span class="n">timestamp</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span></span>
+<span class="num"><a href="#2">2</a></span><span><span class="w">    </span><span class="sd">"""Normalize millisecond and microsecond timestamps into normal timestamps."""</span></span>
+<span class="num"><a href="#3">3</a></span><span class="full run">    <span class="k">if</span> <span class="n">timestamp</span> <span class="o">&gt;</span> <span class="n">MAX_TIMESTAMP</span><span class="p">:</span></span>
+<span class="num"><a href="#4">4</a></span><span class="full run">        <span class="k">if</span> <span class="n">timestamp</span> <span class="o">&lt;</span> <span class="n">MAX_TIMESTAMP_MS</span><span class="p">:</span></span>
+<span class="num"><a href="#5">5</a></span><span class="full not_run">            <span class="n">timestamp</span> <span class="o">/=</span> <span class="mi">1000</span></span>
+<span class="num"><a href="#6">6</a></span><span class="full run">        <span class="k">elif</span> <span class="n">timestamp</span> <span class="o">&lt;</span> <span class="n">MAX_TIMESTAMP_US</span><span class="p">:</span></span>
+<span class="num"><a href="#7">7</a></span><span class="full not_run">            <span class="n">timestamp</span> <span class="o">/=</span> <span class="mi">1_000_000</span></span>
+<span class="num"><a href="#8">8</a></span><span>        <span class="k">else</span><span class="p">:</span></span>
+<span class="num"><a href="#9">9</a></span><span class="full run">            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"The specified timestamp </span><span class="si">{</span><span class="n">timestamp</span><span class="si">!r}</span><span class="s2"> is too large."</span><span class="p">)</span></span>
+<span class="num"><a href="#10">10</a></span><span class="full not_run">    <span class="k">return</span> <span class="n">timestamp</span></span>
+            </pre>
+        </div>
+    </div>
+</body>
+</html>

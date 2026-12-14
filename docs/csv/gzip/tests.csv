@@ -1,0 +1,3 @@
+"test_name","methods","paths","calls"
+"__main__.TestGzip.test_truncated_header","1","2","6"
+"__main__.TestOpen.test_bad_params","1","5","6"

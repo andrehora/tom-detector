@@ -1,0 +1,8 @@
+"test_name","methods","paths","calls"
+"__main__.CookieTests.test_is_HDN","1","4","8"
+"__main__.CookieTests.test_parse_ns_headers","1","6","6"
+"__main__.CookieTests.test_reach","1","3","8"
+"__main__.CookieTests.test_request_path","1","2","3"
+"__main__.CookieTests.test_request_port","1","2","2"
+"__main__.DateTimeTests.test_time2isoz","1","2","6"
+"__main__.DateTimeTests.test_time2netscape","1","2","6"

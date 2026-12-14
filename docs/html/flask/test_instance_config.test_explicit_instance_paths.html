@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <title>test_instance_config.test_explicit_instance_paths</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=emulateIE7" />
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>&#128270;</text></svg>">
+    <link rel="stylesheet" href="highlight.css" type="text/css">
+</head>
+<body class="pyfile">
+    <div id="source">
+        <div class="highlight">
+            <div id="header">
+                <div class="content">
+                    <h1>Test: test_instance_config.test_explicit_instance_paths</h1>
+                    <span>Methods: 1, </span>
+                    <span>Paths: 2, </span>
+                    <span>Calls: 2</span>
+                    <p>
+                        <button title="flask.app.Flask.__init__: path 1" onclick="location.hash = 'call-1'">1</button>
+                        <button title="flask.app.Flask.__init__: path 4" onclick="location.hash = 'call-2'">4</button>
+                    </p>
+                    <div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">test_explicit_instance_paths</span><span class="p">(</span><span class="n">modules_tmp_path</span><span class="p">):</span>
+    <span class="k">with</span> <span class="n">pytest</span><span class="o">.</span><span class="n">raises</span><span class="p">(</span><span class="ne">ValueError</span><span class="p">,</span> <span class="n">match</span><span class="o">=</span><span class="s2">".*must be absolute"</span><span class="p">):</span>
+        <span class="n">flask</span><span class="o">.</span><span class="n">Flask</span><span class="p">(</span><span class="vm">__name__</span><span class="p">,</span> <span class="n">instance_path</span><span class="o">=</span><span class="s2">"instance"</span><span class="p">)</span>
+    <span class="n">app</span> <span class="o">=</span> <span class="n">flask</span><span class="o">.</span><span class="n">Flask</span><span class="p">(</span><span class="vm">__name__</span><span class="p">,</span> <span class="n">instance_path</span><span class="o">=</span><span class="n">os</span><span class="o">.</span><span class="n">fspath</span><span class="p">(</span><span class="n">modules_tmp_path</span><span class="p">))</span>
+    <span class="k">assert</span> <span class="n">app</span><span class="o">.</span><span class="n">instance_path</span> <span class="o">==</span> <span class="n">os</span><span class="o">.</span><span class="n">fspath</span><span class="p">(</span><span class="n">modules_tmp_path</span><span class="p">)</span>
+</pre></div>
+                    <span><a href="index.html">Home</a></span>
+                </div>
+            </div>
+            <hr>
+            <h3 id="call-1">flask.app.Flask.__init__ (1)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.98 (457/464)
+                </button>
+                <button>
+                    Path pos: 1 out of 4
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span></span>
+<span class="num"><a href="#2">2</a></span><span>        <span class="bp">self</span><span class="p">,</span></span>
+<span class="num"><a href="#3">3</a></span><span>        <span class="n">import_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span></span>
+<span class="num"><a href="#4">4</a></span><span>        <span class="n">static_url_path</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span></span>
+<span class="num"><a href="#5">5</a></span><span>        <span class="n">static_folder</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">os</span><span class="o">.</span><span class="n">PathLike</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="s2">"static"</span><span class="p">,</span></span>
+<span class="num"><a href="#6">6</a></span><span>        <span class="n">static_host</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span></span>
+<span class="num"><a href="#7">7</a></span><span>        <span class="n">host_matching</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span></span>
+<span class="num"><a href="#8">8</a></span><span>        <span class="n">subdomain_matching</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span></span>
+<span class="num"><a href="#9">9</a></span><span>        <span class="n">template_folder</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">os</span><span class="o">.</span><span class="n">PathLike</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="s2">"templates"</span><span class="p">,</span></span>
+<span class="num"><a href="#10">10</a></span><span>        <span class="n">instance_path</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span></span>
+<span class="num"><a href="#11">11</a></span><span>        <span class="n">instance_relative_config</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span></span>
+<span class="num"><a href="#12">12</a></span><span>        <span class="n">root_path</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span></span>
+<span class="num"><a href="#13">13</a></span><span>    <span class="p">):</span></span>
+<span class="num"><a href="#14">14</a></span><span class="full run">        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span></span>
+<span class="num"><a href="#15">15</a></span><span class="full run">            <span class="n">import_name</span><span class="o">=</span><span class="n">import_name</span><span class="p">,</span></span>
+<span class="num"><a href="#16">16</a></span><span class="full run">            <span class="n">static_url_path</span><span class="o">=</span><span class="n">static_url_path</span><span class="p">,</span></span>
+<span class="num"><a href="#17">17</a></span><span class="full run">            <span class="n">static_folder</span><span class="o">=</span><span class="n">static_folder</span><span class="p">,</span></span>
+<span class="num"><a href="#18">18</a></span><span class="full run">            <span class="n">static_host</span><span class="o">=</span><span class="n">static_host</span><span class="p">,</span></span>
+<span class="num"><a href="#19">19</a></span><span class="full run">            <span class="n">host_matching</span><span class="o">=</span><span class="n">host_matching</span><span class="p">,</span></span>
+<span class="num"><a href="#20">20</a></span><span class="full run">            <span class="n">subdomain_matching</span><span class="o">=</span><span class="n">subdomain_matching</span><span class="p">,</span></span>
+<span class="num"><a href="#21">21</a></span><span class="full run">            <span class="n">template_folder</span><span class="o">=</span><span class="n">template_folder</span><span class="p">,</span></span>
+<span class="num"><a href="#22">22</a></span><span class="full run">            <span class="n">instance_path</span><span class="o">=</span><span class="n">instance_path</span><span class="p">,</span></span>
+<span class="num"><a href="#23">23</a></span><span class="full run">            <span class="n">instance_relative_config</span><span class="o">=</span><span class="n">instance_relative_config</span><span class="p">,</span></span>
+<span class="num"><a href="#24">24</a></span><span class="full run">            <span class="n">root_path</span><span class="o">=</span><span class="n">root_path</span><span class="p">,</span></span>
+<span class="num"><a href="#25">25</a></span><span>        <span class="p">)</span></span>
+<span class="num"><a href="#26">26</a></span><span></span>
+<span class="num"><a href="#27">27</a></span><span>        <span class="c1">#: The Click command group for registering CLI commands for this</span></span>
+<span class="num"><a href="#28">28</a></span><span>        <span class="c1">#: object. The commands are available from the ``flask`` command</span></span>
+<span class="num"><a href="#29">29</a></span><span>        <span class="c1">#: once the application has been discovered and blueprints have</span></span>
+<span class="num"><a href="#30">30</a></span><span>        <span class="c1">#: been registered.</span></span>
+<span class="num"><a href="#31">31</a></span><span class="full run">        <span class="bp">self</span><span class="o">.</span><span class="n">cli</span> <span class="o">=</span> <span class="n">cli</span><span class="o">.</span><span class="n">AppGroup</span><span class="p">()</span></span>
+<span class="num"><a href="#32">32</a></span><span></span>
+<span class="num"><a href="#33">33</a></span><span>        <span class="c1"># Set the name of the Click group in case someone wants to add</span></span>
+<span class="num"><a href="#34">34</a></span><span>        <span class="c1"># the app's commands to another CLI tool.</span></span>
+<span class="num"><a href="#35">35</a></span><span class="full run">        <span class="bp">self</span><span class="o">.</span><span class="n">cli</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">name</span></span>
+<span class="num"><a href="#36">36</a></span><span></span>
+<span class="num"><a href="#37">37</a></span><span>        <span class="c1"># Add a static route using the provided static_url_path, static_host,</span></span>
+<span class="num"><a href="#38">38</a></span><span>        <span class="c1"># and static_folder if there is a configured static_folder.</span></span>
+<span class="num"><a href="#39">39</a></span><span>        <span class="c1"># Note we do this without checking if static_folder exists.</span></span>
+<span class="num"><a href="#40">40</a></span><span>        <span class="c1"># For one, it might be created while the server is running (e.g. during</span></span>
+<span class="num"><a href="#41">41</a></span><span>        <span class="c1"># development). Also, Google App Engine stores static files somewhere</span></span>
+<span class="num"><a href="#42">42</a></span><span class="full run">        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">has_static_folder</span><span class="p">:</span></span>
+<span class="num"><a href="#43">43</a></span><span class="full run">            <span class="k">assert</span> <span class="nb">bool</span><span class="p">(</span><span class="n">static_host</span><span class="p">)</span> <span class="o">==</span> <span class="n">host_matching</span><span class="p">,</span> <span class="p">(</span></span>
+<span class="num"><a href="#44">44</a></span><span class="full not_run">                <span class="s2">"Invalid static_host/host_matching combination"</span></span>
+<span class="num"><a href="#45">45</a></span><span>            <span class="p">)</span></span>
+<span class="num"><a href="#46">46</a></span><span>            <span class="c1"># Use a weakref to avoid creating a reference cycle between the app</span></span>
+<span class="num"><a href="#47">47</a></span><span>            <span class="c1"># and the view function (see #3761).</span></span>
+<span class="num"><a href="#48">48</a></span><span class="full run">            <span class="n">self_ref</span> <span class="o">=</span> <span class="n">weakref</span><span class="o">.</span><span class="n">ref</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span></span>
+<span class="num"><a href="#49">49</a></span><span class="full run">            <span class="bp">self</span><span class="o">.</span><span class="n">add_url_rule</span><span class="p">(</span></span>
+<span class="num"><a href="#50">50</a></span><span class="full run">                <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">static_url_path</span><span class="si">}</span><span class="s2">/&lt;path:filename&gt;"</span><span class="p">,</span></span>
+<span class="num"><a href="#51">51</a></span><span class="full run">                <span class="n">endpoint</span><span class="o">=</span><span class="s2">"static"</span><span class="p">,</span></span>
+<span class="num"><a href="#52">52</a></span><span class="full run">                <span class="n">host</span><span class="o">=</span><span class="n">static_host</span><span class="p">,</span></span>
+<span class="num"><a href="#53">53</a></span><span class="full run">                <span class="n">view_func</span><span class="o">=</span><span class="k">lambda</span> <span class="o">**</span><span class="n">kw</span><span class="p">:</span> <span class="n">self_ref</span><span class="p">()</span><span class="o">.</span><span class="n">send_static_file</span><span class="p">(</span><span class="o">**</span><span class="n">kw</span><span class="p">),</span>  <span class="c1"># type: ignore</span></span>
+<span class="num"><a href="#54">54</a></span><span>            <span class="p">)</span></span>
+            </pre>
+            <hr>
+            <h3 id="call-2">flask.app.Flask.__init__ (1)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.00 (1/464)
+                </button>
+                <button>
+                    Path pos: 4 out of 4
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span></span>
+<span class="num"><a href="#2">2</a></span><span>        <span class="bp">self</span><span class="p">,</span></span>
+<span class="num"><a href="#3">3</a></span><span>        <span class="n">import_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span></span>
+<span class="num"><a href="#4">4</a></span><span>        <span class="n">static_url_path</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span></span>
+<span class="num"><a href="#5">5</a></span><span>        <span class="n">static_folder</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">os</span><span class="o">.</span><span class="n">PathLike</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="s2">"static"</span><span class="p">,</span></span>
+<span class="num"><a href="#6">6</a></span><span>        <span class="n">static_host</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span></span>
+<span class="num"><a href="#7">7</a></span><span>        <span class="n">host_matching</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span></span>
+<span class="num"><a href="#8">8</a></span><span>        <span class="n">subdomain_matching</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span></span>
+<span class="num"><a href="#9">9</a></span><span>        <span class="n">template_folder</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">os</span><span class="o">.</span><span class="n">PathLike</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="s2">"templates"</span><span class="p">,</span></span>
+<span class="num"><a href="#10">10</a></span><span>        <span class="n">instance_path</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span></span>
+<span class="num"><a href="#11">11</a></span><span>        <span class="n">instance_relative_config</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span></span>
+<span class="num"><a href="#12">12</a></span><span>        <span class="n">root_path</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span></span>
+<span class="num"><a href="#13">13</a></span><span>    <span class="p">):</span></span>
+<span class="num"><a href="#14">14</a></span><span class="full run">        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span></span>
+<span class="num"><a href="#15">15</a></span><span class="full run">            <span class="n">import_name</span><span class="o">=</span><span class="n">import_name</span><span class="p">,</span></span>
+<span class="num"><a href="#16">16</a></span><span class="full run">            <span class="n">static_url_path</span><span class="o">=</span><span class="n">static_url_path</span><span class="p">,</span></span>
+<span class="num"><a href="#17">17</a></span><span class="full run">            <span class="n">static_folder</span><span class="o">=</span><span class="n">static_folder</span><span class="p">,</span></span>
+<span class="num"><a href="#18">18</a></span><span class="full run">            <span class="n">static_host</span><span class="o">=</span><span class="n">static_host</span><span class="p">,</span></span>
+<span class="num"><a href="#19">19</a></span><span class="full run">            <span class="n">host_matching</span><span class="o">=</span><span class="n">host_matching</span><span class="p">,</span></span>
+<span class="num"><a href="#20">20</a></span><span class="full run">            <span class="n">subdomain_matching</span><span class="o">=</span><span class="n">subdomain_matching</span><span class="p">,</span></span>
+<span class="num"><a href="#21">21</a></span><span class="full run">            <span class="n">template_folder</span><span class="o">=</span><span class="n">template_folder</span><span class="p">,</span></span>
+<span class="num"><a href="#22">22</a></span><span class="full run">            <span class="n">instance_path</span><span class="o">=</span><span class="n">instance_path</span><span class="p">,</span></span>
+<span class="num"><a href="#23">23</a></span><span class="full run">            <span class="n">instance_relative_config</span><span class="o">=</span><span class="n">instance_relative_config</span><span class="p">,</span></span>
+<span class="num"><a href="#24">24</a></span><span class="full run">            <span class="n">root_path</span><span class="o">=</span><span class="n">root_path</span><span class="p">,</span></span>
+<span class="num"><a href="#25">25</a></span><span>        <span class="p">)</span></span>
+<span class="num"><a href="#26">26</a></span><span></span>
+<span class="num"><a href="#27">27</a></span><span>        <span class="c1">#: The Click command group for registering CLI commands for this</span></span>
+<span class="num"><a href="#28">28</a></span><span>        <span class="c1">#: object. The commands are available from the ``flask`` command</span></span>
+<span class="num"><a href="#29">29</a></span><span>        <span class="c1">#: once the application has been discovered and blueprints have</span></span>
+<span class="num"><a href="#30">30</a></span><span>        <span class="c1">#: been registered.</span></span>
+<span class="num"><a href="#31">31</a></span><span class="full not_run">        <span class="bp">self</span><span class="o">.</span><span class="n">cli</span> <span class="o">=</span> <span class="n">cli</span><span class="o">.</span><span class="n">AppGroup</span><span class="p">()</span></span>
+<span class="num"><a href="#32">32</a></span><span></span>
+<span class="num"><a href="#33">33</a></span><span>        <span class="c1"># Set the name of the Click group in case someone wants to add</span></span>
+<span class="num"><a href="#34">34</a></span><span>        <span class="c1"># the app's commands to another CLI tool.</span></span>
+<span class="num"><a href="#35">35</a></span><span class="full not_run">        <span class="bp">self</span><span class="o">.</span><span class="n">cli</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">name</span></span>
+<span class="num"><a href="#36">36</a></span><span></span>
+<span class="num"><a href="#37">37</a></span><span>        <span class="c1"># Add a static route using the provided static_url_path, static_host,</span></span>
+<span class="num"><a href="#38">38</a></span><span>        <span class="c1"># and static_folder if there is a configured static_folder.</span></span>
+<span class="num"><a href="#39">39</a></span><span>        <span class="c1"># Note we do this without checking if static_folder exists.</span></span>
+<span class="num"><a href="#40">40</a></span><span>        <span class="c1"># For one, it might be created while the server is running (e.g. during</span></span>
+<span class="num"><a href="#41">41</a></span><span>        <span class="c1"># development). Also, Google App Engine stores static files somewhere</span></span>
+<span class="num"><a href="#42">42</a></span><span class="full not_run">        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">has_static_folder</span><span class="p">:</span></span>
+<span class="num"><a href="#43">43</a></span><span class="full not_run">            <span class="k">assert</span> <span class="nb">bool</span><span class="p">(</span><span class="n">static_host</span><span class="p">)</span> <span class="o">==</span> <span class="n">host_matching</span><span class="p">,</span> <span class="p">(</span></span>
+<span class="num"><a href="#44">44</a></span><span class="full not_run">                <span class="s2">"Invalid static_host/host_matching combination"</span></span>
+<span class="num"><a href="#45">45</a></span><span>            <span class="p">)</span></span>
+<span class="num"><a href="#46">46</a></span><span>            <span class="c1"># Use a weakref to avoid creating a reference cycle between the app</span></span>
+<span class="num"><a href="#47">47</a></span><span>            <span class="c1"># and the view function (see #3761).</span></span>
+<span class="num"><a href="#48">48</a></span><span class="full not_run">            <span class="n">self_ref</span> <span class="o">=</span> <span class="n">weakref</span><span class="o">.</span><span class="n">ref</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span></span>
+<span class="num"><a href="#49">49</a></span><span class="full not_run">            <span class="bp">self</span><span class="o">.</span><span class="n">add_url_rule</span><span class="p">(</span></span>
+<span class="num"><a href="#50">50</a></span><span class="full not_run">                <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">static_url_path</span><span class="si">}</span><span class="s2">/&lt;path:filename&gt;"</span><span class="p">,</span></span>
+<span class="num"><a href="#51">51</a></span><span class="full not_run">                <span class="n">endpoint</span><span class="o">=</span><span class="s2">"static"</span><span class="p">,</span></span>
+<span class="num"><a href="#52">52</a></span><span class="full not_run">                <span class="n">host</span><span class="o">=</span><span class="n">static_host</span><span class="p">,</span></span>
+<span class="num"><a href="#53">53</a></span><span class="full not_run">                <span class="n">view_func</span><span class="o">=</span><span class="k">lambda</span> <span class="o">**</span><span class="n">kw</span><span class="p">:</span> <span class="n">self_ref</span><span class="p">()</span><span class="o">.</span><span class="n">send_static_file</span><span class="p">(</span><span class="o">**</span><span class="n">kw</span><span class="p">),</span>  <span class="c1"># type: ignore</span></span>
+<span class="num"><a href="#54">54</a></span><span>            <span class="p">)</span></span>
+            </pre>
+        </div>
+    </div>
+</body>
+</html>

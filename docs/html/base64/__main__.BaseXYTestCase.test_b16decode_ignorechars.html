@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <title>__main__.BaseXYTestCase.test_b16decode_ignorechars</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=emulateIE7" />
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>&#128270;</text></svg>">
+    <link rel="stylesheet" href="highlight.css" type="text/css">
+</head>
+<body class="pyfile">
+    <div id="source">
+        <div class="highlight">
+            <div id="header">
+                <div class="content">
+                    <h1>Test: __main__.BaseXYTestCase.test_b16decode_ignorechars</h1>
+                    <span>Methods: 1, </span>
+                    <span>Paths: 4, </span>
+                    <span>Calls: 13</span>
+                    <p>
+                        <button title="base64.b16decode: path 1" onclick="location.hash = 'call-1'">1</button>
+                        <button title="base64.b16decode: path 2" onclick="location.hash = 'call-2'">2</button>
+                        <button title="base64.b16decode: path 3" onclick="location.hash = 'call-3'">3</button>
+                        <button title="base64.b16decode: path 5" onclick="location.hash = 'call-4'">5</button>
+                    </p>
+                    <div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">test_b16decode_ignorechars</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_common_test_ignorechars</span><span class="p">(</span><span class="n">base64</span><span class="o">.</span><span class="n">b16decode</span><span class="p">)</span>
+        <span class="n">eq</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span>
+        <span class="n">eq</span><span class="p">(</span><span class="n">base64</span><span class="o">.</span><span class="n">b16decode</span><span class="p">(</span><span class="sa">b</span><span class="s1">'A B</span><span class="se">\n</span><span class="s1">C D</span><span class="se">\n</span><span class="s1">'</span><span class="p">,</span> <span class="n">ignorechars</span><span class="o">=</span><span class="sa">b</span><span class="s1">' </span><span class="se">\n</span><span class="s1">'</span><span class="p">),</span> <span class="sa">b</span><span class="s1">'</span><span class="se">\xab\xcd</span><span class="s1">'</span><span class="p">)</span>
+        <span class="n">eq</span><span class="p">(</span><span class="n">base64</span><span class="o">.</span><span class="n">b16decode</span><span class="p">(</span><span class="sa">b</span><span class="s1">'A B</span><span class="se">\n</span><span class="s1">C D</span><span class="se">\n</span><span class="s1">'</span><span class="p">,</span> <span class="n">ignorechars</span><span class="o">=</span><span class="nb">bytearray</span><span class="p">(</span><span class="sa">b</span><span class="s1">' </span><span class="se">\n</span><span class="s1">'</span><span class="p">)),</span> <span class="sa">b</span><span class="s1">'</span><span class="se">\xab\xcd</span><span class="s1">'</span><span class="p">)</span>
+        <span class="n">eq</span><span class="p">(</span><span class="n">base64</span><span class="o">.</span><span class="n">b16decode</span><span class="p">(</span><span class="sa">b</span><span class="s1">'aBcD'</span><span class="p">,</span> <span class="n">ignorechars</span><span class="o">=</span><span class="sa">b</span><span class="s1">'ac'</span><span class="p">),</span> <span class="sa">b</span><span class="s1">'</span><span class="se">\xbd</span><span class="s1">'</span><span class="p">)</span>
+        <span class="n">eq</span><span class="p">(</span><span class="n">base64</span><span class="o">.</span><span class="n">b16decode</span><span class="p">(</span><span class="sa">b</span><span class="s1">'aBcD'</span><span class="p">,</span> <span class="n">casefold</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">ignorechars</span><span class="o">=</span><span class="sa">b</span><span class="s1">'ac'</span><span class="p">),</span> <span class="sa">b</span><span class="s1">'</span><span class="se">\xab\xcd</span><span class="s1">'</span><span class="p">)</span>
+</pre></div>
+                    <span><a href="index.html">Home</a></span>
+                </div>
+            </div>
+            <hr>
+            <h3 id="call-1">base64.b16decode (8)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.55 (18/33)
+                </button>
+                <button>
+                    Path pos: 1 out of 6
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">b16decode</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">casefold</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">ignorechars</span><span class="o">=</span><span class="sa">b</span><span class="s1">''</span><span class="p">):</span></span>
+<span class="num"><a href="#2">2</a></span><span><span class="w">    </span><span class="sd">"""Decode the Base16 encoded bytes-like object or ASCII string s.</span></span>
+<span class="num"><a href="#3">3</a></span><span></span>
+<span class="num"><a href="#4">4</a></span><span><span class="sd">    Optional casefold is a flag specifying whether a lowercase alphabet is</span></span>
+<span class="num"><a href="#5">5</a></span><span><span class="sd">    acceptable as input.  For security purposes, the default is False.</span></span>
+<span class="num"><a href="#6">6</a></span><span></span>
+<span class="num"><a href="#7">7</a></span><span><span class="sd">    ignorechars should be a byte string containing characters to ignore</span></span>
+<span class="num"><a href="#8">8</a></span><span><span class="sd">    from the input.</span></span>
+<span class="num"><a href="#9">9</a></span><span></span>
+<span class="num"><a href="#10">10</a></span><span><span class="sd">    The result is returned as a bytes object.  A binascii.Error is raised if</span></span>
+<span class="num"><a href="#11">11</a></span><span><span class="sd">    s is incorrectly padded or if there are non-alphabet characters present</span></span>
+<span class="num"><a href="#12">12</a></span><span><span class="sd">    in the input.</span></span>
+<span class="num"><a href="#13">13</a></span><span><span class="sd">    """</span></span>
+<span class="num"><a href="#14">14</a></span><span class="full run">    <span class="k">if</span> <span class="ow">not</span> <span class="n">casefold</span><span class="p">:</span></span>
+<span class="num"><a href="#15">15</a></span><span class="full run">        <span class="n">s</span> <span class="o">=</span> <span class="n">_bytes_from_decode_data</span><span class="p">(</span><span class="n">s</span><span class="p">)</span></span>
+<span class="num"><a href="#16">16</a></span><span class="full run">        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">ignorechars</span><span class="p">,</span> <span class="nb">bytes</span><span class="p">):</span></span>
+<span class="num"><a href="#17">17</a></span><span class="full not_run">            <span class="n">ignorechars</span> <span class="o">=</span> <span class="nb">bytes</span><span class="p">(</span><span class="nb">memoryview</span><span class="p">(</span><span class="n">ignorechars</span><span class="p">))</span></span>
+<span class="num"><a href="#18">18</a></span><span class="full run">        <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="sa">b</span><span class="s1">'abcdef'</span><span class="p">:</span></span>
+<span class="num"><a href="#19">19</a></span><span class="full run">            <span class="k">if</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">s</span> <span class="ow">and</span> <span class="n">b</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">ignorechars</span><span class="p">:</span></span>
+<span class="num"><a href="#20">20</a></span><span class="full not_run">                <span class="k">raise</span> <span class="n">binascii</span><span class="o">.</span><span class="n">Error</span><span class="p">(</span><span class="s1">'Non-base16 digit found'</span><span class="p">)</span></span>
+<span class="num"><a href="#21">21</a></span><span class="full run">        <span class="n">s</span> <span class="o">=</span> <span class="n">s</span><span class="o">.</span><span class="n">translate</span><span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="n">delete</span><span class="o">=</span><span class="sa">b</span><span class="s1">'abcdef'</span><span class="p">)</span></span>
+<span class="num"><a href="#22">22</a></span><span class="full run">    <span class="k">return</span> <span class="n">binascii</span><span class="o">.</span><span class="n">unhexlify</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">ignorechars</span><span class="o">=</span><span class="n">ignorechars</span><span class="p">)</span></span>
+            </pre>
+            <hr>
+            <h3 id="call-2">base64.b16decode (1)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.21 (7/33)
+                </button>
+                <button>
+                    Path pos: 2 out of 6
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">b16decode</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">casefold</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">ignorechars</span><span class="o">=</span><span class="sa">b</span><span class="s1">''</span><span class="p">):</span></span>
+<span class="num"><a href="#2">2</a></span><span><span class="w">    </span><span class="sd">"""Decode the Base16 encoded bytes-like object or ASCII string s.</span></span>
+<span class="num"><a href="#3">3</a></span><span></span>
+<span class="num"><a href="#4">4</a></span><span><span class="sd">    Optional casefold is a flag specifying whether a lowercase alphabet is</span></span>
+<span class="num"><a href="#5">5</a></span><span><span class="sd">    acceptable as input.  For security purposes, the default is False.</span></span>
+<span class="num"><a href="#6">6</a></span><span></span>
+<span class="num"><a href="#7">7</a></span><span><span class="sd">    ignorechars should be a byte string containing characters to ignore</span></span>
+<span class="num"><a href="#8">8</a></span><span><span class="sd">    from the input.</span></span>
+<span class="num"><a href="#9">9</a></span><span></span>
+<span class="num"><a href="#10">10</a></span><span><span class="sd">    The result is returned as a bytes object.  A binascii.Error is raised if</span></span>
+<span class="num"><a href="#11">11</a></span><span><span class="sd">    s is incorrectly padded or if there are non-alphabet characters present</span></span>
+<span class="num"><a href="#12">12</a></span><span><span class="sd">    in the input.</span></span>
+<span class="num"><a href="#13">13</a></span><span><span class="sd">    """</span></span>
+<span class="num"><a href="#14">14</a></span><span class="full run">    <span class="k">if</span> <span class="ow">not</span> <span class="n">casefold</span><span class="p">:</span></span>
+<span class="num"><a href="#15">15</a></span><span class="full not_run">        <span class="n">s</span> <span class="o">=</span> <span class="n">_bytes_from_decode_data</span><span class="p">(</span><span class="n">s</span><span class="p">)</span></span>
+<span class="num"><a href="#16">16</a></span><span class="full not_run">        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">ignorechars</span><span class="p">,</span> <span class="nb">bytes</span><span class="p">):</span></span>
+<span class="num"><a href="#17">17</a></span><span class="full not_run">            <span class="n">ignorechars</span> <span class="o">=</span> <span class="nb">bytes</span><span class="p">(</span><span class="nb">memoryview</span><span class="p">(</span><span class="n">ignorechars</span><span class="p">))</span></span>
+<span class="num"><a href="#18">18</a></span><span class="full not_run">        <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="sa">b</span><span class="s1">'abcdef'</span><span class="p">:</span></span>
+<span class="num"><a href="#19">19</a></span><span class="full not_run">            <span class="k">if</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">s</span> <span class="ow">and</span> <span class="n">b</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">ignorechars</span><span class="p">:</span></span>
+<span class="num"><a href="#20">20</a></span><span class="full not_run">                <span class="k">raise</span> <span class="n">binascii</span><span class="o">.</span><span class="n">Error</span><span class="p">(</span><span class="s1">'Non-base16 digit found'</span><span class="p">)</span></span>
+<span class="num"><a href="#21">21</a></span><span class="full not_run">        <span class="n">s</span> <span class="o">=</span> <span class="n">s</span><span class="o">.</span><span class="n">translate</span><span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="n">delete</span><span class="o">=</span><span class="sa">b</span><span class="s1">'abcdef'</span><span class="p">)</span></span>
+<span class="num"><a href="#22">22</a></span><span class="full run">    <span class="k">return</span> <span class="n">binascii</span><span class="o">.</span><span class="n">unhexlify</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">ignorechars</span><span class="o">=</span><span class="n">ignorechars</span><span class="p">)</span></span>
+            </pre>
+            <hr>
+            <h3 id="call-3">base64.b16decode (3)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.09 (3/33)
+                </button>
+                <button>
+                    Path pos: 3 out of 6
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">b16decode</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">casefold</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">ignorechars</span><span class="o">=</span><span class="sa">b</span><span class="s1">''</span><span class="p">):</span></span>
+<span class="num"><a href="#2">2</a></span><span><span class="w">    </span><span class="sd">"""Decode the Base16 encoded bytes-like object or ASCII string s.</span></span>
+<span class="num"><a href="#3">3</a></span><span></span>
+<span class="num"><a href="#4">4</a></span><span><span class="sd">    Optional casefold is a flag specifying whether a lowercase alphabet is</span></span>
+<span class="num"><a href="#5">5</a></span><span><span class="sd">    acceptable as input.  For security purposes, the default is False.</span></span>
+<span class="num"><a href="#6">6</a></span><span></span>
+<span class="num"><a href="#7">7</a></span><span><span class="sd">    ignorechars should be a byte string containing characters to ignore</span></span>
+<span class="num"><a href="#8">8</a></span><span><span class="sd">    from the input.</span></span>
+<span class="num"><a href="#9">9</a></span><span></span>
+<span class="num"><a href="#10">10</a></span><span><span class="sd">    The result is returned as a bytes object.  A binascii.Error is raised if</span></span>
+<span class="num"><a href="#11">11</a></span><span><span class="sd">    s is incorrectly padded or if there are non-alphabet characters present</span></span>
+<span class="num"><a href="#12">12</a></span><span><span class="sd">    in the input.</span></span>
+<span class="num"><a href="#13">13</a></span><span><span class="sd">    """</span></span>
+<span class="num"><a href="#14">14</a></span><span class="full run">    <span class="k">if</span> <span class="ow">not</span> <span class="n">casefold</span><span class="p">:</span></span>
+<span class="num"><a href="#15">15</a></span><span class="full run">        <span class="n">s</span> <span class="o">=</span> <span class="n">_bytes_from_decode_data</span><span class="p">(</span><span class="n">s</span><span class="p">)</span></span>
+<span class="num"><a href="#16">16</a></span><span class="full run">        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">ignorechars</span><span class="p">,</span> <span class="nb">bytes</span><span class="p">):</span></span>
+<span class="num"><a href="#17">17</a></span><span class="full run">            <span class="n">ignorechars</span> <span class="o">=</span> <span class="nb">bytes</span><span class="p">(</span><span class="nb">memoryview</span><span class="p">(</span><span class="n">ignorechars</span><span class="p">))</span></span>
+<span class="num"><a href="#18">18</a></span><span class="full not_run">        <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="sa">b</span><span class="s1">'abcdef'</span><span class="p">:</span></span>
+<span class="num"><a href="#19">19</a></span><span class="full not_run">            <span class="k">if</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">s</span> <span class="ow">and</span> <span class="n">b</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">ignorechars</span><span class="p">:</span></span>
+<span class="num"><a href="#20">20</a></span><span class="full not_run">                <span class="k">raise</span> <span class="n">binascii</span><span class="o">.</span><span class="n">Error</span><span class="p">(</span><span class="s1">'Non-base16 digit found'</span><span class="p">)</span></span>
+<span class="num"><a href="#21">21</a></span><span class="full not_run">        <span class="n">s</span> <span class="o">=</span> <span class="n">s</span><span class="o">.</span><span class="n">translate</span><span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="n">delete</span><span class="o">=</span><span class="sa">b</span><span class="s1">'abcdef'</span><span class="p">)</span></span>
+<span class="num"><a href="#22">22</a></span><span class="full not_run">    <span class="k">return</span> <span class="n">binascii</span><span class="o">.</span><span class="n">unhexlify</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">ignorechars</span><span class="o">=</span><span class="n">ignorechars</span><span class="p">)</span></span>
+            </pre>
+            <hr>
+            <h3 id="call-4">base64.b16decode (1)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.03 (1/33)
+                </button>
+                <button>
+                    Path pos: 5 out of 6
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">b16decode</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">casefold</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">ignorechars</span><span class="o">=</span><span class="sa">b</span><span class="s1">''</span><span class="p">):</span></span>
+<span class="num"><a href="#2">2</a></span><span><span class="w">    </span><span class="sd">"""Decode the Base16 encoded bytes-like object or ASCII string s.</span></span>
+<span class="num"><a href="#3">3</a></span><span></span>
+<span class="num"><a href="#4">4</a></span><span><span class="sd">    Optional casefold is a flag specifying whether a lowercase alphabet is</span></span>
+<span class="num"><a href="#5">5</a></span><span><span class="sd">    acceptable as input.  For security purposes, the default is False.</span></span>
+<span class="num"><a href="#6">6</a></span><span></span>
+<span class="num"><a href="#7">7</a></span><span><span class="sd">    ignorechars should be a byte string containing characters to ignore</span></span>
+<span class="num"><a href="#8">8</a></span><span><span class="sd">    from the input.</span></span>
+<span class="num"><a href="#9">9</a></span><span></span>
+<span class="num"><a href="#10">10</a></span><span><span class="sd">    The result is returned as a bytes object.  A binascii.Error is raised if</span></span>
+<span class="num"><a href="#11">11</a></span><span><span class="sd">    s is incorrectly padded or if there are non-alphabet characters present</span></span>
+<span class="num"><a href="#12">12</a></span><span><span class="sd">    in the input.</span></span>
+<span class="num"><a href="#13">13</a></span><span><span class="sd">    """</span></span>
+<span class="num"><a href="#14">14</a></span><span class="full run">    <span class="k">if</span> <span class="ow">not</span> <span class="n">casefold</span><span class="p">:</span></span>
+<span class="num"><a href="#15">15</a></span><span class="full run">        <span class="n">s</span> <span class="o">=</span> <span class="n">_bytes_from_decode_data</span><span class="p">(</span><span class="n">s</span><span class="p">)</span></span>
+<span class="num"><a href="#16">16</a></span><span class="full run">        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">ignorechars</span><span class="p">,</span> <span class="nb">bytes</span><span class="p">):</span></span>
+<span class="num"><a href="#17">17</a></span><span class="full run">            <span class="n">ignorechars</span> <span class="o">=</span> <span class="nb">bytes</span><span class="p">(</span><span class="nb">memoryview</span><span class="p">(</span><span class="n">ignorechars</span><span class="p">))</span></span>
+<span class="num"><a href="#18">18</a></span><span class="full run">        <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="sa">b</span><span class="s1">'abcdef'</span><span class="p">:</span></span>
+<span class="num"><a href="#19">19</a></span><span class="full run">            <span class="k">if</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">s</span> <span class="ow">and</span> <span class="n">b</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">ignorechars</span><span class="p">:</span></span>
+<span class="num"><a href="#20">20</a></span><span class="full not_run">                <span class="k">raise</span> <span class="n">binascii</span><span class="o">.</span><span class="n">Error</span><span class="p">(</span><span class="s1">'Non-base16 digit found'</span><span class="p">)</span></span>
+<span class="num"><a href="#21">21</a></span><span class="full run">        <span class="n">s</span> <span class="o">=</span> <span class="n">s</span><span class="o">.</span><span class="n">translate</span><span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="n">delete</span><span class="o">=</span><span class="sa">b</span><span class="s1">'abcdef'</span><span class="p">)</span></span>
+<span class="num"><a href="#22">22</a></span><span class="full run">    <span class="k">return</span> <span class="n">binascii</span><span class="o">.</span><span class="n">unhexlify</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">ignorechars</span><span class="o">=</span><span class="n">ignorechars</span><span class="p">)</span></span>
+            </pre>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <title>test_apis.TestConfigParsing.testPreserveNone</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=emulateIE7" />
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>&#128270;</text></svg>">
+    <link rel="stylesheet" href="highlight.css" type="text/css">
+</head>
+<body class="pyfile">
+    <div id="source">
+        <div class="highlight">
+            <div id="header">
+                <div class="content">
+                    <h1>Test: test_apis.TestConfigParsing.testPreserveNone</h1>
+                    <span>Methods: 1, </span>
+                    <span>Paths: 2, </span>
+                    <span>Calls: 2</span>
+                    <p>
+                        <button title="markdown.util.parseBoolValue: path 4" onclick="location.hash = 'call-1'">4</button>
+                        <button title="markdown.util.parseBoolValue: path 4" onclick="location.hash = 'call-2'">4</button>
+                    </p>
+                    <div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">testPreserveNone</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertIsNone</span><span class="p">(</span><span class="n">markdown</span><span class="o">.</span><span class="n">util</span><span class="o">.</span><span class="n">parseBoolValue</span><span class="p">(</span><span class="s1">'None'</span><span class="p">,</span> <span class="n">preserve_none</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertIsNone</span><span class="p">(</span><span class="n">markdown</span><span class="o">.</span><span class="n">util</span><span class="o">.</span><span class="n">parseBoolValue</span><span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="n">preserve_none</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
+</pre></div>
+                    <span><a href="index.html">Home</a></span>
+                </div>
+            </div>
+            <hr>
+            <h3 id="call-1">markdown.util.parseBoolValue (1)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.00 (1/243)
+                </button>
+                <button>
+                    Path pos: 4 out of 7
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">parseBoolValue</span><span class="p">(</span><span class="n">value</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="n">fail_on_errors</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span> <span class="n">preserve_none</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span></span>
+<span class="num"><a href="#2">2</a></span><span><span class="w">    </span><span class="sd">"""Parses a string representing a boolean value. If parsing was successful,</span></span>
+<span class="num"><a href="#3">3</a></span><span><span class="sd">       returns `True` or `False`. If `preserve_none=True`, returns `True`, `False`,</span></span>
+<span class="num"><a href="#4">4</a></span><span><span class="sd">       or `None`. If parsing was not successful, raises `ValueError`, or, if</span></span>
+<span class="num"><a href="#5">5</a></span><span><span class="sd">       `fail_on_errors=False`, returns `None`."""</span></span>
+<span class="num"><a href="#6">6</a></span><span class="full run">    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span></span>
+<span class="num"><a href="#7">7</a></span><span class="full not_run">        <span class="k">if</span> <span class="n">preserve_none</span> <span class="ow">and</span> <span class="n">value</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span></span>
+<span class="num"><a href="#8">8</a></span><span class="full not_run">            <span class="k">return</span> <span class="n">value</span></span>
+<span class="num"><a href="#9">9</a></span><span class="full not_run">        <span class="k">return</span> <span class="nb">bool</span><span class="p">(</span><span class="n">value</span><span class="p">)</span></span>
+<span class="num"><a href="#10">10</a></span><span class="full run">    <span class="k">elif</span> <span class="n">preserve_none</span> <span class="ow">and</span> <span class="n">value</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="o">==</span> <span class="s1">'none'</span><span class="p">:</span></span>
+<span class="num"><a href="#11">11</a></span><span class="full run">        <span class="k">return</span> <span class="kc">None</span></span>
+<span class="num"><a href="#12">12</a></span><span class="full not_run">    <span class="k">elif</span> <span class="n">value</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="ow">in</span> <span class="p">(</span><span class="s1">'true'</span><span class="p">,</span> <span class="s1">'yes'</span><span class="p">,</span> <span class="s1">'y'</span><span class="p">,</span> <span class="s1">'on'</span><span class="p">,</span> <span class="s1">'1'</span><span class="p">):</span></span>
+<span class="num"><a href="#13">13</a></span><span class="full not_run">        <span class="k">return</span> <span class="kc">True</span></span>
+<span class="num"><a href="#14">14</a></span><span class="full not_run">    <span class="k">elif</span> <span class="n">value</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="ow">in</span> <span class="p">(</span><span class="s1">'false'</span><span class="p">,</span> <span class="s1">'no'</span><span class="p">,</span> <span class="s1">'n'</span><span class="p">,</span> <span class="s1">'off'</span><span class="p">,</span> <span class="s1">'0'</span><span class="p">,</span> <span class="s1">'none'</span><span class="p">):</span></span>
+<span class="num"><a href="#15">15</a></span><span class="full not_run">        <span class="k">return</span> <span class="kc">False</span></span>
+<span class="num"><a href="#16">16</a></span><span class="full not_run">    <span class="k">elif</span> <span class="n">fail_on_errors</span><span class="p">:</span></span>
+<span class="num"><a href="#17">17</a></span><span class="full not_run">        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">'Cannot parse bool value: </span><span class="si">%r</span><span class="s1">'</span> <span class="o">%</span> <span class="n">value</span><span class="p">)</span></span>
+            </pre>
+            <hr>
+            <h3 id="call-2">markdown.util.parseBoolValue (1)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.00 (1/243)
+                </button>
+                <button>
+                    Path pos: 4 out of 7
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">parseBoolValue</span><span class="p">(</span><span class="n">value</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="n">fail_on_errors</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span> <span class="n">preserve_none</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span></span>
+<span class="num"><a href="#2">2</a></span><span><span class="w">    </span><span class="sd">"""Parses a string representing a boolean value. If parsing was successful,</span></span>
+<span class="num"><a href="#3">3</a></span><span><span class="sd">       returns `True` or `False`. If `preserve_none=True`, returns `True`, `False`,</span></span>
+<span class="num"><a href="#4">4</a></span><span><span class="sd">       or `None`. If parsing was not successful, raises `ValueError`, or, if</span></span>
+<span class="num"><a href="#5">5</a></span><span><span class="sd">       `fail_on_errors=False`, returns `None`."""</span></span>
+<span class="num"><a href="#6">6</a></span><span class="full run">    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span></span>
+<span class="num"><a href="#7">7</a></span><span class="full run">        <span class="k">if</span> <span class="n">preserve_none</span> <span class="ow">and</span> <span class="n">value</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span></span>
+<span class="num"><a href="#8">8</a></span><span class="full run">            <span class="k">return</span> <span class="n">value</span></span>
+<span class="num"><a href="#9">9</a></span><span class="full not_run">        <span class="k">return</span> <span class="nb">bool</span><span class="p">(</span><span class="n">value</span><span class="p">)</span></span>
+<span class="num"><a href="#10">10</a></span><span class="full not_run">    <span class="k">elif</span> <span class="n">preserve_none</span> <span class="ow">and</span> <span class="n">value</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="o">==</span> <span class="s1">'none'</span><span class="p">:</span></span>
+<span class="num"><a href="#11">11</a></span><span class="full not_run">        <span class="k">return</span> <span class="kc">None</span></span>
+<span class="num"><a href="#12">12</a></span><span class="full not_run">    <span class="k">elif</span> <span class="n">value</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="ow">in</span> <span class="p">(</span><span class="s1">'true'</span><span class="p">,</span> <span class="s1">'yes'</span><span class="p">,</span> <span class="s1">'y'</span><span class="p">,</span> <span class="s1">'on'</span><span class="p">,</span> <span class="s1">'1'</span><span class="p">):</span></span>
+<span class="num"><a href="#13">13</a></span><span class="full not_run">        <span class="k">return</span> <span class="kc">True</span></span>
+<span class="num"><a href="#14">14</a></span><span class="full not_run">    <span class="k">elif</span> <span class="n">value</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="ow">in</span> <span class="p">(</span><span class="s1">'false'</span><span class="p">,</span> <span class="s1">'no'</span><span class="p">,</span> <span class="s1">'n'</span><span class="p">,</span> <span class="s1">'off'</span><span class="p">,</span> <span class="s1">'0'</span><span class="p">,</span> <span class="s1">'none'</span><span class="p">):</span></span>
+<span class="num"><a href="#15">15</a></span><span class="full not_run">        <span class="k">return</span> <span class="kc">False</span></span>
+<span class="num"><a href="#16">16</a></span><span class="full not_run">    <span class="k">elif</span> <span class="n">fail_on_errors</span><span class="p">:</span></span>
+<span class="num"><a href="#17">17</a></span><span class="full not_run">        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">'Cannot parse bool value: </span><span class="si">%r</span><span class="s1">'</span> <span class="o">%</span> <span class="n">value</span><span class="p">)</span></span>
+            </pre>
+        </div>
+    </div>
+</body>
+</html>

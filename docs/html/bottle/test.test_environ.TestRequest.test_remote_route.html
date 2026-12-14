@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <title>test.test_environ.TestRequest.test_remote_route</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=emulateIE7" />
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>&#128270;</text></svg>">
+    <link rel="stylesheet" href="highlight.css" type="text/css">
+</head>
+<body class="pyfile">
+    <div id="source">
+        <div class="highlight">
+            <div id="header">
+                <div class="content">
+                    <h1>Test: test.test_environ.TestRequest.test_remote_route</h1>
+                    <span>Methods: 1, </span>
+                    <span>Paths: 2, </span>
+                    <span>Calls: 4</span>
+                    <p>
+                        <button title="bottle.BaseRequest.remote_route: path 1" onclick="location.hash = 'call-1'">1</button>
+                        <button title="bottle.BaseRequest.remote_route: path 1" onclick="location.hash = 'call-2'">1</button>
+                    </p>
+                    <div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">test_remote_route</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">ips</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'1.2.3.4'</span><span class="p">,</span> <span class="s1">'2.3.4.5'</span><span class="p">,</span> <span class="s1">'3.4.5.6'</span><span class="p">]</span>
+        <span class="n">r</span> <span class="o">=</span> <span class="n">BaseRequest</span><span class="p">({})</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">remote_route</span><span class="p">,</span> <span class="p">[])</span>
+        <span class="n">r</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s1">'HTTP_X_FORWARDED_FOR'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">', '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">ips</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">remote_route</span><span class="p">,</span> <span class="n">ips</span><span class="p">)</span>
+        <span class="n">r</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s1">'REMOTE_ADDR'</span><span class="p">]</span> <span class="o">=</span> <span class="n">ips</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">remote_route</span><span class="p">,</span> <span class="n">ips</span><span class="p">)</span>
+        <span class="k">del</span> <span class="n">r</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s1">'HTTP_X_FORWARDED_FOR'</span><span class="p">]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">remote_route</span><span class="p">,</span> <span class="p">[</span><span class="n">ips</span><span class="p">[</span><span class="mi">1</span><span class="p">]])</span>
+</pre></div>
+                    <span><a href="index.html">Home</a></span>
+                </div>
+            </div>
+            <hr>
+            <h3 id="call-1">bottle.BaseRequest.remote_route (2)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.50 (4/8)
+                </button>
+                <button>
+                    Path pos: 1 out of 2
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="nd">@property</span></span>
+<span class="num"><a href="#2">2</a></span><span>    <span class="k">def</span><span class="w"> </span><span class="nf">remote_route</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span></span>
+<span class="num"><a href="#3">3</a></span><span><span class="w">        </span><span class="sd">""" A list of all IPs that were involved in this request, starting with</span></span>
+<span class="num"><a href="#4">4</a></span><span><span class="sd">            the client IP and followed by zero or more proxies. This does only</span></span>
+<span class="num"><a href="#5">5</a></span><span><span class="sd">            work if all proxies support the ```X-Forwarded-For`` header. Note</span></span>
+<span class="num"><a href="#6">6</a></span><span><span class="sd">            that this information can be forged by malicious clients. """</span></span>
+<span class="num"><a href="#7">7</a></span><span class="full run">        <span class="n">proxy</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'HTTP_X_FORWARDED_FOR'</span><span class="p">)</span></span>
+<span class="num"><a href="#8">8</a></span><span class="full run">        <span class="k">if</span> <span class="n">proxy</span><span class="p">:</span> <span class="k">return</span> <span class="p">[</span><span class="n">ip</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="k">for</span> <span class="n">ip</span> <span class="ow">in</span> <span class="n">proxy</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">','</span><span class="p">)]</span></span>
+<span class="num"><a href="#9">9</a></span><span class="full run">        <span class="n">remote</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'REMOTE_ADDR'</span><span class="p">)</span></span>
+<span class="num"><a href="#10">10</a></span><span class="full run">        <span class="k">return</span> <span class="p">[</span><span class="n">remote</span><span class="p">]</span> <span class="k">if</span> <span class="n">remote</span> <span class="k">else</span> <span class="p">[]</span></span>
+            </pre>
+            <hr>
+            <h3 id="call-2">bottle.BaseRequest.remote_route (2)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.50 (4/8)
+                </button>
+                <button>
+                    Path pos: 1 out of 2
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="nd">@property</span></span>
+<span class="num"><a href="#2">2</a></span><span>    <span class="k">def</span><span class="w"> </span><span class="nf">remote_route</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span></span>
+<span class="num"><a href="#3">3</a></span><span><span class="w">        </span><span class="sd">""" A list of all IPs that were involved in this request, starting with</span></span>
+<span class="num"><a href="#4">4</a></span><span><span class="sd">            the client IP and followed by zero or more proxies. This does only</span></span>
+<span class="num"><a href="#5">5</a></span><span><span class="sd">            work if all proxies support the ```X-Forwarded-For`` header. Note</span></span>
+<span class="num"><a href="#6">6</a></span><span><span class="sd">            that this information can be forged by malicious clients. """</span></span>
+<span class="num"><a href="#7">7</a></span><span class="full run">        <span class="n">proxy</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'HTTP_X_FORWARDED_FOR'</span><span class="p">)</span></span>
+<span class="num"><a href="#8">8</a></span><span class="full run">        <span class="k">if</span> <span class="n">proxy</span><span class="p">:</span> <span class="k">return</span> <span class="p">[</span><span class="n">ip</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="k">for</span> <span class="n">ip</span> <span class="ow">in</span> <span class="n">proxy</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">','</span><span class="p">)]</span></span>
+<span class="num"><a href="#9">9</a></span><span class="full not_run">        <span class="n">remote</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'REMOTE_ADDR'</span><span class="p">)</span></span>
+<span class="num"><a href="#10">10</a></span><span class="full not_run">        <span class="k">return</span> <span class="p">[</span><span class="n">remote</span><span class="p">]</span> <span class="k">if</span> <span class="n">remote</span> <span class="k">else</span> <span class="p">[]</span></span>
+            </pre>
+        </div>
+    </div>
+</body>
+</html>

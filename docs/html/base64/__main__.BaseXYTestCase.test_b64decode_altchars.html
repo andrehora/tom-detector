@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <title>__main__.BaseXYTestCase.test_b64decode_altchars</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=emulateIE7" />
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>&#128270;</text></svg>">
+    <link rel="stylesheet" href="highlight.css" type="text/css">
+</head>
+<body class="pyfile">
+    <div id="source">
+        <div class="highlight">
+            <div id="header">
+                <div class="content">
+                    <h1>Test: __main__.BaseXYTestCase.test_b64decode_altchars</h1>
+                    <span>Methods: 1, </span>
+                    <span>Paths: 3, </span>
+                    <span>Calls: 45</span>
+                    <p>
+                        <button title="base64.b64decode: path 4" onclick="location.hash = 'call-1'">4</button>
+                        <button title="base64.b64decode: path 6" onclick="location.hash = 'call-2'">6</button>
+                        <button title="base64.b64decode: path 8" onclick="location.hash = 'call-3'">8</button>
+                    </p>
+                    <div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">test_b64decode_altchars</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="c1"># Test with arbitrary alternative characters</span>
+        <span class="n">eq</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span>
+        <span class="n">res</span> <span class="o">=</span> <span class="sa">b</span><span class="s1">'</span><span class="se">\xd3</span><span class="s1">V</span><span class="se">\xbe</span><span class="s1">o</span><span class="se">\xf7\x1d</span><span class="s1">'</span>
+        <span class="k">for</span> <span class="n">altchars</span> <span class="ow">in</span> <span class="sa">b</span><span class="s1">'*$'</span><span class="p">,</span> <span class="sa">b</span><span class="s1">'+/'</span><span class="p">,</span> <span class="sa">b</span><span class="s1">'/+'</span><span class="p">,</span> <span class="sa">b</span><span class="s1">'+_'</span><span class="p">,</span> <span class="sa">b</span><span class="s1">'-+'</span><span class="p">,</span> <span class="sa">b</span><span class="s1">'-/'</span><span class="p">,</span> <span class="sa">b</span><span class="s1">'/_'</span><span class="p">:</span>
+            <span class="n">data</span> <span class="o">=</span> <span class="sa">b</span><span class="s1">'01a</span><span class="si">%c</span><span class="s1">b</span><span class="si">%c</span><span class="s1">cd'</span> <span class="o">%</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">altchars</span><span class="p">)</span>
+            <span class="n">data_str</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="s1">'ascii'</span><span class="p">)</span>
+            <span class="n">altchars_str</span> <span class="o">=</span> <span class="n">altchars</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="s1">'ascii'</span><span class="p">)</span>
+            <span class="n">eq</span><span class="p">(</span><span class="n">base64</span><span class="o">.</span><span class="n">b64decode</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">altchars</span><span class="o">=</span><span class="n">altchars</span><span class="p">),</span> <span class="n">res</span><span class="p">)</span>
+            <span class="n">eq</span><span class="p">(</span><span class="n">base64</span><span class="o">.</span><span class="n">b64decode</span><span class="p">(</span><span class="n">data_str</span><span class="p">,</span> <span class="n">altchars</span><span class="o">=</span><span class="n">altchars</span><span class="p">),</span> <span class="n">res</span><span class="p">)</span>
+            <span class="n">eq</span><span class="p">(</span><span class="n">base64</span><span class="o">.</span><span class="n">b64decode</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">altchars</span><span class="o">=</span><span class="n">altchars_str</span><span class="p">),</span> <span class="n">res</span><span class="p">)</span>
+            <span class="n">eq</span><span class="p">(</span><span class="n">base64</span><span class="o">.</span><span class="n">b64decode</span><span class="p">(</span><span class="n">data_str</span><span class="p">,</span> <span class="n">altchars</span><span class="o">=</span><span class="n">altchars_str</span><span class="p">),</span> <span class="n">res</span><span class="p">)</span>
+            <span class="n">eq</span><span class="p">(</span><span class="n">base64</span><span class="o">.</span><span class="n">b64decode</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">altchars</span><span class="o">=</span><span class="n">altchars</span><span class="p">,</span> <span class="n">ignorechars</span><span class="o">=</span><span class="sa">b</span><span class="s1">'</span><span class="se">\n</span><span class="s1">'</span><span class="p">),</span> <span class="n">res</span><span class="p">)</span>
+        <span class="n">eq</span><span class="p">(</span><span class="n">base64</span><span class="o">.</span><span class="n">b64decode</span><span class="p">(</span><span class="sa">b</span><span class="s1">'/----'</span><span class="p">,</span> <span class="n">altchars</span><span class="o">=</span><span class="sa">b</span><span class="s1">'-+'</span><span class="p">,</span> <span class="n">ignorechars</span><span class="o">=</span><span class="sa">b</span><span class="s1">'/'</span><span class="p">),</span> <span class="sa">b</span><span class="s1">'</span><span class="se">\xfb\xef\xbe</span><span class="s1">'</span><span class="p">)</span>
+        <span class="n">eq</span><span class="p">(</span><span class="n">base64</span><span class="o">.</span><span class="n">b64decode</span><span class="p">(</span><span class="sa">b</span><span class="s1">'/----'</span><span class="p">,</span> <span class="n">altchars</span><span class="o">=</span><span class="sa">b</span><span class="s1">'+-'</span><span class="p">,</span> <span class="n">ignorechars</span><span class="o">=</span><span class="sa">b</span><span class="s1">'/'</span><span class="p">),</span> <span class="sa">b</span><span class="s1">'</span><span class="se">\xff\xff\xff</span><span class="s1">'</span><span class="p">)</span>
+        <span class="n">eq</span><span class="p">(</span><span class="n">base64</span><span class="o">.</span><span class="n">b64decode</span><span class="p">(</span><span class="sa">b</span><span class="s1">'+----'</span><span class="p">,</span> <span class="n">altchars</span><span class="o">=</span><span class="sa">b</span><span class="s1">'-/'</span><span class="p">,</span> <span class="n">ignorechars</span><span class="o">=</span><span class="sa">b</span><span class="s1">'+'</span><span class="p">),</span> <span class="sa">b</span><span class="s1">'</span><span class="se">\xfb\xef\xbe</span><span class="s1">'</span><span class="p">)</span>
+        <span class="n">eq</span><span class="p">(</span><span class="n">base64</span><span class="o">.</span><span class="n">b64decode</span><span class="p">(</span><span class="sa">b</span><span class="s1">'+----'</span><span class="p">,</span> <span class="n">altchars</span><span class="o">=</span><span class="sa">b</span><span class="s1">'/-'</span><span class="p">,</span> <span class="n">ignorechars</span><span class="o">=</span><span class="sa">b</span><span class="s1">'+'</span><span class="p">),</span> <span class="sa">b</span><span class="s1">'</span><span class="se">\xff\xff\xff</span><span class="s1">'</span><span class="p">)</span>
+        <span class="n">eq</span><span class="p">(</span><span class="n">base64</span><span class="o">.</span><span class="n">b64decode</span><span class="p">(</span><span class="sa">b</span><span class="s1">'+/+/'</span><span class="p">,</span> <span class="n">altchars</span><span class="o">=</span><span class="sa">b</span><span class="s1">'/+'</span><span class="p">,</span> <span class="n">ignorechars</span><span class="o">=</span><span class="sa">b</span><span class="s1">''</span><span class="p">),</span> <span class="sa">b</span><span class="s1">'</span><span class="se">\xff\xef\xfe</span><span class="s1">'</span><span class="p">)</span>
+        <span class="n">eq</span><span class="p">(</span><span class="n">base64</span><span class="o">.</span><span class="n">b64decode</span><span class="p">(</span><span class="sa">b</span><span class="s1">'/+/+'</span><span class="p">,</span> <span class="n">altchars</span><span class="o">=</span><span class="sa">b</span><span class="s1">'+/'</span><span class="p">,</span> <span class="n">ignorechars</span><span class="o">=</span><span class="sa">b</span><span class="s1">''</span><span class="p">),</span> <span class="sa">b</span><span class="s1">'</span><span class="se">\xff\xef\xfe</span><span class="s1">'</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertRaises</span><span class="p">(</span><span class="ne">ValueError</span><span class="p">,</span> <span class="n">base64</span><span class="o">.</span><span class="n">b64decode</span><span class="p">,</span> <span class="sa">b</span><span class="s1">''</span><span class="p">,</span> <span class="n">altchars</span><span class="o">=</span><span class="sa">b</span><span class="s1">'+'</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertRaises</span><span class="p">(</span><span class="ne">ValueError</span><span class="p">,</span> <span class="n">base64</span><span class="o">.</span><span class="n">b64decode</span><span class="p">,</span> <span class="sa">b</span><span class="s1">''</span><span class="p">,</span> <span class="n">altchars</span><span class="o">=</span><span class="sa">b</span><span class="s1">'+/-'</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertRaises</span><span class="p">(</span><span class="ne">ValueError</span><span class="p">,</span> <span class="n">base64</span><span class="o">.</span><span class="n">b64decode</span><span class="p">,</span> <span class="s1">''</span><span class="p">,</span> <span class="n">altchars</span><span class="o">=</span><span class="s1">'+'</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertRaises</span><span class="p">(</span><span class="ne">ValueError</span><span class="p">,</span> <span class="n">base64</span><span class="o">.</span><span class="n">b64decode</span><span class="p">,</span> <span class="s1">''</span><span class="p">,</span> <span class="n">altchars</span><span class="o">=</span><span class="s1">'+/-'</span><span class="p">)</span>
+</pre></div>
+                    <span><a href="index.html">Home</a></span>
+                </div>
+            </div>
+            <hr>
+            <h3 id="call-1">base64.b64decode (28)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.10 (28/291)
+                </button>
+                <button>
+                    Path pos: 4 out of 15
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">b64decode</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">altchars</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">validate</span><span class="o">=</span><span class="n">_NOT_SPECIFIED</span><span class="p">,</span></span>
+<span class="num"><a href="#2">2</a></span><span>              <span class="o">*</span><span class="p">,</span> <span class="n">padded</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">ignorechars</span><span class="o">=</span><span class="n">_NOT_SPECIFIED</span><span class="p">,</span> <span class="n">canonical</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span></span>
+<span class="num"><a href="#3">3</a></span><span><span class="w">    </span><span class="sd">"""Decode the Base64 encoded bytes-like object or ASCII string s.</span></span>
+<span class="num"><a href="#4">4</a></span><span></span>
+<span class="num"><a href="#5">5</a></span><span><span class="sd">    Optional altchars must be a bytes-like object or ASCII string of length 2</span></span>
+<span class="num"><a href="#6">6</a></span><span><span class="sd">    which specifies the alternative alphabet used instead of the '+' and '/'</span></span>
+<span class="num"><a href="#7">7</a></span><span><span class="sd">    characters.</span></span>
+<span class="num"><a href="#8">8</a></span><span></span>
+<span class="num"><a href="#9">9</a></span><span><span class="sd">    If padded is false, padding in input is not required.</span></span>
+<span class="num"><a href="#10">10</a></span><span></span>
+<span class="num"><a href="#11">11</a></span><span><span class="sd">    The result is returned as a bytes object.  A binascii.Error is raised if</span></span>
+<span class="num"><a href="#12">12</a></span><span><span class="sd">    s is incorrectly padded.</span></span>
+<span class="num"><a href="#13">13</a></span><span></span>
+<span class="num"><a href="#14">14</a></span><span><span class="sd">    If ignorechars is specified, it should be a byte string containing</span></span>
+<span class="num"><a href="#15">15</a></span><span><span class="sd">    characters to ignore from the input.  The default value of validate is</span></span>
+<span class="num"><a href="#16">16</a></span><span><span class="sd">    True if ignorechars is specified, False otherwise.</span></span>
+<span class="num"><a href="#17">17</a></span><span></span>
+<span class="num"><a href="#18">18</a></span><span><span class="sd">    If validate is false, characters that are neither in the normal base-64</span></span>
+<span class="num"><a href="#19">19</a></span><span><span class="sd">    alphabet nor the alternative alphabet are discarded prior to the</span></span>
+<span class="num"><a href="#20">20</a></span><span><span class="sd">    padding check.  If validate is true, these non-alphabet characters in</span></span>
+<span class="num"><a href="#21">21</a></span><span><span class="sd">    the input result in a binascii.Error if they are not in ignorechars.</span></span>
+<span class="num"><a href="#22">22</a></span><span><span class="sd">    For more information about the strict base64 check, see:</span></span>
+<span class="num"><a href="#23">23</a></span><span></span>
+<span class="num"><a href="#24">24</a></span><span><span class="sd">    https://docs.python.org/3.11/library/binascii.html#binascii.a2b_base64</span></span>
+<span class="num"><a href="#25">25</a></span><span><span class="sd">    """</span></span>
+<span class="num"><a href="#26">26</a></span><span class="full run">    <span class="n">s</span> <span class="o">=</span> <span class="n">_bytes_from_decode_data</span><span class="p">(</span><span class="n">s</span><span class="p">)</span></span>
+<span class="num"><a href="#27">27</a></span><span class="full run">    <span class="k">if</span> <span class="n">validate</span> <span class="ow">is</span> <span class="n">_NOT_SPECIFIED</span><span class="p">:</span></span>
+<span class="num"><a href="#28">28</a></span><span class="full run">        <span class="n">validate</span> <span class="o">=</span> <span class="n">ignorechars</span> <span class="ow">is</span> <span class="ow">not</span> <span class="n">_NOT_SPECIFIED</span></span>
+<span class="num"><a href="#29">29</a></span><span class="full run">    <span class="n">badchar</span> <span class="o">=</span> <span class="kc">None</span></span>
+<span class="num"><a href="#30">30</a></span><span class="full run">    <span class="k">if</span> <span class="n">altchars</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span></span>
+<span class="num"><a href="#31">31</a></span><span class="full run">        <span class="n">altchars</span> <span class="o">=</span> <span class="n">_bytes_from_decode_data</span><span class="p">(</span><span class="n">altchars</span><span class="p">)</span></span>
+<span class="num"><a href="#32">32</a></span><span class="full run">        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">altchars</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">2</span><span class="p">:</span></span>
+<span class="num"><a href="#33">33</a></span><span class="full not_run">            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s1">'invalid altchars: </span><span class="si">{</span><span class="n">altchars</span><span class="si">!r}</span><span class="s1">'</span><span class="p">)</span></span>
+<span class="num"><a href="#34">34</a></span><span class="full run">        <span class="k">if</span> <span class="n">ignorechars</span> <span class="ow">is</span> <span class="n">_NOT_SPECIFIED</span><span class="p">:</span></span>
+<span class="num"><a href="#35">35</a></span><span class="full run">            <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="sa">b</span><span class="s1">'+/'</span><span class="p">:</span></span>
+<span class="num"><a href="#36">36</a></span><span class="full run">                <span class="k">if</span> <span class="n">b</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">altchars</span> <span class="ow">and</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">s</span><span class="p">:</span></span>
+<span class="num"><a href="#37">37</a></span><span class="full not_run">                    <span class="n">badchar</span> <span class="o">=</span> <span class="n">b</span></span>
+<span class="num"><a href="#38">38</a></span><span class="full not_run">                    <span class="k">break</span></span>
+<span class="num"><a href="#39">39</a></span><span class="full run">            <span class="n">s</span> <span class="o">=</span> <span class="n">s</span><span class="o">.</span><span class="n">translate</span><span class="p">(</span><span class="nb">bytes</span><span class="o">.</span><span class="n">maketrans</span><span class="p">(</span><span class="n">altchars</span><span class="p">,</span> <span class="sa">b</span><span class="s1">'+/'</span><span class="p">))</span></span>
+<span class="num"><a href="#40">40</a></span><span>        <span class="k">else</span><span class="p">:</span></span>
+<span class="num"><a href="#41">41</a></span><span class="full not_run">            <span class="n">alphabet</span> <span class="o">=</span> <span class="n">binascii</span><span class="o">.</span><span class="n">BASE64_ALPHABET</span><span class="p">[:</span><span class="o">-</span><span class="mi">2</span><span class="p">]</span> <span class="o">+</span> <span class="n">altchars</span></span>
+<span class="num"><a href="#42">42</a></span><span class="full not_run">            <span class="k">return</span> <span class="n">binascii</span><span class="o">.</span><span class="n">a2b_base64</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">strict_mode</span><span class="o">=</span><span class="n">validate</span><span class="p">,</span></span>
+<span class="num"><a href="#43">43</a></span><span class="full not_run">                                       <span class="n">alphabet</span><span class="o">=</span><span class="n">alphabet</span><span class="p">,</span></span>
+<span class="num"><a href="#44">44</a></span><span class="full not_run">                                       <span class="n">padded</span><span class="o">=</span><span class="n">padded</span><span class="p">,</span> <span class="n">ignorechars</span><span class="o">=</span><span class="n">ignorechars</span><span class="p">,</span></span>
+<span class="num"><a href="#45">45</a></span><span class="full not_run">                                       <span class="n">canonical</span><span class="o">=</span><span class="n">canonical</span><span class="p">)</span></span>
+<span class="num"><a href="#46">46</a></span><span class="full run">    <span class="k">if</span> <span class="n">ignorechars</span> <span class="ow">is</span> <span class="n">_NOT_SPECIFIED</span><span class="p">:</span></span>
+<span class="num"><a href="#47">47</a></span><span class="full run">        <span class="n">ignorechars</span> <span class="o">=</span> <span class="sa">b</span><span class="s1">''</span></span>
+<span class="num"><a href="#48">48</a></span><span class="full run">    <span class="n">result</span> <span class="o">=</span> <span class="n">binascii</span><span class="o">.</span><span class="n">a2b_base64</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">strict_mode</span><span class="o">=</span><span class="n">validate</span><span class="p">,</span></span>
+<span class="num"><a href="#49">49</a></span><span class="full run">                                 <span class="n">padded</span><span class="o">=</span><span class="n">padded</span><span class="p">,</span> <span class="n">ignorechars</span><span class="o">=</span><span class="n">ignorechars</span><span class="p">,</span></span>
+<span class="num"><a href="#50">50</a></span><span class="full run">                                 <span class="n">canonical</span><span class="o">=</span><span class="n">canonical</span><span class="p">)</span></span>
+<span class="num"><a href="#51">51</a></span><span class="full run">    <span class="k">if</span> <span class="n">badchar</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span></span>
+<span class="num"><a href="#52">52</a></span><span class="full not_run">        <span class="kn">import</span><span class="w"> </span><span class="nn">warnings</span></span>
+<span class="num"><a href="#53">53</a></span><span class="full not_run">        <span class="k">if</span> <span class="n">validate</span><span class="p">:</span></span>
+<span class="num"><a href="#54">54</a></span><span class="full not_run">            <span class="n">warnings</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span><span class="sa">f</span><span class="s1">'invalid character </span><span class="si">{</span><span class="nb">chr</span><span class="p">(</span><span class="n">badchar</span><span class="p">)</span><span class="si">!a}</span><span class="s1"> in Base64 data '</span></span>
+<span class="num"><a href="#55">55</a></span><span class="full not_run">                          <span class="sa">f</span><span class="s1">'with altchars=</span><span class="si">{</span><span class="n">altchars</span><span class="si">!r}</span><span class="s1"> and validate=True '</span></span>
+<span class="num"><a href="#56">56</a></span><span>                          <span class="sa">f</span><span class="s1">'will be an error in future Python versions'</span><span class="p">,</span></span>
+<span class="num"><a href="#57">57</a></span><span class="full not_run">                          <span class="ne">DeprecationWarning</span><span class="p">,</span> <span class="n">stacklevel</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span></span>
+<span class="num"><a href="#58">58</a></span><span>        <span class="k">else</span><span class="p">:</span></span>
+<span class="num"><a href="#59">59</a></span><span class="full not_run">            <span class="n">warnings</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span><span class="sa">f</span><span class="s1">'invalid character </span><span class="si">{</span><span class="nb">chr</span><span class="p">(</span><span class="n">badchar</span><span class="p">)</span><span class="si">!a}</span><span class="s1"> in Base64 data '</span></span>
+<span class="num"><a href="#60">60</a></span><span class="full not_run">                          <span class="sa">f</span><span class="s1">'with altchars=</span><span class="si">{</span><span class="n">altchars</span><span class="si">!r}</span><span class="s1"> and validate=False '</span></span>
+<span class="num"><a href="#61">61</a></span><span>                          <span class="sa">f</span><span class="s1">'will be discarded in future Python versions'</span><span class="p">,</span></span>
+<span class="num"><a href="#62">62</a></span><span class="full not_run">                          <span class="ne">FutureWarning</span><span class="p">,</span> <span class="n">stacklevel</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span></span>
+<span class="num"><a href="#63">63</a></span><span class="full run">    <span class="k">return</span> <span class="n">result</span></span>
+            </pre>
+            <hr>
+            <h3 id="call-2">base64.b64decode (13)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.08 (23/291)
+                </button>
+                <button>
+                    Path pos: 6 out of 15
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">b64decode</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">altchars</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">validate</span><span class="o">=</span><span class="n">_NOT_SPECIFIED</span><span class="p">,</span></span>
+<span class="num"><a href="#2">2</a></span><span>              <span class="o">*</span><span class="p">,</span> <span class="n">padded</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">ignorechars</span><span class="o">=</span><span class="n">_NOT_SPECIFIED</span><span class="p">,</span> <span class="n">canonical</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span></span>
+<span class="num"><a href="#3">3</a></span><span><span class="w">    </span><span class="sd">"""Decode the Base64 encoded bytes-like object or ASCII string s.</span></span>
+<span class="num"><a href="#4">4</a></span><span></span>
+<span class="num"><a href="#5">5</a></span><span><span class="sd">    Optional altchars must be a bytes-like object or ASCII string of length 2</span></span>
+<span class="num"><a href="#6">6</a></span><span><span class="sd">    which specifies the alternative alphabet used instead of the '+' and '/'</span></span>
+<span class="num"><a href="#7">7</a></span><span><span class="sd">    characters.</span></span>
+<span class="num"><a href="#8">8</a></span><span></span>
+<span class="num"><a href="#9">9</a></span><span><span class="sd">    If padded is false, padding in input is not required.</span></span>
+<span class="num"><a href="#10">10</a></span><span></span>
+<span class="num"><a href="#11">11</a></span><span><span class="sd">    The result is returned as a bytes object.  A binascii.Error is raised if</span></span>
+<span class="num"><a href="#12">12</a></span><span><span class="sd">    s is incorrectly padded.</span></span>
+<span class="num"><a href="#13">13</a></span><span></span>
+<span class="num"><a href="#14">14</a></span><span><span class="sd">    If ignorechars is specified, it should be a byte string containing</span></span>
+<span class="num"><a href="#15">15</a></span><span><span class="sd">    characters to ignore from the input.  The default value of validate is</span></span>
+<span class="num"><a href="#16">16</a></span><span><span class="sd">    True if ignorechars is specified, False otherwise.</span></span>
+<span class="num"><a href="#17">17</a></span><span></span>
+<span class="num"><a href="#18">18</a></span><span><span class="sd">    If validate is false, characters that are neither in the normal base-64</span></span>
+<span class="num"><a href="#19">19</a></span><span><span class="sd">    alphabet nor the alternative alphabet are discarded prior to the</span></span>
+<span class="num"><a href="#20">20</a></span><span><span class="sd">    padding check.  If validate is true, these non-alphabet characters in</span></span>
+<span class="num"><a href="#21">21</a></span><span><span class="sd">    the input result in a binascii.Error if they are not in ignorechars.</span></span>
+<span class="num"><a href="#22">22</a></span><span><span class="sd">    For more information about the strict base64 check, see:</span></span>
+<span class="num"><a href="#23">23</a></span><span></span>
+<span class="num"><a href="#24">24</a></span><span><span class="sd">    https://docs.python.org/3.11/library/binascii.html#binascii.a2b_base64</span></span>
+<span class="num"><a href="#25">25</a></span><span><span class="sd">    """</span></span>
+<span class="num"><a href="#26">26</a></span><span class="full run">    <span class="n">s</span> <span class="o">=</span> <span class="n">_bytes_from_decode_data</span><span class="p">(</span><span class="n">s</span><span class="p">)</span></span>
+<span class="num"><a href="#27">27</a></span><span class="full run">    <span class="k">if</span> <span class="n">validate</span> <span class="ow">is</span> <span class="n">_NOT_SPECIFIED</span><span class="p">:</span></span>
+<span class="num"><a href="#28">28</a></span><span class="full run">        <span class="n">validate</span> <span class="o">=</span> <span class="n">ignorechars</span> <span class="ow">is</span> <span class="ow">not</span> <span class="n">_NOT_SPECIFIED</span></span>
+<span class="num"><a href="#29">29</a></span><span class="full run">    <span class="n">badchar</span> <span class="o">=</span> <span class="kc">None</span></span>
+<span class="num"><a href="#30">30</a></span><span class="full run">    <span class="k">if</span> <span class="n">altchars</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span></span>
+<span class="num"><a href="#31">31</a></span><span class="full run">        <span class="n">altchars</span> <span class="o">=</span> <span class="n">_bytes_from_decode_data</span><span class="p">(</span><span class="n">altchars</span><span class="p">)</span></span>
+<span class="num"><a href="#32">32</a></span><span class="full run">        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">altchars</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">2</span><span class="p">:</span></span>
+<span class="num"><a href="#33">33</a></span><span class="full not_run">            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s1">'invalid altchars: </span><span class="si">{</span><span class="n">altchars</span><span class="si">!r}</span><span class="s1">'</span><span class="p">)</span></span>
+<span class="num"><a href="#34">34</a></span><span class="full run">        <span class="k">if</span> <span class="n">ignorechars</span> <span class="ow">is</span> <span class="n">_NOT_SPECIFIED</span><span class="p">:</span></span>
+<span class="num"><a href="#35">35</a></span><span class="full not_run">            <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="sa">b</span><span class="s1">'+/'</span><span class="p">:</span></span>
+<span class="num"><a href="#36">36</a></span><span class="full not_run">                <span class="k">if</span> <span class="n">b</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">altchars</span> <span class="ow">and</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">s</span><span class="p">:</span></span>
+<span class="num"><a href="#37">37</a></span><span class="full not_run">                    <span class="n">badchar</span> <span class="o">=</span> <span class="n">b</span></span>
+<span class="num"><a href="#38">38</a></span><span class="full not_run">                    <span class="k">break</span></span>
+<span class="num"><a href="#39">39</a></span><span class="full not_run">            <span class="n">s</span> <span class="o">=</span> <span class="n">s</span><span class="o">.</span><span class="n">translate</span><span class="p">(</span><span class="nb">bytes</span><span class="o">.</span><span class="n">maketrans</span><span class="p">(</span><span class="n">altchars</span><span class="p">,</span> <span class="sa">b</span><span class="s1">'+/'</span><span class="p">))</span></span>
+<span class="num"><a href="#40">40</a></span><span>        <span class="k">else</span><span class="p">:</span></span>
+<span class="num"><a href="#41">41</a></span><span class="full run">            <span class="n">alphabet</span> <span class="o">=</span> <span class="n">binascii</span><span class="o">.</span><span class="n">BASE64_ALPHABET</span><span class="p">[:</span><span class="o">-</span><span class="mi">2</span><span class="p">]</span> <span class="o">+</span> <span class="n">altchars</span></span>
+<span class="num"><a href="#42">42</a></span><span class="full run">            <span class="k">return</span> <span class="n">binascii</span><span class="o">.</span><span class="n">a2b_base64</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">strict_mode</span><span class="o">=</span><span class="n">validate</span><span class="p">,</span></span>
+<span class="num"><a href="#43">43</a></span><span class="full run">                                       <span class="n">alphabet</span><span class="o">=</span><span class="n">alphabet</span><span class="p">,</span></span>
+<span class="num"><a href="#44">44</a></span><span class="full run">                                       <span class="n">padded</span><span class="o">=</span><span class="n">padded</span><span class="p">,</span> <span class="n">ignorechars</span><span class="o">=</span><span class="n">ignorechars</span><span class="p">,</span></span>
+<span class="num"><a href="#45">45</a></span><span class="full run">                                       <span class="n">canonical</span><span class="o">=</span><span class="n">canonical</span><span class="p">)</span></span>
+<span class="num"><a href="#46">46</a></span><span class="full not_run">    <span class="k">if</span> <span class="n">ignorechars</span> <span class="ow">is</span> <span class="n">_NOT_SPECIFIED</span><span class="p">:</span></span>
+<span class="num"><a href="#47">47</a></span><span class="full not_run">        <span class="n">ignorechars</span> <span class="o">=</span> <span class="sa">b</span><span class="s1">''</span></span>
+<span class="num"><a href="#48">48</a></span><span class="full not_run">    <span class="n">result</span> <span class="o">=</span> <span class="n">binascii</span><span class="o">.</span><span class="n">a2b_base64</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">strict_mode</span><span class="o">=</span><span class="n">validate</span><span class="p">,</span></span>
+<span class="num"><a href="#49">49</a></span><span class="full not_run">                                 <span class="n">padded</span><span class="o">=</span><span class="n">padded</span><span class="p">,</span> <span class="n">ignorechars</span><span class="o">=</span><span class="n">ignorechars</span><span class="p">,</span></span>
+<span class="num"><a href="#50">50</a></span><span class="full not_run">                                 <span class="n">canonical</span><span class="o">=</span><span class="n">canonical</span><span class="p">)</span></span>
+<span class="num"><a href="#51">51</a></span><span class="full not_run">    <span class="k">if</span> <span class="n">badchar</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span></span>
+<span class="num"><a href="#52">52</a></span><span class="full not_run">        <span class="kn">import</span><span class="w"> </span><span class="nn">warnings</span></span>
+<span class="num"><a href="#53">53</a></span><span class="full not_run">        <span class="k">if</span> <span class="n">validate</span><span class="p">:</span></span>
+<span class="num"><a href="#54">54</a></span><span class="full not_run">            <span class="n">warnings</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span><span class="sa">f</span><span class="s1">'invalid character </span><span class="si">{</span><span class="nb">chr</span><span class="p">(</span><span class="n">badchar</span><span class="p">)</span><span class="si">!a}</span><span class="s1"> in Base64 data '</span></span>
+<span class="num"><a href="#55">55</a></span><span class="full not_run">                          <span class="sa">f</span><span class="s1">'with altchars=</span><span class="si">{</span><span class="n">altchars</span><span class="si">!r}</span><span class="s1"> and validate=True '</span></span>
+<span class="num"><a href="#56">56</a></span><span>                          <span class="sa">f</span><span class="s1">'will be an error in future Python versions'</span><span class="p">,</span></span>
+<span class="num"><a href="#57">57</a></span><span class="full not_run">                          <span class="ne">DeprecationWarning</span><span class="p">,</span> <span class="n">stacklevel</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span></span>
+<span class="num"><a href="#58">58</a></span><span>        <span class="k">else</span><span class="p">:</span></span>
+<span class="num"><a href="#59">59</a></span><span class="full not_run">            <span class="n">warnings</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span><span class="sa">f</span><span class="s1">'invalid character </span><span class="si">{</span><span class="nb">chr</span><span class="p">(</span><span class="n">badchar</span><span class="p">)</span><span class="si">!a}</span><span class="s1"> in Base64 data '</span></span>
+<span class="num"><a href="#60">60</a></span><span class="full not_run">                          <span class="sa">f</span><span class="s1">'with altchars=</span><span class="si">{</span><span class="n">altchars</span><span class="si">!r}</span><span class="s1"> and validate=False '</span></span>
+<span class="num"><a href="#61">61</a></span><span>                          <span class="sa">f</span><span class="s1">'will be discarded in future Python versions'</span><span class="p">,</span></span>
+<span class="num"><a href="#62">62</a></span><span class="full not_run">                          <span class="ne">FutureWarning</span><span class="p">,</span> <span class="n">stacklevel</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span></span>
+<span class="num"><a href="#63">63</a></span><span class="full not_run">    <span class="k">return</span> <span class="n">result</span></span>
+            </pre>
+            <hr>
+            <h3 id="call-3">base64.b64decode (4)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.01 (4/291)
+                </button>
+                <button>
+                    Path pos: 8 out of 15
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">b64decode</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">altchars</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">validate</span><span class="o">=</span><span class="n">_NOT_SPECIFIED</span><span class="p">,</span></span>
+<span class="num"><a href="#2">2</a></span><span>              <span class="o">*</span><span class="p">,</span> <span class="n">padded</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">ignorechars</span><span class="o">=</span><span class="n">_NOT_SPECIFIED</span><span class="p">,</span> <span class="n">canonical</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span></span>
+<span class="num"><a href="#3">3</a></span><span><span class="w">    </span><span class="sd">"""Decode the Base64 encoded bytes-like object or ASCII string s.</span></span>
+<span class="num"><a href="#4">4</a></span><span></span>
+<span class="num"><a href="#5">5</a></span><span><span class="sd">    Optional altchars must be a bytes-like object or ASCII string of length 2</span></span>
+<span class="num"><a href="#6">6</a></span><span><span class="sd">    which specifies the alternative alphabet used instead of the '+' and '/'</span></span>
+<span class="num"><a href="#7">7</a></span><span><span class="sd">    characters.</span></span>
+<span class="num"><a href="#8">8</a></span><span></span>
+<span class="num"><a href="#9">9</a></span><span><span class="sd">    If padded is false, padding in input is not required.</span></span>
+<span class="num"><a href="#10">10</a></span><span></span>
+<span class="num"><a href="#11">11</a></span><span><span class="sd">    The result is returned as a bytes object.  A binascii.Error is raised if</span></span>
+<span class="num"><a href="#12">12</a></span><span><span class="sd">    s is incorrectly padded.</span></span>
+<span class="num"><a href="#13">13</a></span><span></span>
+<span class="num"><a href="#14">14</a></span><span><span class="sd">    If ignorechars is specified, it should be a byte string containing</span></span>
+<span class="num"><a href="#15">15</a></span><span><span class="sd">    characters to ignore from the input.  The default value of validate is</span></span>
+<span class="num"><a href="#16">16</a></span><span><span class="sd">    True if ignorechars is specified, False otherwise.</span></span>
+<span class="num"><a href="#17">17</a></span><span></span>
+<span class="num"><a href="#18">18</a></span><span><span class="sd">    If validate is false, characters that are neither in the normal base-64</span></span>
+<span class="num"><a href="#19">19</a></span><span><span class="sd">    alphabet nor the alternative alphabet are discarded prior to the</span></span>
+<span class="num"><a href="#20">20</a></span><span><span class="sd">    padding check.  If validate is true, these non-alphabet characters in</span></span>
+<span class="num"><a href="#21">21</a></span><span><span class="sd">    the input result in a binascii.Error if they are not in ignorechars.</span></span>
+<span class="num"><a href="#22">22</a></span><span><span class="sd">    For more information about the strict base64 check, see:</span></span>
+<span class="num"><a href="#23">23</a></span><span></span>
+<span class="num"><a href="#24">24</a></span><span><span class="sd">    https://docs.python.org/3.11/library/binascii.html#binascii.a2b_base64</span></span>
+<span class="num"><a href="#25">25</a></span><span><span class="sd">    """</span></span>
+<span class="num"><a href="#26">26</a></span><span class="full run">    <span class="n">s</span> <span class="o">=</span> <span class="n">_bytes_from_decode_data</span><span class="p">(</span><span class="n">s</span><span class="p">)</span></span>
+<span class="num"><a href="#27">27</a></span><span class="full run">    <span class="k">if</span> <span class="n">validate</span> <span class="ow">is</span> <span class="n">_NOT_SPECIFIED</span><span class="p">:</span></span>
+<span class="num"><a href="#28">28</a></span><span class="full run">        <span class="n">validate</span> <span class="o">=</span> <span class="n">ignorechars</span> <span class="ow">is</span> <span class="ow">not</span> <span class="n">_NOT_SPECIFIED</span></span>
+<span class="num"><a href="#29">29</a></span><span class="full run">    <span class="n">badchar</span> <span class="o">=</span> <span class="kc">None</span></span>
+<span class="num"><a href="#30">30</a></span><span class="full run">    <span class="k">if</span> <span class="n">altchars</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span></span>
+<span class="num"><a href="#31">31</a></span><span class="full run">        <span class="n">altchars</span> <span class="o">=</span> <span class="n">_bytes_from_decode_data</span><span class="p">(</span><span class="n">altchars</span><span class="p">)</span></span>
+<span class="num"><a href="#32">32</a></span><span class="full run">        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">altchars</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">2</span><span class="p">:</span></span>
+<span class="num"><a href="#33">33</a></span><span class="full run">            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s1">'invalid altchars: </span><span class="si">{</span><span class="n">altchars</span><span class="si">!r}</span><span class="s1">'</span><span class="p">)</span></span>
+<span class="num"><a href="#34">34</a></span><span class="full not_run">        <span class="k">if</span> <span class="n">ignorechars</span> <span class="ow">is</span> <span class="n">_NOT_SPECIFIED</span><span class="p">:</span></span>
+<span class="num"><a href="#35">35</a></span><span class="full not_run">            <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="sa">b</span><span class="s1">'+/'</span><span class="p">:</span></span>
+<span class="num"><a href="#36">36</a></span><span class="full not_run">                <span class="k">if</span> <span class="n">b</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">altchars</span> <span class="ow">and</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">s</span><span class="p">:</span></span>
+<span class="num"><a href="#37">37</a></span><span class="full not_run">                    <span class="n">badchar</span> <span class="o">=</span> <span class="n">b</span></span>
+<span class="num"><a href="#38">38</a></span><span class="full not_run">                    <span class="k">break</span></span>
+<span class="num"><a href="#39">39</a></span><span class="full not_run">            <span class="n">s</span> <span class="o">=</span> <span class="n">s</span><span class="o">.</span><span class="n">translate</span><span class="p">(</span><span class="nb">bytes</span><span class="o">.</span><span class="n">maketrans</span><span class="p">(</span><span class="n">altchars</span><span class="p">,</span> <span class="sa">b</span><span class="s1">'+/'</span><span class="p">))</span></span>
+<span class="num"><a href="#40">40</a></span><span>        <span class="k">else</span><span class="p">:</span></span>
+<span class="num"><a href="#41">41</a></span><span class="full not_run">            <span class="n">alphabet</span> <span class="o">=</span> <span class="n">binascii</span><span class="o">.</span><span class="n">BASE64_ALPHABET</span><span class="p">[:</span><span class="o">-</span><span class="mi">2</span><span class="p">]</span> <span class="o">+</span> <span class="n">altchars</span></span>
+<span class="num"><a href="#42">42</a></span><span class="full not_run">            <span class="k">return</span> <span class="n">binascii</span><span class="o">.</span><span class="n">a2b_base64</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">strict_mode</span><span class="o">=</span><span class="n">validate</span><span class="p">,</span></span>
+<span class="num"><a href="#43">43</a></span><span class="full not_run">                                       <span class="n">alphabet</span><span class="o">=</span><span class="n">alphabet</span><span class="p">,</span></span>
+<span class="num"><a href="#44">44</a></span><span class="full not_run">                                       <span class="n">padded</span><span class="o">=</span><span class="n">padded</span><span class="p">,</span> <span class="n">ignorechars</span><span class="o">=</span><span class="n">ignorechars</span><span class="p">,</span></span>
+<span class="num"><a href="#45">45</a></span><span class="full not_run">                                       <span class="n">canonical</span><span class="o">=</span><span class="n">canonical</span><span class="p">)</span></span>
+<span class="num"><a href="#46">46</a></span><span class="full not_run">    <span class="k">if</span> <span class="n">ignorechars</span> <span class="ow">is</span> <span class="n">_NOT_SPECIFIED</span><span class="p">:</span></span>
+<span class="num"><a href="#47">47</a></span><span class="full not_run">        <span class="n">ignorechars</span> <span class="o">=</span> <span class="sa">b</span><span class="s1">''</span></span>
+<span class="num"><a href="#48">48</a></span><span class="full not_run">    <span class="n">result</span> <span class="o">=</span> <span class="n">binascii</span><span class="o">.</span><span class="n">a2b_base64</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">strict_mode</span><span class="o">=</span><span class="n">validate</span><span class="p">,</span></span>
+<span class="num"><a href="#49">49</a></span><span class="full not_run">                                 <span class="n">padded</span><span class="o">=</span><span class="n">padded</span><span class="p">,</span> <span class="n">ignorechars</span><span class="o">=</span><span class="n">ignorechars</span><span class="p">,</span></span>
+<span class="num"><a href="#50">50</a></span><span class="full not_run">                                 <span class="n">canonical</span><span class="o">=</span><span class="n">canonical</span><span class="p">)</span></span>
+<span class="num"><a href="#51">51</a></span><span class="full not_run">    <span class="k">if</span> <span class="n">badchar</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span></span>
+<span class="num"><a href="#52">52</a></span><span class="full not_run">        <span class="kn">import</span><span class="w"> </span><span class="nn">warnings</span></span>
+<span class="num"><a href="#53">53</a></span><span class="full not_run">        <span class="k">if</span> <span class="n">validate</span><span class="p">:</span></span>
+<span class="num"><a href="#54">54</a></span><span class="full not_run">            <span class="n">warnings</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span><span class="sa">f</span><span class="s1">'invalid character </span><span class="si">{</span><span class="nb">chr</span><span class="p">(</span><span class="n">badchar</span><span class="p">)</span><span class="si">!a}</span><span class="s1"> in Base64 data '</span></span>
+<span class="num"><a href="#55">55</a></span><span class="full not_run">                          <span class="sa">f</span><span class="s1">'with altchars=</span><span class="si">{</span><span class="n">altchars</span><span class="si">!r}</span><span class="s1"> and validate=True '</span></span>
+<span class="num"><a href="#56">56</a></span><span>                          <span class="sa">f</span><span class="s1">'will be an error in future Python versions'</span><span class="p">,</span></span>
+<span class="num"><a href="#57">57</a></span><span class="full not_run">                          <span class="ne">DeprecationWarning</span><span class="p">,</span> <span class="n">stacklevel</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span></span>
+<span class="num"><a href="#58">58</a></span><span>        <span class="k">else</span><span class="p">:</span></span>
+<span class="num"><a href="#59">59</a></span><span class="full not_run">            <span class="n">warnings</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span><span class="sa">f</span><span class="s1">'invalid character </span><span class="si">{</span><span class="nb">chr</span><span class="p">(</span><span class="n">badchar</span><span class="p">)</span><span class="si">!a}</span><span class="s1"> in Base64 data '</span></span>
+<span class="num"><a href="#60">60</a></span><span class="full not_run">                          <span class="sa">f</span><span class="s1">'with altchars=</span><span class="si">{</span><span class="n">altchars</span><span class="si">!r}</span><span class="s1"> and validate=False '</span></span>
+<span class="num"><a href="#61">61</a></span><span>                          <span class="sa">f</span><span class="s1">'will be discarded in future Python versions'</span><span class="p">,</span></span>
+<span class="num"><a href="#62">62</a></span><span class="full not_run">                          <span class="ne">FutureWarning</span><span class="p">,</span> <span class="n">stacklevel</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span></span>
+<span class="num"><a href="#63">63</a></span><span class="full not_run">    <span class="k">return</span> <span class="n">result</span></span>
+            </pre>
+        </div>
+    </div>
+</body>
+</html>

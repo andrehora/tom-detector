@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <title>__main__.Utility_Tests.test_splithost</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=emulateIE7" />
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>&#128270;</text></svg>">
+    <link rel="stylesheet" href="highlight.css" type="text/css">
+</head>
+<body class="pyfile">
+    <div id="source">
+        <div class="highlight">
+            <div id="header">
+                <div class="content">
+                    <h1>Test: __main__.Utility_Tests.test_splithost</h1>
+                    <span>Methods: 1, </span>
+                    <span>Paths: 3, </span>
+                    <span>Calls: 10</span>
+                    <p>
+                        <button title="urllib.parse._splithost: path 1" onclick="location.hash = 'call-1'">1</button>
+                        <button title="urllib.parse._splithost: path 2" onclick="location.hash = 'call-2'">2</button>
+                        <button title="urllib.parse._splithost: path 3" onclick="location.hash = 'call-3'">3</button>
+                    </p>
+                    <div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">test_splithost</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">splithost</span> <span class="o">=</span> <span class="n">urllib</span><span class="o">.</span><span class="n">parse</span><span class="o">.</span><span class="n">_splithost</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">splithost</span><span class="p">(</span><span class="s1">'//www.example.org:80/foo/bar/baz.html'</span><span class="p">),</span>
+                         <span class="p">(</span><span class="s1">'www.example.org:80'</span><span class="p">,</span> <span class="s1">'/foo/bar/baz.html'</span><span class="p">))</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">splithost</span><span class="p">(</span><span class="s1">'//www.example.org:80'</span><span class="p">),</span>
+                         <span class="p">(</span><span class="s1">'www.example.org:80'</span><span class="p">,</span> <span class="s1">''</span><span class="p">))</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">splithost</span><span class="p">(</span><span class="s1">'/foo/bar/baz.html'</span><span class="p">),</span>
+                         <span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="s1">'/foo/bar/baz.html'</span><span class="p">))</span>
+        <span class="c1"># bpo-30500: # starts a fragment.</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">splithost</span><span class="p">(</span><span class="s1">'//127.0.0.1#@host.com'</span><span class="p">),</span>
+                         <span class="p">(</span><span class="s1">'127.0.0.1'</span><span class="p">,</span> <span class="s1">'/#@host.com'</span><span class="p">))</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">splithost</span><span class="p">(</span><span class="s1">'//127.0.0.1#@host.com:80'</span><span class="p">),</span>
+                         <span class="p">(</span><span class="s1">'127.0.0.1'</span><span class="p">,</span> <span class="s1">'/#@host.com:80'</span><span class="p">))</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">splithost</span><span class="p">(</span><span class="s1">'//127.0.0.1:80#@host.com'</span><span class="p">),</span>
+                         <span class="p">(</span><span class="s1">'127.0.0.1:80'</span><span class="p">,</span> <span class="s1">'/#@host.com'</span><span class="p">))</span>
+        <span class="c1"># Empty host is returned as empty string.</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">splithost</span><span class="p">(</span><span class="s2">"///file"</span><span class="p">),</span>
+                         <span class="p">(</span><span class="s1">''</span><span class="p">,</span> <span class="s1">'/file'</span><span class="p">))</span>
+        <span class="c1"># Trailing semicolon, question mark and hash symbol are kept.</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">splithost</span><span class="p">(</span><span class="s2">"//example.net/file;"</span><span class="p">),</span>
+                         <span class="p">(</span><span class="s1">'example.net'</span><span class="p">,</span> <span class="s1">'/file;'</span><span class="p">))</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">splithost</span><span class="p">(</span><span class="s2">"//example.net/file?"</span><span class="p">),</span>
+                         <span class="p">(</span><span class="s1">'example.net'</span><span class="p">,</span> <span class="s1">'/file?'</span><span class="p">))</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">splithost</span><span class="p">(</span><span class="s2">"//example.net/file#"</span><span class="p">),</span>
+                         <span class="p">(</span><span class="s1">'example.net'</span><span class="p">,</span> <span class="s1">'/file#'</span><span class="p">))</span>
+</pre></div>
+                    <span><a href="index.html">Home</a></span>
+                </div>
+            </div>
+            <hr>
+            <h3 id="call-1">urllib.parse._splithost (6)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.55 (6/11)
+                </button>
+                <button>
+                    Path pos: 1 out of 4
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">_splithost</span><span class="p">(</span><span class="n">url</span><span class="p">):</span></span>
+<span class="num"><a href="#2">2</a></span><span><span class="w">    </span><span class="sd">"""splithost('//host[:port]/path') --&gt; 'host[:port]', '/path'."""</span></span>
+<span class="num"><a href="#3">3</a></span><span>    <span class="k">global</span> <span class="n">_hostprog</span></span>
+<span class="num"><a href="#4">4</a></span><span class="full run">    <span class="k">if</span> <span class="n">_hostprog</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span></span>
+<span class="num"><a href="#5">5</a></span><span class="full not_run">        <span class="n">_hostprog</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="s1">'//([^/#?]*)(.*)'</span><span class="p">,</span> <span class="n">re</span><span class="o">.</span><span class="n">DOTALL</span><span class="p">)</span></span>
+<span class="num"><a href="#6">6</a></span><span></span>
+<span class="num"><a href="#7">7</a></span><span class="full run">    <span class="n">match</span> <span class="o">=</span> <span class="n">_hostprog</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="n">url</span><span class="p">)</span></span>
+<span class="num"><a href="#8">8</a></span><span class="full run">    <span class="k">if</span> <span class="n">match</span><span class="p">:</span></span>
+<span class="num"><a href="#9">9</a></span><span class="full run">        <span class="n">host_port</span><span class="p">,</span> <span class="n">path</span> <span class="o">=</span> <span class="n">match</span><span class="o">.</span><span class="n">groups</span><span class="p">()</span></span>
+<span class="num"><a href="#10">10</a></span><span class="full run">        <span class="k">if</span> <span class="n">path</span> <span class="ow">and</span> <span class="n">path</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">!=</span> <span class="s1">'/'</span><span class="p">:</span></span>
+<span class="num"><a href="#11">11</a></span><span class="full not_run">            <span class="n">path</span> <span class="o">=</span> <span class="s1">'/'</span> <span class="o">+</span> <span class="n">path</span></span>
+<span class="num"><a href="#12">12</a></span><span class="full run">        <span class="k">return</span> <span class="n">host_port</span><span class="p">,</span> <span class="n">path</span></span>
+<span class="num"><a href="#13">13</a></span><span class="full not_run">    <span class="k">return</span> <span class="kc">None</span><span class="p">,</span> <span class="n">url</span></span>
+            </pre>
+            <hr>
+            <h3 id="call-2">urllib.parse._splithost (3)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.27 (3/11)
+                </button>
+                <button>
+                    Path pos: 2 out of 4
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">_splithost</span><span class="p">(</span><span class="n">url</span><span class="p">):</span></span>
+<span class="num"><a href="#2">2</a></span><span><span class="w">    </span><span class="sd">"""splithost('//host[:port]/path') --&gt; 'host[:port]', '/path'."""</span></span>
+<span class="num"><a href="#3">3</a></span><span>    <span class="k">global</span> <span class="n">_hostprog</span></span>
+<span class="num"><a href="#4">4</a></span><span class="full run">    <span class="k">if</span> <span class="n">_hostprog</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span></span>
+<span class="num"><a href="#5">5</a></span><span class="full not_run">        <span class="n">_hostprog</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="s1">'//([^/#?]*)(.*)'</span><span class="p">,</span> <span class="n">re</span><span class="o">.</span><span class="n">DOTALL</span><span class="p">)</span></span>
+<span class="num"><a href="#6">6</a></span><span></span>
+<span class="num"><a href="#7">7</a></span><span class="full run">    <span class="n">match</span> <span class="o">=</span> <span class="n">_hostprog</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="n">url</span><span class="p">)</span></span>
+<span class="num"><a href="#8">8</a></span><span class="full run">    <span class="k">if</span> <span class="n">match</span><span class="p">:</span></span>
+<span class="num"><a href="#9">9</a></span><span class="full run">        <span class="n">host_port</span><span class="p">,</span> <span class="n">path</span> <span class="o">=</span> <span class="n">match</span><span class="o">.</span><span class="n">groups</span><span class="p">()</span></span>
+<span class="num"><a href="#10">10</a></span><span class="full run">        <span class="k">if</span> <span class="n">path</span> <span class="ow">and</span> <span class="n">path</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">!=</span> <span class="s1">'/'</span><span class="p">:</span></span>
+<span class="num"><a href="#11">11</a></span><span class="full run">            <span class="n">path</span> <span class="o">=</span> <span class="s1">'/'</span> <span class="o">+</span> <span class="n">path</span></span>
+<span class="num"><a href="#12">12</a></span><span class="full run">        <span class="k">return</span> <span class="n">host_port</span><span class="p">,</span> <span class="n">path</span></span>
+<span class="num"><a href="#13">13</a></span><span class="full not_run">    <span class="k">return</span> <span class="kc">None</span><span class="p">,</span> <span class="n">url</span></span>
+            </pre>
+            <hr>
+            <h3 id="call-3">urllib.parse._splithost (1)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.09 (1/11)
+                </button>
+                <button>
+                    Path pos: 3 out of 4
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">_splithost</span><span class="p">(</span><span class="n">url</span><span class="p">):</span></span>
+<span class="num"><a href="#2">2</a></span><span><span class="w">    </span><span class="sd">"""splithost('//host[:port]/path') --&gt; 'host[:port]', '/path'."""</span></span>
+<span class="num"><a href="#3">3</a></span><span>    <span class="k">global</span> <span class="n">_hostprog</span></span>
+<span class="num"><a href="#4">4</a></span><span class="full run">    <span class="k">if</span> <span class="n">_hostprog</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span></span>
+<span class="num"><a href="#5">5</a></span><span class="full not_run">        <span class="n">_hostprog</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="s1">'//([^/#?]*)(.*)'</span><span class="p">,</span> <span class="n">re</span><span class="o">.</span><span class="n">DOTALL</span><span class="p">)</span></span>
+<span class="num"><a href="#6">6</a></span><span></span>
+<span class="num"><a href="#7">7</a></span><span class="full run">    <span class="n">match</span> <span class="o">=</span> <span class="n">_hostprog</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="n">url</span><span class="p">)</span></span>
+<span class="num"><a href="#8">8</a></span><span class="full run">    <span class="k">if</span> <span class="n">match</span><span class="p">:</span></span>
+<span class="num"><a href="#9">9</a></span><span class="full not_run">        <span class="n">host_port</span><span class="p">,</span> <span class="n">path</span> <span class="o">=</span> <span class="n">match</span><span class="o">.</span><span class="n">groups</span><span class="p">()</span></span>
+<span class="num"><a href="#10">10</a></span><span class="full not_run">        <span class="k">if</span> <span class="n">path</span> <span class="ow">and</span> <span class="n">path</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">!=</span> <span class="s1">'/'</span><span class="p">:</span></span>
+<span class="num"><a href="#11">11</a></span><span class="full not_run">            <span class="n">path</span> <span class="o">=</span> <span class="s1">'/'</span> <span class="o">+</span> <span class="n">path</span></span>
+<span class="num"><a href="#12">12</a></span><span class="full not_run">        <span class="k">return</span> <span class="n">host_port</span><span class="p">,</span> <span class="n">path</span></span>
+<span class="num"><a href="#13">13</a></span><span class="full run">    <span class="k">return</span> <span class="kc">None</span><span class="p">,</span> <span class="n">url</span></span>
+            </pre>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <title>test_internal.test_align_cell_veritically_one_line_only</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=emulateIE7" />
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>&#128270;</text></svg>">
+    <link rel="stylesheet" href="highlight.css" type="text/css">
+</head>
+<body class="pyfile">
+    <div id="source">
+        <div class="highlight">
+            <div id="header">
+                <div class="content">
+                    <h1>Test: test_internal.test_align_cell_veritically_one_line_only</h1>
+                    <span>Methods: 1, </span>
+                    <span>Paths: 3, </span>
+                    <span>Calls: 4</span>
+                    <p>
+                        <button title="tabulate._align_cell_veritically: path 1" onclick="location.hash = 'call-1'">1</button>
+                        <button title="tabulate._align_cell_veritically: path 2" onclick="location.hash = 'call-2'">2</button>
+                        <button title="tabulate._align_cell_veritically: path 2" onclick="location.hash = 'call-3'">2</button>
+                    </p>
+                    <div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">test_align_cell_veritically_one_line_only</span><span class="p">():</span>
+    <span class="s2">"Internal: Aligning a single height cell is same regardless of alignment value"</span>
+    <span class="n">lines</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"one line"</span><span class="p">]</span>
+    <span class="n">column_width</span> <span class="o">=</span> <span class="mi">8</span>
+    <span class="n">top</span> <span class="o">=</span> <span class="n">T</span><span class="o">.</span><span class="n">_align_cell_veritically</span><span class="p">(</span><span class="n">lines</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">column_width</span><span class="p">,</span> <span class="s2">"top"</span><span class="p">)</span>
+    <span class="n">center</span> <span class="o">=</span> <span class="n">T</span><span class="o">.</span><span class="n">_align_cell_veritically</span><span class="p">(</span><span class="n">lines</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">column_width</span><span class="p">,</span> <span class="s2">"center"</span><span class="p">)</span>
+    <span class="n">bottom</span> <span class="o">=</span> <span class="n">T</span><span class="o">.</span><span class="n">_align_cell_veritically</span><span class="p">(</span><span class="n">lines</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">column_width</span><span class="p">,</span> <span class="s2">"bottom"</span><span class="p">)</span>
+    <span class="n">none</span> <span class="o">=</span> <span class="n">T</span><span class="o">.</span><span class="n">_align_cell_veritically</span><span class="p">(</span><span class="n">lines</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">column_width</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+    <span class="n">expected</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"one line"</span><span class="p">]</span>
+    <span class="k">assert</span> <span class="n">top</span> <span class="o">==</span> <span class="n">center</span> <span class="o">==</span> <span class="n">bottom</span> <span class="o">==</span> <span class="n">none</span> <span class="o">==</span> <span class="n">expected</span>
+</pre></div>
+                    <span><a href="index.html">Home</a></span>
+                </div>
+            </div>
+            <hr>
+            <h3 id="call-1">tabulate._align_cell_veritically (2)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.98 (493/505)
+                </button>
+                <button>
+                    Path pos: 1 out of 3
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">_align_cell_veritically</span><span class="p">(</span><span class="n">text_lines</span><span class="p">,</span> <span class="n">num_lines</span><span class="p">,</span> <span class="n">column_width</span><span class="p">,</span> <span class="n">row_alignment</span><span class="p">):</span></span>
+<span class="num"><a href="#2">2</a></span><span class="full run">    <span class="n">delta_lines</span> <span class="o">=</span> <span class="n">num_lines</span> <span class="o">-</span> <span class="nb">len</span><span class="p">(</span><span class="n">text_lines</span><span class="p">)</span></span>
+<span class="num"><a href="#3">3</a></span><span class="full run">    <span class="n">blank</span> <span class="o">=</span> <span class="p">[</span><span class="s2">" "</span> <span class="o">*</span> <span class="n">column_width</span><span class="p">]</span></span>
+<span class="num"><a href="#4">4</a></span><span class="full run">    <span class="k">if</span> <span class="n">row_alignment</span> <span class="o">==</span> <span class="s2">"bottom"</span><span class="p">:</span></span>
+<span class="num"><a href="#5">5</a></span><span class="full not_run">        <span class="k">return</span> <span class="n">blank</span> <span class="o">*</span> <span class="n">delta_lines</span> <span class="o">+</span> <span class="n">text_lines</span></span>
+<span class="num"><a href="#6">6</a></span><span class="full run">    <span class="k">elif</span> <span class="n">row_alignment</span> <span class="o">==</span> <span class="s2">"center"</span><span class="p">:</span></span>
+<span class="num"><a href="#7">7</a></span><span class="full not_run">        <span class="n">top_delta</span> <span class="o">=</span> <span class="n">delta_lines</span> <span class="o">//</span> <span class="mi">2</span></span>
+<span class="num"><a href="#8">8</a></span><span class="full not_run">        <span class="n">bottom_delta</span> <span class="o">=</span> <span class="n">delta_lines</span> <span class="o">-</span> <span class="n">top_delta</span></span>
+<span class="num"><a href="#9">9</a></span><span class="full not_run">        <span class="k">return</span> <span class="n">top_delta</span> <span class="o">*</span> <span class="n">blank</span> <span class="o">+</span> <span class="n">text_lines</span> <span class="o">+</span> <span class="n">bottom_delta</span> <span class="o">*</span> <span class="n">blank</span></span>
+<span class="num"><a href="#10">10</a></span><span>    <span class="k">else</span><span class="p">:</span></span>
+<span class="num"><a href="#11">11</a></span><span class="full run">        <span class="k">return</span> <span class="n">text_lines</span> <span class="o">+</span> <span class="n">blank</span> <span class="o">*</span> <span class="n">delta_lines</span></span>
+            </pre>
+            <hr>
+            <h3 id="call-2">tabulate._align_cell_veritically (1)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.01 (6/505)
+                </button>
+                <button>
+                    Path pos: 2 out of 3
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">_align_cell_veritically</span><span class="p">(</span><span class="n">text_lines</span><span class="p">,</span> <span class="n">num_lines</span><span class="p">,</span> <span class="n">column_width</span><span class="p">,</span> <span class="n">row_alignment</span><span class="p">):</span></span>
+<span class="num"><a href="#2">2</a></span><span class="full run">    <span class="n">delta_lines</span> <span class="o">=</span> <span class="n">num_lines</span> <span class="o">-</span> <span class="nb">len</span><span class="p">(</span><span class="n">text_lines</span><span class="p">)</span></span>
+<span class="num"><a href="#3">3</a></span><span class="full run">    <span class="n">blank</span> <span class="o">=</span> <span class="p">[</span><span class="s2">" "</span> <span class="o">*</span> <span class="n">column_width</span><span class="p">]</span></span>
+<span class="num"><a href="#4">4</a></span><span class="full run">    <span class="k">if</span> <span class="n">row_alignment</span> <span class="o">==</span> <span class="s2">"bottom"</span><span class="p">:</span></span>
+<span class="num"><a href="#5">5</a></span><span class="full not_run">        <span class="k">return</span> <span class="n">blank</span> <span class="o">*</span> <span class="n">delta_lines</span> <span class="o">+</span> <span class="n">text_lines</span></span>
+<span class="num"><a href="#6">6</a></span><span class="full run">    <span class="k">elif</span> <span class="n">row_alignment</span> <span class="o">==</span> <span class="s2">"center"</span><span class="p">:</span></span>
+<span class="num"><a href="#7">7</a></span><span class="full run">        <span class="n">top_delta</span> <span class="o">=</span> <span class="n">delta_lines</span> <span class="o">//</span> <span class="mi">2</span></span>
+<span class="num"><a href="#8">8</a></span><span class="full run">        <span class="n">bottom_delta</span> <span class="o">=</span> <span class="n">delta_lines</span> <span class="o">-</span> <span class="n">top_delta</span></span>
+<span class="num"><a href="#9">9</a></span><span class="full run">        <span class="k">return</span> <span class="n">top_delta</span> <span class="o">*</span> <span class="n">blank</span> <span class="o">+</span> <span class="n">text_lines</span> <span class="o">+</span> <span class="n">bottom_delta</span> <span class="o">*</span> <span class="n">blank</span></span>
+<span class="num"><a href="#10">10</a></span><span>    <span class="k">else</span><span class="p">:</span></span>
+<span class="num"><a href="#11">11</a></span><span class="full not_run">        <span class="k">return</span> <span class="n">text_lines</span> <span class="o">+</span> <span class="n">blank</span> <span class="o">*</span> <span class="n">delta_lines</span></span>
+            </pre>
+            <hr>
+            <h3 id="call-3">tabulate._align_cell_veritically (1)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.01 (6/505)
+                </button>
+                <button>
+                    Path pos: 2 out of 3
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">_align_cell_veritically</span><span class="p">(</span><span class="n">text_lines</span><span class="p">,</span> <span class="n">num_lines</span><span class="p">,</span> <span class="n">column_width</span><span class="p">,</span> <span class="n">row_alignment</span><span class="p">):</span></span>
+<span class="num"><a href="#2">2</a></span><span class="full run">    <span class="n">delta_lines</span> <span class="o">=</span> <span class="n">num_lines</span> <span class="o">-</span> <span class="nb">len</span><span class="p">(</span><span class="n">text_lines</span><span class="p">)</span></span>
+<span class="num"><a href="#3">3</a></span><span class="full run">    <span class="n">blank</span> <span class="o">=</span> <span class="p">[</span><span class="s2">" "</span> <span class="o">*</span> <span class="n">column_width</span><span class="p">]</span></span>
+<span class="num"><a href="#4">4</a></span><span class="full run">    <span class="k">if</span> <span class="n">row_alignment</span> <span class="o">==</span> <span class="s2">"bottom"</span><span class="p">:</span></span>
+<span class="num"><a href="#5">5</a></span><span class="full run">        <span class="k">return</span> <span class="n">blank</span> <span class="o">*</span> <span class="n">delta_lines</span> <span class="o">+</span> <span class="n">text_lines</span></span>
+<span class="num"><a href="#6">6</a></span><span class="full not_run">    <span class="k">elif</span> <span class="n">row_alignment</span> <span class="o">==</span> <span class="s2">"center"</span><span class="p">:</span></span>
+<span class="num"><a href="#7">7</a></span><span class="full not_run">        <span class="n">top_delta</span> <span class="o">=</span> <span class="n">delta_lines</span> <span class="o">//</span> <span class="mi">2</span></span>
+<span class="num"><a href="#8">8</a></span><span class="full not_run">        <span class="n">bottom_delta</span> <span class="o">=</span> <span class="n">delta_lines</span> <span class="o">-</span> <span class="n">top_delta</span></span>
+<span class="num"><a href="#9">9</a></span><span class="full not_run">        <span class="k">return</span> <span class="n">top_delta</span> <span class="o">*</span> <span class="n">blank</span> <span class="o">+</span> <span class="n">text_lines</span> <span class="o">+</span> <span class="n">bottom_delta</span> <span class="o">*</span> <span class="n">blank</span></span>
+<span class="num"><a href="#10">10</a></span><span>    <span class="k">else</span><span class="p">:</span></span>
+<span class="num"><a href="#11">11</a></span><span class="full not_run">        <span class="k">return</span> <span class="n">text_lines</span> <span class="o">+</span> <span class="n">blank</span> <span class="o">*</span> <span class="n">delta_lines</span></span>
+            </pre>
+        </div>
+    </div>
+</body>
+</html>

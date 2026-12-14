@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <title>tests.test_tinydb.test_search_no_results_cache[memory]</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=emulateIE7" />
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>&#128270;</text></svg>">
+    <link rel="stylesheet" href="highlight.css" type="text/css">
+</head>
+<body class="pyfile">
+    <div id="source">
+        <div class="highlight">
+            <div id="header">
+                <div class="content">
+                    <h1>Test: tests.test_tinydb.test_search_no_results_cache[memory]</h1>
+                    <span>Methods: 1, </span>
+                    <span>Paths: 2, </span>
+                    <span>Calls: 2</span>
+                    <p>
+                        <button title="tinydb.table.Table.search: path 1" onclick="location.hash = 'call-1'">1</button>
+                        <button title="tinydb.table.Table.search: path 2" onclick="location.hash = 'call-2'">2</button>
+                    </p>
+                    <div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">test_search_no_results_cache</span><span class="p">(</span><span class="n">db</span><span class="p">:</span> <span class="n">TinyDB</span><span class="p">):</span>
+    <span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">db</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="n">where</span><span class="p">(</span><span class="s1">'missing'</span><span class="p">)</span><span class="o">.</span><span class="n">exists</span><span class="p">()))</span> <span class="o">==</span> <span class="mi">0</span>
+    <span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">db</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="n">where</span><span class="p">(</span><span class="s1">'missing'</span><span class="p">)</span><span class="o">.</span><span class="n">exists</span><span class="p">()))</span> <span class="o">==</span> <span class="mi">0</span>
+</pre></div>
+                    <span><a href="index.html">Home</a></span>
+                </div>
+            </div>
+            <hr>
+            <h3 id="call-1">tinydb.table.Table.search (1)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.79 (143/180)
+                </button>
+                <button>
+                    Path pos: 1 out of 4
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">search</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">cond</span><span class="p">:</span> <span class="n">QueryLike</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">Document</span><span class="p">]:</span></span>
+<span class="num"><a href="#2">2</a></span><span><span class="w">        </span><span class="sd">"""</span></span>
+<span class="num"><a href="#3">3</a></span><span><span class="sd">        Search for all documents matching a 'where' cond.</span></span>
+<span class="num"><a href="#4">4</a></span><span></span>
+<span class="num"><a href="#5">5</a></span><span><span class="sd">        Note: a repeated search with the same ``cond`` is served from an</span></span>
+<span class="num"><a href="#6">6</a></span><span><span class="sd">        internal cache. The returned list is a fresh copy, but its</span></span>
+<span class="num"><a href="#7">7</a></span><span><span class="sd">        documents are the same objects held by the cache -- treat them as</span></span>
+<span class="num"><a href="#8">8</a></span><span><span class="sd">        read-only, since mutating one (a key or a nested value) corrupts</span></span>
+<span class="num"><a href="#9">9</a></span><span><span class="sd">        what a later identical search returns.</span></span>
+<span class="num"><a href="#10">10</a></span><span></span>
+<span class="num"><a href="#11">11</a></span><span><span class="sd">        :param cond: the condition to check against</span></span>
+<span class="num"><a href="#12">12</a></span><span><span class="sd">        :returns: list of matching documents</span></span>
+<span class="num"><a href="#13">13</a></span><span><span class="sd">        """</span></span>
+<span class="num"><a href="#14">14</a></span><span></span>
+<span class="num"><a href="#15">15</a></span><span>        <span class="c1"># First, we check the query cache to see if it has results for this</span></span>
+<span class="num"><a href="#16">16</a></span><span>        <span class="c1"># query</span></span>
+<span class="num"><a href="#17">17</a></span><span class="full run">        <span class="n">cached_results</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_query_cache</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">cond</span><span class="p">)</span></span>
+<span class="num"><a href="#18">18</a></span><span class="full run">        <span class="k">if</span> <span class="n">cached_results</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span></span>
+<span class="num"><a href="#19">19</a></span><span class="full not_run">            <span class="k">return</span> <span class="n">cached_results</span><span class="p">[:]</span></span>
+<span class="num"><a href="#20">20</a></span><span></span>
+<span class="num"><a href="#21">21</a></span><span>        <span class="c1"># Perform the search by applying the query to all documents.</span></span>
+<span class="num"><a href="#22">22</a></span><span>        <span class="c1"># Then, only if the document matches the query, convert it</span></span>
+<span class="num"><a href="#23">23</a></span><span>        <span class="c1"># to the document class and document ID class.</span></span>
+<span class="num"><a href="#24">24</a></span><span class="full run">        <span class="n">docs</span> <span class="o">=</span> <span class="p">[</span></span>
+<span class="num"><a href="#25">25</a></span><span class="full run">            <span class="bp">self</span><span class="o">.</span><span class="n">document_class</span><span class="p">(</span><span class="n">doc</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">document_id_class</span><span class="p">(</span><span class="n">doc_id</span><span class="p">))</span></span>
+<span class="num"><a href="#26">26</a></span><span class="full run">            <span class="k">for</span> <span class="n">doc_id</span><span class="p">,</span> <span class="n">doc</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_read_table</span><span class="p">()</span><span class="o">.</span><span class="n">items</span><span class="p">()</span></span>
+<span class="num"><a href="#27">27</a></span><span class="full run">            <span class="k">if</span> <span class="n">cond</span><span class="p">(</span><span class="n">doc</span><span class="p">)</span></span>
+<span class="num"><a href="#28">28</a></span><span>        <span class="p">]</span></span>
+<span class="num"><a href="#29">29</a></span><span></span>
+<span class="num"><a href="#30">30</a></span><span>        <span class="c1"># Only cache cacheable queries.</span></span>
+<span class="num"><a href="#31">31</a></span><span>        <span class="c1">#</span></span>
+<span class="num"><a href="#32">32</a></span><span>        <span class="c1"># This weird `getattr` dance is needed to make MyPy happy as</span></span>
+<span class="num"><a href="#33">33</a></span><span>        <span class="c1"># it doesn't know that a query might have a `is_cacheable` method</span></span>
+<span class="num"><a href="#34">34</a></span><span>        <span class="c1"># that is not declared in the `QueryLike` protocol due to it being</span></span>
+<span class="num"><a href="#35">35</a></span><span>        <span class="c1"># optional.</span></span>
+<span class="num"><a href="#36">36</a></span><span>        <span class="c1"># See: https://github.com/python/mypy/issues/1424</span></span>
+<span class="num"><a href="#37">37</a></span><span>        <span class="c1">#</span></span>
+<span class="num"><a href="#38">38</a></span><span>        <span class="c1"># Note also that by default we expect custom query objects to be</span></span>
+<span class="num"><a href="#39">39</a></span><span>        <span class="c1"># cacheable (which means they need to have a stable hash value).</span></span>
+<span class="num"><a href="#40">40</a></span><span>        <span class="c1"># This is to keep consistency with TinyDB's behavior before</span></span>
+<span class="num"><a href="#41">41</a></span><span>        <span class="c1"># `is_cacheable` was introduced which assumed that all queries</span></span>
+<span class="num"><a href="#42">42</a></span><span>        <span class="c1"># are cacheable.</span></span>
+<span class="num"><a href="#43">43</a></span><span class="full run">        <span class="n">is_cacheable</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[],</span> <span class="nb">bool</span><span class="p">]</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">cond</span><span class="p">,</span> <span class="s1">'is_cacheable'</span><span class="p">,</span></span>
+<span class="num"><a href="#44">44</a></span><span class="full run">                                                   <span class="k">lambda</span><span class="p">:</span> <span class="kc">True</span><span class="p">)</span></span>
+<span class="num"><a href="#45">45</a></span><span class="full run">        <span class="k">if</span> <span class="n">is_cacheable</span><span class="p">():</span></span>
+<span class="num"><a href="#46">46</a></span><span>            <span class="c1"># Update the query cache</span></span>
+<span class="num"><a href="#47">47</a></span><span class="full run">            <span class="bp">self</span><span class="o">.</span><span class="n">_query_cache</span><span class="p">[</span><span class="n">cond</span><span class="p">]</span> <span class="o">=</span> <span class="n">docs</span><span class="p">[:]</span></span>
+<span class="num"><a href="#48">48</a></span><span></span>
+<span class="num"><a href="#49">49</a></span><span class="full run">        <span class="k">return</span> <span class="n">docs</span></span>
+            </pre>
+            <hr>
+            <h3 id="call-2">tinydb.table.Table.search (1)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.08 (15/180)
+                </button>
+                <button>
+                    Path pos: 2 out of 4
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">search</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">cond</span><span class="p">:</span> <span class="n">QueryLike</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">Document</span><span class="p">]:</span></span>
+<span class="num"><a href="#2">2</a></span><span><span class="w">        </span><span class="sd">"""</span></span>
+<span class="num"><a href="#3">3</a></span><span><span class="sd">        Search for all documents matching a 'where' cond.</span></span>
+<span class="num"><a href="#4">4</a></span><span></span>
+<span class="num"><a href="#5">5</a></span><span><span class="sd">        Note: a repeated search with the same ``cond`` is served from an</span></span>
+<span class="num"><a href="#6">6</a></span><span><span class="sd">        internal cache. The returned list is a fresh copy, but its</span></span>
+<span class="num"><a href="#7">7</a></span><span><span class="sd">        documents are the same objects held by the cache -- treat them as</span></span>
+<span class="num"><a href="#8">8</a></span><span><span class="sd">        read-only, since mutating one (a key or a nested value) corrupts</span></span>
+<span class="num"><a href="#9">9</a></span><span><span class="sd">        what a later identical search returns.</span></span>
+<span class="num"><a href="#10">10</a></span><span></span>
+<span class="num"><a href="#11">11</a></span><span><span class="sd">        :param cond: the condition to check against</span></span>
+<span class="num"><a href="#12">12</a></span><span><span class="sd">        :returns: list of matching documents</span></span>
+<span class="num"><a href="#13">13</a></span><span><span class="sd">        """</span></span>
+<span class="num"><a href="#14">14</a></span><span></span>
+<span class="num"><a href="#15">15</a></span><span>        <span class="c1"># First, we check the query cache to see if it has results for this</span></span>
+<span class="num"><a href="#16">16</a></span><span>        <span class="c1"># query</span></span>
+<span class="num"><a href="#17">17</a></span><span class="full run">        <span class="n">cached_results</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_query_cache</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">cond</span><span class="p">)</span></span>
+<span class="num"><a href="#18">18</a></span><span class="full run">        <span class="k">if</span> <span class="n">cached_results</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span></span>
+<span class="num"><a href="#19">19</a></span><span class="full run">            <span class="k">return</span> <span class="n">cached_results</span><span class="p">[:]</span></span>
+<span class="num"><a href="#20">20</a></span><span></span>
+<span class="num"><a href="#21">21</a></span><span>        <span class="c1"># Perform the search by applying the query to all documents.</span></span>
+<span class="num"><a href="#22">22</a></span><span>        <span class="c1"># Then, only if the document matches the query, convert it</span></span>
+<span class="num"><a href="#23">23</a></span><span>        <span class="c1"># to the document class and document ID class.</span></span>
+<span class="num"><a href="#24">24</a></span><span class="full not_run">        <span class="n">docs</span> <span class="o">=</span> <span class="p">[</span></span>
+<span class="num"><a href="#25">25</a></span><span class="full not_run">            <span class="bp">self</span><span class="o">.</span><span class="n">document_class</span><span class="p">(</span><span class="n">doc</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">document_id_class</span><span class="p">(</span><span class="n">doc_id</span><span class="p">))</span></span>
+<span class="num"><a href="#26">26</a></span><span class="full not_run">            <span class="k">for</span> <span class="n">doc_id</span><span class="p">,</span> <span class="n">doc</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_read_table</span><span class="p">()</span><span class="o">.</span><span class="n">items</span><span class="p">()</span></span>
+<span class="num"><a href="#27">27</a></span><span class="full not_run">            <span class="k">if</span> <span class="n">cond</span><span class="p">(</span><span class="n">doc</span><span class="p">)</span></span>
+<span class="num"><a href="#28">28</a></span><span>        <span class="p">]</span></span>
+<span class="num"><a href="#29">29</a></span><span></span>
+<span class="num"><a href="#30">30</a></span><span>        <span class="c1"># Only cache cacheable queries.</span></span>
+<span class="num"><a href="#31">31</a></span><span>        <span class="c1">#</span></span>
+<span class="num"><a href="#32">32</a></span><span>        <span class="c1"># This weird `getattr` dance is needed to make MyPy happy as</span></span>
+<span class="num"><a href="#33">33</a></span><span>        <span class="c1"># it doesn't know that a query might have a `is_cacheable` method</span></span>
+<span class="num"><a href="#34">34</a></span><span>        <span class="c1"># that is not declared in the `QueryLike` protocol due to it being</span></span>
+<span class="num"><a href="#35">35</a></span><span>        <span class="c1"># optional.</span></span>
+<span class="num"><a href="#36">36</a></span><span>        <span class="c1"># See: https://github.com/python/mypy/issues/1424</span></span>
+<span class="num"><a href="#37">37</a></span><span>        <span class="c1">#</span></span>
+<span class="num"><a href="#38">38</a></span><span>        <span class="c1"># Note also that by default we expect custom query objects to be</span></span>
+<span class="num"><a href="#39">39</a></span><span>        <span class="c1"># cacheable (which means they need to have a stable hash value).</span></span>
+<span class="num"><a href="#40">40</a></span><span>        <span class="c1"># This is to keep consistency with TinyDB's behavior before</span></span>
+<span class="num"><a href="#41">41</a></span><span>        <span class="c1"># `is_cacheable` was introduced which assumed that all queries</span></span>
+<span class="num"><a href="#42">42</a></span><span>        <span class="c1"># are cacheable.</span></span>
+<span class="num"><a href="#43">43</a></span><span class="full not_run">        <span class="n">is_cacheable</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[],</span> <span class="nb">bool</span><span class="p">]</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">cond</span><span class="p">,</span> <span class="s1">'is_cacheable'</span><span class="p">,</span></span>
+<span class="num"><a href="#44">44</a></span><span class="full not_run">                                                   <span class="k">lambda</span><span class="p">:</span> <span class="kc">True</span><span class="p">)</span></span>
+<span class="num"><a href="#45">45</a></span><span class="full not_run">        <span class="k">if</span> <span class="n">is_cacheable</span><span class="p">():</span></span>
+<span class="num"><a href="#46">46</a></span><span>            <span class="c1"># Update the query cache</span></span>
+<span class="num"><a href="#47">47</a></span><span class="full not_run">            <span class="bp">self</span><span class="o">.</span><span class="n">_query_cache</span><span class="p">[</span><span class="n">cond</span><span class="p">]</span> <span class="o">=</span> <span class="n">docs</span><span class="p">[:]</span></span>
+<span class="num"><a href="#48">48</a></span><span></span>
+<span class="num"><a href="#49">49</a></span><span class="full not_run">        <span class="k">return</span> <span class="n">docs</span></span>
+            </pre>
+        </div>
+    </div>
+</body>
+</html>

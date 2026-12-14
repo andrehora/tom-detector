@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <title>test.test_wsgi.TestDecorators.test_autoroute</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=emulateIE7" />
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>&#128270;</text></svg>">
+    <link rel="stylesheet" href="highlight.css" type="text/css">
+</head>
+<body class="pyfile">
+    <div id="source">
+        <div class="highlight">
+            <div id="header">
+                <div class="content">
+                    <h1>Test: test.test_wsgi.TestDecorators.test_autoroute</h1>
+                    <span>Methods: 1, </span>
+                    <span>Paths: 3, </span>
+                    <span>Calls: 5</span>
+                    <p>
+                        <button title="bottle.yieldroutes: path 1" onclick="location.hash = 'call-1'">1</button>
+                        <button title="bottle.yieldroutes: path 2" onclick="location.hash = 'call-2'">2</button>
+                        <button title="bottle.yieldroutes: path 3" onclick="location.hash = 'call-3'">3</button>
+                    </p>
+                    <div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">test_autoroute</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">app</span> <span class="o">=</span> <span class="n">bottle</span><span class="o">.</span><span class="n">Bottle</span><span class="p">()</span>
+        <span class="k">def</span><span class="w"> </span><span class="nf">a</span><span class="p">():</span> <span class="k">pass</span>
+        <span class="k">def</span><span class="w"> </span><span class="nf">b</span><span class="p">(</span><span class="n">x</span><span class="p">):</span> <span class="k">pass</span>
+        <span class="k">def</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">):</span> <span class="k">pass</span>
+        <span class="k">def</span><span class="w"> </span><span class="nf">d</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">5</span><span class="p">):</span> <span class="k">pass</span>
+        <span class="k">def</span><span class="w"> </span><span class="nf">e</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">6</span><span class="p">):</span> <span class="k">pass</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">([</span><span class="s1">'/a'</span><span class="p">],</span><span class="nb">list</span><span class="p">(</span><span class="n">bottle</span><span class="o">.</span><span class="n">yieldroutes</span><span class="p">(</span><span class="n">a</span><span class="p">)))</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">([</span><span class="s1">'/b/&lt;x&gt;'</span><span class="p">],</span><span class="nb">list</span><span class="p">(</span><span class="n">bottle</span><span class="o">.</span><span class="n">yieldroutes</span><span class="p">(</span><span class="n">b</span><span class="p">)))</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">([</span><span class="s1">'/c/&lt;x&gt;/&lt;y&gt;'</span><span class="p">],</span><span class="nb">list</span><span class="p">(</span><span class="n">bottle</span><span class="o">.</span><span class="n">yieldroutes</span><span class="p">(</span><span class="n">c</span><span class="p">)))</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">([</span><span class="s1">'/d/&lt;x&gt;'</span><span class="p">,</span><span class="s1">'/d/&lt;x&gt;/&lt;y&gt;'</span><span class="p">],</span><span class="nb">list</span><span class="p">(</span><span class="n">bottle</span><span class="o">.</span><span class="n">yieldroutes</span><span class="p">(</span><span class="n">d</span><span class="p">)))</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">([</span><span class="s1">'/e'</span><span class="p">,</span><span class="s1">'/e/&lt;x&gt;'</span><span class="p">,</span><span class="s1">'/e/&lt;x&gt;/&lt;y&gt;'</span><span class="p">],</span><span class="nb">list</span><span class="p">(</span><span class="n">bottle</span><span class="o">.</span><span class="n">yieldroutes</span><span class="p">(</span><span class="n">e</span><span class="p">)))</span>
+</pre></div>
+                    <span><a href="index.html">Home</a></span>
+                </div>
+            </div>
+            <hr>
+            <h3 id="call-1">bottle.yieldroutes (1)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.53 (9/17)
+                </button>
+                <button>
+                    Path pos: 1 out of 3
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">yieldroutes</span><span class="p">(</span><span class="n">func</span><span class="p">):</span></span>
+<span class="num"><a href="#2">2</a></span><span><span class="w">    </span><span class="sd">""" Return a generator for routes that match the signature (name, args)</span></span>
+<span class="num"><a href="#3">3</a></span><span><span class="sd">    of the func parameter. This may yield more than one route if the function</span></span>
+<span class="num"><a href="#4">4</a></span><span><span class="sd">    takes optional keyword arguments. The output is best described by example::</span></span>
+<span class="num"><a href="#5">5</a></span><span></span>
+<span class="num"><a href="#6">6</a></span><span><span class="sd">        a()         -&gt; '/a'</span></span>
+<span class="num"><a href="#7">7</a></span><span><span class="sd">        b(x, y)     -&gt; '/b/&lt;x&gt;/&lt;y&gt;'</span></span>
+<span class="num"><a href="#8">8</a></span><span><span class="sd">        c(x, y=5)   -&gt; '/c/&lt;x&gt;' and '/c/&lt;x&gt;/&lt;y&gt;'</span></span>
+<span class="num"><a href="#9">9</a></span><span><span class="sd">        d(x=5, y=6) -&gt; '/d' and '/d/&lt;x&gt;' and '/d/&lt;x&gt;/&lt;y&gt;'</span></span>
+<span class="num"><a href="#10">10</a></span><span><span class="sd">    """</span></span>
+<span class="num"><a href="#11">11</a></span><span class="full run">    <span class="n">path</span> <span class="o">=</span> <span class="s1">'/'</span> <span class="o">+</span> <span class="n">func</span><span class="o">.</span><span class="vm">__name__</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s1">'__'</span><span class="p">,</span> <span class="s1">'/'</span><span class="p">)</span><span class="o">.</span><span class="n">lstrip</span><span class="p">(</span><span class="s1">'/'</span><span class="p">)</span></span>
+<span class="num"><a href="#12">12</a></span><span class="full run">    <span class="n">sig</span> <span class="o">=</span> <span class="n">inspect</span><span class="o">.</span><span class="n">signature</span><span class="p">(</span><span class="n">func</span><span class="p">,</span> <span class="n">follow_wrapped</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span></span>
+<span class="num"><a href="#13">13</a></span><span class="full run">    <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">sig</span><span class="o">.</span><span class="n">parameters</span><span class="o">.</span><span class="n">values</span><span class="p">():</span></span>
+<span class="num"><a href="#14">14</a></span><span class="full not_run">        <span class="k">if</span> <span class="n">p</span><span class="o">.</span><span class="n">kind</span> <span class="o">==</span> <span class="n">p</span><span class="o">.</span><span class="n">POSITIONAL_ONLY</span><span class="p">:</span></span>
+<span class="num"><a href="#15">15</a></span><span class="full not_run">            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Invalid signature for yieldroutes: </span><span class="si">%s</span><span class="s2">"</span> <span class="o">%</span> <span class="n">sig</span><span class="p">)</span></span>
+<span class="num"><a href="#16">16</a></span><span class="full not_run">        <span class="k">if</span> <span class="n">p</span><span class="o">.</span><span class="n">kind</span> <span class="ow">in</span> <span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">POSITIONAL_OR_KEYWORD</span><span class="p">,</span> <span class="n">p</span><span class="o">.</span><span class="n">KEYWORD_ONLY</span><span class="p">):</span></span>
+<span class="num"><a href="#17">17</a></span><span class="full not_run">            <span class="k">if</span> <span class="n">p</span><span class="o">.</span><span class="n">default</span> <span class="o">!=</span> <span class="n">p</span><span class="o">.</span><span class="n">empty</span><span class="p">:</span></span>
+<span class="num"><a href="#18">18</a></span><span class="full not_run">                <span class="k">yield</span> <span class="n">path</span>  <span class="c1"># Yield path without this (optional) parameter.</span></span>
+<span class="num"><a href="#19">19</a></span><span class="full not_run">            <span class="n">path</span> <span class="o">+=</span> <span class="s2">"/&lt;</span><span class="si">%s</span><span class="s2">&gt;"</span> <span class="o">%</span> <span class="n">p</span><span class="o">.</span><span class="n">name</span></span>
+<span class="num"><a href="#20">20</a></span><span class="full run">    <span class="k">yield</span> <span class="n">path</span></span>
+            </pre>
+            <hr>
+            <h3 id="call-2">bottle.yieldroutes (2)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.35 (6/17)
+                </button>
+                <button>
+                    Path pos: 2 out of 3
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">yieldroutes</span><span class="p">(</span><span class="n">func</span><span class="p">):</span></span>
+<span class="num"><a href="#2">2</a></span><span><span class="w">    </span><span class="sd">""" Return a generator for routes that match the signature (name, args)</span></span>
+<span class="num"><a href="#3">3</a></span><span><span class="sd">    of the func parameter. This may yield more than one route if the function</span></span>
+<span class="num"><a href="#4">4</a></span><span><span class="sd">    takes optional keyword arguments. The output is best described by example::</span></span>
+<span class="num"><a href="#5">5</a></span><span></span>
+<span class="num"><a href="#6">6</a></span><span><span class="sd">        a()         -&gt; '/a'</span></span>
+<span class="num"><a href="#7">7</a></span><span><span class="sd">        b(x, y)     -&gt; '/b/&lt;x&gt;/&lt;y&gt;'</span></span>
+<span class="num"><a href="#8">8</a></span><span><span class="sd">        c(x, y=5)   -&gt; '/c/&lt;x&gt;' and '/c/&lt;x&gt;/&lt;y&gt;'</span></span>
+<span class="num"><a href="#9">9</a></span><span><span class="sd">        d(x=5, y=6) -&gt; '/d' and '/d/&lt;x&gt;' and '/d/&lt;x&gt;/&lt;y&gt;'</span></span>
+<span class="num"><a href="#10">10</a></span><span><span class="sd">    """</span></span>
+<span class="num"><a href="#11">11</a></span><span class="full run">    <span class="n">path</span> <span class="o">=</span> <span class="s1">'/'</span> <span class="o">+</span> <span class="n">func</span><span class="o">.</span><span class="vm">__name__</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s1">'__'</span><span class="p">,</span> <span class="s1">'/'</span><span class="p">)</span><span class="o">.</span><span class="n">lstrip</span><span class="p">(</span><span class="s1">'/'</span><span class="p">)</span></span>
+<span class="num"><a href="#12">12</a></span><span class="full run">    <span class="n">sig</span> <span class="o">=</span> <span class="n">inspect</span><span class="o">.</span><span class="n">signature</span><span class="p">(</span><span class="n">func</span><span class="p">,</span> <span class="n">follow_wrapped</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span></span>
+<span class="num"><a href="#13">13</a></span><span class="full run">    <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">sig</span><span class="o">.</span><span class="n">parameters</span><span class="o">.</span><span class="n">values</span><span class="p">():</span></span>
+<span class="num"><a href="#14">14</a></span><span class="full run">        <span class="k">if</span> <span class="n">p</span><span class="o">.</span><span class="n">kind</span> <span class="o">==</span> <span class="n">p</span><span class="o">.</span><span class="n">POSITIONAL_ONLY</span><span class="p">:</span></span>
+<span class="num"><a href="#15">15</a></span><span class="full not_run">            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Invalid signature for yieldroutes: </span><span class="si">%s</span><span class="s2">"</span> <span class="o">%</span> <span class="n">sig</span><span class="p">)</span></span>
+<span class="num"><a href="#16">16</a></span><span class="full run">        <span class="k">if</span> <span class="n">p</span><span class="o">.</span><span class="n">kind</span> <span class="ow">in</span> <span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">POSITIONAL_OR_KEYWORD</span><span class="p">,</span> <span class="n">p</span><span class="o">.</span><span class="n">KEYWORD_ONLY</span><span class="p">):</span></span>
+<span class="num"><a href="#17">17</a></span><span class="full run">            <span class="k">if</span> <span class="n">p</span><span class="o">.</span><span class="n">default</span> <span class="o">!=</span> <span class="n">p</span><span class="o">.</span><span class="n">empty</span><span class="p">:</span></span>
+<span class="num"><a href="#18">18</a></span><span class="full run">                <span class="k">yield</span> <span class="n">path</span>  <span class="c1"># Yield path without this (optional) parameter.</span></span>
+<span class="num"><a href="#19">19</a></span><span class="full run">            <span class="n">path</span> <span class="o">+=</span> <span class="s2">"/&lt;</span><span class="si">%s</span><span class="s2">&gt;"</span> <span class="o">%</span> <span class="n">p</span><span class="o">.</span><span class="n">name</span></span>
+<span class="num"><a href="#20">20</a></span><span class="full run">    <span class="k">yield</span> <span class="n">path</span></span>
+            </pre>
+            <hr>
+            <h3 id="call-3">bottle.yieldroutes (2)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.12 (2/17)
+                </button>
+                <button>
+                    Path pos: 3 out of 3
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">yieldroutes</span><span class="p">(</span><span class="n">func</span><span class="p">):</span></span>
+<span class="num"><a href="#2">2</a></span><span><span class="w">    </span><span class="sd">""" Return a generator for routes that match the signature (name, args)</span></span>
+<span class="num"><a href="#3">3</a></span><span><span class="sd">    of the func parameter. This may yield more than one route if the function</span></span>
+<span class="num"><a href="#4">4</a></span><span><span class="sd">    takes optional keyword arguments. The output is best described by example::</span></span>
+<span class="num"><a href="#5">5</a></span><span></span>
+<span class="num"><a href="#6">6</a></span><span><span class="sd">        a()         -&gt; '/a'</span></span>
+<span class="num"><a href="#7">7</a></span><span><span class="sd">        b(x, y)     -&gt; '/b/&lt;x&gt;/&lt;y&gt;'</span></span>
+<span class="num"><a href="#8">8</a></span><span><span class="sd">        c(x, y=5)   -&gt; '/c/&lt;x&gt;' and '/c/&lt;x&gt;/&lt;y&gt;'</span></span>
+<span class="num"><a href="#9">9</a></span><span><span class="sd">        d(x=5, y=6) -&gt; '/d' and '/d/&lt;x&gt;' and '/d/&lt;x&gt;/&lt;y&gt;'</span></span>
+<span class="num"><a href="#10">10</a></span><span><span class="sd">    """</span></span>
+<span class="num"><a href="#11">11</a></span><span class="full run">    <span class="n">path</span> <span class="o">=</span> <span class="s1">'/'</span> <span class="o">+</span> <span class="n">func</span><span class="o">.</span><span class="vm">__name__</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s1">'__'</span><span class="p">,</span> <span class="s1">'/'</span><span class="p">)</span><span class="o">.</span><span class="n">lstrip</span><span class="p">(</span><span class="s1">'/'</span><span class="p">)</span></span>
+<span class="num"><a href="#12">12</a></span><span class="full run">    <span class="n">sig</span> <span class="o">=</span> <span class="n">inspect</span><span class="o">.</span><span class="n">signature</span><span class="p">(</span><span class="n">func</span><span class="p">,</span> <span class="n">follow_wrapped</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span></span>
+<span class="num"><a href="#13">13</a></span><span class="full run">    <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">sig</span><span class="o">.</span><span class="n">parameters</span><span class="o">.</span><span class="n">values</span><span class="p">():</span></span>
+<span class="num"><a href="#14">14</a></span><span class="full run">        <span class="k">if</span> <span class="n">p</span><span class="o">.</span><span class="n">kind</span> <span class="o">==</span> <span class="n">p</span><span class="o">.</span><span class="n">POSITIONAL_ONLY</span><span class="p">:</span></span>
+<span class="num"><a href="#15">15</a></span><span class="full not_run">            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Invalid signature for yieldroutes: </span><span class="si">%s</span><span class="s2">"</span> <span class="o">%</span> <span class="n">sig</span><span class="p">)</span></span>
+<span class="num"><a href="#16">16</a></span><span class="full run">        <span class="k">if</span> <span class="n">p</span><span class="o">.</span><span class="n">kind</span> <span class="ow">in</span> <span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">POSITIONAL_OR_KEYWORD</span><span class="p">,</span> <span class="n">p</span><span class="o">.</span><span class="n">KEYWORD_ONLY</span><span class="p">):</span></span>
+<span class="num"><a href="#17">17</a></span><span class="full run">            <span class="k">if</span> <span class="n">p</span><span class="o">.</span><span class="n">default</span> <span class="o">!=</span> <span class="n">p</span><span class="o">.</span><span class="n">empty</span><span class="p">:</span></span>
+<span class="num"><a href="#18">18</a></span><span class="full not_run">                <span class="k">yield</span> <span class="n">path</span>  <span class="c1"># Yield path without this (optional) parameter.</span></span>
+<span class="num"><a href="#19">19</a></span><span class="full run">            <span class="n">path</span> <span class="o">+=</span> <span class="s2">"/&lt;</span><span class="si">%s</span><span class="s2">&gt;"</span> <span class="o">%</span> <span class="n">p</span><span class="o">.</span><span class="n">name</span></span>
+<span class="num"><a href="#20">20</a></span><span class="full run">    <span class="k">yield</span> <span class="n">path</span></span>
+            </pre>
+        </div>
+    </div>
+</body>
+</html>

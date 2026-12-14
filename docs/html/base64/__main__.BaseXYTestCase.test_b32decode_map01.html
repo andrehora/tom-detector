@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <title>__main__.BaseXYTestCase.test_b32decode_map01</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=emulateIE7" />
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>&#128270;</text></svg>">
+    <link rel="stylesheet" href="highlight.css" type="text/css">
+</head>
+<body class="pyfile">
+    <div id="source">
+        <div class="highlight">
+            <div id="header">
+                <div class="content">
+                    <h1>Test: __main__.BaseXYTestCase.test_b32decode_map01</h1>
+                    <span>Methods: 1, </span>
+                    <span>Paths: 4, </span>
+                    <span>Calls: 27</span>
+                    <p>
+                        <button title="base64.b32decode: path 1" onclick="location.hash = 'call-1'">1</button>
+                        <button title="base64.b32decode: path 3" onclick="location.hash = 'call-2'">3</button>
+                        <button title="base64.b32decode: path 4" onclick="location.hash = 'call-3'">4</button>
+                        <button title="base64.b32decode: path 5" onclick="location.hash = 'call-4'">5</button>
+                    </p>
+                    <div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">test_b32decode_map01</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="c1"># Mapping zero and one</span>
+        <span class="n">eq</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span>
+        <span class="n">res_L</span> <span class="o">=</span> <span class="sa">b</span><span class="s1">'b</span><span class="se">\xdd\xad\xf3\xbe</span><span class="s1">'</span>
+        <span class="n">res_I</span> <span class="o">=</span> <span class="sa">b</span><span class="s1">'b</span><span class="se">\x1d\xad\xf3\xbe</span><span class="s1">'</span>
+        <span class="n">eq</span><span class="p">(</span><span class="n">base64</span><span class="o">.</span><span class="n">b32decode</span><span class="p">(</span><span class="sa">b</span><span class="s1">'MLO23456'</span><span class="p">),</span> <span class="n">res_L</span><span class="p">)</span>
+        <span class="n">eq</span><span class="p">(</span><span class="n">base64</span><span class="o">.</span><span class="n">b32decode</span><span class="p">(</span><span class="s1">'MLO23456'</span><span class="p">),</span> <span class="n">res_L</span><span class="p">)</span>
+        <span class="n">eq</span><span class="p">(</span><span class="n">base64</span><span class="o">.</span><span class="n">b32decode</span><span class="p">(</span><span class="sa">b</span><span class="s1">'MIO23456'</span><span class="p">),</span> <span class="n">res_I</span><span class="p">)</span>
+        <span class="n">eq</span><span class="p">(</span><span class="n">base64</span><span class="o">.</span><span class="n">b32decode</span><span class="p">(</span><span class="s1">'MIO23456'</span><span class="p">),</span> <span class="n">res_I</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertRaises</span><span class="p">(</span><span class="n">binascii</span><span class="o">.</span><span class="n">Error</span><span class="p">,</span> <span class="n">base64</span><span class="o">.</span><span class="n">b32decode</span><span class="p">,</span> <span class="sa">b</span><span class="s1">'M1023456'</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertRaises</span><span class="p">(</span><span class="n">binascii</span><span class="o">.</span><span class="n">Error</span><span class="p">,</span> <span class="n">base64</span><span class="o">.</span><span class="n">b32decode</span><span class="p">,</span> <span class="sa">b</span><span class="s1">'M1O23456'</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertRaises</span><span class="p">(</span><span class="n">binascii</span><span class="o">.</span><span class="n">Error</span><span class="p">,</span> <span class="n">base64</span><span class="o">.</span><span class="n">b32decode</span><span class="p">,</span> <span class="sa">b</span><span class="s1">'ML023456'</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertRaises</span><span class="p">(</span><span class="n">binascii</span><span class="o">.</span><span class="n">Error</span><span class="p">,</span> <span class="n">base64</span><span class="o">.</span><span class="n">b32decode</span><span class="p">,</span> <span class="sa">b</span><span class="s1">'MI023456'</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertRaises</span><span class="p">(</span><span class="ne">ValueError</span><span class="p">,</span> <span class="n">base64</span><span class="o">.</span><span class="n">b32decode</span><span class="p">,</span> <span class="sa">b</span><span class="s1">''</span><span class="p">,</span> <span class="n">map01</span><span class="o">=</span><span class="sa">b</span><span class="s1">''</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertRaises</span><span class="p">(</span><span class="ne">ValueError</span><span class="p">,</span> <span class="n">base64</span><span class="o">.</span><span class="n">b32decode</span><span class="p">,</span> <span class="sa">b</span><span class="s1">''</span><span class="p">,</span> <span class="n">map01</span><span class="o">=</span><span class="sa">b</span><span class="s1">'LI'</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertRaises</span><span class="p">(</span><span class="ne">TypeError</span><span class="p">,</span> <span class="n">base64</span><span class="o">.</span><span class="n">b32decode</span><span class="p">,</span> <span class="sa">b</span><span class="s1">''</span><span class="p">,</span> <span class="n">map01</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+        <span class="n">eq</span><span class="p">(</span><span class="n">base64</span><span class="o">.</span><span class="n">b32decode</span><span class="p">(</span><span class="sa">b</span><span class="s1">'MLO23456'</span><span class="p">,</span> <span class="n">map01</span><span class="o">=</span><span class="kc">None</span><span class="p">),</span> <span class="n">res_L</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertRaises</span><span class="p">(</span><span class="n">binascii</span><span class="o">.</span><span class="n">Error</span><span class="p">,</span> <span class="n">base64</span><span class="o">.</span><span class="n">b32decode</span><span class="p">,</span> <span class="sa">b</span><span class="s1">'M1023456'</span><span class="p">,</span> <span class="n">map01</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+        <span class="n">data</span> <span class="o">=</span> <span class="sa">b</span><span class="s1">'M1023456'</span>
+        <span class="n">data_str</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="s1">'ascii'</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">map01</span><span class="p">,</span> <span class="n">res</span> <span class="ow">in</span> <span class="p">[(</span><span class="sa">b</span><span class="s1">'L'</span><span class="p">,</span> <span class="n">res_L</span><span class="p">),</span> <span class="p">(</span><span class="sa">b</span><span class="s1">'I'</span><span class="p">,</span> <span class="n">res_I</span><span class="p">)]:</span>
+            <span class="n">map01_str</span> <span class="o">=</span> <span class="n">map01</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="s1">'ascii'</span><span class="p">)</span>
+            <span class="n">eq</span><span class="p">(</span><span class="n">base64</span><span class="o">.</span><span class="n">b32decode</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">map01</span><span class="o">=</span><span class="n">map01</span><span class="p">),</span> <span class="n">res</span><span class="p">)</span>
+            <span class="n">eq</span><span class="p">(</span><span class="n">base64</span><span class="o">.</span><span class="n">b32decode</span><span class="p">(</span><span class="n">data_str</span><span class="p">,</span> <span class="n">map01</span><span class="o">=</span><span class="n">map01</span><span class="p">),</span> <span class="n">res</span><span class="p">)</span>
+            <span class="n">eq</span><span class="p">(</span><span class="n">base64</span><span class="o">.</span><span class="n">b32decode</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">map01</span><span class="o">=</span><span class="n">map01_str</span><span class="p">),</span> <span class="n">res</span><span class="p">)</span>
+            <span class="n">eq</span><span class="p">(</span><span class="n">base64</span><span class="o">.</span><span class="n">b32decode</span><span class="p">(</span><span class="n">data_str</span><span class="p">,</span> <span class="n">map01</span><span class="o">=</span><span class="n">map01_str</span><span class="p">),</span> <span class="n">res</span><span class="p">)</span>
+            <span class="n">eq</span><span class="p">(</span><span class="n">base64</span><span class="o">.</span><span class="n">b32decode</span><span class="p">(</span><span class="sa">b</span><span class="s1">'M1O23456'</span><span class="p">,</span> <span class="n">map01</span><span class="o">=</span><span class="n">map01</span><span class="p">),</span> <span class="n">res</span><span class="p">)</span>
+            <span class="n">eq</span><span class="p">(</span><span class="n">base64</span><span class="o">.</span><span class="n">b32decode</span><span class="p">(</span><span class="sa">b</span><span class="s1">'M</span><span class="si">%c</span><span class="s1">023456'</span> <span class="o">%</span> <span class="n">map01</span><span class="p">,</span> <span class="n">map01</span><span class="o">=</span><span class="n">map01</span><span class="p">),</span> <span class="n">res</span><span class="p">)</span>
+            <span class="n">eq</span><span class="p">(</span><span class="n">base64</span><span class="o">.</span><span class="n">b32decode</span><span class="p">(</span><span class="sa">b</span><span class="s1">'M</span><span class="si">%c</span><span class="s1">O23456'</span> <span class="o">%</span> <span class="n">map01</span><span class="p">,</span> <span class="n">map01</span><span class="o">=</span><span class="n">map01</span><span class="p">),</span> <span class="n">res</span><span class="p">)</span>
+</pre></div>
+                    <span><a href="index.html">Home</a></span>
+                </div>
+            </div>
+            <hr>
+            <h3 id="call-1">base64.b32decode (10)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.85 (319/375)
+                </button>
+                <button>
+                    Path pos: 1 out of 6
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">b32decode</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">casefold</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">map01</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">padded</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">ignorechars</span><span class="o">=</span><span class="sa">b</span><span class="s1">''</span><span class="p">,</span></span>
+<span class="num"><a href="#2">2</a></span><span>              <span class="n">canonical</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span></span>
+<span class="num"><a href="#3">3</a></span><span class="full run">    <span class="n">s</span> <span class="o">=</span> <span class="n">_bytes_from_decode_data</span><span class="p">(</span><span class="n">s</span><span class="p">)</span></span>
+<span class="num"><a href="#4">4</a></span><span>    <span class="c1"># Handle section 2.4 zero and one mapping.  The flag map01 will be either</span></span>
+<span class="num"><a href="#5">5</a></span><span>    <span class="c1"># False, or the character to map the digit 1 (one) to.  It should be</span></span>
+<span class="num"><a href="#6">6</a></span><span>    <span class="c1"># either L (el) or I (eye).</span></span>
+<span class="num"><a href="#7">7</a></span><span class="full run">    <span class="k">if</span> <span class="n">map01</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span></span>
+<span class="num"><a href="#8">8</a></span><span class="full not_run">        <span class="n">map01</span> <span class="o">=</span> <span class="n">_bytes_from_decode_data</span><span class="p">(</span><span class="n">map01</span><span class="p">)</span></span>
+<span class="num"><a href="#9">9</a></span><span class="full not_run">        <span class="n">s</span> <span class="o">=</span> <span class="n">s</span><span class="o">.</span><span class="n">translate</span><span class="p">(</span><span class="nb">bytes</span><span class="o">.</span><span class="n">maketrans</span><span class="p">(</span><span class="sa">b</span><span class="s1">'01'</span><span class="p">,</span> <span class="sa">b</span><span class="s1">'O'</span> <span class="o">+</span> <span class="n">map01</span><span class="p">))</span></span>
+<span class="num"><a href="#10">10</a></span><span class="full run">    <span class="k">if</span> <span class="n">casefold</span><span class="p">:</span></span>
+<span class="num"><a href="#11">11</a></span><span class="full not_run">        <span class="n">s</span> <span class="o">=</span> <span class="n">s</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span></span>
+<span class="num"><a href="#12">12</a></span><span class="full run">    <span class="k">return</span> <span class="n">binascii</span><span class="o">.</span><span class="n">a2b_base32</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">padded</span><span class="o">=</span><span class="n">padded</span><span class="p">,</span> <span class="n">ignorechars</span><span class="o">=</span><span class="n">ignorechars</span><span class="p">,</span></span>
+<span class="num"><a href="#13">13</a></span><span class="full run">                               <span class="n">canonical</span><span class="o">=</span><span class="n">canonical</span><span class="p">)</span></span>
+            </pre>
+            <hr>
+            <h3 id="call-2">base64.b32decode (14)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.04 (16/375)
+                </button>
+                <button>
+                    Path pos: 3 out of 6
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">b32decode</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">casefold</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">map01</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">padded</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">ignorechars</span><span class="o">=</span><span class="sa">b</span><span class="s1">''</span><span class="p">,</span></span>
+<span class="num"><a href="#2">2</a></span><span>              <span class="n">canonical</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span></span>
+<span class="num"><a href="#3">3</a></span><span class="full run">    <span class="n">s</span> <span class="o">=</span> <span class="n">_bytes_from_decode_data</span><span class="p">(</span><span class="n">s</span><span class="p">)</span></span>
+<span class="num"><a href="#4">4</a></span><span>    <span class="c1"># Handle section 2.4 zero and one mapping.  The flag map01 will be either</span></span>
+<span class="num"><a href="#5">5</a></span><span>    <span class="c1"># False, or the character to map the digit 1 (one) to.  It should be</span></span>
+<span class="num"><a href="#6">6</a></span><span>    <span class="c1"># either L (el) or I (eye).</span></span>
+<span class="num"><a href="#7">7</a></span><span class="full run">    <span class="k">if</span> <span class="n">map01</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span></span>
+<span class="num"><a href="#8">8</a></span><span class="full run">        <span class="n">map01</span> <span class="o">=</span> <span class="n">_bytes_from_decode_data</span><span class="p">(</span><span class="n">map01</span><span class="p">)</span></span>
+<span class="num"><a href="#9">9</a></span><span class="full run">        <span class="n">s</span> <span class="o">=</span> <span class="n">s</span><span class="o">.</span><span class="n">translate</span><span class="p">(</span><span class="nb">bytes</span><span class="o">.</span><span class="n">maketrans</span><span class="p">(</span><span class="sa">b</span><span class="s1">'01'</span><span class="p">,</span> <span class="sa">b</span><span class="s1">'O'</span> <span class="o">+</span> <span class="n">map01</span><span class="p">))</span></span>
+<span class="num"><a href="#10">10</a></span><span class="full run">    <span class="k">if</span> <span class="n">casefold</span><span class="p">:</span></span>
+<span class="num"><a href="#11">11</a></span><span class="full not_run">        <span class="n">s</span> <span class="o">=</span> <span class="n">s</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span></span>
+<span class="num"><a href="#12">12</a></span><span class="full run">    <span class="k">return</span> <span class="n">binascii</span><span class="o">.</span><span class="n">a2b_base32</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">padded</span><span class="o">=</span><span class="n">padded</span><span class="p">,</span> <span class="n">ignorechars</span><span class="o">=</span><span class="n">ignorechars</span><span class="p">,</span></span>
+<span class="num"><a href="#13">13</a></span><span class="full run">                               <span class="n">canonical</span><span class="o">=</span><span class="n">canonical</span><span class="p">)</span></span>
+            </pre>
+            <hr>
+            <h3 id="call-3">base64.b32decode (2)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.01 (2/375)
+                </button>
+                <button>
+                    Path pos: 4 out of 6
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">b32decode</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">casefold</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">map01</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">padded</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">ignorechars</span><span class="o">=</span><span class="sa">b</span><span class="s1">''</span><span class="p">,</span></span>
+<span class="num"><a href="#2">2</a></span><span>              <span class="n">canonical</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span></span>
+<span class="num"><a href="#3">3</a></span><span class="full run">    <span class="n">s</span> <span class="o">=</span> <span class="n">_bytes_from_decode_data</span><span class="p">(</span><span class="n">s</span><span class="p">)</span></span>
+<span class="num"><a href="#4">4</a></span><span>    <span class="c1"># Handle section 2.4 zero and one mapping.  The flag map01 will be either</span></span>
+<span class="num"><a href="#5">5</a></span><span>    <span class="c1"># False, or the character to map the digit 1 (one) to.  It should be</span></span>
+<span class="num"><a href="#6">6</a></span><span>    <span class="c1"># either L (el) or I (eye).</span></span>
+<span class="num"><a href="#7">7</a></span><span class="full run">    <span class="k">if</span> <span class="n">map01</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span></span>
+<span class="num"><a href="#8">8</a></span><span class="full run">        <span class="n">map01</span> <span class="o">=</span> <span class="n">_bytes_from_decode_data</span><span class="p">(</span><span class="n">map01</span><span class="p">)</span></span>
+<span class="num"><a href="#9">9</a></span><span class="full run">        <span class="n">s</span> <span class="o">=</span> <span class="n">s</span><span class="o">.</span><span class="n">translate</span><span class="p">(</span><span class="nb">bytes</span><span class="o">.</span><span class="n">maketrans</span><span class="p">(</span><span class="sa">b</span><span class="s1">'01'</span><span class="p">,</span> <span class="sa">b</span><span class="s1">'O'</span> <span class="o">+</span> <span class="n">map01</span><span class="p">))</span></span>
+<span class="num"><a href="#10">10</a></span><span class="full not_run">    <span class="k">if</span> <span class="n">casefold</span><span class="p">:</span></span>
+<span class="num"><a href="#11">11</a></span><span class="full not_run">        <span class="n">s</span> <span class="o">=</span> <span class="n">s</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span></span>
+<span class="num"><a href="#12">12</a></span><span class="full not_run">    <span class="k">return</span> <span class="n">binascii</span><span class="o">.</span><span class="n">a2b_base32</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">padded</span><span class="o">=</span><span class="n">padded</span><span class="p">,</span> <span class="n">ignorechars</span><span class="o">=</span><span class="n">ignorechars</span><span class="p">,</span></span>
+<span class="num"><a href="#13">13</a></span><span class="full not_run">                               <span class="n">canonical</span><span class="o">=</span><span class="n">canonical</span><span class="p">)</span></span>
+            </pre>
+            <hr>
+            <h3 id="call-4">base64.b32decode (1)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.00 (1/375)
+                </button>
+                <button>
+                    Path pos: 5 out of 6
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">b32decode</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">casefold</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">map01</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">padded</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">ignorechars</span><span class="o">=</span><span class="sa">b</span><span class="s1">''</span><span class="p">,</span></span>
+<span class="num"><a href="#2">2</a></span><span>              <span class="n">canonical</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span></span>
+<span class="num"><a href="#3">3</a></span><span class="full run">    <span class="n">s</span> <span class="o">=</span> <span class="n">_bytes_from_decode_data</span><span class="p">(</span><span class="n">s</span><span class="p">)</span></span>
+<span class="num"><a href="#4">4</a></span><span>    <span class="c1"># Handle section 2.4 zero and one mapping.  The flag map01 will be either</span></span>
+<span class="num"><a href="#5">5</a></span><span>    <span class="c1"># False, or the character to map the digit 1 (one) to.  It should be</span></span>
+<span class="num"><a href="#6">6</a></span><span>    <span class="c1"># either L (el) or I (eye).</span></span>
+<span class="num"><a href="#7">7</a></span><span class="full run">    <span class="k">if</span> <span class="n">map01</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span></span>
+<span class="num"><a href="#8">8</a></span><span class="full run">        <span class="n">map01</span> <span class="o">=</span> <span class="n">_bytes_from_decode_data</span><span class="p">(</span><span class="n">map01</span><span class="p">)</span></span>
+<span class="num"><a href="#9">9</a></span><span class="full not_run">        <span class="n">s</span> <span class="o">=</span> <span class="n">s</span><span class="o">.</span><span class="n">translate</span><span class="p">(</span><span class="nb">bytes</span><span class="o">.</span><span class="n">maketrans</span><span class="p">(</span><span class="sa">b</span><span class="s1">'01'</span><span class="p">,</span> <span class="sa">b</span><span class="s1">'O'</span> <span class="o">+</span> <span class="n">map01</span><span class="p">))</span></span>
+<span class="num"><a href="#10">10</a></span><span class="full not_run">    <span class="k">if</span> <span class="n">casefold</span><span class="p">:</span></span>
+<span class="num"><a href="#11">11</a></span><span class="full not_run">        <span class="n">s</span> <span class="o">=</span> <span class="n">s</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span></span>
+<span class="num"><a href="#12">12</a></span><span class="full not_run">    <span class="k">return</span> <span class="n">binascii</span><span class="o">.</span><span class="n">a2b_base32</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">padded</span><span class="o">=</span><span class="n">padded</span><span class="p">,</span> <span class="n">ignorechars</span><span class="o">=</span><span class="n">ignorechars</span><span class="p">,</span></span>
+<span class="num"><a href="#13">13</a></span><span class="full not_run">                               <span class="n">canonical</span><span class="o">=</span><span class="n">canonical</span><span class="p">)</span></span>
+            </pre>
+        </div>
+    </div>
+</body>
+</html>

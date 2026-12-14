@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <title>test_core_tags.TestMacros.test_macro_defaults_self_ref</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=emulateIE7" />
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>&#128270;</text></svg>">
+    <link rel="stylesheet" href="highlight.css" type="text/css">
+</head>
+<body class="pyfile">
+    <div id="source">
+        <div class="highlight">
+            <div id="header">
+                <div class="content">
+                    <h1>Test: test_core_tags.TestMacros.test_macro_defaults_self_ref</h1>
+                    <span>Methods: 1, </span>
+                    <span>Paths: 2, </span>
+                    <span>Calls: 4</span>
+                    <p>
+                        <button title="jinja2.runtime.Macro.__call__: path 3" onclick="location.hash = 'call-1'">3</button>
+                        <button title="jinja2.runtime.Macro.__call__: path 4" onclick="location.hash = 'call-2'">4</button>
+                    </p>
+                    <div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">test_macro_defaults_self_ref</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">env</span><span class="p">):</span>
+        <span class="n">tmpl</span> <span class="o">=</span> <span class="n">env</span><span class="o">.</span><span class="n">from_string</span><span class="p">(</span>
+<span class="w">            </span><span class="sd">"""</span>
+<span class="sd">            {%- set x = 42 %}</span>
+<span class="sd">            {%- macro m(a, b=x, x=23) %}{{ a }}|{{ b }}|{{ x }}{% endmacro -%}</span>
+<span class="sd">        """</span>
+        <span class="p">)</span>
+        <span class="k">assert</span> <span class="n">tmpl</span><span class="o">.</span><span class="n">module</span><span class="o">.</span><span class="n">m</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"1||23"</span>
+        <span class="k">assert</span> <span class="n">tmpl</span><span class="o">.</span><span class="n">module</span><span class="o">.</span><span class="n">m</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"1|2|23"</span>
+        <span class="k">assert</span> <span class="n">tmpl</span><span class="o">.</span><span class="n">module</span><span class="o">.</span><span class="n">m</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"1|2|3"</span>
+        <span class="k">assert</span> <span class="n">tmpl</span><span class="o">.</span><span class="n">module</span><span class="o">.</span><span class="n">m</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mi">7</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"1|7|7"</span>
+</pre></div>
+                    <span><a href="index.html">Home</a></span>
+                </div>
+            </div>
+            <hr>
+            <h3 id="call-1">jinja2.runtime.Macro.__call__ (1)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.05 (7/136)
+                </button>
+                <button>
+                    Path pos: 3 out of 11
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="nd">@internalcode</span></span>
+<span class="num"><a href="#2">2</a></span><span>    <span class="nd">@pass_eval_context</span></span>
+<span class="num"><a href="#3">3</a></span><span>    <span class="k">def</span><span class="w"> </span><span class="fm">__call__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">:</span> <span class="n">t</span><span class="o">.</span><span class="n">Any</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">t</span><span class="o">.</span><span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span></span>
+<span class="num"><a href="#4">4</a></span><span>        <span class="c1"># This requires a bit of explanation,  In the past we used to</span></span>
+<span class="num"><a href="#5">5</a></span><span>        <span class="c1"># decide largely based on compile-time information if a macro is</span></span>
+<span class="num"><a href="#6">6</a></span><span>        <span class="c1"># safe or unsafe.  While there was a volatile mode it was largely</span></span>
+<span class="num"><a href="#7">7</a></span><span>        <span class="c1"># unused for deciding on escaping.  This turns out to be</span></span>
+<span class="num"><a href="#8">8</a></span><span>        <span class="c1"># problematic for macros because whether a macro is safe depends not</span></span>
+<span class="num"><a href="#9">9</a></span><span>        <span class="c1"># on the escape mode when it was defined, but rather when it was used.</span></span>
+<span class="num"><a href="#10">10</a></span><span>        <span class="c1">#</span></span>
+<span class="num"><a href="#11">11</a></span><span>        <span class="c1"># Because however we export macros from the module system and</span></span>
+<span class="num"><a href="#12">12</a></span><span>        <span class="c1"># there are historic callers that do not pass an eval context (and</span></span>
+<span class="num"><a href="#13">13</a></span><span>        <span class="c1"># will continue to not pass one), we need to perform an instance</span></span>
+<span class="num"><a href="#14">14</a></span><span>        <span class="c1"># check here.</span></span>
+<span class="num"><a href="#15">15</a></span><span>        <span class="c1">#</span></span>
+<span class="num"><a href="#16">16</a></span><span>        <span class="c1"># This is considered safe because an eval context is not a valid</span></span>
+<span class="num"><a href="#17">17</a></span><span>        <span class="c1"># argument to callables otherwise anyway.  Worst case here is</span></span>
+<span class="num"><a href="#18">18</a></span><span>        <span class="c1"># that if no eval context is passed we fall back to the compile</span></span>
+<span class="num"><a href="#19">19</a></span><span>        <span class="c1"># time autoescape flag.</span></span>
+<span class="num"><a href="#20">20</a></span><span class="full run">        <span class="k">if</span> <span class="n">args</span> <span class="ow">and</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">args</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">EvalContext</span><span class="p">):</span></span>
+<span class="num"><a href="#21">21</a></span><span class="full not_run">            <span class="n">autoescape</span> <span class="o">=</span> <span class="n">args</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">autoescape</span></span>
+<span class="num"><a href="#22">22</a></span><span class="full not_run">            <span class="n">args</span> <span class="o">=</span> <span class="n">args</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span></span>
+<span class="num"><a href="#23">23</a></span><span>        <span class="k">else</span><span class="p">:</span></span>
+<span class="num"><a href="#24">24</a></span><span class="full run">            <span class="n">autoescape</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_default_autoescape</span></span>
+<span class="num"><a href="#25">25</a></span><span></span>
+<span class="num"><a href="#26">26</a></span><span>        <span class="c1"># try to consume the positional arguments</span></span>
+<span class="num"><a href="#27">27</a></span><span class="full run">        <span class="n">arguments</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">args</span><span class="p">[:</span> <span class="bp">self</span><span class="o">.</span><span class="n">_argument_count</span><span class="p">])</span></span>
+<span class="num"><a href="#28">28</a></span><span class="full run">        <span class="n">off</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">arguments</span><span class="p">)</span></span>
+<span class="num"><a href="#29">29</a></span><span></span>
+<span class="num"><a href="#30">30</a></span><span>        <span class="c1"># For information why this is necessary refer to the handling</span></span>
+<span class="num"><a href="#31">31</a></span><span>        <span class="c1"># of caller in the `macro_body` handler in the compiler.</span></span>
+<span class="num"><a href="#32">32</a></span><span class="full run">        <span class="n">found_caller</span> <span class="o">=</span> <span class="kc">False</span></span>
+<span class="num"><a href="#33">33</a></span><span></span>
+<span class="num"><a href="#34">34</a></span><span>        <span class="c1"># if the number of arguments consumed is not the number of</span></span>
+<span class="num"><a href="#35">35</a></span><span>        <span class="c1"># arguments expected we start filling in keyword arguments</span></span>
+<span class="num"><a href="#36">36</a></span><span>        <span class="c1"># and defaults.</span></span>
+<span class="num"><a href="#37">37</a></span><span class="full run">        <span class="k">if</span> <span class="n">off</span> <span class="o">!=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_argument_count</span><span class="p">:</span></span>
+<span class="num"><a href="#38">38</a></span><span class="full not_run">            <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">arguments</span><span class="p">[</span><span class="nb">len</span><span class="p">(</span><span class="n">arguments</span><span class="p">)</span> <span class="p">:]:</span></span>
+<span class="num"><a href="#39">39</a></span><span class="full not_run">                <span class="k">try</span><span class="p">:</span></span>
+<span class="num"><a href="#40">40</a></span><span class="full not_run">                    <span class="n">value</span> <span class="o">=</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="n">name</span><span class="p">)</span></span>
+<span class="num"><a href="#41">41</a></span><span class="full not_run">                <span class="k">except</span> <span class="ne">KeyError</span><span class="p">:</span></span>
+<span class="num"><a href="#42">42</a></span><span class="full not_run">                    <span class="n">value</span> <span class="o">=</span> <span class="n">missing</span></span>
+<span class="num"><a href="#43">43</a></span><span class="full not_run">                <span class="k">if</span> <span class="n">name</span> <span class="o">==</span> <span class="s2">"caller"</span><span class="p">:</span></span>
+<span class="num"><a href="#44">44</a></span><span class="full not_run">                    <span class="n">found_caller</span> <span class="o">=</span> <span class="kc">True</span></span>
+<span class="num"><a href="#45">45</a></span><span class="full not_run">                <span class="n">arguments</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">value</span><span class="p">)</span></span>
+<span class="num"><a href="#46">46</a></span><span>        <span class="k">else</span><span class="p">:</span></span>
+<span class="num"><a href="#47">47</a></span><span class="full run">            <span class="n">found_caller</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">explicit_caller</span></span>
+<span class="num"><a href="#48">48</a></span><span></span>
+<span class="num"><a href="#49">49</a></span><span>        <span class="c1"># it's important that the order of these arguments does not change</span></span>
+<span class="num"><a href="#50">50</a></span><span>        <span class="c1"># if not also changed in the compiler's `function_scoping` method.</span></span>
+<span class="num"><a href="#51">51</a></span><span>        <span class="c1"># the order is caller, keyword arguments, positional arguments!</span></span>
+<span class="num"><a href="#52">52</a></span><span class="full run">        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">caller</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">found_caller</span><span class="p">:</span></span>
+<span class="num"><a href="#53">53</a></span><span class="full not_run">            <span class="n">caller</span> <span class="o">=</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s2">"caller"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span></span>
+<span class="num"><a href="#54">54</a></span><span class="full not_run">            <span class="k">if</span> <span class="n">caller</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span></span>
+<span class="num"><a href="#55">55</a></span><span class="full not_run">                <span class="n">caller</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_environment</span><span class="o">.</span><span class="n">undefined</span><span class="p">(</span><span class="s2">"No caller defined"</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"caller"</span><span class="p">)</span></span>
+<span class="num"><a href="#56">56</a></span><span class="full not_run">            <span class="n">arguments</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">caller</span><span class="p">)</span></span>
+<span class="num"><a href="#57">57</a></span><span></span>
+<span class="num"><a href="#58">58</a></span><span class="full run">        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">catch_kwargs</span><span class="p">:</span></span>
+<span class="num"><a href="#59">59</a></span><span class="full not_run">            <span class="n">arguments</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">kwargs</span><span class="p">)</span></span>
+<span class="num"><a href="#60">60</a></span><span class="full run">        <span class="k">elif</span> <span class="n">kwargs</span><span class="p">:</span></span>
+<span class="num"><a href="#61">61</a></span><span class="full not_run">            <span class="k">if</span> <span class="s2">"caller"</span> <span class="ow">in</span> <span class="n">kwargs</span><span class="p">:</span></span>
+<span class="num"><a href="#62">62</a></span><span class="full not_run">                <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span></span>
+<span class="num"><a href="#63">63</a></span><span class="full not_run">                    <span class="sa">f</span><span class="s2">"macro </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="si">!r}</span><span class="s2"> was invoked with two values for the special"</span></span>
+<span class="num"><a href="#64">64</a></span><span>                    <span class="s2">" caller argument. This is most likely a bug."</span></span>
+<span class="num"><a href="#65">65</a></span><span>                <span class="p">)</span></span>
+<span class="num"><a href="#66">66</a></span><span class="full not_run">            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span></span>
+<span class="num"><a href="#67">67</a></span><span class="full not_run">                <span class="sa">f</span><span class="s2">"macro </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="si">!r}</span><span class="s2"> takes no keyword argument </span><span class="si">{</span><span class="nb">next</span><span class="p">(</span><span class="nb">iter</span><span class="p">(</span><span class="n">kwargs</span><span class="p">))</span><span class="si">!r}</span><span class="s2">"</span></span>
+<span class="num"><a href="#68">68</a></span><span>            <span class="p">)</span></span>
+<span class="num"><a href="#69">69</a></span><span class="full run">        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">catch_varargs</span><span class="p">:</span></span>
+<span class="num"><a href="#70">70</a></span><span class="full not_run">            <span class="n">arguments</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">args</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">_argument_count</span> <span class="p">:])</span></span>
+<span class="num"><a href="#71">71</a></span><span class="full run">        <span class="k">elif</span> <span class="nb">len</span><span class="p">(</span><span class="n">args</span><span class="p">)</span> <span class="o">&gt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">_argument_count</span><span class="p">:</span></span>
+<span class="num"><a href="#72">72</a></span><span class="full not_run">            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span></span>
+<span class="num"><a href="#73">73</a></span><span class="full not_run">                <span class="sa">f</span><span class="s2">"macro </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="si">!r}</span><span class="s2"> takes not more than"</span></span>
+<span class="num"><a href="#74">74</a></span><span class="full not_run">                <span class="sa">f</span><span class="s2">" </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">arguments</span><span class="p">)</span><span class="si">}</span><span class="s2"> argument(s)"</span></span>
+<span class="num"><a href="#75">75</a></span><span>            <span class="p">)</span></span>
+<span class="num"><a href="#76">76</a></span><span></span>
+<span class="num"><a href="#77">77</a></span><span class="full run">        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_invoke</span><span class="p">(</span><span class="n">arguments</span><span class="p">,</span> <span class="n">autoescape</span><span class="p">)</span></span>
+            </pre>
+            <hr>
+            <h3 id="call-2">jinja2.runtime.Macro.__call__ (3)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.02 (3/136)
+                </button>
+                <button>
+                    Path pos: 4 out of 11
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="nd">@internalcode</span></span>
+<span class="num"><a href="#2">2</a></span><span>    <span class="nd">@pass_eval_context</span></span>
+<span class="num"><a href="#3">3</a></span><span>    <span class="k">def</span><span class="w"> </span><span class="fm">__call__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">:</span> <span class="n">t</span><span class="o">.</span><span class="n">Any</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">t</span><span class="o">.</span><span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span></span>
+<span class="num"><a href="#4">4</a></span><span>        <span class="c1"># This requires a bit of explanation,  In the past we used to</span></span>
+<span class="num"><a href="#5">5</a></span><span>        <span class="c1"># decide largely based on compile-time information if a macro is</span></span>
+<span class="num"><a href="#6">6</a></span><span>        <span class="c1"># safe or unsafe.  While there was a volatile mode it was largely</span></span>
+<span class="num"><a href="#7">7</a></span><span>        <span class="c1"># unused for deciding on escaping.  This turns out to be</span></span>
+<span class="num"><a href="#8">8</a></span><span>        <span class="c1"># problematic for macros because whether a macro is safe depends not</span></span>
+<span class="num"><a href="#9">9</a></span><span>        <span class="c1"># on the escape mode when it was defined, but rather when it was used.</span></span>
+<span class="num"><a href="#10">10</a></span><span>        <span class="c1">#</span></span>
+<span class="num"><a href="#11">11</a></span><span>        <span class="c1"># Because however we export macros from the module system and</span></span>
+<span class="num"><a href="#12">12</a></span><span>        <span class="c1"># there are historic callers that do not pass an eval context (and</span></span>
+<span class="num"><a href="#13">13</a></span><span>        <span class="c1"># will continue to not pass one), we need to perform an instance</span></span>
+<span class="num"><a href="#14">14</a></span><span>        <span class="c1"># check here.</span></span>
+<span class="num"><a href="#15">15</a></span><span>        <span class="c1">#</span></span>
+<span class="num"><a href="#16">16</a></span><span>        <span class="c1"># This is considered safe because an eval context is not a valid</span></span>
+<span class="num"><a href="#17">17</a></span><span>        <span class="c1"># argument to callables otherwise anyway.  Worst case here is</span></span>
+<span class="num"><a href="#18">18</a></span><span>        <span class="c1"># that if no eval context is passed we fall back to the compile</span></span>
+<span class="num"><a href="#19">19</a></span><span>        <span class="c1"># time autoescape flag.</span></span>
+<span class="num"><a href="#20">20</a></span><span class="full run">        <span class="k">if</span> <span class="n">args</span> <span class="ow">and</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">args</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">EvalContext</span><span class="p">):</span></span>
+<span class="num"><a href="#21">21</a></span><span class="full not_run">            <span class="n">autoescape</span> <span class="o">=</span> <span class="n">args</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">autoescape</span></span>
+<span class="num"><a href="#22">22</a></span><span class="full not_run">            <span class="n">args</span> <span class="o">=</span> <span class="n">args</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span></span>
+<span class="num"><a href="#23">23</a></span><span>        <span class="k">else</span><span class="p">:</span></span>
+<span class="num"><a href="#24">24</a></span><span class="full run">            <span class="n">autoescape</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_default_autoescape</span></span>
+<span class="num"><a href="#25">25</a></span><span></span>
+<span class="num"><a href="#26">26</a></span><span>        <span class="c1"># try to consume the positional arguments</span></span>
+<span class="num"><a href="#27">27</a></span><span class="full run">        <span class="n">arguments</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">args</span><span class="p">[:</span> <span class="bp">self</span><span class="o">.</span><span class="n">_argument_count</span><span class="p">])</span></span>
+<span class="num"><a href="#28">28</a></span><span class="full run">        <span class="n">off</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">arguments</span><span class="p">)</span></span>
+<span class="num"><a href="#29">29</a></span><span></span>
+<span class="num"><a href="#30">30</a></span><span>        <span class="c1"># For information why this is necessary refer to the handling</span></span>
+<span class="num"><a href="#31">31</a></span><span>        <span class="c1"># of caller in the `macro_body` handler in the compiler.</span></span>
+<span class="num"><a href="#32">32</a></span><span class="full run">        <span class="n">found_caller</span> <span class="o">=</span> <span class="kc">False</span></span>
+<span class="num"><a href="#33">33</a></span><span></span>
+<span class="num"><a href="#34">34</a></span><span>        <span class="c1"># if the number of arguments consumed is not the number of</span></span>
+<span class="num"><a href="#35">35</a></span><span>        <span class="c1"># arguments expected we start filling in keyword arguments</span></span>
+<span class="num"><a href="#36">36</a></span><span>        <span class="c1"># and defaults.</span></span>
+<span class="num"><a href="#37">37</a></span><span class="full run">        <span class="k">if</span> <span class="n">off</span> <span class="o">!=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_argument_count</span><span class="p">:</span></span>
+<span class="num"><a href="#38">38</a></span><span class="full run">            <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">arguments</span><span class="p">[</span><span class="nb">len</span><span class="p">(</span><span class="n">arguments</span><span class="p">)</span> <span class="p">:]:</span></span>
+<span class="num"><a href="#39">39</a></span><span class="full run">                <span class="k">try</span><span class="p">:</span></span>
+<span class="num"><a href="#40">40</a></span><span class="full run">                    <span class="n">value</span> <span class="o">=</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="n">name</span><span class="p">)</span></span>
+<span class="num"><a href="#41">41</a></span><span class="full run">                <span class="k">except</span> <span class="ne">KeyError</span><span class="p">:</span></span>
+<span class="num"><a href="#42">42</a></span><span class="full run">                    <span class="n">value</span> <span class="o">=</span> <span class="n">missing</span></span>
+<span class="num"><a href="#43">43</a></span><span class="full run">                <span class="k">if</span> <span class="n">name</span> <span class="o">==</span> <span class="s2">"caller"</span><span class="p">:</span></span>
+<span class="num"><a href="#44">44</a></span><span class="full not_run">                    <span class="n">found_caller</span> <span class="o">=</span> <span class="kc">True</span></span>
+<span class="num"><a href="#45">45</a></span><span class="full run">                <span class="n">arguments</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">value</span><span class="p">)</span></span>
+<span class="num"><a href="#46">46</a></span><span>        <span class="k">else</span><span class="p">:</span></span>
+<span class="num"><a href="#47">47</a></span><span class="full not_run">            <span class="n">found_caller</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">explicit_caller</span></span>
+<span class="num"><a href="#48">48</a></span><span></span>
+<span class="num"><a href="#49">49</a></span><span>        <span class="c1"># it's important that the order of these arguments does not change</span></span>
+<span class="num"><a href="#50">50</a></span><span>        <span class="c1"># if not also changed in the compiler's `function_scoping` method.</span></span>
+<span class="num"><a href="#51">51</a></span><span>        <span class="c1"># the order is caller, keyword arguments, positional arguments!</span></span>
+<span class="num"><a href="#52">52</a></span><span class="full run">        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">caller</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">found_caller</span><span class="p">:</span></span>
+<span class="num"><a href="#53">53</a></span><span class="full not_run">            <span class="n">caller</span> <span class="o">=</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s2">"caller"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span></span>
+<span class="num"><a href="#54">54</a></span><span class="full not_run">            <span class="k">if</span> <span class="n">caller</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span></span>
+<span class="num"><a href="#55">55</a></span><span class="full not_run">                <span class="n">caller</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_environment</span><span class="o">.</span><span class="n">undefined</span><span class="p">(</span><span class="s2">"No caller defined"</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"caller"</span><span class="p">)</span></span>
+<span class="num"><a href="#56">56</a></span><span class="full not_run">            <span class="n">arguments</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">caller</span><span class="p">)</span></span>
+<span class="num"><a href="#57">57</a></span><span></span>
+<span class="num"><a href="#58">58</a></span><span class="full run">        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">catch_kwargs</span><span class="p">:</span></span>
+<span class="num"><a href="#59">59</a></span><span class="full not_run">            <span class="n">arguments</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">kwargs</span><span class="p">)</span></span>
+<span class="num"><a href="#60">60</a></span><span class="full run">        <span class="k">elif</span> <span class="n">kwargs</span><span class="p">:</span></span>
+<span class="num"><a href="#61">61</a></span><span class="full not_run">            <span class="k">if</span> <span class="s2">"caller"</span> <span class="ow">in</span> <span class="n">kwargs</span><span class="p">:</span></span>
+<span class="num"><a href="#62">62</a></span><span class="full not_run">                <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span></span>
+<span class="num"><a href="#63">63</a></span><span class="full not_run">                    <span class="sa">f</span><span class="s2">"macro </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="si">!r}</span><span class="s2"> was invoked with two values for the special"</span></span>
+<span class="num"><a href="#64">64</a></span><span>                    <span class="s2">" caller argument. This is most likely a bug."</span></span>
+<span class="num"><a href="#65">65</a></span><span>                <span class="p">)</span></span>
+<span class="num"><a href="#66">66</a></span><span class="full not_run">            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span></span>
+<span class="num"><a href="#67">67</a></span><span class="full not_run">                <span class="sa">f</span><span class="s2">"macro </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="si">!r}</span><span class="s2"> takes no keyword argument </span><span class="si">{</span><span class="nb">next</span><span class="p">(</span><span class="nb">iter</span><span class="p">(</span><span class="n">kwargs</span><span class="p">))</span><span class="si">!r}</span><span class="s2">"</span></span>
+<span class="num"><a href="#68">68</a></span><span>            <span class="p">)</span></span>
+<span class="num"><a href="#69">69</a></span><span class="full run">        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">catch_varargs</span><span class="p">:</span></span>
+<span class="num"><a href="#70">70</a></span><span class="full not_run">            <span class="n">arguments</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">args</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">_argument_count</span> <span class="p">:])</span></span>
+<span class="num"><a href="#71">71</a></span><span class="full run">        <span class="k">elif</span> <span class="nb">len</span><span class="p">(</span><span class="n">args</span><span class="p">)</span> <span class="o">&gt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">_argument_count</span><span class="p">:</span></span>
+<span class="num"><a href="#72">72</a></span><span class="full not_run">            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span></span>
+<span class="num"><a href="#73">73</a></span><span class="full not_run">                <span class="sa">f</span><span class="s2">"macro </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="si">!r}</span><span class="s2"> takes not more than"</span></span>
+<span class="num"><a href="#74">74</a></span><span class="full not_run">                <span class="sa">f</span><span class="s2">" </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">arguments</span><span class="p">)</span><span class="si">}</span><span class="s2"> argument(s)"</span></span>
+<span class="num"><a href="#75">75</a></span><span>            <span class="p">)</span></span>
+<span class="num"><a href="#76">76</a></span><span></span>
+<span class="num"><a href="#77">77</a></span><span class="full run">        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_invoke</span><span class="p">(</span><span class="n">arguments</span><span class="p">,</span> <span class="n">autoescape</span><span class="p">)</span></span>
+            </pre>
+        </div>
+    </div>
+</body>
+</html>

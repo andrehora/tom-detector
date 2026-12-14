@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <title>__main__.ShlexTest.testQuote</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=emulateIE7" />
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>&#128270;</text></svg>">
+    <link rel="stylesheet" href="highlight.css" type="text/css">
+</head>
+<body class="pyfile">
+    <div id="source">
+        <div class="highlight">
+            <div id="header">
+                <div class="content">
+                    <h1>Test: __main__.ShlexTest.testQuote</h1>
+                    <span>Methods: 1, </span>
+                    <span>Paths: 4, </span>
+                    <span>Calls: 22</span>
+                    <p>
+                        <button title="shlex.quote: path 1" onclick="location.hash = 'call-1'">1</button>
+                        <button title="shlex.quote: path 2" onclick="location.hash = 'call-2'">2</button>
+                        <button title="shlex.quote: path 3" onclick="location.hash = 'call-3'">3</button>
+                        <button title="shlex.quote: path 4" onclick="location.hash = 'call-4'">4</button>
+                    </p>
+                    <div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">testQuote</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">safeunquoted</span> <span class="o">=</span> <span class="n">string</span><span class="o">.</span><span class="n">ascii_letters</span> <span class="o">+</span> <span class="n">string</span><span class="o">.</span><span class="n">digits</span> <span class="o">+</span> <span class="s1">'@%_-+=:,./'</span>
+        <span class="n">unicode_sample</span> <span class="o">=</span> <span class="s1">'</span><span class="se">\xe9\xe0\xdf</span><span class="s1">'</span>  <span class="c1"># e + acute accent, a + grave, sharp s</span>
+        <span class="n">unsafe</span> <span class="o">=</span> <span class="s1">'"`$</span><span class="se">\\</span><span class="s1">!'</span> <span class="o">+</span> <span class="n">unicode_sample</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">shlex</span><span class="o">.</span><span class="n">quote</span><span class="p">(</span><span class="s1">''</span><span class="p">),</span> <span class="s2">"''"</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">shlex</span><span class="o">.</span><span class="n">quote</span><span class="p">(</span><span class="kc">None</span><span class="p">),</span> <span class="s2">"''"</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">shlex</span><span class="o">.</span><span class="n">quote</span><span class="p">(</span><span class="n">safeunquoted</span><span class="p">),</span> <span class="n">safeunquoted</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">shlex</span><span class="o">.</span><span class="n">quote</span><span class="p">(</span><span class="s1">'test file name'</span><span class="p">),</span> <span class="s2">"'test file name'"</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">u</span> <span class="ow">in</span> <span class="n">unsafe</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">shlex</span><span class="o">.</span><span class="n">quote</span><span class="p">(</span><span class="s1">'test</span><span class="si">%s</span><span class="s1">name'</span> <span class="o">%</span> <span class="n">u</span><span class="p">),</span>
+                             <span class="s2">"'test</span><span class="si">%s</span><span class="s2">name'"</span> <span class="o">%</span> <span class="n">u</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">u</span> <span class="ow">in</span> <span class="n">unsafe</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">shlex</span><span class="o">.</span><span class="n">quote</span><span class="p">(</span><span class="s2">"test</span><span class="si">%s</span><span class="s2">'name'"</span> <span class="o">%</span> <span class="n">u</span><span class="p">),</span>
+                             <span class="s2">"'test</span><span class="si">%s</span><span class="s2">'</span><span class="se">\"</span><span class="s2">'</span><span class="se">\"</span><span class="s2">'name'</span><span class="se">\"</span><span class="s2">'</span><span class="se">\"</span><span class="s2">''"</span> <span class="o">%</span> <span class="n">u</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertRaises</span><span class="p">(</span><span class="ne">TypeError</span><span class="p">,</span> <span class="n">shlex</span><span class="o">.</span><span class="n">quote</span><span class="p">,</span> <span class="mi">42</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertRaises</span><span class="p">(</span><span class="ne">TypeError</span><span class="p">,</span> <span class="n">shlex</span><span class="o">.</span><span class="n">quote</span><span class="p">,</span> <span class="sa">b</span><span class="s2">"abc"</span><span class="p">)</span>
+</pre></div>
+                    <span><a href="index.html">Home</a></span>
+                </div>
+            </div>
+            <hr>
+            <h3 id="call-1">shlex.quote (17)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.53 (166/315)
+                </button>
+                <button>
+                    Path pos: 1 out of 4
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">quote</span><span class="p">(</span><span class="n">s</span><span class="p">):</span></span>
+<span class="num"><a href="#2">2</a></span><span><span class="w">    </span><span class="sd">"""Return a shell-escaped version of the string *s*."""</span></span>
+<span class="num"><a href="#3">3</a></span><span class="full run">    <span class="k">if</span> <span class="ow">not</span> <span class="n">s</span><span class="p">:</span></span>
+<span class="num"><a href="#4">4</a></span><span class="full not_run">        <span class="k">return</span> <span class="s2">"''"</span></span>
+<span class="num"><a href="#5">5</a></span><span></span>
+<span class="num"><a href="#6">6</a></span><span class="full run">    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span></span>
+<span class="num"><a href="#7">7</a></span><span class="full not_run">        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"expected string object, got </span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">s</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span></span>
+<span class="num"><a href="#8">8</a></span><span></span>
+<span class="num"><a href="#9">9</a></span><span>    <span class="c1"># Use bytes.translate() for performance</span></span>
+<span class="num"><a href="#10">10</a></span><span class="full run">    <span class="n">safe_chars</span> <span class="o">=</span> <span class="p">(</span><span class="sa">b</span><span class="s1">'%+,-./0123456789:=@'</span></span>
+<span class="num"><a href="#11">11</a></span><span>                  <span class="sa">b</span><span class="s1">'ABCDEFGHIJKLMNOPQRSTUVWXYZ_'</span></span>
+<span class="num"><a href="#12">12</a></span><span>                  <span class="sa">b</span><span class="s1">'abcdefghijklmnopqrstuvwxyz'</span><span class="p">)</span></span>
+<span class="num"><a href="#13">13</a></span><span>    <span class="c1"># No quoting is needed if `s` is an ASCII string consisting only of `safe_chars`</span></span>
+<span class="num"><a href="#14">14</a></span><span class="full run">    <span class="k">if</span> <span class="n">s</span><span class="o">.</span><span class="n">isascii</span><span class="p">()</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">s</span><span class="o">.</span><span class="n">encode</span><span class="p">()</span><span class="o">.</span><span class="n">translate</span><span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="n">delete</span><span class="o">=</span><span class="n">safe_chars</span><span class="p">):</span></span>
+<span class="num"><a href="#15">15</a></span><span class="full not_run">        <span class="k">return</span> <span class="n">s</span></span>
+<span class="num"><a href="#16">16</a></span><span></span>
+<span class="num"><a href="#17">17</a></span><span>    <span class="c1"># use single quotes, and put single quotes into double quotes</span></span>
+<span class="num"><a href="#18">18</a></span><span>    <span class="c1"># the string $'b is then quoted as '$'"'"'b'</span></span>
+<span class="num"><a href="#19">19</a></span><span class="full run">    <span class="k">return</span> <span class="s2">"'"</span> <span class="o">+</span> <span class="n">s</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">"'"</span><span class="p">,</span> <span class="s2">"'</span><span class="se">\"</span><span class="s2">'</span><span class="se">\"</span><span class="s2">'"</span><span class="p">)</span> <span class="o">+</span> <span class="s2">"'"</span></span>
+            </pre>
+            <hr>
+            <h3 id="call-2">shlex.quote (1)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.43 (135/315)
+                </button>
+                <button>
+                    Path pos: 2 out of 4
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">quote</span><span class="p">(</span><span class="n">s</span><span class="p">):</span></span>
+<span class="num"><a href="#2">2</a></span><span><span class="w">    </span><span class="sd">"""Return a shell-escaped version of the string *s*."""</span></span>
+<span class="num"><a href="#3">3</a></span><span class="full run">    <span class="k">if</span> <span class="ow">not</span> <span class="n">s</span><span class="p">:</span></span>
+<span class="num"><a href="#4">4</a></span><span class="full not_run">        <span class="k">return</span> <span class="s2">"''"</span></span>
+<span class="num"><a href="#5">5</a></span><span></span>
+<span class="num"><a href="#6">6</a></span><span class="full run">    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span></span>
+<span class="num"><a href="#7">7</a></span><span class="full not_run">        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"expected string object, got </span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">s</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span></span>
+<span class="num"><a href="#8">8</a></span><span></span>
+<span class="num"><a href="#9">9</a></span><span>    <span class="c1"># Use bytes.translate() for performance</span></span>
+<span class="num"><a href="#10">10</a></span><span class="full run">    <span class="n">safe_chars</span> <span class="o">=</span> <span class="p">(</span><span class="sa">b</span><span class="s1">'%+,-./0123456789:=@'</span></span>
+<span class="num"><a href="#11">11</a></span><span>                  <span class="sa">b</span><span class="s1">'ABCDEFGHIJKLMNOPQRSTUVWXYZ_'</span></span>
+<span class="num"><a href="#12">12</a></span><span>                  <span class="sa">b</span><span class="s1">'abcdefghijklmnopqrstuvwxyz'</span><span class="p">)</span></span>
+<span class="num"><a href="#13">13</a></span><span>    <span class="c1"># No quoting is needed if `s` is an ASCII string consisting only of `safe_chars`</span></span>
+<span class="num"><a href="#14">14</a></span><span class="full run">    <span class="k">if</span> <span class="n">s</span><span class="o">.</span><span class="n">isascii</span><span class="p">()</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">s</span><span class="o">.</span><span class="n">encode</span><span class="p">()</span><span class="o">.</span><span class="n">translate</span><span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="n">delete</span><span class="o">=</span><span class="n">safe_chars</span><span class="p">):</span></span>
+<span class="num"><a href="#15">15</a></span><span class="full run">        <span class="k">return</span> <span class="n">s</span></span>
+<span class="num"><a href="#16">16</a></span><span></span>
+<span class="num"><a href="#17">17</a></span><span>    <span class="c1"># use single quotes, and put single quotes into double quotes</span></span>
+<span class="num"><a href="#18">18</a></span><span>    <span class="c1"># the string $'b is then quoted as '$'"'"'b'</span></span>
+<span class="num"><a href="#19">19</a></span><span class="full not_run">    <span class="k">return</span> <span class="s2">"'"</span> <span class="o">+</span> <span class="n">s</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">"'"</span><span class="p">,</span> <span class="s2">"'</span><span class="se">\"</span><span class="s2">'</span><span class="se">\"</span><span class="s2">'"</span><span class="p">)</span> <span class="o">+</span> <span class="s2">"'"</span></span>
+            </pre>
+            <hr>
+            <h3 id="call-3">shlex.quote (2)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.04 (12/315)
+                </button>
+                <button>
+                    Path pos: 3 out of 4
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">quote</span><span class="p">(</span><span class="n">s</span><span class="p">):</span></span>
+<span class="num"><a href="#2">2</a></span><span><span class="w">    </span><span class="sd">"""Return a shell-escaped version of the string *s*."""</span></span>
+<span class="num"><a href="#3">3</a></span><span class="full run">    <span class="k">if</span> <span class="ow">not</span> <span class="n">s</span><span class="p">:</span></span>
+<span class="num"><a href="#4">4</a></span><span class="full run">        <span class="k">return</span> <span class="s2">"''"</span></span>
+<span class="num"><a href="#5">5</a></span><span></span>
+<span class="num"><a href="#6">6</a></span><span class="full not_run">    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span></span>
+<span class="num"><a href="#7">7</a></span><span class="full not_run">        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"expected string object, got </span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">s</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span></span>
+<span class="num"><a href="#8">8</a></span><span></span>
+<span class="num"><a href="#9">9</a></span><span>    <span class="c1"># Use bytes.translate() for performance</span></span>
+<span class="num"><a href="#10">10</a></span><span class="full not_run">    <span class="n">safe_chars</span> <span class="o">=</span> <span class="p">(</span><span class="sa">b</span><span class="s1">'%+,-./0123456789:=@'</span></span>
+<span class="num"><a href="#11">11</a></span><span>                  <span class="sa">b</span><span class="s1">'ABCDEFGHIJKLMNOPQRSTUVWXYZ_'</span></span>
+<span class="num"><a href="#12">12</a></span><span>                  <span class="sa">b</span><span class="s1">'abcdefghijklmnopqrstuvwxyz'</span><span class="p">)</span></span>
+<span class="num"><a href="#13">13</a></span><span>    <span class="c1"># No quoting is needed if `s` is an ASCII string consisting only of `safe_chars`</span></span>
+<span class="num"><a href="#14">14</a></span><span class="full not_run">    <span class="k">if</span> <span class="n">s</span><span class="o">.</span><span class="n">isascii</span><span class="p">()</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">s</span><span class="o">.</span><span class="n">encode</span><span class="p">()</span><span class="o">.</span><span class="n">translate</span><span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="n">delete</span><span class="o">=</span><span class="n">safe_chars</span><span class="p">):</span></span>
+<span class="num"><a href="#15">15</a></span><span class="full not_run">        <span class="k">return</span> <span class="n">s</span></span>
+<span class="num"><a href="#16">16</a></span><span></span>
+<span class="num"><a href="#17">17</a></span><span>    <span class="c1"># use single quotes, and put single quotes into double quotes</span></span>
+<span class="num"><a href="#18">18</a></span><span>    <span class="c1"># the string $'b is then quoted as '$'"'"'b'</span></span>
+<span class="num"><a href="#19">19</a></span><span class="full not_run">    <span class="k">return</span> <span class="s2">"'"</span> <span class="o">+</span> <span class="n">s</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">"'"</span><span class="p">,</span> <span class="s2">"'</span><span class="se">\"</span><span class="s2">'</span><span class="se">\"</span><span class="s2">'"</span><span class="p">)</span> <span class="o">+</span> <span class="s2">"'"</span></span>
+            </pre>
+            <hr>
+            <h3 id="call-4">shlex.quote (2)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.01 (2/315)
+                </button>
+                <button>
+                    Path pos: 4 out of 4
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">quote</span><span class="p">(</span><span class="n">s</span><span class="p">):</span></span>
+<span class="num"><a href="#2">2</a></span><span><span class="w">    </span><span class="sd">"""Return a shell-escaped version of the string *s*."""</span></span>
+<span class="num"><a href="#3">3</a></span><span class="full run">    <span class="k">if</span> <span class="ow">not</span> <span class="n">s</span><span class="p">:</span></span>
+<span class="num"><a href="#4">4</a></span><span class="full not_run">        <span class="k">return</span> <span class="s2">"''"</span></span>
+<span class="num"><a href="#5">5</a></span><span></span>
+<span class="num"><a href="#6">6</a></span><span class="full run">    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span></span>
+<span class="num"><a href="#7">7</a></span><span class="full run">        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"expected string object, got </span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">s</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span></span>
+<span class="num"><a href="#8">8</a></span><span></span>
+<span class="num"><a href="#9">9</a></span><span>    <span class="c1"># Use bytes.translate() for performance</span></span>
+<span class="num"><a href="#10">10</a></span><span class="full not_run">    <span class="n">safe_chars</span> <span class="o">=</span> <span class="p">(</span><span class="sa">b</span><span class="s1">'%+,-./0123456789:=@'</span></span>
+<span class="num"><a href="#11">11</a></span><span>                  <span class="sa">b</span><span class="s1">'ABCDEFGHIJKLMNOPQRSTUVWXYZ_'</span></span>
+<span class="num"><a href="#12">12</a></span><span>                  <span class="sa">b</span><span class="s1">'abcdefghijklmnopqrstuvwxyz'</span><span class="p">)</span></span>
+<span class="num"><a href="#13">13</a></span><span>    <span class="c1"># No quoting is needed if `s` is an ASCII string consisting only of `safe_chars`</span></span>
+<span class="num"><a href="#14">14</a></span><span class="full not_run">    <span class="k">if</span> <span class="n">s</span><span class="o">.</span><span class="n">isascii</span><span class="p">()</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">s</span><span class="o">.</span><span class="n">encode</span><span class="p">()</span><span class="o">.</span><span class="n">translate</span><span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="n">delete</span><span class="o">=</span><span class="n">safe_chars</span><span class="p">):</span></span>
+<span class="num"><a href="#15">15</a></span><span class="full not_run">        <span class="k">return</span> <span class="n">s</span></span>
+<span class="num"><a href="#16">16</a></span><span></span>
+<span class="num"><a href="#17">17</a></span><span>    <span class="c1"># use single quotes, and put single quotes into double quotes</span></span>
+<span class="num"><a href="#18">18</a></span><span>    <span class="c1"># the string $'b is then quoted as '$'"'"'b'</span></span>
+<span class="num"><a href="#19">19</a></span><span class="full not_run">    <span class="k">return</span> <span class="s2">"'"</span> <span class="o">+</span> <span class="n">s</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">"'"</span><span class="p">,</span> <span class="s2">"'</span><span class="se">\"</span><span class="s2">'</span><span class="se">\"</span><span class="s2">'"</span><span class="p">)</span> <span class="o">+</span> <span class="s2">"'"</span></span>
+            </pre>
+        </div>
+    </div>
+</body>
+</html>

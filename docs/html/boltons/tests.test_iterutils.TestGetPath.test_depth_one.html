@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <title>tests.test_iterutils.TestGetPath.test_depth_one</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=emulateIE7" />
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>&#128270;</text></svg>">
+    <link rel="stylesheet" href="highlight.css" type="text/css">
+</head>
+<body class="pyfile">
+    <div id="source">
+        <div class="highlight">
+            <div id="header">
+                <div class="content">
+                    <h1>Test: tests.test_iterutils.TestGetPath.test_depth_one</h1>
+                    <span>Methods: 1, </span>
+                    <span>Paths: 3, </span>
+                    <span>Calls: 4</span>
+                    <p>
+                        <button title="boltons.iterutils.get_path: path 1" onclick="location.hash = 'call-1'">1</button>
+                        <button title="boltons.iterutils.get_path: path 2" onclick="location.hash = 'call-2'">2</button>
+                        <button title="boltons.iterutils.get_path: path 3" onclick="location.hash = 'call-3'">3</button>
+                    </p>
+                    <div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">test_depth_one</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">root</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'test'</span><span class="p">]</span>
+        <span class="k">assert</span> <span class="n">get_path</span><span class="p">(</span><span class="n">root</span><span class="p">,</span> <span class="p">(</span><span class="mi">0</span><span class="p">,))</span> <span class="o">==</span> <span class="s1">'test'</span>
+        <span class="k">assert</span> <span class="n">get_path</span><span class="p">(</span><span class="n">root</span><span class="p">,</span> <span class="s1">'0'</span><span class="p">)</span> <span class="o">==</span> <span class="s1">'test'</span>
+        <span class="n">root</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'key'</span><span class="p">:</span> <span class="s1">'value'</span><span class="p">}</span>
+        <span class="k">assert</span> <span class="n">get_path</span><span class="p">(</span><span class="n">root</span><span class="p">,</span> <span class="p">(</span><span class="s1">'key'</span><span class="p">,))</span> <span class="o">==</span> <span class="s1">'value'</span>
+        <span class="k">assert</span> <span class="n">get_path</span><span class="p">(</span><span class="n">root</span><span class="p">,</span> <span class="s1">'key'</span><span class="p">)</span> <span class="o">==</span> <span class="s1">'value'</span>
+</pre></div>
+                    <span><a href="index.html">Home</a></span>
+                </div>
+            </div>
+            <hr>
+            <h3 id="call-1">boltons.iterutils.get_path (2)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.50 (3/6)
+                </button>
+                <button>
+                    Path pos: 1 out of 3
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">get_path</span><span class="p">(</span><span class="n">root</span><span class="p">,</span> <span class="n">path</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="n">_UNSET</span><span class="p">):</span></span>
+<span class="num"><a href="#2">2</a></span><span><span class="w">    </span><span class="sd">"""Retrieve a value from a nested object via a tuple representing the</span></span>
+<span class="num"><a href="#3">3</a></span><span><span class="sd">    lookup path.</span></span>
+<span class="num"><a href="#4">4</a></span><span></span>
+<span class="num"><a href="#5">5</a></span><span><span class="sd">    &gt;&gt;&gt; root = {'a': {'b': {'c': [[1], [2], [3]]}}}</span></span>
+<span class="num"><a href="#6">6</a></span><span><span class="sd">    &gt;&gt;&gt; get_path(root, ('a', 'b', 'c', 2, 0))</span></span>
+<span class="num"><a href="#7">7</a></span><span><span class="sd">    3</span></span>
+<span class="num"><a href="#8">8</a></span><span></span>
+<span class="num"><a href="#9">9</a></span><span><span class="sd">    The path tuple format is intentionally consistent with that of</span></span>
+<span class="num"><a href="#10">10</a></span><span><span class="sd">    :func:`remap`, but a single dotted string can also be passed.</span></span>
+<span class="num"><a href="#11">11</a></span><span></span>
+<span class="num"><a href="#12">12</a></span><span><span class="sd">    One of get_path's chief aims is improved error messaging. EAFP is</span></span>
+<span class="num"><a href="#13">13</a></span><span><span class="sd">    great, but the error messages are not.</span></span>
+<span class="num"><a href="#14">14</a></span><span></span>
+<span class="num"><a href="#15">15</a></span><span><span class="sd">    For instance, ``root['a']['b']['c'][2][1]`` gives back</span></span>
+<span class="num"><a href="#16">16</a></span><span><span class="sd">    ``IndexError: list index out of range``</span></span>
+<span class="num"><a href="#17">17</a></span><span></span>
+<span class="num"><a href="#18">18</a></span><span><span class="sd">    What went out of range where? get_path currently raises</span></span>
+<span class="num"><a href="#19">19</a></span><span><span class="sd">    ``PathAccessError: could not access 2 from path ('a', 'b', 'c', 2,</span></span>
+<span class="num"><a href="#20">20</a></span><span><span class="sd">    1), got error: IndexError('list index out of range',)``, a</span></span>
+<span class="num"><a href="#21">21</a></span><span><span class="sd">    subclass of IndexError and KeyError.</span></span>
+<span class="num"><a href="#22">22</a></span><span></span>
+<span class="num"><a href="#23">23</a></span><span><span class="sd">    You can also pass a default that covers the entire operation,</span></span>
+<span class="num"><a href="#24">24</a></span><span><span class="sd">    should the lookup fail at any level.</span></span>
+<span class="num"><a href="#25">25</a></span><span></span>
+<span class="num"><a href="#26">26</a></span><span><span class="sd">    Args:</span></span>
+<span class="num"><a href="#27">27</a></span><span><span class="sd">       root: The target nesting of dictionaries, lists, or other</span></span>
+<span class="num"><a href="#28">28</a></span><span><span class="sd">          objects supporting ``__getitem__``.</span></span>
+<span class="num"><a href="#29">29</a></span><span><span class="sd">       path (tuple): A sequence of strings and integers to be successively</span></span>
+<span class="num"><a href="#30">30</a></span><span><span class="sd">          looked up within *root*. A dot-separated (``a.b``) string may </span></span>
+<span class="num"><a href="#31">31</a></span><span><span class="sd">          also be passed.</span></span>
+<span class="num"><a href="#32">32</a></span><span><span class="sd">       default: The value to be returned should any</span></span>
+<span class="num"><a href="#33">33</a></span><span><span class="sd">          ``PathAccessError`` exceptions be raised.</span></span>
+<span class="num"><a href="#34">34</a></span><span><span class="sd">    """</span></span>
+<span class="num"><a href="#35">35</a></span><span class="full run">    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span></span>
+<span class="num"><a href="#36">36</a></span><span class="full not_run">        <span class="n">path</span> <span class="o">=</span> <span class="n">path</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">'.'</span><span class="p">)</span></span>
+<span class="num"><a href="#37">37</a></span><span class="full run">    <span class="n">cur</span> <span class="o">=</span> <span class="n">root</span></span>
+<span class="num"><a href="#38">38</a></span><span class="full run">    <span class="k">try</span><span class="p">:</span></span>
+<span class="num"><a href="#39">39</a></span><span class="full run">        <span class="k">for</span> <span class="n">seg</span> <span class="ow">in</span> <span class="n">path</span><span class="p">:</span></span>
+<span class="num"><a href="#40">40</a></span><span class="full run">            <span class="k">try</span><span class="p">:</span></span>
+<span class="num"><a href="#41">41</a></span><span class="full run">                <span class="n">cur</span> <span class="o">=</span> <span class="n">cur</span><span class="p">[</span><span class="n">seg</span><span class="p">]</span></span>
+<span class="num"><a href="#42">42</a></span><span class="full not_run">            <span class="k">except</span> <span class="p">(</span><span class="ne">KeyError</span><span class="p">,</span> <span class="ne">IndexError</span><span class="p">)</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span></span>
+<span class="num"><a href="#43">43</a></span><span class="full not_run">                <span class="k">raise</span> <span class="n">PathAccessError</span><span class="p">(</span><span class="n">exc</span><span class="p">,</span> <span class="n">seg</span><span class="p">,</span> <span class="n">path</span><span class="p">)</span></span>
+<span class="num"><a href="#44">44</a></span><span class="full not_run">            <span class="k">except</span> <span class="ne">TypeError</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span></span>
+<span class="num"><a href="#45">45</a></span><span>                <span class="c1"># either string index in a list, or a parent that</span></span>
+<span class="num"><a href="#46">46</a></span><span>                <span class="c1"># doesn't support indexing</span></span>
+<span class="num"><a href="#47">47</a></span><span class="full not_run">                <span class="k">try</span><span class="p">:</span></span>
+<span class="num"><a href="#48">48</a></span><span class="full not_run">                    <span class="n">seg</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">seg</span><span class="p">)</span></span>
+<span class="num"><a href="#49">49</a></span><span class="full not_run">                    <span class="n">cur</span> <span class="o">=</span> <span class="n">cur</span><span class="p">[</span><span class="n">seg</span><span class="p">]</span></span>
+<span class="num"><a href="#50">50</a></span><span class="full not_run">                <span class="k">except</span> <span class="p">(</span><span class="ne">ValueError</span><span class="p">,</span> <span class="ne">KeyError</span><span class="p">,</span> <span class="ne">IndexError</span><span class="p">,</span> <span class="ne">TypeError</span><span class="p">):</span></span>
+<span class="num"><a href="#51">51</a></span><span class="full not_run">                    <span class="k">if</span> <span class="ow">not</span> <span class="n">is_iterable</span><span class="p">(</span><span class="n">cur</span><span class="p">):</span></span>
+<span class="num"><a href="#52">52</a></span><span class="full not_run">                        <span class="n">exc</span> <span class="o">=</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s1">'</span><span class="si">%r</span><span class="s1"> object is not indexable'</span></span>
+<span class="num"><a href="#53">53</a></span><span class="full not_run">                                        <span class="o">%</span> <span class="nb">type</span><span class="p">(</span><span class="n">cur</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="p">)</span></span>
+<span class="num"><a href="#54">54</a></span><span class="full not_run">                    <span class="k">raise</span> <span class="n">PathAccessError</span><span class="p">(</span><span class="n">exc</span><span class="p">,</span> <span class="n">seg</span><span class="p">,</span> <span class="n">path</span><span class="p">)</span></span>
+<span class="num"><a href="#55">55</a></span><span class="full not_run">    <span class="k">except</span> <span class="n">PathAccessError</span><span class="p">:</span></span>
+<span class="num"><a href="#56">56</a></span><span class="full not_run">        <span class="k">if</span> <span class="n">default</span> <span class="ow">is</span> <span class="n">_UNSET</span><span class="p">:</span></span>
+<span class="num"><a href="#57">57</a></span><span class="full not_run">            <span class="k">raise</span></span>
+<span class="num"><a href="#58">58</a></span><span class="full not_run">        <span class="k">return</span> <span class="n">default</span></span>
+<span class="num"><a href="#59">59</a></span><span class="full run">    <span class="k">return</span> <span class="n">cur</span></span>
+            </pre>
+            <hr>
+            <h3 id="call-2">boltons.iterutils.get_path (1)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.33 (2/6)
+                </button>
+                <button>
+                    Path pos: 2 out of 3
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">get_path</span><span class="p">(</span><span class="n">root</span><span class="p">,</span> <span class="n">path</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="n">_UNSET</span><span class="p">):</span></span>
+<span class="num"><a href="#2">2</a></span><span><span class="w">    </span><span class="sd">"""Retrieve a value from a nested object via a tuple representing the</span></span>
+<span class="num"><a href="#3">3</a></span><span><span class="sd">    lookup path.</span></span>
+<span class="num"><a href="#4">4</a></span><span></span>
+<span class="num"><a href="#5">5</a></span><span><span class="sd">    &gt;&gt;&gt; root = {'a': {'b': {'c': [[1], [2], [3]]}}}</span></span>
+<span class="num"><a href="#6">6</a></span><span><span class="sd">    &gt;&gt;&gt; get_path(root, ('a', 'b', 'c', 2, 0))</span></span>
+<span class="num"><a href="#7">7</a></span><span><span class="sd">    3</span></span>
+<span class="num"><a href="#8">8</a></span><span></span>
+<span class="num"><a href="#9">9</a></span><span><span class="sd">    The path tuple format is intentionally consistent with that of</span></span>
+<span class="num"><a href="#10">10</a></span><span><span class="sd">    :func:`remap`, but a single dotted string can also be passed.</span></span>
+<span class="num"><a href="#11">11</a></span><span></span>
+<span class="num"><a href="#12">12</a></span><span><span class="sd">    One of get_path's chief aims is improved error messaging. EAFP is</span></span>
+<span class="num"><a href="#13">13</a></span><span><span class="sd">    great, but the error messages are not.</span></span>
+<span class="num"><a href="#14">14</a></span><span></span>
+<span class="num"><a href="#15">15</a></span><span><span class="sd">    For instance, ``root['a']['b']['c'][2][1]`` gives back</span></span>
+<span class="num"><a href="#16">16</a></span><span><span class="sd">    ``IndexError: list index out of range``</span></span>
+<span class="num"><a href="#17">17</a></span><span></span>
+<span class="num"><a href="#18">18</a></span><span><span class="sd">    What went out of range where? get_path currently raises</span></span>
+<span class="num"><a href="#19">19</a></span><span><span class="sd">    ``PathAccessError: could not access 2 from path ('a', 'b', 'c', 2,</span></span>
+<span class="num"><a href="#20">20</a></span><span><span class="sd">    1), got error: IndexError('list index out of range',)``, a</span></span>
+<span class="num"><a href="#21">21</a></span><span><span class="sd">    subclass of IndexError and KeyError.</span></span>
+<span class="num"><a href="#22">22</a></span><span></span>
+<span class="num"><a href="#23">23</a></span><span><span class="sd">    You can also pass a default that covers the entire operation,</span></span>
+<span class="num"><a href="#24">24</a></span><span><span class="sd">    should the lookup fail at any level.</span></span>
+<span class="num"><a href="#25">25</a></span><span></span>
+<span class="num"><a href="#26">26</a></span><span><span class="sd">    Args:</span></span>
+<span class="num"><a href="#27">27</a></span><span><span class="sd">       root: The target nesting of dictionaries, lists, or other</span></span>
+<span class="num"><a href="#28">28</a></span><span><span class="sd">          objects supporting ``__getitem__``.</span></span>
+<span class="num"><a href="#29">29</a></span><span><span class="sd">       path (tuple): A sequence of strings and integers to be successively</span></span>
+<span class="num"><a href="#30">30</a></span><span><span class="sd">          looked up within *root*. A dot-separated (``a.b``) string may </span></span>
+<span class="num"><a href="#31">31</a></span><span><span class="sd">          also be passed.</span></span>
+<span class="num"><a href="#32">32</a></span><span><span class="sd">       default: The value to be returned should any</span></span>
+<span class="num"><a href="#33">33</a></span><span><span class="sd">          ``PathAccessError`` exceptions be raised.</span></span>
+<span class="num"><a href="#34">34</a></span><span><span class="sd">    """</span></span>
+<span class="num"><a href="#35">35</a></span><span class="full run">    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span></span>
+<span class="num"><a href="#36">36</a></span><span class="full run">        <span class="n">path</span> <span class="o">=</span> <span class="n">path</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">'.'</span><span class="p">)</span></span>
+<span class="num"><a href="#37">37</a></span><span class="full run">    <span class="n">cur</span> <span class="o">=</span> <span class="n">root</span></span>
+<span class="num"><a href="#38">38</a></span><span class="full run">    <span class="k">try</span><span class="p">:</span></span>
+<span class="num"><a href="#39">39</a></span><span class="full run">        <span class="k">for</span> <span class="n">seg</span> <span class="ow">in</span> <span class="n">path</span><span class="p">:</span></span>
+<span class="num"><a href="#40">40</a></span><span class="full run">            <span class="k">try</span><span class="p">:</span></span>
+<span class="num"><a href="#41">41</a></span><span class="full run">                <span class="n">cur</span> <span class="o">=</span> <span class="n">cur</span><span class="p">[</span><span class="n">seg</span><span class="p">]</span></span>
+<span class="num"><a href="#42">42</a></span><span class="full run">            <span class="k">except</span> <span class="p">(</span><span class="ne">KeyError</span><span class="p">,</span> <span class="ne">IndexError</span><span class="p">)</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span></span>
+<span class="num"><a href="#43">43</a></span><span class="full not_run">                <span class="k">raise</span> <span class="n">PathAccessError</span><span class="p">(</span><span class="n">exc</span><span class="p">,</span> <span class="n">seg</span><span class="p">,</span> <span class="n">path</span><span class="p">)</span></span>
+<span class="num"><a href="#44">44</a></span><span class="full run">            <span class="k">except</span> <span class="ne">TypeError</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span></span>
+<span class="num"><a href="#45">45</a></span><span>                <span class="c1"># either string index in a list, or a parent that</span></span>
+<span class="num"><a href="#46">46</a></span><span>                <span class="c1"># doesn't support indexing</span></span>
+<span class="num"><a href="#47">47</a></span><span class="full run">                <span class="k">try</span><span class="p">:</span></span>
+<span class="num"><a href="#48">48</a></span><span class="full run">                    <span class="n">seg</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">seg</span><span class="p">)</span></span>
+<span class="num"><a href="#49">49</a></span><span class="full run">                    <span class="n">cur</span> <span class="o">=</span> <span class="n">cur</span><span class="p">[</span><span class="n">seg</span><span class="p">]</span></span>
+<span class="num"><a href="#50">50</a></span><span class="full not_run">                <span class="k">except</span> <span class="p">(</span><span class="ne">ValueError</span><span class="p">,</span> <span class="ne">KeyError</span><span class="p">,</span> <span class="ne">IndexError</span><span class="p">,</span> <span class="ne">TypeError</span><span class="p">):</span></span>
+<span class="num"><a href="#51">51</a></span><span class="full not_run">                    <span class="k">if</span> <span class="ow">not</span> <span class="n">is_iterable</span><span class="p">(</span><span class="n">cur</span><span class="p">):</span></span>
+<span class="num"><a href="#52">52</a></span><span class="full not_run">                        <span class="n">exc</span> <span class="o">=</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s1">'</span><span class="si">%r</span><span class="s1"> object is not indexable'</span></span>
+<span class="num"><a href="#53">53</a></span><span class="full not_run">                                        <span class="o">%</span> <span class="nb">type</span><span class="p">(</span><span class="n">cur</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="p">)</span></span>
+<span class="num"><a href="#54">54</a></span><span class="full not_run">                    <span class="k">raise</span> <span class="n">PathAccessError</span><span class="p">(</span><span class="n">exc</span><span class="p">,</span> <span class="n">seg</span><span class="p">,</span> <span class="n">path</span><span class="p">)</span></span>
+<span class="num"><a href="#55">55</a></span><span class="full not_run">    <span class="k">except</span> <span class="n">PathAccessError</span><span class="p">:</span></span>
+<span class="num"><a href="#56">56</a></span><span class="full not_run">        <span class="k">if</span> <span class="n">default</span> <span class="ow">is</span> <span class="n">_UNSET</span><span class="p">:</span></span>
+<span class="num"><a href="#57">57</a></span><span class="full not_run">            <span class="k">raise</span></span>
+<span class="num"><a href="#58">58</a></span><span class="full not_run">        <span class="k">return</span> <span class="n">default</span></span>
+<span class="num"><a href="#59">59</a></span><span class="full run">    <span class="k">return</span> <span class="n">cur</span></span>
+            </pre>
+            <hr>
+            <h3 id="call-3">boltons.iterutils.get_path (1)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.17 (1/6)
+                </button>
+                <button>
+                    Path pos: 3 out of 3
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">get_path</span><span class="p">(</span><span class="n">root</span><span class="p">,</span> <span class="n">path</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="n">_UNSET</span><span class="p">):</span></span>
+<span class="num"><a href="#2">2</a></span><span><span class="w">    </span><span class="sd">"""Retrieve a value from a nested object via a tuple representing the</span></span>
+<span class="num"><a href="#3">3</a></span><span><span class="sd">    lookup path.</span></span>
+<span class="num"><a href="#4">4</a></span><span></span>
+<span class="num"><a href="#5">5</a></span><span><span class="sd">    &gt;&gt;&gt; root = {'a': {'b': {'c': [[1], [2], [3]]}}}</span></span>
+<span class="num"><a href="#6">6</a></span><span><span class="sd">    &gt;&gt;&gt; get_path(root, ('a', 'b', 'c', 2, 0))</span></span>
+<span class="num"><a href="#7">7</a></span><span><span class="sd">    3</span></span>
+<span class="num"><a href="#8">8</a></span><span></span>
+<span class="num"><a href="#9">9</a></span><span><span class="sd">    The path tuple format is intentionally consistent with that of</span></span>
+<span class="num"><a href="#10">10</a></span><span><span class="sd">    :func:`remap`, but a single dotted string can also be passed.</span></span>
+<span class="num"><a href="#11">11</a></span><span></span>
+<span class="num"><a href="#12">12</a></span><span><span class="sd">    One of get_path's chief aims is improved error messaging. EAFP is</span></span>
+<span class="num"><a href="#13">13</a></span><span><span class="sd">    great, but the error messages are not.</span></span>
+<span class="num"><a href="#14">14</a></span><span></span>
+<span class="num"><a href="#15">15</a></span><span><span class="sd">    For instance, ``root['a']['b']['c'][2][1]`` gives back</span></span>
+<span class="num"><a href="#16">16</a></span><span><span class="sd">    ``IndexError: list index out of range``</span></span>
+<span class="num"><a href="#17">17</a></span><span></span>
+<span class="num"><a href="#18">18</a></span><span><span class="sd">    What went out of range where? get_path currently raises</span></span>
+<span class="num"><a href="#19">19</a></span><span><span class="sd">    ``PathAccessError: could not access 2 from path ('a', 'b', 'c', 2,</span></span>
+<span class="num"><a href="#20">20</a></span><span><span class="sd">    1), got error: IndexError('list index out of range',)``, a</span></span>
+<span class="num"><a href="#21">21</a></span><span><span class="sd">    subclass of IndexError and KeyError.</span></span>
+<span class="num"><a href="#22">22</a></span><span></span>
+<span class="num"><a href="#23">23</a></span><span><span class="sd">    You can also pass a default that covers the entire operation,</span></span>
+<span class="num"><a href="#24">24</a></span><span><span class="sd">    should the lookup fail at any level.</span></span>
+<span class="num"><a href="#25">25</a></span><span></span>
+<span class="num"><a href="#26">26</a></span><span><span class="sd">    Args:</span></span>
+<span class="num"><a href="#27">27</a></span><span><span class="sd">       root: The target nesting of dictionaries, lists, or other</span></span>
+<span class="num"><a href="#28">28</a></span><span><span class="sd">          objects supporting ``__getitem__``.</span></span>
+<span class="num"><a href="#29">29</a></span><span><span class="sd">       path (tuple): A sequence of strings and integers to be successively</span></span>
+<span class="num"><a href="#30">30</a></span><span><span class="sd">          looked up within *root*. A dot-separated (``a.b``) string may </span></span>
+<span class="num"><a href="#31">31</a></span><span><span class="sd">          also be passed.</span></span>
+<span class="num"><a href="#32">32</a></span><span><span class="sd">       default: The value to be returned should any</span></span>
+<span class="num"><a href="#33">33</a></span><span><span class="sd">          ``PathAccessError`` exceptions be raised.</span></span>
+<span class="num"><a href="#34">34</a></span><span><span class="sd">    """</span></span>
+<span class="num"><a href="#35">35</a></span><span class="full run">    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span></span>
+<span class="num"><a href="#36">36</a></span><span class="full run">        <span class="n">path</span> <span class="o">=</span> <span class="n">path</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">'.'</span><span class="p">)</span></span>
+<span class="num"><a href="#37">37</a></span><span class="full run">    <span class="n">cur</span> <span class="o">=</span> <span class="n">root</span></span>
+<span class="num"><a href="#38">38</a></span><span class="full run">    <span class="k">try</span><span class="p">:</span></span>
+<span class="num"><a href="#39">39</a></span><span class="full run">        <span class="k">for</span> <span class="n">seg</span> <span class="ow">in</span> <span class="n">path</span><span class="p">:</span></span>
+<span class="num"><a href="#40">40</a></span><span class="full run">            <span class="k">try</span><span class="p">:</span></span>
+<span class="num"><a href="#41">41</a></span><span class="full run">                <span class="n">cur</span> <span class="o">=</span> <span class="n">cur</span><span class="p">[</span><span class="n">seg</span><span class="p">]</span></span>
+<span class="num"><a href="#42">42</a></span><span class="full not_run">            <span class="k">except</span> <span class="p">(</span><span class="ne">KeyError</span><span class="p">,</span> <span class="ne">IndexError</span><span class="p">)</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span></span>
+<span class="num"><a href="#43">43</a></span><span class="full not_run">                <span class="k">raise</span> <span class="n">PathAccessError</span><span class="p">(</span><span class="n">exc</span><span class="p">,</span> <span class="n">seg</span><span class="p">,</span> <span class="n">path</span><span class="p">)</span></span>
+<span class="num"><a href="#44">44</a></span><span class="full not_run">            <span class="k">except</span> <span class="ne">TypeError</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span></span>
+<span class="num"><a href="#45">45</a></span><span>                <span class="c1"># either string index in a list, or a parent that</span></span>
+<span class="num"><a href="#46">46</a></span><span>                <span class="c1"># doesn't support indexing</span></span>
+<span class="num"><a href="#47">47</a></span><span class="full not_run">                <span class="k">try</span><span class="p">:</span></span>
+<span class="num"><a href="#48">48</a></span><span class="full not_run">                    <span class="n">seg</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">seg</span><span class="p">)</span></span>
+<span class="num"><a href="#49">49</a></span><span class="full not_run">                    <span class="n">cur</span> <span class="o">=</span> <span class="n">cur</span><span class="p">[</span><span class="n">seg</span><span class="p">]</span></span>
+<span class="num"><a href="#50">50</a></span><span class="full not_run">                <span class="k">except</span> <span class="p">(</span><span class="ne">ValueError</span><span class="p">,</span> <span class="ne">KeyError</span><span class="p">,</span> <span class="ne">IndexError</span><span class="p">,</span> <span class="ne">TypeError</span><span class="p">):</span></span>
+<span class="num"><a href="#51">51</a></span><span class="full not_run">                    <span class="k">if</span> <span class="ow">not</span> <span class="n">is_iterable</span><span class="p">(</span><span class="n">cur</span><span class="p">):</span></span>
+<span class="num"><a href="#52">52</a></span><span class="full not_run">                        <span class="n">exc</span> <span class="o">=</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s1">'</span><span class="si">%r</span><span class="s1"> object is not indexable'</span></span>
+<span class="num"><a href="#53">53</a></span><span class="full not_run">                                        <span class="o">%</span> <span class="nb">type</span><span class="p">(</span><span class="n">cur</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="p">)</span></span>
+<span class="num"><a href="#54">54</a></span><span class="full not_run">                    <span class="k">raise</span> <span class="n">PathAccessError</span><span class="p">(</span><span class="n">exc</span><span class="p">,</span> <span class="n">seg</span><span class="p">,</span> <span class="n">path</span><span class="p">)</span></span>
+<span class="num"><a href="#55">55</a></span><span class="full not_run">    <span class="k">except</span> <span class="n">PathAccessError</span><span class="p">:</span></span>
+<span class="num"><a href="#56">56</a></span><span class="full not_run">        <span class="k">if</span> <span class="n">default</span> <span class="ow">is</span> <span class="n">_UNSET</span><span class="p">:</span></span>
+<span class="num"><a href="#57">57</a></span><span class="full not_run">            <span class="k">raise</span></span>
+<span class="num"><a href="#58">58</a></span><span class="full not_run">        <span class="k">return</span> <span class="n">default</span></span>
+<span class="num"><a href="#59">59</a></span><span class="full run">    <span class="k">return</span> <span class="n">cur</span></span>
+            </pre>
+        </div>
+    </div>
+</body>
+</html>

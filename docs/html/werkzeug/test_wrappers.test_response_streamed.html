@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <title>test_wrappers.test_response_streamed</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=emulateIE7" />
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>&#128270;</text></svg>">
+    <link rel="stylesheet" href="highlight.css" type="text/css">
+</head>
+<body class="pyfile">
+    <div id="source">
+        <div class="highlight">
+            <div id="header">
+                <div class="content">
+                    <h1>Test: test_wrappers.test_response_streamed</h1>
+                    <span>Methods: 1, </span>
+                    <span>Paths: 3, </span>
+                    <span>Calls: 4</span>
+                    <p>
+                        <button title="werkzeug.wrappers.response.Response.__init__: path 1" onclick="location.hash = 'call-1'">1</button>
+                        <button title="werkzeug.wrappers.response.Response.__init__: path 2" onclick="location.hash = 'call-2'">2</button>
+                        <button title="werkzeug.wrappers.response.Response.__init__: path 3" onclick="location.hash = 'call-3'">3</button>
+                    </p>
+                    <div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">test_response_streamed</span><span class="p">():</span>
+    <span class="n">r</span> <span class="o">=</span> <span class="n">wrappers</span><span class="o">.</span><span class="n">Response</span><span class="p">()</span>
+    <span class="k">assert</span> <span class="ow">not</span> <span class="n">r</span><span class="o">.</span><span class="n">is_streamed</span>
+    <span class="n">r</span> <span class="o">=</span> <span class="n">wrappers</span><span class="o">.</span><span class="n">Response</span><span class="p">(</span><span class="s2">"Hello World"</span><span class="p">)</span>
+    <span class="k">assert</span> <span class="ow">not</span> <span class="n">r</span><span class="o">.</span><span class="n">is_streamed</span>
+    <span class="n">r</span> <span class="o">=</span> <span class="n">wrappers</span><span class="o">.</span><span class="n">Response</span><span class="p">([</span><span class="s2">"foo"</span><span class="p">,</span> <span class="s2">"bar"</span><span class="p">])</span>
+    <span class="k">assert</span> <span class="ow">not</span> <span class="n">r</span><span class="o">.</span><span class="n">is_streamed</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">gen</span><span class="p">():</span>
+        <span class="k">if</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">yield</span> <span class="kc">None</span>
+    <span class="n">r</span> <span class="o">=</span> <span class="n">wrappers</span><span class="o">.</span><span class="n">Response</span><span class="p">(</span><span class="n">gen</span><span class="p">())</span>
+    <span class="k">assert</span> <span class="n">r</span><span class="o">.</span><span class="n">is_streamed</span>
+</pre></div>
+                    <span><a href="index.html">Home</a></span>
+                </div>
+            </div>
+            <hr>
+            <h3 id="call-1">werkzeug.wrappers.response.Response.__init__ (1)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.49 (239/487)
+                </button>
+                <button>
+                    Path pos: 1 out of 4
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span></span>
+<span class="num"><a href="#2">2</a></span><span>        <span class="bp">self</span><span class="p">,</span></span>
+<span class="num"><a href="#3">3</a></span><span>        <span class="n">response</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="nb">bytes</span> <span class="o">|</span> <span class="n">cabc</span><span class="o">.</span><span class="n">Iterable</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="n">cabc</span><span class="o">.</span><span class="n">Iterable</span><span class="p">[</span><span class="nb">bytes</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span></span>
+<span class="num"><a href="#4">4</a></span><span>        <span class="n">status</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">HTTPStatus</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span></span>
+<span class="num"><a href="#5">5</a></span><span>        <span class="n">headers</span><span class="p">:</span> <span class="n">cabc</span><span class="o">.</span><span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">cabc</span><span class="o">.</span><span class="n">Iterable</span><span class="p">[</span><span class="nb">str</span><span class="p">]]</span></span>
+<span class="num"><a href="#6">6</a></span><span>        <span class="o">|</span> <span class="n">cabc</span><span class="o">.</span><span class="n">Iterable</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]]</span></span>
+<span class="num"><a href="#7">7</a></span><span>        <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span></span>
+<span class="num"><a href="#8">8</a></span><span>        <span class="n">mimetype</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span></span>
+<span class="num"><a href="#9">9</a></span><span>        <span class="n">content_type</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span></span>
+<span class="num"><a href="#10">10</a></span><span>        <span class="n">direct_passthrough</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span></span>
+<span class="num"><a href="#11">11</a></span><span>    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span></span>
+<span class="num"><a href="#12">12</a></span><span class="full run">        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span></span>
+<span class="num"><a href="#13">13</a></span><span class="full run">            <span class="n">status</span><span class="o">=</span><span class="n">status</span><span class="p">,</span></span>
+<span class="num"><a href="#14">14</a></span><span class="full run">            <span class="n">headers</span><span class="o">=</span><span class="n">headers</span><span class="p">,</span></span>
+<span class="num"><a href="#15">15</a></span><span class="full run">            <span class="n">mimetype</span><span class="o">=</span><span class="n">mimetype</span><span class="p">,</span></span>
+<span class="num"><a href="#16">16</a></span><span class="full run">            <span class="n">content_type</span><span class="o">=</span><span class="n">content_type</span><span class="p">,</span></span>
+<span class="num"><a href="#17">17</a></span><span>        <span class="p">)</span></span>
+<span class="num"><a href="#18">18</a></span><span></span>
+<span class="num"><a href="#19">19</a></span><span class="full run">        <span class="bp">self</span><span class="o">.</span><span class="n">direct_passthrough</span> <span class="o">=</span> <span class="n">direct_passthrough</span></span>
+<span class="num"><a href="#20">20</a></span><span class="full run"><span class="w">        </span><span class="sd">"""Use :attr:`response` directly as the WSGI iterable, rather than</span></span>
+<span class="num"><a href="#21">21</a></span><span><span class="sd">        passing it through :meth:`iter_encoded`. Should be enabled when</span></span>
+<span class="num"><a href="#22">22</a></span><span><span class="sd">        ``response`` is a binary file. It is enabled automatically when using</span></span>
+<span class="num"><a href="#23">23</a></span><span><span class="sd">        :func:`.send_file`.</span></span>
+<span class="num"><a href="#24">24</a></span><span></span>
+<span class="num"><a href="#25">25</a></span><span><span class="sd">        If this is set, the response's :meth:`close` method and</span></span>
+<span class="num"><a href="#26">26</a></span><span><span class="sd">        :meth:`call_on_close` callbacks are not called at the end of the</span></span>
+<span class="num"><a href="#27">27</a></span><span><span class="sd">        response.</span></span>
+<span class="num"><a href="#28">28</a></span><span><span class="sd">        """</span></span>
+<span class="num"><a href="#29">29</a></span><span></span>
+<span class="num"><a href="#30">30</a></span><span class="full run">        <span class="bp">self</span><span class="o">.</span><span class="n">_on_close</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">t</span><span class="o">.</span><span class="n">Callable</span><span class="p">[[],</span> <span class="n">t</span><span class="o">.</span><span class="n">Any</span><span class="p">]]</span> <span class="o">=</span> <span class="p">[]</span></span>
+<span class="num"><a href="#31">31</a></span><span></span>
+<span class="num"><a href="#32">32</a></span><span class="full run">        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">response</span><span class="p">,</span> <span class="p">(</span><span class="nb">str</span><span class="p">,</span> <span class="nb">bytes</span><span class="p">)):</span></span>
+<span class="num"><a href="#33">33</a></span><span class="full run">            <span class="bp">self</span><span class="o">.</span><span class="n">set_data</span><span class="p">(</span><span class="n">response</span><span class="p">)</span></span>
+<span class="num"><a href="#34">34</a></span><span class="full not_run">        <span class="k">elif</span> <span class="n">response</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span></span>
+<span class="num"><a href="#35">35</a></span><span class="full not_run">            <span class="bp">self</span><span class="o">.</span><span class="n">response</span> <span class="o">=</span> <span class="n">response</span></span>
+            </pre>
+            <hr>
+            <h3 id="call-2">werkzeug.wrappers.response.Response.__init__ (2)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.40 (194/487)
+                </button>
+                <button>
+                    Path pos: 2 out of 4
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span></span>
+<span class="num"><a href="#2">2</a></span><span>        <span class="bp">self</span><span class="p">,</span></span>
+<span class="num"><a href="#3">3</a></span><span>        <span class="n">response</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="nb">bytes</span> <span class="o">|</span> <span class="n">cabc</span><span class="o">.</span><span class="n">Iterable</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="n">cabc</span><span class="o">.</span><span class="n">Iterable</span><span class="p">[</span><span class="nb">bytes</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span></span>
+<span class="num"><a href="#4">4</a></span><span>        <span class="n">status</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">HTTPStatus</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span></span>
+<span class="num"><a href="#5">5</a></span><span>        <span class="n">headers</span><span class="p">:</span> <span class="n">cabc</span><span class="o">.</span><span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">cabc</span><span class="o">.</span><span class="n">Iterable</span><span class="p">[</span><span class="nb">str</span><span class="p">]]</span></span>
+<span class="num"><a href="#6">6</a></span><span>        <span class="o">|</span> <span class="n">cabc</span><span class="o">.</span><span class="n">Iterable</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]]</span></span>
+<span class="num"><a href="#7">7</a></span><span>        <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span></span>
+<span class="num"><a href="#8">8</a></span><span>        <span class="n">mimetype</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span></span>
+<span class="num"><a href="#9">9</a></span><span>        <span class="n">content_type</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span></span>
+<span class="num"><a href="#10">10</a></span><span>        <span class="n">direct_passthrough</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span></span>
+<span class="num"><a href="#11">11</a></span><span>    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span></span>
+<span class="num"><a href="#12">12</a></span><span class="full run">        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span></span>
+<span class="num"><a href="#13">13</a></span><span class="full run">            <span class="n">status</span><span class="o">=</span><span class="n">status</span><span class="p">,</span></span>
+<span class="num"><a href="#14">14</a></span><span class="full run">            <span class="n">headers</span><span class="o">=</span><span class="n">headers</span><span class="p">,</span></span>
+<span class="num"><a href="#15">15</a></span><span class="full run">            <span class="n">mimetype</span><span class="o">=</span><span class="n">mimetype</span><span class="p">,</span></span>
+<span class="num"><a href="#16">16</a></span><span class="full run">            <span class="n">content_type</span><span class="o">=</span><span class="n">content_type</span><span class="p">,</span></span>
+<span class="num"><a href="#17">17</a></span><span>        <span class="p">)</span></span>
+<span class="num"><a href="#18">18</a></span><span></span>
+<span class="num"><a href="#19">19</a></span><span class="full run">        <span class="bp">self</span><span class="o">.</span><span class="n">direct_passthrough</span> <span class="o">=</span> <span class="n">direct_passthrough</span></span>
+<span class="num"><a href="#20">20</a></span><span class="full run"><span class="w">        </span><span class="sd">"""Use :attr:`response` directly as the WSGI iterable, rather than</span></span>
+<span class="num"><a href="#21">21</a></span><span><span class="sd">        passing it through :meth:`iter_encoded`. Should be enabled when</span></span>
+<span class="num"><a href="#22">22</a></span><span><span class="sd">        ``response`` is a binary file. It is enabled automatically when using</span></span>
+<span class="num"><a href="#23">23</a></span><span><span class="sd">        :func:`.send_file`.</span></span>
+<span class="num"><a href="#24">24</a></span><span></span>
+<span class="num"><a href="#25">25</a></span><span><span class="sd">        If this is set, the response's :meth:`close` method and</span></span>
+<span class="num"><a href="#26">26</a></span><span><span class="sd">        :meth:`call_on_close` callbacks are not called at the end of the</span></span>
+<span class="num"><a href="#27">27</a></span><span><span class="sd">        response.</span></span>
+<span class="num"><a href="#28">28</a></span><span><span class="sd">        """</span></span>
+<span class="num"><a href="#29">29</a></span><span></span>
+<span class="num"><a href="#30">30</a></span><span class="full run">        <span class="bp">self</span><span class="o">.</span><span class="n">_on_close</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">t</span><span class="o">.</span><span class="n">Callable</span><span class="p">[[],</span> <span class="n">t</span><span class="o">.</span><span class="n">Any</span><span class="p">]]</span> <span class="o">=</span> <span class="p">[]</span></span>
+<span class="num"><a href="#31">31</a></span><span></span>
+<span class="num"><a href="#32">32</a></span><span class="full run">        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">response</span><span class="p">,</span> <span class="p">(</span><span class="nb">str</span><span class="p">,</span> <span class="nb">bytes</span><span class="p">)):</span></span>
+<span class="num"><a href="#33">33</a></span><span class="full not_run">            <span class="bp">self</span><span class="o">.</span><span class="n">set_data</span><span class="p">(</span><span class="n">response</span><span class="p">)</span></span>
+<span class="num"><a href="#34">34</a></span><span class="full run">        <span class="k">elif</span> <span class="n">response</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span></span>
+<span class="num"><a href="#35">35</a></span><span class="full run">            <span class="bp">self</span><span class="o">.</span><span class="n">response</span> <span class="o">=</span> <span class="n">response</span></span>
+            </pre>
+            <hr>
+            <h3 id="call-3">werkzeug.wrappers.response.Response.__init__ (1)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.11 (53/487)
+                </button>
+                <button>
+                    Path pos: 3 out of 4
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span></span>
+<span class="num"><a href="#2">2</a></span><span>        <span class="bp">self</span><span class="p">,</span></span>
+<span class="num"><a href="#3">3</a></span><span>        <span class="n">response</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="nb">bytes</span> <span class="o">|</span> <span class="n">cabc</span><span class="o">.</span><span class="n">Iterable</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="n">cabc</span><span class="o">.</span><span class="n">Iterable</span><span class="p">[</span><span class="nb">bytes</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span></span>
+<span class="num"><a href="#4">4</a></span><span>        <span class="n">status</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">HTTPStatus</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span></span>
+<span class="num"><a href="#5">5</a></span><span>        <span class="n">headers</span><span class="p">:</span> <span class="n">cabc</span><span class="o">.</span><span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">cabc</span><span class="o">.</span><span class="n">Iterable</span><span class="p">[</span><span class="nb">str</span><span class="p">]]</span></span>
+<span class="num"><a href="#6">6</a></span><span>        <span class="o">|</span> <span class="n">cabc</span><span class="o">.</span><span class="n">Iterable</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]]</span></span>
+<span class="num"><a href="#7">7</a></span><span>        <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span></span>
+<span class="num"><a href="#8">8</a></span><span>        <span class="n">mimetype</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span></span>
+<span class="num"><a href="#9">9</a></span><span>        <span class="n">content_type</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span></span>
+<span class="num"><a href="#10">10</a></span><span>        <span class="n">direct_passthrough</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span></span>
+<span class="num"><a href="#11">11</a></span><span>    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span></span>
+<span class="num"><a href="#12">12</a></span><span class="full run">        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span></span>
+<span class="num"><a href="#13">13</a></span><span class="full run">            <span class="n">status</span><span class="o">=</span><span class="n">status</span><span class="p">,</span></span>
+<span class="num"><a href="#14">14</a></span><span class="full run">            <span class="n">headers</span><span class="o">=</span><span class="n">headers</span><span class="p">,</span></span>
+<span class="num"><a href="#15">15</a></span><span class="full run">            <span class="n">mimetype</span><span class="o">=</span><span class="n">mimetype</span><span class="p">,</span></span>
+<span class="num"><a href="#16">16</a></span><span class="full run">            <span class="n">content_type</span><span class="o">=</span><span class="n">content_type</span><span class="p">,</span></span>
+<span class="num"><a href="#17">17</a></span><span>        <span class="p">)</span></span>
+<span class="num"><a href="#18">18</a></span><span></span>
+<span class="num"><a href="#19">19</a></span><span class="full run">        <span class="bp">self</span><span class="o">.</span><span class="n">direct_passthrough</span> <span class="o">=</span> <span class="n">direct_passthrough</span></span>
+<span class="num"><a href="#20">20</a></span><span class="full run"><span class="w">        </span><span class="sd">"""Use :attr:`response` directly as the WSGI iterable, rather than</span></span>
+<span class="num"><a href="#21">21</a></span><span><span class="sd">        passing it through :meth:`iter_encoded`. Should be enabled when</span></span>
+<span class="num"><a href="#22">22</a></span><span><span class="sd">        ``response`` is a binary file. It is enabled automatically when using</span></span>
+<span class="num"><a href="#23">23</a></span><span><span class="sd">        :func:`.send_file`.</span></span>
+<span class="num"><a href="#24">24</a></span><span></span>
+<span class="num"><a href="#25">25</a></span><span><span class="sd">        If this is set, the response's :meth:`close` method and</span></span>
+<span class="num"><a href="#26">26</a></span><span><span class="sd">        :meth:`call_on_close` callbacks are not called at the end of the</span></span>
+<span class="num"><a href="#27">27</a></span><span><span class="sd">        response.</span></span>
+<span class="num"><a href="#28">28</a></span><span><span class="sd">        """</span></span>
+<span class="num"><a href="#29">29</a></span><span></span>
+<span class="num"><a href="#30">30</a></span><span class="full run">        <span class="bp">self</span><span class="o">.</span><span class="n">_on_close</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">t</span><span class="o">.</span><span class="n">Callable</span><span class="p">[[],</span> <span class="n">t</span><span class="o">.</span><span class="n">Any</span><span class="p">]]</span> <span class="o">=</span> <span class="p">[]</span></span>
+<span class="num"><a href="#31">31</a></span><span></span>
+<span class="num"><a href="#32">32</a></span><span class="full run">        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">response</span><span class="p">,</span> <span class="p">(</span><span class="nb">str</span><span class="p">,</span> <span class="nb">bytes</span><span class="p">)):</span></span>
+<span class="num"><a href="#33">33</a></span><span class="full not_run">            <span class="bp">self</span><span class="o">.</span><span class="n">set_data</span><span class="p">(</span><span class="n">response</span><span class="p">)</span></span>
+<span class="num"><a href="#34">34</a></span><span class="full run">        <span class="k">elif</span> <span class="n">response</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span></span>
+<span class="num"><a href="#35">35</a></span><span class="full not_run">            <span class="bp">self</span><span class="o">.</span><span class="n">response</span> <span class="o">=</span> <span class="n">response</span></span>
+            </pre>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <title>tests.test_timeutils.test_isoparse_timezone_suffix</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=emulateIE7" />
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>&#128270;</text></svg>">
+    <link rel="stylesheet" href="highlight.css" type="text/css">
+</head>
+<body class="pyfile">
+    <div id="source">
+        <div class="highlight">
+            <div id="header">
+                <div class="content">
+                    <h1>Test: tests.test_timeutils.test_isoparse_timezone_suffix</h1>
+                    <span>Methods: 1, </span>
+                    <span>Paths: 4, </span>
+                    <span>Calls: 5</span>
+                    <p>
+                        <button title="boltons.timeutils.isoparse: path 2" onclick="location.hash = 'call-1'">2</button>
+                        <button title="boltons.timeutils.isoparse: path 3" onclick="location.hash = 'call-2'">3</button>
+                        <button title="boltons.timeutils.isoparse: path 3" onclick="location.hash = 'call-3'">3</button>
+                        <button title="boltons.timeutils.isoparse: path 3" onclick="location.hash = 'call-4'">3</button>
+                    </p>
+                    <div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">test_isoparse_timezone_suffix</span><span class="p">():</span>
+    <span class="k">assert</span> <span class="n">isoparse</span><span class="p">(</span><span class="s1">'2020-01-02T03:04:05Z'</span><span class="p">)</span> <span class="o">==</span> <span class="n">datetime</span><span class="p">(</span>
+        <span class="mi">2020</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="n">tzinfo</span><span class="o">=</span><span class="n">timezone</span><span class="o">.</span><span class="n">utc</span><span class="p">)</span>
+    <span class="k">assert</span> <span class="n">isoparse</span><span class="p">(</span><span class="s1">'2020-01-02T03:04:05+05:30'</span><span class="p">)</span><span class="o">.</span><span class="n">utcoffset</span><span class="p">()</span> <span class="o">==</span> <span class="n">timedelta</span><span class="p">(</span>
+        <span class="n">hours</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">minutes</span><span class="o">=</span><span class="mi">30</span><span class="p">)</span>
+    <span class="k">assert</span> <span class="n">isoparse</span><span class="p">(</span><span class="s1">'2020-01-02T03:04:05.250-0800'</span><span class="p">)</span><span class="o">.</span><span class="n">utcoffset</span><span class="p">()</span> <span class="o">==</span> <span class="n">timedelta</span><span class="p">(</span>
+        <span class="n">hours</span><span class="o">=-</span><span class="mi">8</span><span class="p">)</span>
+    <span class="n">dt</span> <span class="o">=</span> <span class="n">datetime</span><span class="p">(</span><span class="mi">2020</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span>
+                  <span class="n">tzinfo</span><span class="o">=</span><span class="n">timezone</span><span class="p">(</span><span class="n">timedelta</span><span class="p">(</span><span class="n">hours</span><span class="o">=-</span><span class="mi">3</span><span class="p">,</span> <span class="n">minutes</span><span class="o">=-</span><span class="mi">30</span><span class="p">)))</span>
+    <span class="k">assert</span> <span class="n">isoparse</span><span class="p">(</span><span class="n">dt</span><span class="o">.</span><span class="n">isoformat</span><span class="p">())</span> <span class="o">==</span> <span class="n">dt</span>
+    <span class="k">with</span> <span class="n">pytest</span><span class="o">.</span><span class="n">raises</span><span class="p">(</span><span class="ne">ValueError</span><span class="p">):</span>
+        <span class="n">isoparse</span><span class="p">(</span><span class="s1">'2020-01-02T03:04:05+25:00'</span><span class="p">)</span>
+</pre></div>
+                    <span><a href="index.html">Home</a></span>
+                </div>
+            </div>
+            <hr>
+            <h3 id="call-1">boltons.timeutils.isoparse (2)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.17 (2/12)
+                </button>
+                <button>
+                    Path pos: 2 out of 6
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">isoparse</span><span class="p">(</span><span class="n">iso_str</span><span class="p">):</span></span>
+<span class="num"><a href="#2">2</a></span><span><span class="w">    </span><span class="sd">"""Parses the limited subset of `ISO8601-formatted time`_ strings as</span></span>
+<span class="num"><a href="#3">3</a></span><span><span class="sd">    returned by :meth:`datetime.datetime.isoformat`.</span></span>
+<span class="num"><a href="#4">4</a></span><span></span>
+<span class="num"><a href="#5">5</a></span><span><span class="sd">    &gt;&gt;&gt; epoch_dt = datetime.fromtimestamp(0, timezone.utc).replace(tzinfo=None)</span></span>
+<span class="num"><a href="#6">6</a></span><span><span class="sd">    &gt;&gt;&gt; iso_str = epoch_dt.isoformat()</span></span>
+<span class="num"><a href="#7">7</a></span><span><span class="sd">    &gt;&gt;&gt; print(iso_str)</span></span>
+<span class="num"><a href="#8">8</a></span><span><span class="sd">    1970-01-01T00:00:00</span></span>
+<span class="num"><a href="#9">9</a></span><span><span class="sd">    &gt;&gt;&gt; isoparse(iso_str)</span></span>
+<span class="num"><a href="#10">10</a></span><span><span class="sd">    datetime.datetime(1970, 1, 1, 0, 0)</span></span>
+<span class="num"><a href="#11">11</a></span><span></span>
+<span class="num"><a href="#12">12</a></span><span><span class="sd">    &gt;&gt;&gt; utcnow = datetime.now(timezone.utc).replace(tzinfo=None)</span></span>
+<span class="num"><a href="#13">13</a></span><span><span class="sd">    &gt;&gt;&gt; utcnow == isoparse(utcnow.isoformat())</span></span>
+<span class="num"><a href="#14">14</a></span><span><span class="sd">    True</span></span>
+<span class="num"><a href="#15">15</a></span><span></span>
+<span class="num"><a href="#16">16</a></span><span><span class="sd">    For further datetime parsing, see the `iso8601`_ package for strict</span></span>
+<span class="num"><a href="#17">17</a></span><span><span class="sd">    ISO parsing and `dateutil &lt;https://pypi.python.org/pypi/python-dateutil&gt;`__</span></span>
+<span class="num"><a href="#18">18</a></span><span><span class="sd">    package for loose parsing and more.</span></span>
+<span class="num"><a href="#19">19</a></span><span></span>
+<span class="num"><a href="#20">20</a></span><span><span class="sd">    .. _ISO8601-formatted time: https://en.wikipedia.org/wiki/ISO_8601</span></span>
+<span class="num"><a href="#21">21</a></span><span><span class="sd">    .. _iso8601: https://pypi.python.org/pypi/iso8601</span></span>
+<span class="num"><a href="#22">22</a></span><span></span>
+<span class="num"><a href="#23">23</a></span><span><span class="sd">    &gt;&gt;&gt; isoparse('1970-01-01T00:00:00.851')</span></span>
+<span class="num"><a href="#24">24</a></span><span><span class="sd">    datetime.datetime(1970, 1, 1, 0, 0, 0, 851000)</span></span>
+<span class="num"><a href="#25">25</a></span><span></span>
+<span class="num"><a href="#26">26</a></span><span><span class="sd">    Timezone suffixes (``Z``, ``+HH:MM``, ``-HHMM``, and so on) yield</span></span>
+<span class="num"><a href="#27">27</a></span><span><span class="sd">    timezone-aware datetimes, so aware</span></span>
+<span class="num"><a href="#28">28</a></span><span><span class="sd">    :meth:`~datetime.datetime.isoformat` output round-trips, too.</span></span>
+<span class="num"><a href="#29">29</a></span><span></span>
+<span class="num"><a href="#30">30</a></span><span><span class="sd">    &gt;&gt;&gt; isoparse('1970-01-01T00:00:00+05:30')</span></span>
+<span class="num"><a href="#31">31</a></span><span><span class="sd">    datetime.datetime(1970, 1, 1, 0, 0, tzinfo=datetime.timezone(datetime.timedelta(seconds=19800)))</span></span>
+<span class="num"><a href="#32">32</a></span><span><span class="sd">    &gt;&gt;&gt; aware_now = datetime.now(timezone.utc)</span></span>
+<span class="num"><a href="#33">33</a></span><span><span class="sd">    &gt;&gt;&gt; aware_now == isoparse(aware_now.isoformat())</span></span>
+<span class="num"><a href="#34">34</a></span><span><span class="sd">    True</span></span>
+<span class="num"><a href="#35">35</a></span><span></span>
+<span class="num"><a href="#36">36</a></span><span><span class="sd">    """</span></span>
+<span class="num"><a href="#37">37</a></span><span class="full run">    <span class="n">tzinfo</span> <span class="o">=</span> <span class="kc">None</span></span>
+<span class="num"><a href="#38">38</a></span><span class="full run">    <span class="n">tz_match</span> <span class="o">=</span> <span class="n">_ISO_TZ_RE</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="n">iso_str</span><span class="p">)</span></span>
+<span class="num"><a href="#39">39</a></span><span class="full run">    <span class="k">if</span> <span class="n">tz_match</span><span class="p">:</span></span>
+<span class="num"><a href="#40">40</a></span><span class="full run">        <span class="n">iso_str</span> <span class="o">=</span> <span class="n">iso_str</span><span class="p">[:</span><span class="n">tz_match</span><span class="o">.</span><span class="n">start</span><span class="p">()]</span></span>
+<span class="num"><a href="#41">41</a></span><span class="full run">        <span class="n">tz</span> <span class="o">=</span> <span class="n">tz_match</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span></span>
+<span class="num"><a href="#42">42</a></span><span class="full run">        <span class="k">if</span> <span class="n">tz</span> <span class="o">==</span> <span class="s1">'Z'</span><span class="p">:</span></span>
+<span class="num"><a href="#43">43</a></span><span class="full not_run">            <span class="n">tzinfo</span> <span class="o">=</span> <span class="n">timezone</span><span class="o">.</span><span class="n">utc</span></span>
+<span class="num"><a href="#44">44</a></span><span>        <span class="k">else</span><span class="p">:</span></span>
+<span class="num"><a href="#45">45</a></span><span class="full run">            <span class="n">digits</span> <span class="o">=</span> <span class="n">tz</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s1">':'</span><span class="p">,</span> <span class="s1">''</span><span class="p">)</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">'.'</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span></span>
+<span class="num"><a href="#46">46</a></span><span class="full run">            <span class="n">hh</span><span class="p">,</span> <span class="n">mm</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">digits</span><span class="p">[</span><span class="mi">0</span><span class="p">:</span><span class="mi">2</span><span class="p">]),</span> <span class="nb">int</span><span class="p">(</span><span class="n">digits</span><span class="p">[</span><span class="mi">2</span><span class="p">:</span><span class="mi">4</span><span class="p">])</span></span>
+<span class="num"><a href="#47">47</a></span><span class="full run">            <span class="n">ss</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">digits</span><span class="p">[</span><span class="mi">4</span><span class="p">:</span><span class="mi">6</span><span class="p">]</span> <span class="ow">or</span> <span class="mi">0</span><span class="p">)</span></span>
+<span class="num"><a href="#48">48</a></span><span class="full run">            <span class="n">sign</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span> <span class="k">if</span> <span class="n">tz</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="s1">'-'</span> <span class="k">else</span> <span class="mi">1</span></span>
+<span class="num"><a href="#49">49</a></span><span class="full run">            <span class="n">tzinfo</span> <span class="o">=</span> <span class="n">timezone</span><span class="p">(</span><span class="n">sign</span> <span class="o">*</span> <span class="n">timedelta</span><span class="p">(</span><span class="n">hours</span><span class="o">=</span><span class="n">hh</span><span class="p">,</span> <span class="n">minutes</span><span class="o">=</span><span class="n">mm</span><span class="p">,</span></span>
+<span class="num"><a href="#50">50</a></span><span class="full run">                                               <span class="n">seconds</span><span class="o">=</span><span class="n">ss</span><span class="p">))</span></span>
+<span class="num"><a href="#51">51</a></span><span class="full run">    <span class="n">parts</span> <span class="o">=</span> <span class="n">_NONDIGIT_RE</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="n">iso_str</span><span class="p">)</span></span>
+<span class="num"><a href="#52">52</a></span><span class="full run">    <span class="n">dt_args</span> <span class="o">=</span> <span class="p">[</span><span class="nb">int</span><span class="p">(</span><span class="n">p</span><span class="p">)</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">parts</span><span class="p">]</span></span>
+<span class="num"><a href="#53">53</a></span><span class="full run">    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">parts</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">6</span><span class="p">:</span></span>
+<span class="num"><a href="#54">54</a></span><span>        <span class="c1"># fractional-second digits are not microseconds until scaled:</span></span>
+<span class="num"><a href="#55">55</a></span><span>        <span class="c1"># '.851' means 851000us, not 851us. Digits past microsecond</span></span>
+<span class="num"><a href="#56">56</a></span><span>        <span class="c1"># precision are truncated (e.g. nanosecond timestamps).</span></span>
+<span class="num"><a href="#57">57</a></span><span class="full run">        <span class="n">dt_args</span><span class="p">[</span><span class="mi">6</span><span class="p">]</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">parts</span><span class="p">[</span><span class="mi">6</span><span class="p">]</span><span class="o">.</span><span class="n">ljust</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="s1">'0'</span><span class="p">)[:</span><span class="mi">6</span><span class="p">])</span></span>
+<span class="num"><a href="#58">58</a></span><span class="full run">    <span class="k">return</span> <span class="n">datetime</span><span class="p">(</span><span class="o">*</span><span class="n">dt_args</span><span class="p">,</span> <span class="n">tzinfo</span><span class="o">=</span><span class="n">tzinfo</span><span class="p">)</span></span>
+            </pre>
+            <hr>
+            <h3 id="call-2">boltons.timeutils.isoparse (1)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.08 (1/12)
+                </button>
+                <button>
+                    Path pos: 3 out of 6
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">isoparse</span><span class="p">(</span><span class="n">iso_str</span><span class="p">):</span></span>
+<span class="num"><a href="#2">2</a></span><span><span class="w">    </span><span class="sd">"""Parses the limited subset of `ISO8601-formatted time`_ strings as</span></span>
+<span class="num"><a href="#3">3</a></span><span><span class="sd">    returned by :meth:`datetime.datetime.isoformat`.</span></span>
+<span class="num"><a href="#4">4</a></span><span></span>
+<span class="num"><a href="#5">5</a></span><span><span class="sd">    &gt;&gt;&gt; epoch_dt = datetime.fromtimestamp(0, timezone.utc).replace(tzinfo=None)</span></span>
+<span class="num"><a href="#6">6</a></span><span><span class="sd">    &gt;&gt;&gt; iso_str = epoch_dt.isoformat()</span></span>
+<span class="num"><a href="#7">7</a></span><span><span class="sd">    &gt;&gt;&gt; print(iso_str)</span></span>
+<span class="num"><a href="#8">8</a></span><span><span class="sd">    1970-01-01T00:00:00</span></span>
+<span class="num"><a href="#9">9</a></span><span><span class="sd">    &gt;&gt;&gt; isoparse(iso_str)</span></span>
+<span class="num"><a href="#10">10</a></span><span><span class="sd">    datetime.datetime(1970, 1, 1, 0, 0)</span></span>
+<span class="num"><a href="#11">11</a></span><span></span>
+<span class="num"><a href="#12">12</a></span><span><span class="sd">    &gt;&gt;&gt; utcnow = datetime.now(timezone.utc).replace(tzinfo=None)</span></span>
+<span class="num"><a href="#13">13</a></span><span><span class="sd">    &gt;&gt;&gt; utcnow == isoparse(utcnow.isoformat())</span></span>
+<span class="num"><a href="#14">14</a></span><span><span class="sd">    True</span></span>
+<span class="num"><a href="#15">15</a></span><span></span>
+<span class="num"><a href="#16">16</a></span><span><span class="sd">    For further datetime parsing, see the `iso8601`_ package for strict</span></span>
+<span class="num"><a href="#17">17</a></span><span><span class="sd">    ISO parsing and `dateutil &lt;https://pypi.python.org/pypi/python-dateutil&gt;`__</span></span>
+<span class="num"><a href="#18">18</a></span><span><span class="sd">    package for loose parsing and more.</span></span>
+<span class="num"><a href="#19">19</a></span><span></span>
+<span class="num"><a href="#20">20</a></span><span><span class="sd">    .. _ISO8601-formatted time: https://en.wikipedia.org/wiki/ISO_8601</span></span>
+<span class="num"><a href="#21">21</a></span><span><span class="sd">    .. _iso8601: https://pypi.python.org/pypi/iso8601</span></span>
+<span class="num"><a href="#22">22</a></span><span></span>
+<span class="num"><a href="#23">23</a></span><span><span class="sd">    &gt;&gt;&gt; isoparse('1970-01-01T00:00:00.851')</span></span>
+<span class="num"><a href="#24">24</a></span><span><span class="sd">    datetime.datetime(1970, 1, 1, 0, 0, 0, 851000)</span></span>
+<span class="num"><a href="#25">25</a></span><span></span>
+<span class="num"><a href="#26">26</a></span><span><span class="sd">    Timezone suffixes (``Z``, ``+HH:MM``, ``-HHMM``, and so on) yield</span></span>
+<span class="num"><a href="#27">27</a></span><span><span class="sd">    timezone-aware datetimes, so aware</span></span>
+<span class="num"><a href="#28">28</a></span><span><span class="sd">    :meth:`~datetime.datetime.isoformat` output round-trips, too.</span></span>
+<span class="num"><a href="#29">29</a></span><span></span>
+<span class="num"><a href="#30">30</a></span><span><span class="sd">    &gt;&gt;&gt; isoparse('1970-01-01T00:00:00+05:30')</span></span>
+<span class="num"><a href="#31">31</a></span><span><span class="sd">    datetime.datetime(1970, 1, 1, 0, 0, tzinfo=datetime.timezone(datetime.timedelta(seconds=19800)))</span></span>
+<span class="num"><a href="#32">32</a></span><span><span class="sd">    &gt;&gt;&gt; aware_now = datetime.now(timezone.utc)</span></span>
+<span class="num"><a href="#33">33</a></span><span><span class="sd">    &gt;&gt;&gt; aware_now == isoparse(aware_now.isoformat())</span></span>
+<span class="num"><a href="#34">34</a></span><span><span class="sd">    True</span></span>
+<span class="num"><a href="#35">35</a></span><span></span>
+<span class="num"><a href="#36">36</a></span><span><span class="sd">    """</span></span>
+<span class="num"><a href="#37">37</a></span><span class="full run">    <span class="n">tzinfo</span> <span class="o">=</span> <span class="kc">None</span></span>
+<span class="num"><a href="#38">38</a></span><span class="full run">    <span class="n">tz_match</span> <span class="o">=</span> <span class="n">_ISO_TZ_RE</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="n">iso_str</span><span class="p">)</span></span>
+<span class="num"><a href="#39">39</a></span><span class="full run">    <span class="k">if</span> <span class="n">tz_match</span><span class="p">:</span></span>
+<span class="num"><a href="#40">40</a></span><span class="full run">        <span class="n">iso_str</span> <span class="o">=</span> <span class="n">iso_str</span><span class="p">[:</span><span class="n">tz_match</span><span class="o">.</span><span class="n">start</span><span class="p">()]</span></span>
+<span class="num"><a href="#41">41</a></span><span class="full run">        <span class="n">tz</span> <span class="o">=</span> <span class="n">tz_match</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span></span>
+<span class="num"><a href="#42">42</a></span><span class="full run">        <span class="k">if</span> <span class="n">tz</span> <span class="o">==</span> <span class="s1">'Z'</span><span class="p">:</span></span>
+<span class="num"><a href="#43">43</a></span><span class="full run">            <span class="n">tzinfo</span> <span class="o">=</span> <span class="n">timezone</span><span class="o">.</span><span class="n">utc</span></span>
+<span class="num"><a href="#44">44</a></span><span>        <span class="k">else</span><span class="p">:</span></span>
+<span class="num"><a href="#45">45</a></span><span class="full not_run">            <span class="n">digits</span> <span class="o">=</span> <span class="n">tz</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s1">':'</span><span class="p">,</span> <span class="s1">''</span><span class="p">)</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">'.'</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span></span>
+<span class="num"><a href="#46">46</a></span><span class="full not_run">            <span class="n">hh</span><span class="p">,</span> <span class="n">mm</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">digits</span><span class="p">[</span><span class="mi">0</span><span class="p">:</span><span class="mi">2</span><span class="p">]),</span> <span class="nb">int</span><span class="p">(</span><span class="n">digits</span><span class="p">[</span><span class="mi">2</span><span class="p">:</span><span class="mi">4</span><span class="p">])</span></span>
+<span class="num"><a href="#47">47</a></span><span class="full not_run">            <span class="n">ss</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">digits</span><span class="p">[</span><span class="mi">4</span><span class="p">:</span><span class="mi">6</span><span class="p">]</span> <span class="ow">or</span> <span class="mi">0</span><span class="p">)</span></span>
+<span class="num"><a href="#48">48</a></span><span class="full not_run">            <span class="n">sign</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span> <span class="k">if</span> <span class="n">tz</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="s1">'-'</span> <span class="k">else</span> <span class="mi">1</span></span>
+<span class="num"><a href="#49">49</a></span><span class="full not_run">            <span class="n">tzinfo</span> <span class="o">=</span> <span class="n">timezone</span><span class="p">(</span><span class="n">sign</span> <span class="o">*</span> <span class="n">timedelta</span><span class="p">(</span><span class="n">hours</span><span class="o">=</span><span class="n">hh</span><span class="p">,</span> <span class="n">minutes</span><span class="o">=</span><span class="n">mm</span><span class="p">,</span></span>
+<span class="num"><a href="#50">50</a></span><span class="full not_run">                                               <span class="n">seconds</span><span class="o">=</span><span class="n">ss</span><span class="p">))</span></span>
+<span class="num"><a href="#51">51</a></span><span class="full run">    <span class="n">parts</span> <span class="o">=</span> <span class="n">_NONDIGIT_RE</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="n">iso_str</span><span class="p">)</span></span>
+<span class="num"><a href="#52">52</a></span><span class="full run">    <span class="n">dt_args</span> <span class="o">=</span> <span class="p">[</span><span class="nb">int</span><span class="p">(</span><span class="n">p</span><span class="p">)</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">parts</span><span class="p">]</span></span>
+<span class="num"><a href="#53">53</a></span><span class="full run">    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">parts</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">6</span><span class="p">:</span></span>
+<span class="num"><a href="#54">54</a></span><span>        <span class="c1"># fractional-second digits are not microseconds until scaled:</span></span>
+<span class="num"><a href="#55">55</a></span><span>        <span class="c1"># '.851' means 851000us, not 851us. Digits past microsecond</span></span>
+<span class="num"><a href="#56">56</a></span><span>        <span class="c1"># precision are truncated (e.g. nanosecond timestamps).</span></span>
+<span class="num"><a href="#57">57</a></span><span class="full not_run">        <span class="n">dt_args</span><span class="p">[</span><span class="mi">6</span><span class="p">]</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">parts</span><span class="p">[</span><span class="mi">6</span><span class="p">]</span><span class="o">.</span><span class="n">ljust</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="s1">'0'</span><span class="p">)[:</span><span class="mi">6</span><span class="p">])</span></span>
+<span class="num"><a href="#58">58</a></span><span class="full run">    <span class="k">return</span> <span class="n">datetime</span><span class="p">(</span><span class="o">*</span><span class="n">dt_args</span><span class="p">,</span> <span class="n">tzinfo</span><span class="o">=</span><span class="n">tzinfo</span><span class="p">)</span></span>
+            </pre>
+            <hr>
+            <h3 id="call-3">boltons.timeutils.isoparse (1)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.08 (1/12)
+                </button>
+                <button>
+                    Path pos: 3 out of 6
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">isoparse</span><span class="p">(</span><span class="n">iso_str</span><span class="p">):</span></span>
+<span class="num"><a href="#2">2</a></span><span><span class="w">    </span><span class="sd">"""Parses the limited subset of `ISO8601-formatted time`_ strings as</span></span>
+<span class="num"><a href="#3">3</a></span><span><span class="sd">    returned by :meth:`datetime.datetime.isoformat`.</span></span>
+<span class="num"><a href="#4">4</a></span><span></span>
+<span class="num"><a href="#5">5</a></span><span><span class="sd">    &gt;&gt;&gt; epoch_dt = datetime.fromtimestamp(0, timezone.utc).replace(tzinfo=None)</span></span>
+<span class="num"><a href="#6">6</a></span><span><span class="sd">    &gt;&gt;&gt; iso_str = epoch_dt.isoformat()</span></span>
+<span class="num"><a href="#7">7</a></span><span><span class="sd">    &gt;&gt;&gt; print(iso_str)</span></span>
+<span class="num"><a href="#8">8</a></span><span><span class="sd">    1970-01-01T00:00:00</span></span>
+<span class="num"><a href="#9">9</a></span><span><span class="sd">    &gt;&gt;&gt; isoparse(iso_str)</span></span>
+<span class="num"><a href="#10">10</a></span><span><span class="sd">    datetime.datetime(1970, 1, 1, 0, 0)</span></span>
+<span class="num"><a href="#11">11</a></span><span></span>
+<span class="num"><a href="#12">12</a></span><span><span class="sd">    &gt;&gt;&gt; utcnow = datetime.now(timezone.utc).replace(tzinfo=None)</span></span>
+<span class="num"><a href="#13">13</a></span><span><span class="sd">    &gt;&gt;&gt; utcnow == isoparse(utcnow.isoformat())</span></span>
+<span class="num"><a href="#14">14</a></span><span><span class="sd">    True</span></span>
+<span class="num"><a href="#15">15</a></span><span></span>
+<span class="num"><a href="#16">16</a></span><span><span class="sd">    For further datetime parsing, see the `iso8601`_ package for strict</span></span>
+<span class="num"><a href="#17">17</a></span><span><span class="sd">    ISO parsing and `dateutil &lt;https://pypi.python.org/pypi/python-dateutil&gt;`__</span></span>
+<span class="num"><a href="#18">18</a></span><span><span class="sd">    package for loose parsing and more.</span></span>
+<span class="num"><a href="#19">19</a></span><span></span>
+<span class="num"><a href="#20">20</a></span><span><span class="sd">    .. _ISO8601-formatted time: https://en.wikipedia.org/wiki/ISO_8601</span></span>
+<span class="num"><a href="#21">21</a></span><span><span class="sd">    .. _iso8601: https://pypi.python.org/pypi/iso8601</span></span>
+<span class="num"><a href="#22">22</a></span><span></span>
+<span class="num"><a href="#23">23</a></span><span><span class="sd">    &gt;&gt;&gt; isoparse('1970-01-01T00:00:00.851')</span></span>
+<span class="num"><a href="#24">24</a></span><span><span class="sd">    datetime.datetime(1970, 1, 1, 0, 0, 0, 851000)</span></span>
+<span class="num"><a href="#25">25</a></span><span></span>
+<span class="num"><a href="#26">26</a></span><span><span class="sd">    Timezone suffixes (``Z``, ``+HH:MM``, ``-HHMM``, and so on) yield</span></span>
+<span class="num"><a href="#27">27</a></span><span><span class="sd">    timezone-aware datetimes, so aware</span></span>
+<span class="num"><a href="#28">28</a></span><span><span class="sd">    :meth:`~datetime.datetime.isoformat` output round-trips, too.</span></span>
+<span class="num"><a href="#29">29</a></span><span></span>
+<span class="num"><a href="#30">30</a></span><span><span class="sd">    &gt;&gt;&gt; isoparse('1970-01-01T00:00:00+05:30')</span></span>
+<span class="num"><a href="#31">31</a></span><span><span class="sd">    datetime.datetime(1970, 1, 1, 0, 0, tzinfo=datetime.timezone(datetime.timedelta(seconds=19800)))</span></span>
+<span class="num"><a href="#32">32</a></span><span><span class="sd">    &gt;&gt;&gt; aware_now = datetime.now(timezone.utc)</span></span>
+<span class="num"><a href="#33">33</a></span><span><span class="sd">    &gt;&gt;&gt; aware_now == isoparse(aware_now.isoformat())</span></span>
+<span class="num"><a href="#34">34</a></span><span><span class="sd">    True</span></span>
+<span class="num"><a href="#35">35</a></span><span></span>
+<span class="num"><a href="#36">36</a></span><span><span class="sd">    """</span></span>
+<span class="num"><a href="#37">37</a></span><span class="full run">    <span class="n">tzinfo</span> <span class="o">=</span> <span class="kc">None</span></span>
+<span class="num"><a href="#38">38</a></span><span class="full run">    <span class="n">tz_match</span> <span class="o">=</span> <span class="n">_ISO_TZ_RE</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="n">iso_str</span><span class="p">)</span></span>
+<span class="num"><a href="#39">39</a></span><span class="full run">    <span class="k">if</span> <span class="n">tz_match</span><span class="p">:</span></span>
+<span class="num"><a href="#40">40</a></span><span class="full run">        <span class="n">iso_str</span> <span class="o">=</span> <span class="n">iso_str</span><span class="p">[:</span><span class="n">tz_match</span><span class="o">.</span><span class="n">start</span><span class="p">()]</span></span>
+<span class="num"><a href="#41">41</a></span><span class="full run">        <span class="n">tz</span> <span class="o">=</span> <span class="n">tz_match</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span></span>
+<span class="num"><a href="#42">42</a></span><span class="full run">        <span class="k">if</span> <span class="n">tz</span> <span class="o">==</span> <span class="s1">'Z'</span><span class="p">:</span></span>
+<span class="num"><a href="#43">43</a></span><span class="full not_run">            <span class="n">tzinfo</span> <span class="o">=</span> <span class="n">timezone</span><span class="o">.</span><span class="n">utc</span></span>
+<span class="num"><a href="#44">44</a></span><span>        <span class="k">else</span><span class="p">:</span></span>
+<span class="num"><a href="#45">45</a></span><span class="full run">            <span class="n">digits</span> <span class="o">=</span> <span class="n">tz</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s1">':'</span><span class="p">,</span> <span class="s1">''</span><span class="p">)</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">'.'</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span></span>
+<span class="num"><a href="#46">46</a></span><span class="full run">            <span class="n">hh</span><span class="p">,</span> <span class="n">mm</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">digits</span><span class="p">[</span><span class="mi">0</span><span class="p">:</span><span class="mi">2</span><span class="p">]),</span> <span class="nb">int</span><span class="p">(</span><span class="n">digits</span><span class="p">[</span><span class="mi">2</span><span class="p">:</span><span class="mi">4</span><span class="p">])</span></span>
+<span class="num"><a href="#47">47</a></span><span class="full run">            <span class="n">ss</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">digits</span><span class="p">[</span><span class="mi">4</span><span class="p">:</span><span class="mi">6</span><span class="p">]</span> <span class="ow">or</span> <span class="mi">0</span><span class="p">)</span></span>
+<span class="num"><a href="#48">48</a></span><span class="full run">            <span class="n">sign</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span> <span class="k">if</span> <span class="n">tz</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="s1">'-'</span> <span class="k">else</span> <span class="mi">1</span></span>
+<span class="num"><a href="#49">49</a></span><span class="full run">            <span class="n">tzinfo</span> <span class="o">=</span> <span class="n">timezone</span><span class="p">(</span><span class="n">sign</span> <span class="o">*</span> <span class="n">timedelta</span><span class="p">(</span><span class="n">hours</span><span class="o">=</span><span class="n">hh</span><span class="p">,</span> <span class="n">minutes</span><span class="o">=</span><span class="n">mm</span><span class="p">,</span></span>
+<span class="num"><a href="#50">50</a></span><span class="full run">                                               <span class="n">seconds</span><span class="o">=</span><span class="n">ss</span><span class="p">))</span></span>
+<span class="num"><a href="#51">51</a></span><span class="full run">    <span class="n">parts</span> <span class="o">=</span> <span class="n">_NONDIGIT_RE</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="n">iso_str</span><span class="p">)</span></span>
+<span class="num"><a href="#52">52</a></span><span class="full run">    <span class="n">dt_args</span> <span class="o">=</span> <span class="p">[</span><span class="nb">int</span><span class="p">(</span><span class="n">p</span><span class="p">)</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">parts</span><span class="p">]</span></span>
+<span class="num"><a href="#53">53</a></span><span class="full run">    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">parts</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">6</span><span class="p">:</span></span>
+<span class="num"><a href="#54">54</a></span><span>        <span class="c1"># fractional-second digits are not microseconds until scaled:</span></span>
+<span class="num"><a href="#55">55</a></span><span>        <span class="c1"># '.851' means 851000us, not 851us. Digits past microsecond</span></span>
+<span class="num"><a href="#56">56</a></span><span>        <span class="c1"># precision are truncated (e.g. nanosecond timestamps).</span></span>
+<span class="num"><a href="#57">57</a></span><span class="full not_run">        <span class="n">dt_args</span><span class="p">[</span><span class="mi">6</span><span class="p">]</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">parts</span><span class="p">[</span><span class="mi">6</span><span class="p">]</span><span class="o">.</span><span class="n">ljust</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="s1">'0'</span><span class="p">)[:</span><span class="mi">6</span><span class="p">])</span></span>
+<span class="num"><a href="#58">58</a></span><span class="full run">    <span class="k">return</span> <span class="n">datetime</span><span class="p">(</span><span class="o">*</span><span class="n">dt_args</span><span class="p">,</span> <span class="n">tzinfo</span><span class="o">=</span><span class="n">tzinfo</span><span class="p">)</span></span>
+            </pre>
+            <hr>
+            <h3 id="call-4">boltons.timeutils.isoparse (1)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.08 (1/12)
+                </button>
+                <button>
+                    Path pos: 3 out of 6
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">isoparse</span><span class="p">(</span><span class="n">iso_str</span><span class="p">):</span></span>
+<span class="num"><a href="#2">2</a></span><span><span class="w">    </span><span class="sd">"""Parses the limited subset of `ISO8601-formatted time`_ strings as</span></span>
+<span class="num"><a href="#3">3</a></span><span><span class="sd">    returned by :meth:`datetime.datetime.isoformat`.</span></span>
+<span class="num"><a href="#4">4</a></span><span></span>
+<span class="num"><a href="#5">5</a></span><span><span class="sd">    &gt;&gt;&gt; epoch_dt = datetime.fromtimestamp(0, timezone.utc).replace(tzinfo=None)</span></span>
+<span class="num"><a href="#6">6</a></span><span><span class="sd">    &gt;&gt;&gt; iso_str = epoch_dt.isoformat()</span></span>
+<span class="num"><a href="#7">7</a></span><span><span class="sd">    &gt;&gt;&gt; print(iso_str)</span></span>
+<span class="num"><a href="#8">8</a></span><span><span class="sd">    1970-01-01T00:00:00</span></span>
+<span class="num"><a href="#9">9</a></span><span><span class="sd">    &gt;&gt;&gt; isoparse(iso_str)</span></span>
+<span class="num"><a href="#10">10</a></span><span><span class="sd">    datetime.datetime(1970, 1, 1, 0, 0)</span></span>
+<span class="num"><a href="#11">11</a></span><span></span>
+<span class="num"><a href="#12">12</a></span><span><span class="sd">    &gt;&gt;&gt; utcnow = datetime.now(timezone.utc).replace(tzinfo=None)</span></span>
+<span class="num"><a href="#13">13</a></span><span><span class="sd">    &gt;&gt;&gt; utcnow == isoparse(utcnow.isoformat())</span></span>
+<span class="num"><a href="#14">14</a></span><span><span class="sd">    True</span></span>
+<span class="num"><a href="#15">15</a></span><span></span>
+<span class="num"><a href="#16">16</a></span><span><span class="sd">    For further datetime parsing, see the `iso8601`_ package for strict</span></span>
+<span class="num"><a href="#17">17</a></span><span><span class="sd">    ISO parsing and `dateutil &lt;https://pypi.python.org/pypi/python-dateutil&gt;`__</span></span>
+<span class="num"><a href="#18">18</a></span><span><span class="sd">    package for loose parsing and more.</span></span>
+<span class="num"><a href="#19">19</a></span><span></span>
+<span class="num"><a href="#20">20</a></span><span><span class="sd">    .. _ISO8601-formatted time: https://en.wikipedia.org/wiki/ISO_8601</span></span>
+<span class="num"><a href="#21">21</a></span><span><span class="sd">    .. _iso8601: https://pypi.python.org/pypi/iso8601</span></span>
+<span class="num"><a href="#22">22</a></span><span></span>
+<span class="num"><a href="#23">23</a></span><span><span class="sd">    &gt;&gt;&gt; isoparse('1970-01-01T00:00:00.851')</span></span>
+<span class="num"><a href="#24">24</a></span><span><span class="sd">    datetime.datetime(1970, 1, 1, 0, 0, 0, 851000)</span></span>
+<span class="num"><a href="#25">25</a></span><span></span>
+<span class="num"><a href="#26">26</a></span><span><span class="sd">    Timezone suffixes (``Z``, ``+HH:MM``, ``-HHMM``, and so on) yield</span></span>
+<span class="num"><a href="#27">27</a></span><span><span class="sd">    timezone-aware datetimes, so aware</span></span>
+<span class="num"><a href="#28">28</a></span><span><span class="sd">    :meth:`~datetime.datetime.isoformat` output round-trips, too.</span></span>
+<span class="num"><a href="#29">29</a></span><span></span>
+<span class="num"><a href="#30">30</a></span><span><span class="sd">    &gt;&gt;&gt; isoparse('1970-01-01T00:00:00+05:30')</span></span>
+<span class="num"><a href="#31">31</a></span><span><span class="sd">    datetime.datetime(1970, 1, 1, 0, 0, tzinfo=datetime.timezone(datetime.timedelta(seconds=19800)))</span></span>
+<span class="num"><a href="#32">32</a></span><span><span class="sd">    &gt;&gt;&gt; aware_now = datetime.now(timezone.utc)</span></span>
+<span class="num"><a href="#33">33</a></span><span><span class="sd">    &gt;&gt;&gt; aware_now == isoparse(aware_now.isoformat())</span></span>
+<span class="num"><a href="#34">34</a></span><span><span class="sd">    True</span></span>
+<span class="num"><a href="#35">35</a></span><span></span>
+<span class="num"><a href="#36">36</a></span><span><span class="sd">    """</span></span>
+<span class="num"><a href="#37">37</a></span><span class="full run">    <span class="n">tzinfo</span> <span class="o">=</span> <span class="kc">None</span></span>
+<span class="num"><a href="#38">38</a></span><span class="full run">    <span class="n">tz_match</span> <span class="o">=</span> <span class="n">_ISO_TZ_RE</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="n">iso_str</span><span class="p">)</span></span>
+<span class="num"><a href="#39">39</a></span><span class="full run">    <span class="k">if</span> <span class="n">tz_match</span><span class="p">:</span></span>
+<span class="num"><a href="#40">40</a></span><span class="full run">        <span class="n">iso_str</span> <span class="o">=</span> <span class="n">iso_str</span><span class="p">[:</span><span class="n">tz_match</span><span class="o">.</span><span class="n">start</span><span class="p">()]</span></span>
+<span class="num"><a href="#41">41</a></span><span class="full run">        <span class="n">tz</span> <span class="o">=</span> <span class="n">tz_match</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span></span>
+<span class="num"><a href="#42">42</a></span><span class="full run">        <span class="k">if</span> <span class="n">tz</span> <span class="o">==</span> <span class="s1">'Z'</span><span class="p">:</span></span>
+<span class="num"><a href="#43">43</a></span><span class="full not_run">            <span class="n">tzinfo</span> <span class="o">=</span> <span class="n">timezone</span><span class="o">.</span><span class="n">utc</span></span>
+<span class="num"><a href="#44">44</a></span><span>        <span class="k">else</span><span class="p">:</span></span>
+<span class="num"><a href="#45">45</a></span><span class="full run">            <span class="n">digits</span> <span class="o">=</span> <span class="n">tz</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s1">':'</span><span class="p">,</span> <span class="s1">''</span><span class="p">)</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">'.'</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span></span>
+<span class="num"><a href="#46">46</a></span><span class="full run">            <span class="n">hh</span><span class="p">,</span> <span class="n">mm</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">digits</span><span class="p">[</span><span class="mi">0</span><span class="p">:</span><span class="mi">2</span><span class="p">]),</span> <span class="nb">int</span><span class="p">(</span><span class="n">digits</span><span class="p">[</span><span class="mi">2</span><span class="p">:</span><span class="mi">4</span><span class="p">])</span></span>
+<span class="num"><a href="#47">47</a></span><span class="full run">            <span class="n">ss</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">digits</span><span class="p">[</span><span class="mi">4</span><span class="p">:</span><span class="mi">6</span><span class="p">]</span> <span class="ow">or</span> <span class="mi">0</span><span class="p">)</span></span>
+<span class="num"><a href="#48">48</a></span><span class="full run">            <span class="n">sign</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span> <span class="k">if</span> <span class="n">tz</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="s1">'-'</span> <span class="k">else</span> <span class="mi">1</span></span>
+<span class="num"><a href="#49">49</a></span><span class="full run">            <span class="n">tzinfo</span> <span class="o">=</span> <span class="n">timezone</span><span class="p">(</span><span class="n">sign</span> <span class="o">*</span> <span class="n">timedelta</span><span class="p">(</span><span class="n">hours</span><span class="o">=</span><span class="n">hh</span><span class="p">,</span> <span class="n">minutes</span><span class="o">=</span><span class="n">mm</span><span class="p">,</span></span>
+<span class="num"><a href="#50">50</a></span><span class="full run">                                               <span class="n">seconds</span><span class="o">=</span><span class="n">ss</span><span class="p">))</span></span>
+<span class="num"><a href="#51">51</a></span><span class="full not_run">    <span class="n">parts</span> <span class="o">=</span> <span class="n">_NONDIGIT_RE</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="n">iso_str</span><span class="p">)</span></span>
+<span class="num"><a href="#52">52</a></span><span class="full not_run">    <span class="n">dt_args</span> <span class="o">=</span> <span class="p">[</span><span class="nb">int</span><span class="p">(</span><span class="n">p</span><span class="p">)</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">parts</span><span class="p">]</span></span>
+<span class="num"><a href="#53">53</a></span><span class="full not_run">    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">parts</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">6</span><span class="p">:</span></span>
+<span class="num"><a href="#54">54</a></span><span>        <span class="c1"># fractional-second digits are not microseconds until scaled:</span></span>
+<span class="num"><a href="#55">55</a></span><span>        <span class="c1"># '.851' means 851000us, not 851us. Digits past microsecond</span></span>
+<span class="num"><a href="#56">56</a></span><span>        <span class="c1"># precision are truncated (e.g. nanosecond timestamps).</span></span>
+<span class="num"><a href="#57">57</a></span><span class="full not_run">        <span class="n">dt_args</span><span class="p">[</span><span class="mi">6</span><span class="p">]</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">parts</span><span class="p">[</span><span class="mi">6</span><span class="p">]</span><span class="o">.</span><span class="n">ljust</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="s1">'0'</span><span class="p">)[:</span><span class="mi">6</span><span class="p">])</span></span>
+<span class="num"><a href="#58">58</a></span><span class="full not_run">    <span class="k">return</span> <span class="n">datetime</span><span class="p">(</span><span class="o">*</span><span class="n">dt_args</span><span class="p">,</span> <span class="n">tzinfo</span><span class="o">=</span><span class="n">tzinfo</span><span class="p">)</span></span>
+            </pre>
+        </div>
+    </div>
+</body>
+</html>

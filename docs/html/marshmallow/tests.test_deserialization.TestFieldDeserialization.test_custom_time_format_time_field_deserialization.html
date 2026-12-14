@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <title>tests.test_deserialization.TestFieldDeserialization.test_custom_time_format_time_field_deserialization</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=emulateIE7" />
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>&#128270;</text></svg>">
+    <link rel="stylesheet" href="highlight.css" type="text/css">
+</head>
+<body class="pyfile">
+    <div id="source">
+        <div class="highlight">
+            <div id="header">
+                <div class="content">
+                    <h1>Test: tests.test_deserialization.TestFieldDeserialization.test_custom_time_format_time_field_deserialization</h1>
+                    <span>Methods: 1, </span>
+                    <span>Paths: 2, </span>
+                    <span>Calls: 2</span>
+                    <p>
+                        <button title="marshmallow.fields.Field.deserialize: path 1" onclick="location.hash = 'call-1'">1</button>
+                        <button title="marshmallow.fields.Field.deserialize: path 3" onclick="location.hash = 'call-2'">3</button>
+                    </p>
+                    <div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">test_custom_time_format_time_field_deserialization</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="c1"># Time string with format "%f.%S:%M:%H"</span>
+        <span class="n">timestring</span> <span class="o">=</span> <span class="s2">"123456.12:11:10"</span>
+        <span class="c1"># Deserialization should fail when timestring is not of same format</span>
+        <span class="n">field</span> <span class="o">=</span> <span class="n">fields</span><span class="o">.</span><span class="n">Time</span><span class="p">(</span><span class="nb">format</span><span class="o">=</span><span class="s2">"%S:%M:%H"</span><span class="p">)</span>
+        <span class="k">with</span> <span class="n">pytest</span><span class="o">.</span><span class="n">raises</span><span class="p">(</span><span class="n">ValidationError</span><span class="p">,</span> <span class="n">match</span><span class="o">=</span><span class="s2">"Not a valid time."</span><span class="p">):</span>
+            <span class="n">field</span><span class="o">.</span><span class="n">deserialize</span><span class="p">(</span><span class="n">timestring</span><span class="p">)</span>
+        <span class="n">field</span> <span class="o">=</span> <span class="n">fields</span><span class="o">.</span><span class="n">Time</span><span class="p">(</span><span class="nb">format</span><span class="o">=</span><span class="s2">"</span><span class="si">%f</span><span class="s2">.%S:%M:%H"</span><span class="p">)</span>
+        <span class="k">assert</span> <span class="n">field</span><span class="o">.</span><span class="n">deserialize</span><span class="p">(</span><span class="n">timestring</span><span class="p">)</span> <span class="o">==</span> <span class="n">dt</span><span class="o">.</span><span class="n">time</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">11</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">123456</span><span class="p">)</span>
+</pre></div>
+                    <span><a href="index.html">Home</a></span>
+                </div>
+            </div>
+            <hr>
+            <h3 id="call-1">marshmallow.fields.Field.deserialize (1)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.41 (692/1682)
+                </button>
+                <button>
+                    Path pos: 1 out of 11
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">deserialize</span><span class="p">(</span></span>
+<span class="num"><a href="#2">2</a></span><span>        <span class="bp">self</span><span class="p">,</span></span>
+<span class="num"><a href="#3">3</a></span><span>        <span class="n">value</span><span class="p">:</span> <span class="n">typing</span><span class="o">.</span><span class="n">Any</span><span class="p">,</span></span>
+<span class="num"><a href="#4">4</a></span><span>        <span class="n">attr</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span></span>
+<span class="num"><a href="#5">5</a></span><span>        <span class="n">data</span><span class="p">:</span> <span class="n">typing</span><span class="o">.</span><span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">typing</span><span class="o">.</span><span class="n">Any</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span></span>
+<span class="num"><a href="#6">6</a></span><span>        <span class="o">**</span><span class="n">kwargs</span><span class="p">,</span></span>
+<span class="num"><a href="#7">7</a></span><span>    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">_InternalT</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span></span>
+<span class="num"><a href="#8">8</a></span><span><span class="w">        </span><span class="sd">"""Deserialize ``value``.</span></span>
+<span class="num"><a href="#9">9</a></span><span></span>
+<span class="num"><a href="#10">10</a></span><span><span class="sd">        :param value: The value to deserialize.</span></span>
+<span class="num"><a href="#11">11</a></span><span><span class="sd">        :param attr: The attribute/key in `data` to deserialize.</span></span>
+<span class="num"><a href="#12">12</a></span><span><span class="sd">        :param data: The raw input data passed to `Schema.load &lt;marshmallow.Schema.load&gt;`.</span></span>
+<span class="num"><a href="#13">13</a></span><span><span class="sd">        :param kwargs: Field-specific keyword arguments.</span></span>
+<span class="num"><a href="#14">14</a></span><span><span class="sd">        :raise ValidationError: If an invalid value is passed or if a required value</span></span>
+<span class="num"><a href="#15">15</a></span><span><span class="sd">            is missing.</span></span>
+<span class="num"><a href="#16">16</a></span><span><span class="sd">        """</span></span>
+<span class="num"><a href="#17">17</a></span><span>        <span class="c1"># Validate required fields, deserialize, then validate</span></span>
+<span class="num"><a href="#18">18</a></span><span>        <span class="c1"># deserialized value</span></span>
+<span class="num"><a href="#19">19</a></span><span class="full run">        <span class="bp">self</span><span class="o">.</span><span class="n">_validate_missing</span><span class="p">(</span><span class="n">value</span><span class="p">)</span></span>
+<span class="num"><a href="#20">20</a></span><span class="full run">        <span class="k">if</span> <span class="n">value</span> <span class="ow">is</span> <span class="n">missing_</span><span class="p">:</span></span>
+<span class="num"><a href="#21">21</a></span><span class="full not_run">            <span class="n">_miss</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">load_default</span></span>
+<span class="num"><a href="#22">22</a></span><span class="full not_run">            <span class="k">return</span> <span class="n">_miss</span><span class="p">()</span> <span class="k">if</span> <span class="nb">callable</span><span class="p">(</span><span class="n">_miss</span><span class="p">)</span> <span class="k">else</span> <span class="n">_miss</span></span>
+<span class="num"><a href="#23">23</a></span><span></span>
+<span class="num"><a href="#24">24</a></span><span>        <span class="c1"># Apply pre_load functions</span></span>
+<span class="num"><a href="#25">25</a></span><span class="full run">        <span class="k">for</span> <span class="n">func</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">pre_load</span><span class="p">:</span></span>
+<span class="num"><a href="#26">26</a></span><span class="full not_run">            <span class="n">value</span> <span class="o">=</span> <span class="n">func</span><span class="p">(</span><span class="n">value</span><span class="p">)</span></span>
+<span class="num"><a href="#27">27</a></span><span></span>
+<span class="num"><a href="#28">28</a></span><span class="full run">        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">allow_none</span> <span class="ow">and</span> <span class="n">value</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span></span>
+<span class="num"><a href="#29">29</a></span><span class="full not_run">            <span class="k">return</span> <span class="kc">None</span></span>
+<span class="num"><a href="#30">30</a></span><span></span>
+<span class="num"><a href="#31">31</a></span><span class="full run">        <span class="n">output</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_deserialize</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">attr</span><span class="p">,</span> <span class="n">data</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span></span>
+<span class="num"><a href="#32">32</a></span><span>        <span class="c1"># Apply validators</span></span>
+<span class="num"><a href="#33">33</a></span><span class="full run">        <span class="bp">self</span><span class="o">.</span><span class="n">_validate</span><span class="p">(</span><span class="n">output</span><span class="p">)</span></span>
+<span class="num"><a href="#34">34</a></span><span></span>
+<span class="num"><a href="#35">35</a></span><span>        <span class="c1"># Apply post_load functions</span></span>
+<span class="num"><a href="#36">36</a></span><span class="full run">        <span class="k">for</span> <span class="n">func</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">post_load</span><span class="p">:</span></span>
+<span class="num"><a href="#37">37</a></span><span class="full not_run">            <span class="n">output</span> <span class="o">=</span> <span class="n">func</span><span class="p">(</span><span class="n">output</span><span class="p">)</span></span>
+<span class="num"><a href="#38">38</a></span><span class="full run">        <span class="k">return</span> <span class="n">output</span></span>
+            </pre>
+            <hr>
+            <h3 id="call-2">marshmallow.fields.Field.deserialize (1)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.16 (277/1682)
+                </button>
+                <button>
+                    Path pos: 3 out of 11
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">deserialize</span><span class="p">(</span></span>
+<span class="num"><a href="#2">2</a></span><span>        <span class="bp">self</span><span class="p">,</span></span>
+<span class="num"><a href="#3">3</a></span><span>        <span class="n">value</span><span class="p">:</span> <span class="n">typing</span><span class="o">.</span><span class="n">Any</span><span class="p">,</span></span>
+<span class="num"><a href="#4">4</a></span><span>        <span class="n">attr</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span></span>
+<span class="num"><a href="#5">5</a></span><span>        <span class="n">data</span><span class="p">:</span> <span class="n">typing</span><span class="o">.</span><span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">typing</span><span class="o">.</span><span class="n">Any</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span></span>
+<span class="num"><a href="#6">6</a></span><span>        <span class="o">**</span><span class="n">kwargs</span><span class="p">,</span></span>
+<span class="num"><a href="#7">7</a></span><span>    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">_InternalT</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span></span>
+<span class="num"><a href="#8">8</a></span><span><span class="w">        </span><span class="sd">"""Deserialize ``value``.</span></span>
+<span class="num"><a href="#9">9</a></span><span></span>
+<span class="num"><a href="#10">10</a></span><span><span class="sd">        :param value: The value to deserialize.</span></span>
+<span class="num"><a href="#11">11</a></span><span><span class="sd">        :param attr: The attribute/key in `data` to deserialize.</span></span>
+<span class="num"><a href="#12">12</a></span><span><span class="sd">        :param data: The raw input data passed to `Schema.load &lt;marshmallow.Schema.load&gt;`.</span></span>
+<span class="num"><a href="#13">13</a></span><span><span class="sd">        :param kwargs: Field-specific keyword arguments.</span></span>
+<span class="num"><a href="#14">14</a></span><span><span class="sd">        :raise ValidationError: If an invalid value is passed or if a required value</span></span>
+<span class="num"><a href="#15">15</a></span><span><span class="sd">            is missing.</span></span>
+<span class="num"><a href="#16">16</a></span><span><span class="sd">        """</span></span>
+<span class="num"><a href="#17">17</a></span><span>        <span class="c1"># Validate required fields, deserialize, then validate</span></span>
+<span class="num"><a href="#18">18</a></span><span>        <span class="c1"># deserialized value</span></span>
+<span class="num"><a href="#19">19</a></span><span class="full run">        <span class="bp">self</span><span class="o">.</span><span class="n">_validate_missing</span><span class="p">(</span><span class="n">value</span><span class="p">)</span></span>
+<span class="num"><a href="#20">20</a></span><span class="full run">        <span class="k">if</span> <span class="n">value</span> <span class="ow">is</span> <span class="n">missing_</span><span class="p">:</span></span>
+<span class="num"><a href="#21">21</a></span><span class="full not_run">            <span class="n">_miss</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">load_default</span></span>
+<span class="num"><a href="#22">22</a></span><span class="full not_run">            <span class="k">return</span> <span class="n">_miss</span><span class="p">()</span> <span class="k">if</span> <span class="nb">callable</span><span class="p">(</span><span class="n">_miss</span><span class="p">)</span> <span class="k">else</span> <span class="n">_miss</span></span>
+<span class="num"><a href="#23">23</a></span><span></span>
+<span class="num"><a href="#24">24</a></span><span>        <span class="c1"># Apply pre_load functions</span></span>
+<span class="num"><a href="#25">25</a></span><span class="full run">        <span class="k">for</span> <span class="n">func</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">pre_load</span><span class="p">:</span></span>
+<span class="num"><a href="#26">26</a></span><span class="full not_run">            <span class="n">value</span> <span class="o">=</span> <span class="n">func</span><span class="p">(</span><span class="n">value</span><span class="p">)</span></span>
+<span class="num"><a href="#27">27</a></span><span></span>
+<span class="num"><a href="#28">28</a></span><span class="full run">        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">allow_none</span> <span class="ow">and</span> <span class="n">value</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span></span>
+<span class="num"><a href="#29">29</a></span><span class="full not_run">            <span class="k">return</span> <span class="kc">None</span></span>
+<span class="num"><a href="#30">30</a></span><span></span>
+<span class="num"><a href="#31">31</a></span><span class="full run">        <span class="n">output</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_deserialize</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">attr</span><span class="p">,</span> <span class="n">data</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span></span>
+<span class="num"><a href="#32">32</a></span><span>        <span class="c1"># Apply validators</span></span>
+<span class="num"><a href="#33">33</a></span><span class="full not_run">        <span class="bp">self</span><span class="o">.</span><span class="n">_validate</span><span class="p">(</span><span class="n">output</span><span class="p">)</span></span>
+<span class="num"><a href="#34">34</a></span><span></span>
+<span class="num"><a href="#35">35</a></span><span>        <span class="c1"># Apply post_load functions</span></span>
+<span class="num"><a href="#36">36</a></span><span class="full not_run">        <span class="k">for</span> <span class="n">func</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">post_load</span><span class="p">:</span></span>
+<span class="num"><a href="#37">37</a></span><span class="full not_run">            <span class="n">output</span> <span class="o">=</span> <span class="n">func</span><span class="p">(</span><span class="n">output</span><span class="p">)</span></span>
+<span class="num"><a href="#38">38</a></span><span class="full not_run">        <span class="k">return</span> <span class="n">output</span></span>
+            </pre>
+        </div>
+    </div>
+</body>
+</html>

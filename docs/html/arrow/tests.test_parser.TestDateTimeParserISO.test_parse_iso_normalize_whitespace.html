@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <title>tests.test_parser.TestDateTimeParserISO.test_parse_iso_normalize_whitespace</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=emulateIE7" />
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>&#128270;</text></svg>">
+    <link rel="stylesheet" href="highlight.css" type="text/css">
+</head>
+<body class="pyfile">
+    <div id="source">
+        <div class="highlight">
+            <div id="header">
+                <div class="content">
+                    <h1>Test: tests.test_parser.TestDateTimeParserISO.test_parse_iso_normalize_whitespace</h1>
+                    <span>Methods: 1, </span>
+                    <span>Paths: 3, </span>
+                    <span>Calls: 4</span>
+                    <p>
+                        <button title="arrow.parser.DateTimeParser.parse_iso: path 2" onclick="location.hash = 'call-1'">2</button>
+                        <button title="arrow.parser.DateTimeParser.parse_iso: path 11" onclick="location.hash = 'call-2'">11</button>
+                        <button title="arrow.parser.DateTimeParser.parse_iso: path 12" onclick="location.hash = 'call-3'">12</button>
+                    </p>
+                    <div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">test_parse_iso_normalize_whitespace</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">parser</span><span class="o">.</span><span class="n">parse_iso</span><span class="p">(</span>
+            <span class="s2">"2013-036 </span><span class="se">\t</span><span class="s2">  04:05:06Z"</span><span class="p">,</span> <span class="n">normalize_whitespace</span><span class="o">=</span><span class="kc">True</span>
+        <span class="p">)</span> <span class="o">==</span> <span class="n">datetime</span><span class="p">(</span><span class="mi">2013</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="n">tzinfo</span><span class="o">=</span><span class="n">tz</span><span class="o">.</span><span class="n">tzutc</span><span class="p">())</span>
+        <span class="k">with</span> <span class="n">pytest</span><span class="o">.</span><span class="n">raises</span><span class="p">(</span><span class="n">ParserError</span><span class="p">):</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">parser</span><span class="o">.</span><span class="n">parse_iso</span><span class="p">(</span><span class="s2">"2013-036 </span><span class="se">\t</span><span class="s2">  04:05:06Z"</span><span class="p">)</span>
+        <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">parser</span><span class="o">.</span><span class="n">parse_iso</span><span class="p">(</span>
+            <span class="s2">"</span><span class="se">\t</span><span class="s2"> 2013-05-05T12:30:45.123456 </span><span class="se">\t</span><span class="s2"> </span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="n">normalize_whitespace</span><span class="o">=</span><span class="kc">True</span>
+        <span class="p">)</span> <span class="o">==</span> <span class="n">datetime</span><span class="p">(</span><span class="mi">2013</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">45</span><span class="p">,</span> <span class="mi">123456</span><span class="p">)</span>
+        <span class="k">with</span> <span class="n">pytest</span><span class="o">.</span><span class="n">raises</span><span class="p">(</span><span class="n">ParserError</span><span class="p">):</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">parser</span><span class="o">.</span><span class="n">parse_iso</span><span class="p">(</span><span class="s2">"</span><span class="se">\t</span><span class="s2"> 2013-05-05T12:30:45.123456 </span><span class="se">\t</span><span class="s2"> </span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+                    <span><a href="index.html">Home</a></span>
+                </div>
+            </div>
+            <hr>
+            <h3 id="call-1">arrow.parser.DateTimeParser.parse_iso (2)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.13 (18/134)
+                </button>
+                <button>
+                    Path pos: 2 out of 25
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">parse_iso</span><span class="p">(</span></span>
+<span class="num"><a href="#2">2</a></span><span>        <span class="bp">self</span><span class="p">,</span> <span class="n">datetime_string</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">normalize_whitespace</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span></span>
+<span class="num"><a href="#3">3</a></span><span>    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">datetime</span><span class="p">:</span></span>
+<span class="num"><a href="#4">4</a></span><span><span class="w">        </span><span class="sd">"""</span></span>
+<span class="num"><a href="#5">5</a></span><span><span class="sd">        Parses a datetime string using a ISO 8601-like format.</span></span>
+<span class="num"><a href="#6">6</a></span><span></span>
+<span class="num"><a href="#7">7</a></span><span><span class="sd">        :param datetime_string: The datetime string to parse.</span></span>
+<span class="num"><a href="#8">8</a></span><span><span class="sd">        :param normalize_whitespace: Whether to normalize whitespace in the datetime string (default is False).</span></span>
+<span class="num"><a href="#9">9</a></span><span><span class="sd">        :type datetime_string: str</span></span>
+<span class="num"><a href="#10">10</a></span><span><span class="sd">        :type normalize_whitespace: bool</span></span>
+<span class="num"><a href="#11">11</a></span><span><span class="sd">        :returns: The parsed datetime object.</span></span>
+<span class="num"><a href="#12">12</a></span><span><span class="sd">        :rtype: datetime</span></span>
+<span class="num"><a href="#13">13</a></span><span><span class="sd">        :raises ParserError: If the datetime string is not in a valid ISO 8601-like format.</span></span>
+<span class="num"><a href="#14">14</a></span><span></span>
+<span class="num"><a href="#15">15</a></span><span><span class="sd">        Usage::</span></span>
+<span class="num"><a href="#16">16</a></span><span><span class="sd">        &gt;&gt;&gt; import arrow.parser</span></span>
+<span class="num"><a href="#17">17</a></span><span><span class="sd">        &gt;&gt;&gt; arrow.parser.DateTimeParser().parse_iso('2021-10-12T14:30:00')</span></span>
+<span class="num"><a href="#18">18</a></span><span><span class="sd">        datetime.datetime(2021, 10, 12, 14, 30)</span></span>
+<span class="num"><a href="#19">19</a></span><span></span>
+<span class="num"><a href="#20">20</a></span><span><span class="sd">        """</span></span>
+<span class="num"><a href="#21">21</a></span><span class="full run">        <span class="k">if</span> <span class="n">normalize_whitespace</span><span class="p">:</span></span>
+<span class="num"><a href="#22">22</a></span><span class="full not_run">            <span class="n">datetime_string</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span><span class="sa">r</span><span class="s2">"\s+"</span><span class="p">,</span> <span class="s2">" "</span><span class="p">,</span> <span class="n">datetime_string</span><span class="o">.</span><span class="n">strip</span><span class="p">())</span></span>
+<span class="num"><a href="#23">23</a></span><span></span>
+<span class="num"><a href="#24">24</a></span><span class="full run">        <span class="n">has_space_divider</span> <span class="o">=</span> <span class="s2">" "</span> <span class="ow">in</span> <span class="n">datetime_string</span></span>
+<span class="num"><a href="#25">25</a></span><span class="full run">        <span class="n">has_t_divider</span> <span class="o">=</span> <span class="s2">"T"</span> <span class="ow">in</span> <span class="n">datetime_string</span></span>
+<span class="num"><a href="#26">26</a></span><span></span>
+<span class="num"><a href="#27">27</a></span><span class="full run">        <span class="n">num_spaces</span> <span class="o">=</span> <span class="n">datetime_string</span><span class="o">.</span><span class="n">count</span><span class="p">(</span><span class="s2">" "</span><span class="p">)</span></span>
+<span class="num"><a href="#28">28</a></span><span class="full run">        <span class="k">if</span> <span class="n">has_space_divider</span> <span class="ow">and</span> <span class="n">num_spaces</span> <span class="o">!=</span> <span class="mi">1</span> <span class="ow">or</span> <span class="n">has_t_divider</span> <span class="ow">and</span> <span class="n">num_spaces</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span></span>
+<span class="num"><a href="#29">29</a></span><span class="full run">            <span class="k">raise</span> <span class="n">ParserError</span><span class="p">(</span></span>
+<span class="num"><a href="#30">30</a></span><span class="full run">                <span class="sa">f</span><span class="s2">"Expected an ISO 8601-like string, but was given </span><span class="si">{</span><span class="n">datetime_string</span><span class="si">!r}</span><span class="s2">. "</span></span>
+<span class="num"><a href="#31">31</a></span><span>                <span class="s2">"Try passing in a format string to resolve this."</span></span>
+<span class="num"><a href="#32">32</a></span><span>            <span class="p">)</span></span>
+<span class="num"><a href="#33">33</a></span><span></span>
+<span class="num"><a href="#34">34</a></span><span class="full not_run">        <span class="n">has_time</span> <span class="o">=</span> <span class="n">has_space_divider</span> <span class="ow">or</span> <span class="n">has_t_divider</span></span>
+<span class="num"><a href="#35">35</a></span><span class="full not_run">        <span class="n">has_tz</span> <span class="o">=</span> <span class="kc">False</span></span>
+<span class="num"><a href="#36">36</a></span><span></span>
+<span class="num"><a href="#37">37</a></span><span>        <span class="c1"># date formats (ISO 8601 and others) to test against</span></span>
+<span class="num"><a href="#38">38</a></span><span>        <span class="c1"># NOTE: YYYYMM is omitted to avoid confusion with YYMMDD (no longer part of ISO 8601, but is still often used)</span></span>
+<span class="num"><a href="#39">39</a></span><span class="full not_run">        <span class="n">formats</span> <span class="o">=</span> <span class="p">[</span></span>
+<span class="num"><a href="#40">40</a></span><span>            <span class="s2">"YYYY-MM-DD"</span><span class="p">,</span></span>
+<span class="num"><a href="#41">41</a></span><span>            <span class="s2">"YYYY-M-DD"</span><span class="p">,</span></span>
+<span class="num"><a href="#42">42</a></span><span>            <span class="s2">"YYYY-M-D"</span><span class="p">,</span></span>
+<span class="num"><a href="#43">43</a></span><span>            <span class="s2">"YYYY/MM/DD"</span><span class="p">,</span></span>
+<span class="num"><a href="#44">44</a></span><span>            <span class="s2">"YYYY/M/DD"</span><span class="p">,</span></span>
+<span class="num"><a href="#45">45</a></span><span>            <span class="s2">"YYYY/M/D"</span><span class="p">,</span></span>
+<span class="num"><a href="#46">46</a></span><span>            <span class="s2">"YYYY.MM.DD"</span><span class="p">,</span></span>
+<span class="num"><a href="#47">47</a></span><span>            <span class="s2">"YYYY.M.DD"</span><span class="p">,</span></span>
+<span class="num"><a href="#48">48</a></span><span>            <span class="s2">"YYYY.M.D"</span><span class="p">,</span></span>
+<span class="num"><a href="#49">49</a></span><span>            <span class="s2">"YYYYMMDD"</span><span class="p">,</span></span>
+<span class="num"><a href="#50">50</a></span><span>            <span class="s2">"YYYY-DDDD"</span><span class="p">,</span></span>
+<span class="num"><a href="#51">51</a></span><span>            <span class="s2">"YYYYDDDD"</span><span class="p">,</span></span>
+<span class="num"><a href="#52">52</a></span><span>            <span class="s2">"YYYY-MM"</span><span class="p">,</span></span>
+<span class="num"><a href="#53">53</a></span><span>            <span class="s2">"YYYY/MM"</span><span class="p">,</span></span>
+<span class="num"><a href="#54">54</a></span><span>            <span class="s2">"YYYY.MM"</span><span class="p">,</span></span>
+<span class="num"><a href="#55">55</a></span><span>            <span class="s2">"YYYY"</span><span class="p">,</span></span>
+<span class="num"><a href="#56">56</a></span><span>            <span class="s2">"W"</span><span class="p">,</span></span>
+<span class="num"><a href="#57">57</a></span><span>        <span class="p">]</span></span>
+<span class="num"><a href="#58">58</a></span><span></span>
+<span class="num"><a href="#59">59</a></span><span class="full not_run">        <span class="k">if</span> <span class="n">has_time</span><span class="p">:</span></span>
+<span class="num"><a href="#60">60</a></span><span class="full not_run">            <span class="k">if</span> <span class="n">has_space_divider</span><span class="p">:</span></span>
+<span class="num"><a href="#61">61</a></span><span class="full not_run">                <span class="n">date_string</span><span class="p">,</span> <span class="n">time_string</span> <span class="o">=</span> <span class="n">datetime_string</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">" "</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span></span>
+<span class="num"><a href="#62">62</a></span><span>            <span class="k">else</span><span class="p">:</span></span>
+<span class="num"><a href="#63">63</a></span><span class="full not_run">                <span class="n">date_string</span><span class="p">,</span> <span class="n">time_string</span> <span class="o">=</span> <span class="n">datetime_string</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"T"</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span></span>
+<span class="num"><a href="#64">64</a></span><span></span>
+<span class="num"><a href="#65">65</a></span><span class="full not_run">            <span class="n">time_parts</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">split</span><span class="p">(</span></span>
+<span class="num"><a href="#66">66</a></span><span class="full not_run">                <span class="sa">r</span><span class="s2">"[\+\-Z]"</span><span class="p">,</span> <span class="n">time_string</span><span class="p">,</span> <span class="n">maxsplit</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">flags</span><span class="o">=</span><span class="n">re</span><span class="o">.</span><span class="n">IGNORECASE</span></span>
+<span class="num"><a href="#67">67</a></span><span>            <span class="p">)</span></span>
+<span class="num"><a href="#68">68</a></span><span></span>
+<span class="num"><a href="#69">69</a></span><span class="full not_run">            <span class="n">time_components</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Match</span><span class="p">[</span><span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_TIME_RE</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="n">time_parts</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span></span>
+<span class="num"><a href="#70">70</a></span><span></span>
+<span class="num"><a href="#71">71</a></span><span class="full not_run">            <span class="k">if</span> <span class="n">time_components</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span></span>
+<span class="num"><a href="#72">72</a></span><span class="full not_run">                <span class="k">raise</span> <span class="n">ParserError</span><span class="p">(</span></span>
+<span class="num"><a href="#73">73</a></span><span class="full not_run">                    <span class="s2">"Invalid time component provided. "</span></span>
+<span class="num"><a href="#74">74</a></span><span>                    <span class="s2">"Please specify a format or provide a valid time component in the basic or extended ISO 8601 time format."</span></span>
+<span class="num"><a href="#75">75</a></span><span>                <span class="p">)</span></span>
+<span class="num"><a href="#76">76</a></span><span></span>
+<span class="num"><a href="#77">77</a></span><span class="full not_run">            <span class="p">(</span></span>
+<span class="num"><a href="#78">78</a></span><span class="full not_run">                <span class="n">hours</span><span class="p">,</span></span>
+<span class="num"><a href="#79">79</a></span><span class="full not_run">                <span class="n">minutes</span><span class="p">,</span></span>
+<span class="num"><a href="#80">80</a></span><span class="full not_run">                <span class="n">seconds</span><span class="p">,</span></span>
+<span class="num"><a href="#81">81</a></span><span class="full not_run">                <span class="n">subseconds_sep</span><span class="p">,</span></span>
+<span class="num"><a href="#82">82</a></span><span class="full not_run">                <span class="n">subseconds</span><span class="p">,</span></span>
+<span class="num"><a href="#83">83</a></span><span class="full not_run">            <span class="p">)</span> <span class="o">=</span> <span class="n">time_components</span><span class="o">.</span><span class="n">groups</span><span class="p">()</span></span>
+<span class="num"><a href="#84">84</a></span><span></span>
+<span class="num"><a href="#85">85</a></span><span class="full not_run">            <span class="n">has_tz</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">time_parts</span><span class="p">)</span> <span class="o">==</span> <span class="mi">2</span></span>
+<span class="num"><a href="#86">86</a></span><span class="full not_run">            <span class="n">has_minutes</span> <span class="o">=</span> <span class="n">minutes</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span></span>
+<span class="num"><a href="#87">87</a></span><span class="full not_run">            <span class="n">has_seconds</span> <span class="o">=</span> <span class="n">seconds</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span></span>
+<span class="num"><a href="#88">88</a></span><span class="full not_run">            <span class="n">has_subseconds</span> <span class="o">=</span> <span class="n">subseconds</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span></span>
+<span class="num"><a href="#89">89</a></span><span></span>
+<span class="num"><a href="#90">90</a></span><span class="full not_run">            <span class="n">is_basic_time_format</span> <span class="o">=</span> <span class="s2">":"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">time_parts</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span></span>
+<span class="num"><a href="#91">91</a></span><span class="full not_run">            <span class="n">tz_format</span> <span class="o">=</span> <span class="s2">"Z"</span></span>
+<span class="num"><a href="#92">92</a></span><span></span>
+<span class="num"><a href="#93">93</a></span><span>            <span class="c1"># use 'ZZ' token instead since tz offset is present in non-basic format</span></span>
+<span class="num"><a href="#94">94</a></span><span class="full not_run">            <span class="k">if</span> <span class="n">has_tz</span> <span class="ow">and</span> <span class="s2">":"</span> <span class="ow">in</span> <span class="n">time_parts</span><span class="p">[</span><span class="mi">1</span><span class="p">]:</span></span>
+<span class="num"><a href="#95">95</a></span><span class="full not_run">                <span class="n">tz_format</span> <span class="o">=</span> <span class="s2">"ZZ"</span></span>
+<span class="num"><a href="#96">96</a></span><span></span>
+<span class="num"><a href="#97">97</a></span><span class="full not_run">            <span class="n">time_sep</span> <span class="o">=</span> <span class="s2">""</span> <span class="k">if</span> <span class="n">is_basic_time_format</span> <span class="k">else</span> <span class="s2">":"</span></span>
+<span class="num"><a href="#98">98</a></span><span></span>
+<span class="num"><a href="#99">99</a></span><span class="full not_run">            <span class="k">if</span> <span class="n">has_subseconds</span><span class="p">:</span></span>
+<span class="num"><a href="#100">100</a></span><span class="full not_run">                <span class="n">time_string</span> <span class="o">=</span> <span class="s2">"HH</span><span class="si">{time_sep}</span><span class="s2">mm</span><span class="si">{time_sep}</span><span class="s2">ss</span><span class="si">{subseconds_sep}</span><span class="s2">S"</span><span class="o">.</span><span class="n">format</span><span class="p">(</span></span>
+<span class="num"><a href="#101">101</a></span><span class="full not_run">                    <span class="n">time_sep</span><span class="o">=</span><span class="n">time_sep</span><span class="p">,</span> <span class="n">subseconds_sep</span><span class="o">=</span><span class="n">subseconds_sep</span></span>
+<span class="num"><a href="#102">102</a></span><span>                <span class="p">)</span></span>
+<span class="num"><a href="#103">103</a></span><span class="full not_run">            <span class="k">elif</span> <span class="n">has_seconds</span><span class="p">:</span></span>
+<span class="num"><a href="#104">104</a></span><span class="full not_run">                <span class="n">time_string</span> <span class="o">=</span> <span class="s2">"HH</span><span class="si">{time_sep}</span><span class="s2">mm</span><span class="si">{time_sep}</span><span class="s2">ss"</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">time_sep</span><span class="o">=</span><span class="n">time_sep</span><span class="p">)</span></span>
+<span class="num"><a href="#105">105</a></span><span class="full not_run">            <span class="k">elif</span> <span class="n">has_minutes</span><span class="p">:</span></span>
+<span class="num"><a href="#106">106</a></span><span class="full not_run">                <span class="n">time_string</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"HH</span><span class="si">{</span><span class="n">time_sep</span><span class="si">}</span><span class="s2">mm"</span></span>
+<span class="num"><a href="#107">107</a></span><span>            <span class="k">else</span><span class="p">:</span></span>
+<span class="num"><a href="#108">108</a></span><span class="full not_run">                <span class="n">time_string</span> <span class="o">=</span> <span class="s2">"HH"</span></span>
+<span class="num"><a href="#109">109</a></span><span></span>
+<span class="num"><a href="#110">110</a></span><span class="full not_run">            <span class="k">if</span> <span class="n">has_space_divider</span><span class="p">:</span></span>
+<span class="num"><a href="#111">111</a></span><span class="full not_run">                <span class="n">formats</span> <span class="o">=</span> <span class="p">[</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">f</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">time_string</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">formats</span><span class="p">]</span></span>
+<span class="num"><a href="#112">112</a></span><span>            <span class="k">else</span><span class="p">:</span></span>
+<span class="num"><a href="#113">113</a></span><span class="full not_run">                <span class="n">formats</span> <span class="o">=</span> <span class="p">[</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">f</span><span class="si">}</span><span class="s2">T</span><span class="si">{</span><span class="n">time_string</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">formats</span><span class="p">]</span></span>
+<span class="num"><a href="#114">114</a></span><span></span>
+<span class="num"><a href="#115">115</a></span><span class="full not_run">        <span class="k">if</span> <span class="n">has_time</span> <span class="ow">and</span> <span class="n">has_tz</span><span class="p">:</span></span>
+<span class="num"><a href="#116">116</a></span><span>            <span class="c1"># Add "Z" or "ZZ" to the format strings to indicate to</span></span>
+<span class="num"><a href="#117">117</a></span><span>            <span class="c1"># _parse_token() that a timezone needs to be parsed</span></span>
+<span class="num"><a href="#118">118</a></span><span class="full not_run">            <span class="n">formats</span> <span class="o">=</span> <span class="p">[</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">f</span><span class="si">}{</span><span class="n">tz_format</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">formats</span><span class="p">]</span></span>
+<span class="num"><a href="#119">119</a></span><span></span>
+<span class="num"><a href="#120">120</a></span><span class="full not_run">        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_parse_multiformat</span><span class="p">(</span><span class="n">datetime_string</span><span class="p">,</span> <span class="n">formats</span><span class="p">)</span></span>
+            </pre>
+            <hr>
+            <h3 id="call-2">arrow.parser.DateTimeParser.parse_iso (1)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.01 (2/134)
+                </button>
+                <button>
+                    Path pos: 11 out of 25
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">parse_iso</span><span class="p">(</span></span>
+<span class="num"><a href="#2">2</a></span><span>        <span class="bp">self</span><span class="p">,</span> <span class="n">datetime_string</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">normalize_whitespace</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span></span>
+<span class="num"><a href="#3">3</a></span><span>    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">datetime</span><span class="p">:</span></span>
+<span class="num"><a href="#4">4</a></span><span><span class="w">        </span><span class="sd">"""</span></span>
+<span class="num"><a href="#5">5</a></span><span><span class="sd">        Parses a datetime string using a ISO 8601-like format.</span></span>
+<span class="num"><a href="#6">6</a></span><span></span>
+<span class="num"><a href="#7">7</a></span><span><span class="sd">        :param datetime_string: The datetime string to parse.</span></span>
+<span class="num"><a href="#8">8</a></span><span><span class="sd">        :param normalize_whitespace: Whether to normalize whitespace in the datetime string (default is False).</span></span>
+<span class="num"><a href="#9">9</a></span><span><span class="sd">        :type datetime_string: str</span></span>
+<span class="num"><a href="#10">10</a></span><span><span class="sd">        :type normalize_whitespace: bool</span></span>
+<span class="num"><a href="#11">11</a></span><span><span class="sd">        :returns: The parsed datetime object.</span></span>
+<span class="num"><a href="#12">12</a></span><span><span class="sd">        :rtype: datetime</span></span>
+<span class="num"><a href="#13">13</a></span><span><span class="sd">        :raises ParserError: If the datetime string is not in a valid ISO 8601-like format.</span></span>
+<span class="num"><a href="#14">14</a></span><span></span>
+<span class="num"><a href="#15">15</a></span><span><span class="sd">        Usage::</span></span>
+<span class="num"><a href="#16">16</a></span><span><span class="sd">        &gt;&gt;&gt; import arrow.parser</span></span>
+<span class="num"><a href="#17">17</a></span><span><span class="sd">        &gt;&gt;&gt; arrow.parser.DateTimeParser().parse_iso('2021-10-12T14:30:00')</span></span>
+<span class="num"><a href="#18">18</a></span><span><span class="sd">        datetime.datetime(2021, 10, 12, 14, 30)</span></span>
+<span class="num"><a href="#19">19</a></span><span></span>
+<span class="num"><a href="#20">20</a></span><span><span class="sd">        """</span></span>
+<span class="num"><a href="#21">21</a></span><span class="full run">        <span class="k">if</span> <span class="n">normalize_whitespace</span><span class="p">:</span></span>
+<span class="num"><a href="#22">22</a></span><span class="full run">            <span class="n">datetime_string</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span><span class="sa">r</span><span class="s2">"\s+"</span><span class="p">,</span> <span class="s2">" "</span><span class="p">,</span> <span class="n">datetime_string</span><span class="o">.</span><span class="n">strip</span><span class="p">())</span></span>
+<span class="num"><a href="#23">23</a></span><span></span>
+<span class="num"><a href="#24">24</a></span><span class="full run">        <span class="n">has_space_divider</span> <span class="o">=</span> <span class="s2">" "</span> <span class="ow">in</span> <span class="n">datetime_string</span></span>
+<span class="num"><a href="#25">25</a></span><span class="full run">        <span class="n">has_t_divider</span> <span class="o">=</span> <span class="s2">"T"</span> <span class="ow">in</span> <span class="n">datetime_string</span></span>
+<span class="num"><a href="#26">26</a></span><span></span>
+<span class="num"><a href="#27">27</a></span><span class="full run">        <span class="n">num_spaces</span> <span class="o">=</span> <span class="n">datetime_string</span><span class="o">.</span><span class="n">count</span><span class="p">(</span><span class="s2">" "</span><span class="p">)</span></span>
+<span class="num"><a href="#28">28</a></span><span class="full run">        <span class="k">if</span> <span class="n">has_space_divider</span> <span class="ow">and</span> <span class="n">num_spaces</span> <span class="o">!=</span> <span class="mi">1</span> <span class="ow">or</span> <span class="n">has_t_divider</span> <span class="ow">and</span> <span class="n">num_spaces</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span></span>
+<span class="num"><a href="#29">29</a></span><span class="full not_run">            <span class="k">raise</span> <span class="n">ParserError</span><span class="p">(</span></span>
+<span class="num"><a href="#30">30</a></span><span class="full not_run">                <span class="sa">f</span><span class="s2">"Expected an ISO 8601-like string, but was given </span><span class="si">{</span><span class="n">datetime_string</span><span class="si">!r}</span><span class="s2">. "</span></span>
+<span class="num"><a href="#31">31</a></span><span>                <span class="s2">"Try passing in a format string to resolve this."</span></span>
+<span class="num"><a href="#32">32</a></span><span>            <span class="p">)</span></span>
+<span class="num"><a href="#33">33</a></span><span></span>
+<span class="num"><a href="#34">34</a></span><span class="full run">        <span class="n">has_time</span> <span class="o">=</span> <span class="n">has_space_divider</span> <span class="ow">or</span> <span class="n">has_t_divider</span></span>
+<span class="num"><a href="#35">35</a></span><span class="full run">        <span class="n">has_tz</span> <span class="o">=</span> <span class="kc">False</span></span>
+<span class="num"><a href="#36">36</a></span><span></span>
+<span class="num"><a href="#37">37</a></span><span>        <span class="c1"># date formats (ISO 8601 and others) to test against</span></span>
+<span class="num"><a href="#38">38</a></span><span>        <span class="c1"># NOTE: YYYYMM is omitted to avoid confusion with YYMMDD (no longer part of ISO 8601, but is still often used)</span></span>
+<span class="num"><a href="#39">39</a></span><span class="full run">        <span class="n">formats</span> <span class="o">=</span> <span class="p">[</span></span>
+<span class="num"><a href="#40">40</a></span><span>            <span class="s2">"YYYY-MM-DD"</span><span class="p">,</span></span>
+<span class="num"><a href="#41">41</a></span><span>            <span class="s2">"YYYY-M-DD"</span><span class="p">,</span></span>
+<span class="num"><a href="#42">42</a></span><span>            <span class="s2">"YYYY-M-D"</span><span class="p">,</span></span>
+<span class="num"><a href="#43">43</a></span><span>            <span class="s2">"YYYY/MM/DD"</span><span class="p">,</span></span>
+<span class="num"><a href="#44">44</a></span><span>            <span class="s2">"YYYY/M/DD"</span><span class="p">,</span></span>
+<span class="num"><a href="#45">45</a></span><span>            <span class="s2">"YYYY/M/D"</span><span class="p">,</span></span>
+<span class="num"><a href="#46">46</a></span><span>            <span class="s2">"YYYY.MM.DD"</span><span class="p">,</span></span>
+<span class="num"><a href="#47">47</a></span><span>            <span class="s2">"YYYY.M.DD"</span><span class="p">,</span></span>
+<span class="num"><a href="#48">48</a></span><span>            <span class="s2">"YYYY.M.D"</span><span class="p">,</span></span>
+<span class="num"><a href="#49">49</a></span><span>            <span class="s2">"YYYYMMDD"</span><span class="p">,</span></span>
+<span class="num"><a href="#50">50</a></span><span>            <span class="s2">"YYYY-DDDD"</span><span class="p">,</span></span>
+<span class="num"><a href="#51">51</a></span><span>            <span class="s2">"YYYYDDDD"</span><span class="p">,</span></span>
+<span class="num"><a href="#52">52</a></span><span>            <span class="s2">"YYYY-MM"</span><span class="p">,</span></span>
+<span class="num"><a href="#53">53</a></span><span>            <span class="s2">"YYYY/MM"</span><span class="p">,</span></span>
+<span class="num"><a href="#54">54</a></span><span>            <span class="s2">"YYYY.MM"</span><span class="p">,</span></span>
+<span class="num"><a href="#55">55</a></span><span>            <span class="s2">"YYYY"</span><span class="p">,</span></span>
+<span class="num"><a href="#56">56</a></span><span>            <span class="s2">"W"</span><span class="p">,</span></span>
+<span class="num"><a href="#57">57</a></span><span>        <span class="p">]</span></span>
+<span class="num"><a href="#58">58</a></span><span></span>
+<span class="num"><a href="#59">59</a></span><span class="full run">        <span class="k">if</span> <span class="n">has_time</span><span class="p">:</span></span>
+<span class="num"><a href="#60">60</a></span><span class="full run">            <span class="k">if</span> <span class="n">has_space_divider</span><span class="p">:</span></span>
+<span class="num"><a href="#61">61</a></span><span class="full not_run">                <span class="n">date_string</span><span class="p">,</span> <span class="n">time_string</span> <span class="o">=</span> <span class="n">datetime_string</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">" "</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span></span>
+<span class="num"><a href="#62">62</a></span><span>            <span class="k">else</span><span class="p">:</span></span>
+<span class="num"><a href="#63">63</a></span><span class="full run">                <span class="n">date_string</span><span class="p">,</span> <span class="n">time_string</span> <span class="o">=</span> <span class="n">datetime_string</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"T"</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span></span>
+<span class="num"><a href="#64">64</a></span><span></span>
+<span class="num"><a href="#65">65</a></span><span class="full run">            <span class="n">time_parts</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">split</span><span class="p">(</span></span>
+<span class="num"><a href="#66">66</a></span><span class="full run">                <span class="sa">r</span><span class="s2">"[\+\-Z]"</span><span class="p">,</span> <span class="n">time_string</span><span class="p">,</span> <span class="n">maxsplit</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">flags</span><span class="o">=</span><span class="n">re</span><span class="o">.</span><span class="n">IGNORECASE</span></span>
+<span class="num"><a href="#67">67</a></span><span>            <span class="p">)</span></span>
+<span class="num"><a href="#68">68</a></span><span></span>
+<span class="num"><a href="#69">69</a></span><span class="full run">            <span class="n">time_components</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Match</span><span class="p">[</span><span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_TIME_RE</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="n">time_parts</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span></span>
+<span class="num"><a href="#70">70</a></span><span></span>
+<span class="num"><a href="#71">71</a></span><span class="full run">            <span class="k">if</span> <span class="n">time_components</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span></span>
+<span class="num"><a href="#72">72</a></span><span class="full not_run">                <span class="k">raise</span> <span class="n">ParserError</span><span class="p">(</span></span>
+<span class="num"><a href="#73">73</a></span><span class="full not_run">                    <span class="s2">"Invalid time component provided. "</span></span>
+<span class="num"><a href="#74">74</a></span><span>                    <span class="s2">"Please specify a format or provide a valid time component in the basic or extended ISO 8601 time format."</span></span>
+<span class="num"><a href="#75">75</a></span><span>                <span class="p">)</span></span>
+<span class="num"><a href="#76">76</a></span><span></span>
+<span class="num"><a href="#77">77</a></span><span class="full run">            <span class="p">(</span></span>
+<span class="num"><a href="#78">78</a></span><span class="full run">                <span class="n">hours</span><span class="p">,</span></span>
+<span class="num"><a href="#79">79</a></span><span class="full run">                <span class="n">minutes</span><span class="p">,</span></span>
+<span class="num"><a href="#80">80</a></span><span class="full run">                <span class="n">seconds</span><span class="p">,</span></span>
+<span class="num"><a href="#81">81</a></span><span class="full run">                <span class="n">subseconds_sep</span><span class="p">,</span></span>
+<span class="num"><a href="#82">82</a></span><span class="full run">                <span class="n">subseconds</span><span class="p">,</span></span>
+<span class="num"><a href="#83">83</a></span><span class="full run">            <span class="p">)</span> <span class="o">=</span> <span class="n">time_components</span><span class="o">.</span><span class="n">groups</span><span class="p">()</span></span>
+<span class="num"><a href="#84">84</a></span><span></span>
+<span class="num"><a href="#85">85</a></span><span class="full run">            <span class="n">has_tz</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">time_parts</span><span class="p">)</span> <span class="o">==</span> <span class="mi">2</span></span>
+<span class="num"><a href="#86">86</a></span><span class="full run">            <span class="n">has_minutes</span> <span class="o">=</span> <span class="n">minutes</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span></span>
+<span class="num"><a href="#87">87</a></span><span class="full run">            <span class="n">has_seconds</span> <span class="o">=</span> <span class="n">seconds</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span></span>
+<span class="num"><a href="#88">88</a></span><span class="full run">            <span class="n">has_subseconds</span> <span class="o">=</span> <span class="n">subseconds</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span></span>
+<span class="num"><a href="#89">89</a></span><span></span>
+<span class="num"><a href="#90">90</a></span><span class="full run">            <span class="n">is_basic_time_format</span> <span class="o">=</span> <span class="s2">":"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">time_parts</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span></span>
+<span class="num"><a href="#91">91</a></span><span class="full run">            <span class="n">tz_format</span> <span class="o">=</span> <span class="s2">"Z"</span></span>
+<span class="num"><a href="#92">92</a></span><span></span>
+<span class="num"><a href="#93">93</a></span><span>            <span class="c1"># use 'ZZ' token instead since tz offset is present in non-basic format</span></span>
+<span class="num"><a href="#94">94</a></span><span class="full run">            <span class="k">if</span> <span class="n">has_tz</span> <span class="ow">and</span> <span class="s2">":"</span> <span class="ow">in</span> <span class="n">time_parts</span><span class="p">[</span><span class="mi">1</span><span class="p">]:</span></span>
+<span class="num"><a href="#95">95</a></span><span class="full not_run">                <span class="n">tz_format</span> <span class="o">=</span> <span class="s2">"ZZ"</span></span>
+<span class="num"><a href="#96">96</a></span><span></span>
+<span class="num"><a href="#97">97</a></span><span class="full run">            <span class="n">time_sep</span> <span class="o">=</span> <span class="s2">""</span> <span class="k">if</span> <span class="n">is_basic_time_format</span> <span class="k">else</span> <span class="s2">":"</span></span>
+<span class="num"><a href="#98">98</a></span><span></span>
+<span class="num"><a href="#99">99</a></span><span class="full run">            <span class="k">if</span> <span class="n">has_subseconds</span><span class="p">:</span></span>
+<span class="num"><a href="#100">100</a></span><span class="full run">                <span class="n">time_string</span> <span class="o">=</span> <span class="s2">"HH</span><span class="si">{time_sep}</span><span class="s2">mm</span><span class="si">{time_sep}</span><span class="s2">ss</span><span class="si">{subseconds_sep}</span><span class="s2">S"</span><span class="o">.</span><span class="n">format</span><span class="p">(</span></span>
+<span class="num"><a href="#101">101</a></span><span class="full run">                    <span class="n">time_sep</span><span class="o">=</span><span class="n">time_sep</span><span class="p">,</span> <span class="n">subseconds_sep</span><span class="o">=</span><span class="n">subseconds_sep</span></span>
+<span class="num"><a href="#102">102</a></span><span>                <span class="p">)</span></span>
+<span class="num"><a href="#103">103</a></span><span class="full not_run">            <span class="k">elif</span> <span class="n">has_seconds</span><span class="p">:</span></span>
+<span class="num"><a href="#104">104</a></span><span class="full not_run">                <span class="n">time_string</span> <span class="o">=</span> <span class="s2">"HH</span><span class="si">{time_sep}</span><span class="s2">mm</span><span class="si">{time_sep}</span><span class="s2">ss"</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">time_sep</span><span class="o">=</span><span class="n">time_sep</span><span class="p">)</span></span>
+<span class="num"><a href="#105">105</a></span><span class="full not_run">            <span class="k">elif</span> <span class="n">has_minutes</span><span class="p">:</span></span>
+<span class="num"><a href="#106">106</a></span><span class="full not_run">                <span class="n">time_string</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"HH</span><span class="si">{</span><span class="n">time_sep</span><span class="si">}</span><span class="s2">mm"</span></span>
+<span class="num"><a href="#107">107</a></span><span>            <span class="k">else</span><span class="p">:</span></span>
+<span class="num"><a href="#108">108</a></span><span class="full not_run">                <span class="n">time_string</span> <span class="o">=</span> <span class="s2">"HH"</span></span>
+<span class="num"><a href="#109">109</a></span><span></span>
+<span class="num"><a href="#110">110</a></span><span class="full run">            <span class="k">if</span> <span class="n">has_space_divider</span><span class="p">:</span></span>
+<span class="num"><a href="#111">111</a></span><span class="full not_run">                <span class="n">formats</span> <span class="o">=</span> <span class="p">[</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">f</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">time_string</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">formats</span><span class="p">]</span></span>
+<span class="num"><a href="#112">112</a></span><span>            <span class="k">else</span><span class="p">:</span></span>
+<span class="num"><a href="#113">113</a></span><span class="full run">                <span class="n">formats</span> <span class="o">=</span> <span class="p">[</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">f</span><span class="si">}</span><span class="s2">T</span><span class="si">{</span><span class="n">time_string</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">formats</span><span class="p">]</span></span>
+<span class="num"><a href="#114">114</a></span><span></span>
+<span class="num"><a href="#115">115</a></span><span class="full run">        <span class="k">if</span> <span class="n">has_time</span> <span class="ow">and</span> <span class="n">has_tz</span><span class="p">:</span></span>
+<span class="num"><a href="#116">116</a></span><span>            <span class="c1"># Add "Z" or "ZZ" to the format strings to indicate to</span></span>
+<span class="num"><a href="#117">117</a></span><span>            <span class="c1"># _parse_token() that a timezone needs to be parsed</span></span>
+<span class="num"><a href="#118">118</a></span><span class="full not_run">            <span class="n">formats</span> <span class="o">=</span> <span class="p">[</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">f</span><span class="si">}{</span><span class="n">tz_format</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">formats</span><span class="p">]</span></span>
+<span class="num"><a href="#119">119</a></span><span></span>
+<span class="num"><a href="#120">120</a></span><span class="full run">        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_parse_multiformat</span><span class="p">(</span><span class="n">datetime_string</span><span class="p">,</span> <span class="n">formats</span><span class="p">)</span></span>
+            </pre>
+            <hr>
+            <h3 id="call-3">arrow.parser.DateTimeParser.parse_iso (1)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.01 (1/134)
+                </button>
+                <button>
+                    Path pos: 12 out of 25
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">parse_iso</span><span class="p">(</span></span>
+<span class="num"><a href="#2">2</a></span><span>        <span class="bp">self</span><span class="p">,</span> <span class="n">datetime_string</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">normalize_whitespace</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span></span>
+<span class="num"><a href="#3">3</a></span><span>    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">datetime</span><span class="p">:</span></span>
+<span class="num"><a href="#4">4</a></span><span><span class="w">        </span><span class="sd">"""</span></span>
+<span class="num"><a href="#5">5</a></span><span><span class="sd">        Parses a datetime string using a ISO 8601-like format.</span></span>
+<span class="num"><a href="#6">6</a></span><span></span>
+<span class="num"><a href="#7">7</a></span><span><span class="sd">        :param datetime_string: The datetime string to parse.</span></span>
+<span class="num"><a href="#8">8</a></span><span><span class="sd">        :param normalize_whitespace: Whether to normalize whitespace in the datetime string (default is False).</span></span>
+<span class="num"><a href="#9">9</a></span><span><span class="sd">        :type datetime_string: str</span></span>
+<span class="num"><a href="#10">10</a></span><span><span class="sd">        :type normalize_whitespace: bool</span></span>
+<span class="num"><a href="#11">11</a></span><span><span class="sd">        :returns: The parsed datetime object.</span></span>
+<span class="num"><a href="#12">12</a></span><span><span class="sd">        :rtype: datetime</span></span>
+<span class="num"><a href="#13">13</a></span><span><span class="sd">        :raises ParserError: If the datetime string is not in a valid ISO 8601-like format.</span></span>
+<span class="num"><a href="#14">14</a></span><span></span>
+<span class="num"><a href="#15">15</a></span><span><span class="sd">        Usage::</span></span>
+<span class="num"><a href="#16">16</a></span><span><span class="sd">        &gt;&gt;&gt; import arrow.parser</span></span>
+<span class="num"><a href="#17">17</a></span><span><span class="sd">        &gt;&gt;&gt; arrow.parser.DateTimeParser().parse_iso('2021-10-12T14:30:00')</span></span>
+<span class="num"><a href="#18">18</a></span><span><span class="sd">        datetime.datetime(2021, 10, 12, 14, 30)</span></span>
+<span class="num"><a href="#19">19</a></span><span></span>
+<span class="num"><a href="#20">20</a></span><span><span class="sd">        """</span></span>
+<span class="num"><a href="#21">21</a></span><span class="full run">        <span class="k">if</span> <span class="n">normalize_whitespace</span><span class="p">:</span></span>
+<span class="num"><a href="#22">22</a></span><span class="full run">            <span class="n">datetime_string</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span><span class="sa">r</span><span class="s2">"\s+"</span><span class="p">,</span> <span class="s2">" "</span><span class="p">,</span> <span class="n">datetime_string</span><span class="o">.</span><span class="n">strip</span><span class="p">())</span></span>
+<span class="num"><a href="#23">23</a></span><span></span>
+<span class="num"><a href="#24">24</a></span><span class="full run">        <span class="n">has_space_divider</span> <span class="o">=</span> <span class="s2">" "</span> <span class="ow">in</span> <span class="n">datetime_string</span></span>
+<span class="num"><a href="#25">25</a></span><span class="full run">        <span class="n">has_t_divider</span> <span class="o">=</span> <span class="s2">"T"</span> <span class="ow">in</span> <span class="n">datetime_string</span></span>
+<span class="num"><a href="#26">26</a></span><span></span>
+<span class="num"><a href="#27">27</a></span><span class="full run">        <span class="n">num_spaces</span> <span class="o">=</span> <span class="n">datetime_string</span><span class="o">.</span><span class="n">count</span><span class="p">(</span><span class="s2">" "</span><span class="p">)</span></span>
+<span class="num"><a href="#28">28</a></span><span class="full run">        <span class="k">if</span> <span class="n">has_space_divider</span> <span class="ow">and</span> <span class="n">num_spaces</span> <span class="o">!=</span> <span class="mi">1</span> <span class="ow">or</span> <span class="n">has_t_divider</span> <span class="ow">and</span> <span class="n">num_spaces</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span></span>
+<span class="num"><a href="#29">29</a></span><span class="full not_run">            <span class="k">raise</span> <span class="n">ParserError</span><span class="p">(</span></span>
+<span class="num"><a href="#30">30</a></span><span class="full not_run">                <span class="sa">f</span><span class="s2">"Expected an ISO 8601-like string, but was given </span><span class="si">{</span><span class="n">datetime_string</span><span class="si">!r}</span><span class="s2">. "</span></span>
+<span class="num"><a href="#31">31</a></span><span>                <span class="s2">"Try passing in a format string to resolve this."</span></span>
+<span class="num"><a href="#32">32</a></span><span>            <span class="p">)</span></span>
+<span class="num"><a href="#33">33</a></span><span></span>
+<span class="num"><a href="#34">34</a></span><span class="full run">        <span class="n">has_time</span> <span class="o">=</span> <span class="n">has_space_divider</span> <span class="ow">or</span> <span class="n">has_t_divider</span></span>
+<span class="num"><a href="#35">35</a></span><span class="full run">        <span class="n">has_tz</span> <span class="o">=</span> <span class="kc">False</span></span>
+<span class="num"><a href="#36">36</a></span><span></span>
+<span class="num"><a href="#37">37</a></span><span>        <span class="c1"># date formats (ISO 8601 and others) to test against</span></span>
+<span class="num"><a href="#38">38</a></span><span>        <span class="c1"># NOTE: YYYYMM is omitted to avoid confusion with YYMMDD (no longer part of ISO 8601, but is still often used)</span></span>
+<span class="num"><a href="#39">39</a></span><span class="full run">        <span class="n">formats</span> <span class="o">=</span> <span class="p">[</span></span>
+<span class="num"><a href="#40">40</a></span><span>            <span class="s2">"YYYY-MM-DD"</span><span class="p">,</span></span>
+<span class="num"><a href="#41">41</a></span><span>            <span class="s2">"YYYY-M-DD"</span><span class="p">,</span></span>
+<span class="num"><a href="#42">42</a></span><span>            <span class="s2">"YYYY-M-D"</span><span class="p">,</span></span>
+<span class="num"><a href="#43">43</a></span><span>            <span class="s2">"YYYY/MM/DD"</span><span class="p">,</span></span>
+<span class="num"><a href="#44">44</a></span><span>            <span class="s2">"YYYY/M/DD"</span><span class="p">,</span></span>
+<span class="num"><a href="#45">45</a></span><span>            <span class="s2">"YYYY/M/D"</span><span class="p">,</span></span>
+<span class="num"><a href="#46">46</a></span><span>            <span class="s2">"YYYY.MM.DD"</span><span class="p">,</span></span>
+<span class="num"><a href="#47">47</a></span><span>            <span class="s2">"YYYY.M.DD"</span><span class="p">,</span></span>
+<span class="num"><a href="#48">48</a></span><span>            <span class="s2">"YYYY.M.D"</span><span class="p">,</span></span>
+<span class="num"><a href="#49">49</a></span><span>            <span class="s2">"YYYYMMDD"</span><span class="p">,</span></span>
+<span class="num"><a href="#50">50</a></span><span>            <span class="s2">"YYYY-DDDD"</span><span class="p">,</span></span>
+<span class="num"><a href="#51">51</a></span><span>            <span class="s2">"YYYYDDDD"</span><span class="p">,</span></span>
+<span class="num"><a href="#52">52</a></span><span>            <span class="s2">"YYYY-MM"</span><span class="p">,</span></span>
+<span class="num"><a href="#53">53</a></span><span>            <span class="s2">"YYYY/MM"</span><span class="p">,</span></span>
+<span class="num"><a href="#54">54</a></span><span>            <span class="s2">"YYYY.MM"</span><span class="p">,</span></span>
+<span class="num"><a href="#55">55</a></span><span>            <span class="s2">"YYYY"</span><span class="p">,</span></span>
+<span class="num"><a href="#56">56</a></span><span>            <span class="s2">"W"</span><span class="p">,</span></span>
+<span class="num"><a href="#57">57</a></span><span>        <span class="p">]</span></span>
+<span class="num"><a href="#58">58</a></span><span></span>
+<span class="num"><a href="#59">59</a></span><span class="full run">        <span class="k">if</span> <span class="n">has_time</span><span class="p">:</span></span>
+<span class="num"><a href="#60">60</a></span><span class="full run">            <span class="k">if</span> <span class="n">has_space_divider</span><span class="p">:</span></span>
+<span class="num"><a href="#61">61</a></span><span class="full run">                <span class="n">date_string</span><span class="p">,</span> <span class="n">time_string</span> <span class="o">=</span> <span class="n">datetime_string</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">" "</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span></span>
+<span class="num"><a href="#62">62</a></span><span>            <span class="k">else</span><span class="p">:</span></span>
+<span class="num"><a href="#63">63</a></span><span class="full not_run">                <span class="n">date_string</span><span class="p">,</span> <span class="n">time_string</span> <span class="o">=</span> <span class="n">datetime_string</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"T"</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span></span>
+<span class="num"><a href="#64">64</a></span><span></span>
+<span class="num"><a href="#65">65</a></span><span class="full run">            <span class="n">time_parts</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">split</span><span class="p">(</span></span>
+<span class="num"><a href="#66">66</a></span><span class="full run">                <span class="sa">r</span><span class="s2">"[\+\-Z]"</span><span class="p">,</span> <span class="n">time_string</span><span class="p">,</span> <span class="n">maxsplit</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">flags</span><span class="o">=</span><span class="n">re</span><span class="o">.</span><span class="n">IGNORECASE</span></span>
+<span class="num"><a href="#67">67</a></span><span>            <span class="p">)</span></span>
+<span class="num"><a href="#68">68</a></span><span></span>
+<span class="num"><a href="#69">69</a></span><span class="full run">            <span class="n">time_components</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Match</span><span class="p">[</span><span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_TIME_RE</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="n">time_parts</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span></span>
+<span class="num"><a href="#70">70</a></span><span></span>
+<span class="num"><a href="#71">71</a></span><span class="full run">            <span class="k">if</span> <span class="n">time_components</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span></span>
+<span class="num"><a href="#72">72</a></span><span class="full not_run">                <span class="k">raise</span> <span class="n">ParserError</span><span class="p">(</span></span>
+<span class="num"><a href="#73">73</a></span><span class="full not_run">                    <span class="s2">"Invalid time component provided. "</span></span>
+<span class="num"><a href="#74">74</a></span><span>                    <span class="s2">"Please specify a format or provide a valid time component in the basic or extended ISO 8601 time format."</span></span>
+<span class="num"><a href="#75">75</a></span><span>                <span class="p">)</span></span>
+<span class="num"><a href="#76">76</a></span><span></span>
+<span class="num"><a href="#77">77</a></span><span class="full run">            <span class="p">(</span></span>
+<span class="num"><a href="#78">78</a></span><span class="full run">                <span class="n">hours</span><span class="p">,</span></span>
+<span class="num"><a href="#79">79</a></span><span class="full run">                <span class="n">minutes</span><span class="p">,</span></span>
+<span class="num"><a href="#80">80</a></span><span class="full run">                <span class="n">seconds</span><span class="p">,</span></span>
+<span class="num"><a href="#81">81</a></span><span class="full run">                <span class="n">subseconds_sep</span><span class="p">,</span></span>
+<span class="num"><a href="#82">82</a></span><span class="full run">                <span class="n">subseconds</span><span class="p">,</span></span>
+<span class="num"><a href="#83">83</a></span><span class="full run">            <span class="p">)</span> <span class="o">=</span> <span class="n">time_components</span><span class="o">.</span><span class="n">groups</span><span class="p">()</span></span>
+<span class="num"><a href="#84">84</a></span><span></span>
+<span class="num"><a href="#85">85</a></span><span class="full run">            <span class="n">has_tz</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">time_parts</span><span class="p">)</span> <span class="o">==</span> <span class="mi">2</span></span>
+<span class="num"><a href="#86">86</a></span><span class="full run">            <span class="n">has_minutes</span> <span class="o">=</span> <span class="n">minutes</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span></span>
+<span class="num"><a href="#87">87</a></span><span class="full run">            <span class="n">has_seconds</span> <span class="o">=</span> <span class="n">seconds</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span></span>
+<span class="num"><a href="#88">88</a></span><span class="full run">            <span class="n">has_subseconds</span> <span class="o">=</span> <span class="n">subseconds</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span></span>
+<span class="num"><a href="#89">89</a></span><span></span>
+<span class="num"><a href="#90">90</a></span><span class="full run">            <span class="n">is_basic_time_format</span> <span class="o">=</span> <span class="s2">":"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">time_parts</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span></span>
+<span class="num"><a href="#91">91</a></span><span class="full run">            <span class="n">tz_format</span> <span class="o">=</span> <span class="s2">"Z"</span></span>
+<span class="num"><a href="#92">92</a></span><span></span>
+<span class="num"><a href="#93">93</a></span><span>            <span class="c1"># use 'ZZ' token instead since tz offset is present in non-basic format</span></span>
+<span class="num"><a href="#94">94</a></span><span class="full run">            <span class="k">if</span> <span class="n">has_tz</span> <span class="ow">and</span> <span class="s2">":"</span> <span class="ow">in</span> <span class="n">time_parts</span><span class="p">[</span><span class="mi">1</span><span class="p">]:</span></span>
+<span class="num"><a href="#95">95</a></span><span class="full not_run">                <span class="n">tz_format</span> <span class="o">=</span> <span class="s2">"ZZ"</span></span>
+<span class="num"><a href="#96">96</a></span><span></span>
+<span class="num"><a href="#97">97</a></span><span class="full run">            <span class="n">time_sep</span> <span class="o">=</span> <span class="s2">""</span> <span class="k">if</span> <span class="n">is_basic_time_format</span> <span class="k">else</span> <span class="s2">":"</span></span>
+<span class="num"><a href="#98">98</a></span><span></span>
+<span class="num"><a href="#99">99</a></span><span class="full run">            <span class="k">if</span> <span class="n">has_subseconds</span><span class="p">:</span></span>
+<span class="num"><a href="#100">100</a></span><span class="full not_run">                <span class="n">time_string</span> <span class="o">=</span> <span class="s2">"HH</span><span class="si">{time_sep}</span><span class="s2">mm</span><span class="si">{time_sep}</span><span class="s2">ss</span><span class="si">{subseconds_sep}</span><span class="s2">S"</span><span class="o">.</span><span class="n">format</span><span class="p">(</span></span>
+<span class="num"><a href="#101">101</a></span><span class="full not_run">                    <span class="n">time_sep</span><span class="o">=</span><span class="n">time_sep</span><span class="p">,</span> <span class="n">subseconds_sep</span><span class="o">=</span><span class="n">subseconds_sep</span></span>
+<span class="num"><a href="#102">102</a></span><span>                <span class="p">)</span></span>
+<span class="num"><a href="#103">103</a></span><span class="full run">            <span class="k">elif</span> <span class="n">has_seconds</span><span class="p">:</span></span>
+<span class="num"><a href="#104">104</a></span><span class="full run">                <span class="n">time_string</span> <span class="o">=</span> <span class="s2">"HH</span><span class="si">{time_sep}</span><span class="s2">mm</span><span class="si">{time_sep}</span><span class="s2">ss"</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">time_sep</span><span class="o">=</span><span class="n">time_sep</span><span class="p">)</span></span>
+<span class="num"><a href="#105">105</a></span><span class="full not_run">            <span class="k">elif</span> <span class="n">has_minutes</span><span class="p">:</span></span>
+<span class="num"><a href="#106">106</a></span><span class="full not_run">                <span class="n">time_string</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"HH</span><span class="si">{</span><span class="n">time_sep</span><span class="si">}</span><span class="s2">mm"</span></span>
+<span class="num"><a href="#107">107</a></span><span>            <span class="k">else</span><span class="p">:</span></span>
+<span class="num"><a href="#108">108</a></span><span class="full not_run">                <span class="n">time_string</span> <span class="o">=</span> <span class="s2">"HH"</span></span>
+<span class="num"><a href="#109">109</a></span><span></span>
+<span class="num"><a href="#110">110</a></span><span class="full run">            <span class="k">if</span> <span class="n">has_space_divider</span><span class="p">:</span></span>
+<span class="num"><a href="#111">111</a></span><span class="full run">                <span class="n">formats</span> <span class="o">=</span> <span class="p">[</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">f</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">time_string</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">formats</span><span class="p">]</span></span>
+<span class="num"><a href="#112">112</a></span><span>            <span class="k">else</span><span class="p">:</span></span>
+<span class="num"><a href="#113">113</a></span><span class="full not_run">                <span class="n">formats</span> <span class="o">=</span> <span class="p">[</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">f</span><span class="si">}</span><span class="s2">T</span><span class="si">{</span><span class="n">time_string</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">formats</span><span class="p">]</span></span>
+<span class="num"><a href="#114">114</a></span><span></span>
+<span class="num"><a href="#115">115</a></span><span class="full run">        <span class="k">if</span> <span class="n">has_time</span> <span class="ow">and</span> <span class="n">has_tz</span><span class="p">:</span></span>
+<span class="num"><a href="#116">116</a></span><span>            <span class="c1"># Add "Z" or "ZZ" to the format strings to indicate to</span></span>
+<span class="num"><a href="#117">117</a></span><span>            <span class="c1"># _parse_token() that a timezone needs to be parsed</span></span>
+<span class="num"><a href="#118">118</a></span><span class="full run">            <span class="n">formats</span> <span class="o">=</span> <span class="p">[</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">f</span><span class="si">}{</span><span class="n">tz_format</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">formats</span><span class="p">]</span></span>
+<span class="num"><a href="#119">119</a></span><span></span>
+<span class="num"><a href="#120">120</a></span><span class="full run">        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_parse_multiformat</span><span class="p">(</span><span class="n">datetime_string</span><span class="p">,</span> <span class="n">formats</span><span class="p">)</span></span>
+            </pre>
+        </div>
+    </div>
+</body>
+</html>

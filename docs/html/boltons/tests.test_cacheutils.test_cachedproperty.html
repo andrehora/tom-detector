@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <title>tests.test_cacheutils.test_cachedproperty</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=emulateIE7" />
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>&#128270;</text></svg>">
+    <link rel="stylesheet" href="highlight.css" type="text/css">
+</head>
+<body class="pyfile">
+    <div id="source">
+        <div class="highlight">
+            <div id="header">
+                <div class="content">
+                    <h1>Test: tests.test_cacheutils.test_cachedproperty</h1>
+                    <span>Methods: 1, </span>
+                    <span>Paths: 2, </span>
+                    <span>Calls: 4</span>
+                    <p>
+                        <button title="boltons.cacheutils.cachedproperty.__get__: path 1" onclick="location.hash = 'call-1'">1</button>
+                        <button title="boltons.cacheutils.cachedproperty.__get__: path 1" onclick="location.hash = 'call-2'">1</button>
+                    </p>
+                    <div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">test_cachedproperty</span><span class="p">():</span>
+    <span class="k">class</span><span class="w"> </span><span class="nc">Proper</span><span class="p">:</span>
+        <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">expensive_func</span> <span class="o">=</span> <span class="n">CountingCallable</span><span class="p">()</span>
+        <span class="nd">@cachedproperty</span>
+        <span class="k">def</span><span class="w"> </span><span class="nf">useful_attr</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">            </span><span class="sd">"""Useful DocString"""</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">expensive_func</span><span class="p">()</span>
+    <span class="n">prop</span> <span class="o">=</span> <span class="n">Proper</span><span class="p">()</span>
+    <span class="k">assert</span> <span class="n">prop</span><span class="o">.</span><span class="n">expensive_func</span><span class="o">.</span><span class="n">call_count</span> <span class="o">==</span> <span class="mi">0</span>
+    <span class="k">assert</span> <span class="n">prop</span><span class="o">.</span><span class="n">useful_attr</span> <span class="o">==</span> <span class="mi">1</span>
+    <span class="k">assert</span> <span class="n">prop</span><span class="o">.</span><span class="n">expensive_func</span><span class="o">.</span><span class="n">call_count</span> <span class="o">==</span> <span class="mi">1</span>
+    <span class="k">assert</span> <span class="n">prop</span><span class="o">.</span><span class="n">useful_attr</span> <span class="o">==</span> <span class="mi">1</span>
+    <span class="k">assert</span> <span class="n">prop</span><span class="o">.</span><span class="n">expensive_func</span><span class="o">.</span><span class="n">call_count</span> <span class="o">==</span> <span class="mi">1</span>
+    <span class="c1"># Make sure original DocString is accessible</span>
+    <span class="k">assert</span> <span class="n">Proper</span><span class="o">.</span><span class="n">useful_attr</span><span class="o">.</span><span class="vm">__doc__</span> <span class="o">==</span> <span class="s2">"Useful DocString"</span>
+    <span class="n">prop</span><span class="o">.</span><span class="n">useful_attr</span> <span class="o">+=</span> <span class="mi">1</span>  <span class="c1"># would not be possible with normal properties</span>
+    <span class="k">assert</span> <span class="n">prop</span><span class="o">.</span><span class="n">useful_attr</span> <span class="o">==</span> <span class="mi">2</span>
+    <span class="nb">delattr</span><span class="p">(</span><span class="n">prop</span><span class="p">,</span> <span class="s1">'useful_attr'</span><span class="p">)</span>
+    <span class="k">assert</span> <span class="n">prop</span><span class="o">.</span><span class="n">expensive_func</span><span class="o">.</span><span class="n">call_count</span> <span class="o">==</span> <span class="mi">1</span>
+    <span class="k">assert</span> <span class="n">prop</span><span class="o">.</span><span class="n">useful_attr</span>
+    <span class="k">assert</span> <span class="n">prop</span><span class="o">.</span><span class="n">expensive_func</span><span class="o">.</span><span class="n">call_count</span> <span class="o">==</span> <span class="mi">2</span>
+    <span class="nb">repr</span><span class="p">(</span><span class="n">Proper</span><span class="o">.</span><span class="n">useful_attr</span><span class="p">)</span>
+</pre></div>
+                    <span><a href="index.html">Home</a></span>
+                </div>
+            </div>
+            <hr>
+            <h3 id="call-1">boltons.cacheutils.cachedproperty.__get__ (2)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.50 (2/4)
+                </button>
+                <button>
+                    Path pos: 1 out of 2
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="fm">__get__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">obj</span><span class="p">,</span> <span class="n">objtype</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span></span>
+<span class="num"><a href="#2">2</a></span><span class="full run">        <span class="k">if</span> <span class="n">obj</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span></span>
+<span class="num"><a href="#3">3</a></span><span class="full not_run">            <span class="k">return</span> <span class="bp">self</span></span>
+<span class="num"><a href="#4">4</a></span><span class="full run">        <span class="n">value</span> <span class="o">=</span> <span class="n">obj</span><span class="o">.</span><span class="vm">__dict__</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">func</span><span class="o">.</span><span class="vm">__name__</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">func</span><span class="p">(</span><span class="n">obj</span><span class="p">)</span></span>
+<span class="num"><a href="#5">5</a></span><span class="full run">        <span class="k">return</span> <span class="n">value</span></span>
+            </pre>
+            <hr>
+            <h3 id="call-2">boltons.cacheutils.cachedproperty.__get__ (2)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.50 (2/4)
+                </button>
+                <button>
+                    Path pos: 1 out of 2
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="fm">__get__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">obj</span><span class="p">,</span> <span class="n">objtype</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span></span>
+<span class="num"><a href="#2">2</a></span><span class="full run">        <span class="k">if</span> <span class="n">obj</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span></span>
+<span class="num"><a href="#3">3</a></span><span class="full run">            <span class="k">return</span> <span class="bp">self</span></span>
+<span class="num"><a href="#4">4</a></span><span class="full not_run">        <span class="n">value</span> <span class="o">=</span> <span class="n">obj</span><span class="o">.</span><span class="vm">__dict__</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">func</span><span class="o">.</span><span class="vm">__name__</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">func</span><span class="p">(</span><span class="n">obj</span><span class="p">)</span></span>
+<span class="num"><a href="#5">5</a></span><span class="full not_run">        <span class="k">return</span> <span class="n">value</span></span>
+            </pre>
+        </div>
+    </div>
+</body>
+</html>

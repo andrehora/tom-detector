@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <title>test.test_environ.TestRequest.test_dict_access</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=emulateIE7" />
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>&#128270;</text></svg>">
+    <link rel="stylesheet" href="highlight.css" type="text/css">
+</head>
+<body class="pyfile">
+    <div id="source">
+        <div class="highlight">
+            <div id="header">
+                <div class="content">
+                    <h1>Test: test.test_environ.TestRequest.test_dict_access</h1>
+                    <span>Methods: 1, </span>
+                    <span>Paths: 3, </span>
+                    <span>Calls: 15</span>
+                    <p>
+                        <button title="bottle.BaseRequest.__setitem__: path 1" onclick="location.hash = 'call-1'">1</button>
+                        <button title="bottle.BaseRequest.__setitem__: path 2" onclick="location.hash = 'call-2'">2</button>
+                        <button title="bottle.BaseRequest.__setitem__: path 3" onclick="location.hash = 'call-3'">3</button>
+                    </p>
+                    <div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">test_dict_access</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">""" Environ: request objects are environment dicts """</span>
+        <span class="n">e</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="n">wsgiref</span><span class="o">.</span><span class="n">util</span><span class="o">.</span><span class="n">setup_testing_defaults</span><span class="p">(</span><span class="n">e</span><span class="p">)</span>
+        <span class="n">request</span> <span class="o">=</span> <span class="n">BaseRequest</span><span class="p">(</span><span class="n">e</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">request</span><span class="p">),</span> <span class="nb">list</span><span class="p">(</span><span class="n">e</span><span class="o">.</span><span class="n">keys</span><span class="p">()))</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">request</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">e</span><span class="p">))</span>
+        <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">e</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">assertTrue</span><span class="p">(</span><span class="n">k</span> <span class="ow">in</span> <span class="n">request</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">request</span><span class="p">[</span><span class="n">k</span><span class="p">],</span> <span class="n">v</span><span class="p">)</span>
+            <span class="n">request</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'test'</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">request</span><span class="p">[</span><span class="n">k</span><span class="p">],</span> <span class="s1">'test'</span><span class="p">)</span>
+        <span class="k">del</span> <span class="n">request</span><span class="p">[</span><span class="s1">'PATH_INFO'</span><span class="p">]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertTrue</span><span class="p">(</span><span class="s1">'PATH_INFO'</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">request</span><span class="p">)</span>
+</pre></div>
+                    <span><a href="index.html">Home</a></span>
+                </div>
+            </div>
+            <hr>
+            <h3 id="call-1">bottle.BaseRequest.__setitem__ (13)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.95 (84/88)
+                </button>
+                <button>
+                    Path pos: 1 out of 4
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="fm">__setitem__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span><span class="p">):</span></span>
+<span class="num"><a href="#2">2</a></span><span><span class="w">        </span><span class="sd">""" Change an environ value and clear all caches that depend on it. """</span></span>
+<span class="num"><a href="#3">3</a></span><span></span>
+<span class="num"><a href="#4">4</a></span><span class="full run">        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'bottle.request.readonly'</span><span class="p">):</span></span>
+<span class="num"><a href="#5">5</a></span><span class="full not_run">            <span class="k">raise</span> <span class="ne">KeyError</span><span class="p">(</span><span class="s1">'The environ dictionary is read-only.'</span><span class="p">)</span></span>
+<span class="num"><a href="#6">6</a></span><span></span>
+<span class="num"><a href="#7">7</a></span><span class="full run">        <span class="bp">self</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="n">value</span></span>
+<span class="num"><a href="#8">8</a></span><span class="full run">        <span class="n">todelete</span> <span class="o">=</span> <span class="p">()</span></span>
+<span class="num"><a href="#9">9</a></span><span></span>
+<span class="num"><a href="#10">10</a></span><span class="full run">        <span class="k">if</span> <span class="n">key</span> <span class="o">==</span> <span class="s1">'wsgi.input'</span><span class="p">:</span></span>
+<span class="num"><a href="#11">11</a></span><span class="full not_run">            <span class="n">todelete</span> <span class="o">=</span> <span class="p">(</span><span class="s1">'body'</span><span class="p">,</span> <span class="s1">'forms'</span><span class="p">,</span> <span class="s1">'files'</span><span class="p">,</span> <span class="s1">'params'</span><span class="p">,</span> <span class="s1">'post'</span><span class="p">,</span> <span class="s1">'json'</span><span class="p">)</span></span>
+<span class="num"><a href="#12">12</a></span><span class="full run">        <span class="k">elif</span> <span class="n">key</span> <span class="o">==</span> <span class="s1">'QUERY_STRING'</span><span class="p">:</span></span>
+<span class="num"><a href="#13">13</a></span><span class="full not_run">            <span class="n">todelete</span> <span class="o">=</span> <span class="p">(</span><span class="s1">'query'</span><span class="p">,</span> <span class="s1">'params'</span><span class="p">)</span></span>
+<span class="num"><a href="#14">14</a></span><span class="full run">        <span class="k">elif</span> <span class="n">key</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s1">'HTTP_'</span><span class="p">):</span></span>
+<span class="num"><a href="#15">15</a></span><span class="full not_run">            <span class="n">todelete</span> <span class="o">=</span> <span class="p">(</span><span class="s1">'headers'</span><span class="p">,</span> <span class="s1">'cookies'</span><span class="p">)</span></span>
+<span class="num"><a href="#16">16</a></span><span></span>
+<span class="num"><a href="#17">17</a></span><span class="full run">        <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">todelete</span><span class="p">:</span></span>
+<span class="num"><a href="#18">18</a></span><span class="full not_run">            <span class="bp">self</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s1">'bottle.request.'</span> <span class="o">+</span> <span class="n">key</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span></span>
+            </pre>
+            <hr>
+            <h3 id="call-2">bottle.BaseRequest.__setitem__ (1)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.02 (2/88)
+                </button>
+                <button>
+                    Path pos: 2 out of 4
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="fm">__setitem__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span><span class="p">):</span></span>
+<span class="num"><a href="#2">2</a></span><span><span class="w">        </span><span class="sd">""" Change an environ value and clear all caches that depend on it. """</span></span>
+<span class="num"><a href="#3">3</a></span><span></span>
+<span class="num"><a href="#4">4</a></span><span class="full run">        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'bottle.request.readonly'</span><span class="p">):</span></span>
+<span class="num"><a href="#5">5</a></span><span class="full not_run">            <span class="k">raise</span> <span class="ne">KeyError</span><span class="p">(</span><span class="s1">'The environ dictionary is read-only.'</span><span class="p">)</span></span>
+<span class="num"><a href="#6">6</a></span><span></span>
+<span class="num"><a href="#7">7</a></span><span class="full run">        <span class="bp">self</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="n">value</span></span>
+<span class="num"><a href="#8">8</a></span><span class="full run">        <span class="n">todelete</span> <span class="o">=</span> <span class="p">()</span></span>
+<span class="num"><a href="#9">9</a></span><span></span>
+<span class="num"><a href="#10">10</a></span><span class="full run">        <span class="k">if</span> <span class="n">key</span> <span class="o">==</span> <span class="s1">'wsgi.input'</span><span class="p">:</span></span>
+<span class="num"><a href="#11">11</a></span><span class="full not_run">            <span class="n">todelete</span> <span class="o">=</span> <span class="p">(</span><span class="s1">'body'</span><span class="p">,</span> <span class="s1">'forms'</span><span class="p">,</span> <span class="s1">'files'</span><span class="p">,</span> <span class="s1">'params'</span><span class="p">,</span> <span class="s1">'post'</span><span class="p">,</span> <span class="s1">'json'</span><span class="p">)</span></span>
+<span class="num"><a href="#12">12</a></span><span class="full run">        <span class="k">elif</span> <span class="n">key</span> <span class="o">==</span> <span class="s1">'QUERY_STRING'</span><span class="p">:</span></span>
+<span class="num"><a href="#13">13</a></span><span class="full not_run">            <span class="n">todelete</span> <span class="o">=</span> <span class="p">(</span><span class="s1">'query'</span><span class="p">,</span> <span class="s1">'params'</span><span class="p">)</span></span>
+<span class="num"><a href="#14">14</a></span><span class="full run">        <span class="k">elif</span> <span class="n">key</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s1">'HTTP_'</span><span class="p">):</span></span>
+<span class="num"><a href="#15">15</a></span><span class="full run">            <span class="n">todelete</span> <span class="o">=</span> <span class="p">(</span><span class="s1">'headers'</span><span class="p">,</span> <span class="s1">'cookies'</span><span class="p">)</span></span>
+<span class="num"><a href="#16">16</a></span><span></span>
+<span class="num"><a href="#17">17</a></span><span class="full run">        <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">todelete</span><span class="p">:</span></span>
+<span class="num"><a href="#18">18</a></span><span class="full run">            <span class="bp">self</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s1">'bottle.request.'</span> <span class="o">+</span> <span class="n">key</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span></span>
+            </pre>
+            <hr>
+            <h3 id="call-3">bottle.BaseRequest.__setitem__ (1)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.01 (1/88)
+                </button>
+                <button>
+                    Path pos: 3 out of 4
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="fm">__setitem__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span><span class="p">):</span></span>
+<span class="num"><a href="#2">2</a></span><span><span class="w">        </span><span class="sd">""" Change an environ value and clear all caches that depend on it. """</span></span>
+<span class="num"><a href="#3">3</a></span><span></span>
+<span class="num"><a href="#4">4</a></span><span class="full run">        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'bottle.request.readonly'</span><span class="p">):</span></span>
+<span class="num"><a href="#5">5</a></span><span class="full not_run">            <span class="k">raise</span> <span class="ne">KeyError</span><span class="p">(</span><span class="s1">'The environ dictionary is read-only.'</span><span class="p">)</span></span>
+<span class="num"><a href="#6">6</a></span><span></span>
+<span class="num"><a href="#7">7</a></span><span class="full run">        <span class="bp">self</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="n">value</span></span>
+<span class="num"><a href="#8">8</a></span><span class="full run">        <span class="n">todelete</span> <span class="o">=</span> <span class="p">()</span></span>
+<span class="num"><a href="#9">9</a></span><span></span>
+<span class="num"><a href="#10">10</a></span><span class="full run">        <span class="k">if</span> <span class="n">key</span> <span class="o">==</span> <span class="s1">'wsgi.input'</span><span class="p">:</span></span>
+<span class="num"><a href="#11">11</a></span><span class="full run">            <span class="n">todelete</span> <span class="o">=</span> <span class="p">(</span><span class="s1">'body'</span><span class="p">,</span> <span class="s1">'forms'</span><span class="p">,</span> <span class="s1">'files'</span><span class="p">,</span> <span class="s1">'params'</span><span class="p">,</span> <span class="s1">'post'</span><span class="p">,</span> <span class="s1">'json'</span><span class="p">)</span></span>
+<span class="num"><a href="#12">12</a></span><span class="full not_run">        <span class="k">elif</span> <span class="n">key</span> <span class="o">==</span> <span class="s1">'QUERY_STRING'</span><span class="p">:</span></span>
+<span class="num"><a href="#13">13</a></span><span class="full not_run">            <span class="n">todelete</span> <span class="o">=</span> <span class="p">(</span><span class="s1">'query'</span><span class="p">,</span> <span class="s1">'params'</span><span class="p">)</span></span>
+<span class="num"><a href="#14">14</a></span><span class="full not_run">        <span class="k">elif</span> <span class="n">key</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s1">'HTTP_'</span><span class="p">):</span></span>
+<span class="num"><a href="#15">15</a></span><span class="full not_run">            <span class="n">todelete</span> <span class="o">=</span> <span class="p">(</span><span class="s1">'headers'</span><span class="p">,</span> <span class="s1">'cookies'</span><span class="p">)</span></span>
+<span class="num"><a href="#16">16</a></span><span></span>
+<span class="num"><a href="#17">17</a></span><span class="full run">        <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">todelete</span><span class="p">:</span></span>
+<span class="num"><a href="#18">18</a></span><span class="full run">            <span class="bp">self</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s1">'bottle.request.'</span> <span class="o">+</span> <span class="n">key</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span></span>
+            </pre>
+        </div>
+    </div>
+</body>
+</html>

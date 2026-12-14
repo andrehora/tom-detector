@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <title>__main__.CalendarTestCase.test_locale_html_calendar</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=emulateIE7" />
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>&#128270;</text></svg>">
+    <link rel="stylesheet" href="highlight.css" type="text/css">
+</head>
+<body class="pyfile">
+    <div id="source">
+        <div class="highlight">
+            <div id="header">
+                <div class="content">
+                    <h1>Test: __main__.CalendarTestCase.test_locale_html_calendar</h1>
+                    <span>Methods: 1, </span>
+                    <span>Paths: 2, </span>
+                    <span>Calls: 3</span>
+                    <p>
+                        <button title="calendar.LocaleHTMLCalendar.__init__: path 1" onclick="location.hash = 'call-1'">1</button>
+                        <button title="calendar.LocaleHTMLCalendar.__init__: path 2" onclick="location.hash = 'call-2'">2</button>
+                    </p>
+                    <div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">test_locale_html_calendar</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">cal</span> <span class="o">=</span> <span class="n">calendar</span><span class="o">.</span><span class="n">LocaleHTMLCalendar</span><span class="p">(</span><span class="n">locale</span><span class="o">=</span><span class="s1">''</span><span class="p">)</span>
+            <span class="n">local_weekday</span> <span class="o">=</span> <span class="n">cal</span><span class="o">.</span><span class="n">formatweekday</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+            <span class="n">local_month</span> <span class="o">=</span> <span class="n">cal</span><span class="o">.</span><span class="n">formatmonthname</span><span class="p">(</span><span class="mi">2010</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>
+        <span class="k">except</span> <span class="n">locale</span><span class="o">.</span><span class="n">Error</span><span class="p">:</span>
+            <span class="c1"># cannot set the system default locale -- skip rest of test</span>
+            <span class="k">raise</span> <span class="n">unittest</span><span class="o">.</span><span class="n">SkipTest</span><span class="p">(</span><span class="s1">'cannot set the system default locale'</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertIsInstance</span><span class="p">(</span><span class="n">local_weekday</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertIsInstance</span><span class="p">(</span><span class="n">local_month</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span>
+        <span class="n">cal</span> <span class="o">=</span> <span class="n">calendar</span><span class="o">.</span><span class="n">LocaleHTMLCalendar</span><span class="p">(</span><span class="n">locale</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+        <span class="n">local_weekday</span> <span class="o">=</span> <span class="n">cal</span><span class="o">.</span><span class="n">formatweekday</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+        <span class="n">local_month</span> <span class="o">=</span> <span class="n">cal</span><span class="o">.</span><span class="n">formatmonthname</span><span class="p">(</span><span class="mi">2010</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertIsInstance</span><span class="p">(</span><span class="n">local_weekday</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertIsInstance</span><span class="p">(</span><span class="n">local_month</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span>
+        <span class="n">cal</span> <span class="o">=</span> <span class="n">calendar</span><span class="o">.</span><span class="n">LocaleHTMLCalendar</span><span class="p">(</span><span class="n">locale</span><span class="o">=</span><span class="s1">'C'</span><span class="p">)</span>
+        <span class="n">local_weekday</span> <span class="o">=</span> <span class="n">cal</span><span class="o">.</span><span class="n">formatweekday</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+        <span class="n">local_month</span> <span class="o">=</span> <span class="n">cal</span><span class="o">.</span><span class="n">formatmonthname</span><span class="p">(</span><span class="mi">2010</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertIsInstance</span><span class="p">(</span><span class="n">local_weekday</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertIsInstance</span><span class="p">(</span><span class="n">local_month</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span>
+</pre></div>
+                    <span><a href="index.html">Home</a></span>
+                </div>
+            </div>
+            <hr>
+            <h3 id="call-1">calendar.LocaleHTMLCalendar.__init__ (2)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.86 (6/7)
+                </button>
+                <button>
+                    Path pos: 1 out of 2
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">firstweekday</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">locale</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span></span>
+<span class="num"><a href="#2">2</a></span><span class="full run">        <span class="n">HTMLCalendar</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">firstweekday</span><span class="p">)</span></span>
+<span class="num"><a href="#3">3</a></span><span class="full run">        <span class="k">if</span> <span class="n">locale</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span></span>
+<span class="num"><a href="#4">4</a></span><span class="full not_run">            <span class="n">locale</span> <span class="o">=</span> <span class="n">_get_default_locale</span><span class="p">()</span></span>
+<span class="num"><a href="#5">5</a></span><span class="full run">        <span class="bp">self</span><span class="o">.</span><span class="n">locale</span> <span class="o">=</span> <span class="n">locale</span></span>
+            </pre>
+            <hr>
+            <h3 id="call-2">calendar.LocaleHTMLCalendar.__init__ (1)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.14 (1/7)
+                </button>
+                <button>
+                    Path pos: 2 out of 2
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">firstweekday</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">locale</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span></span>
+<span class="num"><a href="#2">2</a></span><span class="full run">        <span class="n">HTMLCalendar</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">firstweekday</span><span class="p">)</span></span>
+<span class="num"><a href="#3">3</a></span><span class="full run">        <span class="k">if</span> <span class="n">locale</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span></span>
+<span class="num"><a href="#4">4</a></span><span class="full run">            <span class="n">locale</span> <span class="o">=</span> <span class="n">_get_default_locale</span><span class="p">()</span></span>
+<span class="num"><a href="#5">5</a></span><span class="full run">        <span class="bp">self</span><span class="o">.</span><span class="n">locale</span> <span class="o">=</span> <span class="n">locale</span></span>
+            </pre>
+        </div>
+    </div>
+</body>
+</html>

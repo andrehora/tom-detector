@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <title>tests.test_storages.test_create_dirs</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=emulateIE7" />
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>&#128270;</text></svg>">
+    <link rel="stylesheet" href="highlight.css" type="text/css">
+</head>
+<body class="pyfile">
+    <div id="source">
+        <div class="highlight">
+            <div id="header">
+                <div class="content">
+                    <h1>Test: tests.test_storages.test_create_dirs</h1>
+                    <span>Methods: 1, </span>
+                    <span>Paths: 2, </span>
+                    <span>Calls: 3</span>
+                    <p>
+                        <button title="tinydb.storages.JSONStorage.__init__: path 1" onclick="location.hash = 'call-1'">1</button>
+                        <button title="tinydb.storages.JSONStorage.__init__: path 2" onclick="location.hash = 'call-2'">2</button>
+                    </p>
+                    <div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">test_create_dirs</span><span class="p">():</span>
+    <span class="n">temp_dir</span> <span class="o">=</span> <span class="n">tempfile</span><span class="o">.</span><span class="n">gettempdir</span><span class="p">()</span>
+    <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+        <span class="n">dname</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">temp_dir</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">random</span><span class="o">.</span><span class="n">getrandbits</span><span class="p">(</span><span class="mi">20</span><span class="p">)))</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">dname</span><span class="p">):</span>
+            <span class="n">db_dir</span> <span class="o">=</span> <span class="n">dname</span>
+            <span class="n">db_file</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">db_dir</span><span class="p">,</span> <span class="s1">'db.json'</span><span class="p">)</span>
+            <span class="k">break</span>
+    <span class="k">with</span> <span class="n">pytest</span><span class="o">.</span><span class="n">raises</span><span class="p">(</span><span class="ne">IOError</span><span class="p">):</span>
+        <span class="n">JSONStorage</span><span class="p">(</span><span class="n">db_file</span><span class="p">)</span>
+    <span class="n">JSONStorage</span><span class="p">(</span><span class="n">db_file</span><span class="p">,</span> <span class="n">create_dirs</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+    <span class="k">assert</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">db_file</span><span class="p">)</span>
+    <span class="c1"># Use create_dirs with already existing directory</span>
+    <span class="n">JSONStorage</span><span class="p">(</span><span class="n">db_file</span><span class="p">,</span> <span class="n">create_dirs</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+    <span class="k">assert</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">db_file</span><span class="p">)</span>
+    <span class="n">os</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">db_file</span><span class="p">)</span>
+    <span class="n">os</span><span class="o">.</span><span class="n">rmdir</span><span class="p">(</span><span class="n">db_dir</span><span class="p">)</span>
+</pre></div>
+                    <span><a href="index.html">Home</a></span>
+                </div>
+            </div>
+            <hr>
+            <h3 id="call-1">tinydb.storages.JSONStorage.__init__ (2)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.95 (103/108)
+                </button>
+                <button>
+                    Path pos: 1 out of 4
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">path</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">create_dirs</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">access_mode</span><span class="o">=</span><span class="s1">'r+'</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span></span>
+<span class="num"><a href="#2">2</a></span><span><span class="w">        </span><span class="sd">"""</span></span>
+<span class="num"><a href="#3">3</a></span><span><span class="sd">        Create a new instance.</span></span>
+<span class="num"><a href="#4">4</a></span><span></span>
+<span class="num"><a href="#5">5</a></span><span><span class="sd">        Also creates the storage file, if it doesn't exist and the access mode</span></span>
+<span class="num"><a href="#6">6</a></span><span><span class="sd">        is appropriate for writing.</span></span>
+<span class="num"><a href="#7">7</a></span><span></span>
+<span class="num"><a href="#8">8</a></span><span><span class="sd">        **Note:** Using an access mode other than `r` or `r+` will probably</span></span>
+<span class="num"><a href="#9">9</a></span><span><span class="sd">        lead to data loss or data corruption!</span></span>
+<span class="num"><a href="#10">10</a></span><span></span>
+<span class="num"><a href="#11">11</a></span><span><span class="sd">        **Note:** **Never** pass untrusted or user-controlled code as ``kwargs``</span></span>
+<span class="num"><a href="#12">12</a></span><span><span class="sd">        members like ``cls`` or ``default`` will be called on every write</span></span>
+<span class="num"><a href="#13">13</a></span><span><span class="sd">        operation.</span></span>
+<span class="num"><a href="#14">14</a></span><span></span>
+<span class="num"><a href="#15">15</a></span><span><span class="sd">        :param path: Where to store the JSON data.</span></span>
+<span class="num"><a href="#16">16</a></span><span><span class="sd">        :param access_mode: mode in which the file is opened (r, r+)</span></span>
+<span class="num"><a href="#17">17</a></span><span><span class="sd">        :type access_mode: str</span></span>
+<span class="num"><a href="#18">18</a></span><span><span class="sd">        """</span></span>
+<span class="num"><a href="#19">19</a></span><span></span>
+<span class="num"><a href="#20">20</a></span><span class="full run">        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span></span>
+<span class="num"><a href="#21">21</a></span><span></span>
+<span class="num"><a href="#22">22</a></span><span class="full run">        <span class="bp">self</span><span class="o">.</span><span class="n">_mode</span> <span class="o">=</span> <span class="n">access_mode</span></span>
+<span class="num"><a href="#23">23</a></span><span class="full run">        <span class="bp">self</span><span class="o">.</span><span class="n">kwargs</span> <span class="o">=</span> <span class="n">kwargs</span></span>
+<span class="num"><a href="#24">24</a></span><span></span>
+<span class="num"><a href="#25">25</a></span><span class="full run">        <span class="k">if</span> <span class="n">access_mode</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="s1">'r'</span><span class="p">,</span> <span class="s1">'rb'</span><span class="p">,</span> <span class="s1">'r+'</span><span class="p">,</span> <span class="s1">'rb+'</span><span class="p">):</span></span>
+<span class="num"><a href="#26">26</a></span><span class="full not_run">            <span class="n">warnings</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span></span>
+<span class="num"><a href="#27">27</a></span><span class="full not_run">                <span class="s1">'Using an `access_mode` other than </span><span class="se">\'</span><span class="s1">r</span><span class="se">\'</span><span class="s1">, </span><span class="se">\'</span><span class="s1">rb</span><span class="se">\'</span><span class="s1">, </span><span class="se">\'</span><span class="s1">r+</span><span class="se">\'</span><span class="s1"> '</span></span>
+<span class="num"><a href="#28">28</a></span><span>                <span class="s1">'or </span><span class="se">\'</span><span class="s1">rb+</span><span class="se">\'</span><span class="s1"> can cause data loss or corruption'</span></span>
+<span class="num"><a href="#29">29</a></span><span>            <span class="p">)</span></span>
+<span class="num"><a href="#30">30</a></span><span></span>
+<span class="num"><a href="#31">31</a></span><span>        <span class="c1"># Create the file if it doesn't exist and creating is allowed by the</span></span>
+<span class="num"><a href="#32">32</a></span><span>        <span class="c1"># access mode</span></span>
+<span class="num"><a href="#33">33</a></span><span class="full run">        <span class="k">if</span> <span class="nb">any</span><span class="p">([</span><span class="n">character</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_mode</span> <span class="k">for</span> <span class="n">character</span> <span class="ow">in</span> <span class="p">(</span><span class="s1">'+'</span><span class="p">,</span> <span class="s1">'w'</span><span class="p">,</span> <span class="s1">'a'</span><span class="p">)]):</span>  <span class="c1"># any of the writing modes</span></span>
+<span class="num"><a href="#34">34</a></span><span class="full run">            <span class="n">touch</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">create_dirs</span><span class="o">=</span><span class="n">create_dirs</span><span class="p">)</span></span>
+<span class="num"><a href="#35">35</a></span><span></span>
+<span class="num"><a href="#36">36</a></span><span>        <span class="c1"># Open the file for reading/writing</span></span>
+<span class="num"><a href="#37">37</a></span><span class="full run">        <span class="bp">self</span><span class="o">.</span><span class="n">_handle</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_mode</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="n">encoding</span><span class="p">)</span></span>
+            </pre>
+            <hr>
+            <h3 id="call-2">tinydb.storages.JSONStorage.__init__ (1)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.02 (2/108)
+                </button>
+                <button>
+                    Path pos: 2 out of 4
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">path</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">create_dirs</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">access_mode</span><span class="o">=</span><span class="s1">'r+'</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span></span>
+<span class="num"><a href="#2">2</a></span><span><span class="w">        </span><span class="sd">"""</span></span>
+<span class="num"><a href="#3">3</a></span><span><span class="sd">        Create a new instance.</span></span>
+<span class="num"><a href="#4">4</a></span><span></span>
+<span class="num"><a href="#5">5</a></span><span><span class="sd">        Also creates the storage file, if it doesn't exist and the access mode</span></span>
+<span class="num"><a href="#6">6</a></span><span><span class="sd">        is appropriate for writing.</span></span>
+<span class="num"><a href="#7">7</a></span><span></span>
+<span class="num"><a href="#8">8</a></span><span><span class="sd">        **Note:** Using an access mode other than `r` or `r+` will probably</span></span>
+<span class="num"><a href="#9">9</a></span><span><span class="sd">        lead to data loss or data corruption!</span></span>
+<span class="num"><a href="#10">10</a></span><span></span>
+<span class="num"><a href="#11">11</a></span><span><span class="sd">        **Note:** **Never** pass untrusted or user-controlled code as ``kwargs``</span></span>
+<span class="num"><a href="#12">12</a></span><span><span class="sd">        members like ``cls`` or ``default`` will be called on every write</span></span>
+<span class="num"><a href="#13">13</a></span><span><span class="sd">        operation.</span></span>
+<span class="num"><a href="#14">14</a></span><span></span>
+<span class="num"><a href="#15">15</a></span><span><span class="sd">        :param path: Where to store the JSON data.</span></span>
+<span class="num"><a href="#16">16</a></span><span><span class="sd">        :param access_mode: mode in which the file is opened (r, r+)</span></span>
+<span class="num"><a href="#17">17</a></span><span><span class="sd">        :type access_mode: str</span></span>
+<span class="num"><a href="#18">18</a></span><span><span class="sd">        """</span></span>
+<span class="num"><a href="#19">19</a></span><span></span>
+<span class="num"><a href="#20">20</a></span><span class="full run">        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span></span>
+<span class="num"><a href="#21">21</a></span><span></span>
+<span class="num"><a href="#22">22</a></span><span class="full run">        <span class="bp">self</span><span class="o">.</span><span class="n">_mode</span> <span class="o">=</span> <span class="n">access_mode</span></span>
+<span class="num"><a href="#23">23</a></span><span class="full run">        <span class="bp">self</span><span class="o">.</span><span class="n">kwargs</span> <span class="o">=</span> <span class="n">kwargs</span></span>
+<span class="num"><a href="#24">24</a></span><span></span>
+<span class="num"><a href="#25">25</a></span><span class="full run">        <span class="k">if</span> <span class="n">access_mode</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="s1">'r'</span><span class="p">,</span> <span class="s1">'rb'</span><span class="p">,</span> <span class="s1">'r+'</span><span class="p">,</span> <span class="s1">'rb+'</span><span class="p">):</span></span>
+<span class="num"><a href="#26">26</a></span><span class="full not_run">            <span class="n">warnings</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span></span>
+<span class="num"><a href="#27">27</a></span><span class="full not_run">                <span class="s1">'Using an `access_mode` other than </span><span class="se">\'</span><span class="s1">r</span><span class="se">\'</span><span class="s1">, </span><span class="se">\'</span><span class="s1">rb</span><span class="se">\'</span><span class="s1">, </span><span class="se">\'</span><span class="s1">r+</span><span class="se">\'</span><span class="s1"> '</span></span>
+<span class="num"><a href="#28">28</a></span><span>                <span class="s1">'or </span><span class="se">\'</span><span class="s1">rb+</span><span class="se">\'</span><span class="s1"> can cause data loss or corruption'</span></span>
+<span class="num"><a href="#29">29</a></span><span>            <span class="p">)</span></span>
+<span class="num"><a href="#30">30</a></span><span></span>
+<span class="num"><a href="#31">31</a></span><span>        <span class="c1"># Create the file if it doesn't exist and creating is allowed by the</span></span>
+<span class="num"><a href="#32">32</a></span><span>        <span class="c1"># access mode</span></span>
+<span class="num"><a href="#33">33</a></span><span class="full run">        <span class="k">if</span> <span class="nb">any</span><span class="p">([</span><span class="n">character</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_mode</span> <span class="k">for</span> <span class="n">character</span> <span class="ow">in</span> <span class="p">(</span><span class="s1">'+'</span><span class="p">,</span> <span class="s1">'w'</span><span class="p">,</span> <span class="s1">'a'</span><span class="p">)]):</span>  <span class="c1"># any of the writing modes</span></span>
+<span class="num"><a href="#34">34</a></span><span class="full run">            <span class="n">touch</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">create_dirs</span><span class="o">=</span><span class="n">create_dirs</span><span class="p">)</span></span>
+<span class="num"><a href="#35">35</a></span><span></span>
+<span class="num"><a href="#36">36</a></span><span>        <span class="c1"># Open the file for reading/writing</span></span>
+<span class="num"><a href="#37">37</a></span><span class="full not_run">        <span class="bp">self</span><span class="o">.</span><span class="n">_handle</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_mode</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="n">encoding</span><span class="p">)</span></span>
+            </pre>
+        </div>
+    </div>
+</body>
+</html>

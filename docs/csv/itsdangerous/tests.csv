@@ -1,0 +1,2 @@
+"test_name","methods","paths","calls"
+"test_itsdangerous.test_timed.TestTimestampSigner.test_max_age","1","2","2"

@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <title>tests.test_funcutils_fb_py3.test_wraps_hide_wrapped</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=emulateIE7" />
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>&#128270;</text></svg>">
+    <link rel="stylesheet" href="highlight.css" type="text/css">
+</head>
+<body class="pyfile">
+    <div id="source">
+        <div class="highlight">
+            <div id="header">
+                <div class="content">
+                    <h1>Test: tests.test_funcutils_fb_py3.test_wraps_hide_wrapped</h1>
+                    <span>Methods: 1, </span>
+                    <span>Paths: 3, </span>
+                    <span>Calls: 4</span>
+                    <p>
+                        <button title="boltons.funcutils.update_wrapper: path 3" onclick="location.hash = 'call-1'">3</button>
+                        <button title="boltons.funcutils.update_wrapper: path 5" onclick="location.hash = 'call-2'">5</button>
+                        <button title="boltons.funcutils.update_wrapper: path 5" onclick="location.hash = 'call-3'">5</button>
+                    </p>
+                    <div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">test_wraps_hide_wrapped</span><span class="p">():</span>
+    <span class="n">new_func</span> <span class="o">=</span> <span class="n">wraps</span><span class="p">(</span><span class="n">wrappable_func</span><span class="p">,</span> <span class="n">injected</span><span class="o">=</span><span class="s1">'b'</span><span class="p">)(</span><span class="k">lambda</span> <span class="n">a</span><span class="p">:</span> <span class="n">wrappable_func</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="o">=</span><span class="mi">1</span><span class="p">))</span>
+    <span class="n">new_sig</span> <span class="o">=</span> <span class="n">inspect</span><span class="o">.</span><span class="n">signature</span><span class="p">(</span><span class="n">new_func</span><span class="p">,</span> <span class="n">follow_wrapped</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="k">assert</span> <span class="nb">list</span><span class="p">(</span><span class="n">new_sig</span><span class="o">.</span><span class="n">parameters</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span> <span class="o">==</span> <span class="p">[</span><span class="s1">'a'</span><span class="p">,</span> <span class="s1">'b'</span><span class="p">]</span>
+    <span class="n">new_func</span> <span class="o">=</span> <span class="n">wraps</span><span class="p">(</span><span class="n">wrappable_func</span><span class="p">,</span> <span class="n">injected</span><span class="o">=</span><span class="s1">'b'</span><span class="p">,</span> <span class="n">hide_wrapped</span><span class="o">=</span><span class="kc">True</span><span class="p">)(</span><span class="k">lambda</span> <span class="n">a</span><span class="p">:</span> <span class="n">wrappable_func</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="o">=</span><span class="mi">1</span><span class="p">))</span>
+    <span class="n">new_sig</span> <span class="o">=</span> <span class="n">inspect</span><span class="o">.</span><span class="n">signature</span><span class="p">(</span><span class="n">new_func</span><span class="p">,</span> <span class="n">follow_wrapped</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="k">assert</span> <span class="nb">list</span><span class="p">(</span><span class="n">new_sig</span><span class="o">.</span><span class="n">parameters</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span> <span class="o">==</span> <span class="p">[</span><span class="s1">'a'</span><span class="p">]</span>
+    <span class="n">new_func</span> <span class="o">=</span> <span class="n">wraps</span><span class="p">(</span><span class="n">wrappable_func</span><span class="p">,</span> <span class="n">injected</span><span class="o">=</span><span class="s1">'b'</span><span class="p">)(</span><span class="k">lambda</span> <span class="n">a</span><span class="p">:</span> <span class="n">wrappable_func</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="o">=</span><span class="mi">1</span><span class="p">))</span>
+    <span class="n">new_new_func</span> <span class="o">=</span> <span class="n">wraps</span><span class="p">(</span><span class="n">new_func</span><span class="p">,</span> <span class="n">injected</span><span class="o">=</span><span class="s1">'a'</span><span class="p">,</span> <span class="n">hide_wrapped</span><span class="o">=</span><span class="kc">True</span><span class="p">)(</span><span class="k">lambda</span><span class="p">:</span> <span class="n">new_func</span><span class="p">(</span><span class="n">a</span><span class="o">=</span><span class="mi">1</span><span class="p">))</span>
+    <span class="n">new_new_sig</span> <span class="o">=</span> <span class="n">inspect</span><span class="o">.</span><span class="n">signature</span><span class="p">(</span><span class="n">new_new_func</span><span class="p">,</span> <span class="n">follow_wrapped</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">new_new_sig</span><span class="o">.</span><span class="n">parameters</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span>
+</pre></div>
+                    <span><a href="index.html">Home</a></span>
+                </div>
+            </div>
+            <hr>
+            <h3 id="call-1">boltons.funcutils.update_wrapper (2)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.07 (3/44)
+                </button>
+                <button>
+                    Path pos: 3 out of 14
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">update_wrapper</span><span class="p">(</span><span class="n">wrapper</span><span class="p">,</span> <span class="n">func</span><span class="p">,</span> <span class="n">injected</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">expected</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">build_from</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="o">**</span><span class="n">kw</span><span class="p">):</span></span>
+<span class="num"><a href="#2">2</a></span><span><span class="w">    </span><span class="sd">"""Modeled after the built-in :func:`functools.update_wrapper`,</span></span>
+<span class="num"><a href="#3">3</a></span><span><span class="sd">    this function is used to make your wrapper function reflect the</span></span>
+<span class="num"><a href="#4">4</a></span><span><span class="sd">    wrapped function's:</span></span>
+<span class="num"><a href="#5">5</a></span><span></span>
+<span class="num"><a href="#6">6</a></span><span><span class="sd">      * Name</span></span>
+<span class="num"><a href="#7">7</a></span><span><span class="sd">      * Documentation</span></span>
+<span class="num"><a href="#8">8</a></span><span><span class="sd">      * Module</span></span>
+<span class="num"><a href="#9">9</a></span><span><span class="sd">      * Signature</span></span>
+<span class="num"><a href="#10">10</a></span><span></span>
+<span class="num"><a href="#11">11</a></span><span><span class="sd">    The built-in :func:`functools.update_wrapper` copies the first three, but</span></span>
+<span class="num"><a href="#12">12</a></span><span><span class="sd">    does not copy the signature. This version of ``update_wrapper`` can copy</span></span>
+<span class="num"><a href="#13">13</a></span><span><span class="sd">    the inner function's signature exactly, allowing seamless usage</span></span>
+<span class="num"><a href="#14">14</a></span><span><span class="sd">    and :mod:`introspection &lt;inspect&gt;`. Usage is identical to the</span></span>
+<span class="num"><a href="#15">15</a></span><span><span class="sd">    built-in version::</span></span>
+<span class="num"><a href="#16">16</a></span><span></span>
+<span class="num"><a href="#17">17</a></span><span><span class="sd">        &gt;&gt;&gt; from boltons.funcutils import update_wrapper</span></span>
+<span class="num"><a href="#18">18</a></span><span><span class="sd">        &gt;&gt;&gt;</span></span>
+<span class="num"><a href="#19">19</a></span><span><span class="sd">        &gt;&gt;&gt; def print_return(func):</span></span>
+<span class="num"><a href="#20">20</a></span><span><span class="sd">        ...     def wrapper(*args, **kwargs):</span></span>
+<span class="num"><a href="#21">21</a></span><span><span class="sd">        ...         ret = func(*args, **kwargs)</span></span>
+<span class="num"><a href="#22">22</a></span><span><span class="sd">        ...         print(ret)</span></span>
+<span class="num"><a href="#23">23</a></span><span><span class="sd">        ...         return ret</span></span>
+<span class="num"><a href="#24">24</a></span><span><span class="sd">        ...     return update_wrapper(wrapper, func)</span></span>
+<span class="num"><a href="#25">25</a></span><span><span class="sd">        ...</span></span>
+<span class="num"><a href="#26">26</a></span><span><span class="sd">        &gt;&gt;&gt; @print_return</span></span>
+<span class="num"><a href="#27">27</a></span><span><span class="sd">        ... def example():</span></span>
+<span class="num"><a href="#28">28</a></span><span><span class="sd">        ...     '''docstring'''</span></span>
+<span class="num"><a href="#29">29</a></span><span><span class="sd">        ...     return 'example return value'</span></span>
+<span class="num"><a href="#30">30</a></span><span><span class="sd">        &gt;&gt;&gt;</span></span>
+<span class="num"><a href="#31">31</a></span><span><span class="sd">        &gt;&gt;&gt; val = example()</span></span>
+<span class="num"><a href="#32">32</a></span><span><span class="sd">        example return value</span></span>
+<span class="num"><a href="#33">33</a></span><span><span class="sd">        &gt;&gt;&gt; example.__name__</span></span>
+<span class="num"><a href="#34">34</a></span><span><span class="sd">        'example'</span></span>
+<span class="num"><a href="#35">35</a></span><span><span class="sd">        &gt;&gt;&gt; example.__doc__</span></span>
+<span class="num"><a href="#36">36</a></span><span><span class="sd">        'docstring'</span></span>
+<span class="num"><a href="#37">37</a></span><span></span>
+<span class="num"><a href="#38">38</a></span><span><span class="sd">    In addition, the boltons version of update_wrapper supports</span></span>
+<span class="num"><a href="#39">39</a></span><span><span class="sd">    modifying the outer signature. By passing a list of</span></span>
+<span class="num"><a href="#40">40</a></span><span><span class="sd">    *injected* argument names, those arguments will be removed from</span></span>
+<span class="num"><a href="#41">41</a></span><span><span class="sd">    the outer wrapper's signature, allowing your decorator to provide</span></span>
+<span class="num"><a href="#42">42</a></span><span><span class="sd">    arguments that aren't passed in.</span></span>
+<span class="num"><a href="#43">43</a></span><span></span>
+<span class="num"><a href="#44">44</a></span><span><span class="sd">    Args:</span></span>
+<span class="num"><a href="#45">45</a></span><span></span>
+<span class="num"><a href="#46">46</a></span><span><span class="sd">        wrapper (function) : The callable to which the attributes of</span></span>
+<span class="num"><a href="#47">47</a></span><span><span class="sd">            *func* are to be copied.</span></span>
+<span class="num"><a href="#48">48</a></span><span><span class="sd">        func (function): The callable whose attributes are to be copied.</span></span>
+<span class="num"><a href="#49">49</a></span><span><span class="sd">        injected (list): An optional list of argument names which</span></span>
+<span class="num"><a href="#50">50</a></span><span><span class="sd">            should not appear in the new wrapper's signature.</span></span>
+<span class="num"><a href="#51">51</a></span><span><span class="sd">        expected (list): An optional list of argument names (or (name,</span></span>
+<span class="num"><a href="#52">52</a></span><span><span class="sd">            default) pairs, or (name, default, kwonly) triples)</span></span>
+<span class="num"><a href="#53">53</a></span><span><span class="sd">            representing new arguments introduced by the wrapper (the</span></span>
+<span class="num"><a href="#54">54</a></span><span><span class="sd">            opposite of *injected*). Pass ``kwonly=True`` in a triple</span></span>
+<span class="num"><a href="#55">55</a></span><span><span class="sd">            to add a keyword-only argument. See</span></span>
+<span class="num"><a href="#56">56</a></span><span><span class="sd">            :meth:`FunctionBuilder.add_arg()` for more details.</span></span>
+<span class="num"><a href="#57">57</a></span><span><span class="sd">        build_from (function): The callable from which the new wrapper</span></span>
+<span class="num"><a href="#58">58</a></span><span><span class="sd">            is built. Defaults to *func*, unless *wrapper* is partial object</span></span>
+<span class="num"><a href="#59">59</a></span><span><span class="sd">            built from *func*, in which case it defaults to *wrapper*.</span></span>
+<span class="num"><a href="#60">60</a></span><span><span class="sd">            Useful in some specific cases where *wrapper* and *func* have the</span></span>
+<span class="num"><a href="#61">61</a></span><span><span class="sd">            same arguments but differ on which are keyword-only and positional-only.</span></span>
+<span class="num"><a href="#62">62</a></span><span><span class="sd">        update_dict (bool): Whether to copy other, non-standard</span></span>
+<span class="num"><a href="#63">63</a></span><span><span class="sd">            attributes of *func* over to the wrapper. Defaults to True.</span></span>
+<span class="num"><a href="#64">64</a></span><span><span class="sd">        inject_to_varkw (bool): Ignore missing arguments when a</span></span>
+<span class="num"><a href="#65">65</a></span><span><span class="sd">            ``**kwargs``-type catch-all is present. Defaults to True.</span></span>
+<span class="num"><a href="#66">66</a></span><span><span class="sd">        hide_wrapped (bool): Remove reference to the wrapped function(s)</span></span>
+<span class="num"><a href="#67">67</a></span><span><span class="sd">            in the updated function.</span></span>
+<span class="num"><a href="#68">68</a></span><span></span>
+<span class="num"><a href="#69">69</a></span><span><span class="sd">    In opposition to the built-in :func:`functools.update_wrapper` bolton's</span></span>
+<span class="num"><a href="#70">70</a></span><span><span class="sd">    version returns a copy of the function and does not modify anything in place.</span></span>
+<span class="num"><a href="#71">71</a></span><span><span class="sd">    For more in-depth wrapping of functions, see the</span></span>
+<span class="num"><a href="#72">72</a></span><span><span class="sd">    :class:`FunctionBuilder` type, on which update_wrapper was built.</span></span>
+<span class="num"><a href="#73">73</a></span><span><span class="sd">    """</span></span>
+<span class="num"><a href="#74">74</a></span><span class="full run">    <span class="k">if</span> <span class="n">injected</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span></span>
+<span class="num"><a href="#75">75</a></span><span class="full not_run">        <span class="n">injected</span> <span class="o">=</span> <span class="p">[]</span></span>
+<span class="num"><a href="#76">76</a></span><span class="full run">    <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">injected</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span></span>
+<span class="num"><a href="#77">77</a></span><span class="full run">        <span class="n">injected</span> <span class="o">=</span> <span class="p">[</span><span class="n">injected</span><span class="p">]</span></span>
+<span class="num"><a href="#78">78</a></span><span>    <span class="k">else</span><span class="p">:</span></span>
+<span class="num"><a href="#79">79</a></span><span class="full not_run">        <span class="n">injected</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">injected</span><span class="p">)</span></span>
+<span class="num"><a href="#80">80</a></span><span></span>
+<span class="num"><a href="#81">81</a></span><span class="full run">    <span class="n">expected_items</span> <span class="o">=</span> <span class="n">_parse_wraps_expected</span><span class="p">(</span><span class="n">expected</span><span class="p">)</span></span>
+<span class="num"><a href="#82">82</a></span><span></span>
+<span class="num"><a href="#83">83</a></span><span class="full run">    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">func</span><span class="p">,</span> <span class="p">(</span><span class="nb">classmethod</span><span class="p">,</span> <span class="nb">staticmethod</span><span class="p">)):</span></span>
+<span class="num"><a href="#84">84</a></span><span class="full not_run">        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s1">'wraps does not support wrapping classmethods and'</span></span>
+<span class="num"><a href="#85">85</a></span><span>                        <span class="s1">' staticmethods, change the order of wrapping to'</span></span>
+<span class="num"><a href="#86">86</a></span><span>                        <span class="s1">' wrap the underlying function: </span><span class="si">%r</span><span class="s1">'</span></span>
+<span class="num"><a href="#87">87</a></span><span class="full not_run">                        <span class="o">%</span> <span class="p">(</span><span class="nb">getattr</span><span class="p">(</span><span class="n">func</span><span class="p">,</span> <span class="s1">'__func__'</span><span class="p">,</span> <span class="kc">None</span><span class="p">),))</span></span>
+<span class="num"><a href="#88">88</a></span><span></span>
+<span class="num"><a href="#89">89</a></span><span class="full run">    <span class="n">update_dict</span> <span class="o">=</span> <span class="n">kw</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s1">'update_dict'</span><span class="p">,</span> <span class="kc">True</span><span class="p">)</span></span>
+<span class="num"><a href="#90">90</a></span><span class="full run">    <span class="n">inject_to_varkw</span> <span class="o">=</span> <span class="n">kw</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s1">'inject_to_varkw'</span><span class="p">,</span> <span class="kc">True</span><span class="p">)</span></span>
+<span class="num"><a href="#91">91</a></span><span class="full run">    <span class="n">hide_wrapped</span> <span class="o">=</span> <span class="n">kw</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s1">'hide_wrapped'</span><span class="p">,</span> <span class="kc">False</span><span class="p">)</span></span>
+<span class="num"><a href="#92">92</a></span><span class="full run">    <span class="k">if</span> <span class="n">kw</span><span class="p">:</span></span>
+<span class="num"><a href="#93">93</a></span><span class="full not_run">        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s1">'unexpected kwargs: </span><span class="si">%r</span><span class="s1">'</span> <span class="o">%</span> <span class="n">kw</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span></span>
+<span class="num"><a href="#94">94</a></span><span></span>
+<span class="num"><a href="#95">95</a></span><span class="full run">    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">wrapper</span><span class="p">,</span> <span class="n">functools</span><span class="o">.</span><span class="n">partial</span><span class="p">)</span> <span class="ow">and</span> <span class="n">func</span> <span class="ow">is</span> <span class="n">wrapper</span><span class="o">.</span><span class="n">func</span><span class="p">:</span></span>
+<span class="num"><a href="#96">96</a></span><span class="full not_run">        <span class="n">build_from</span> <span class="o">=</span> <span class="n">build_from</span> <span class="ow">or</span> <span class="n">wrapper</span></span>
+<span class="num"><a href="#97">97</a></span><span></span>
+<span class="num"><a href="#98">98</a></span><span class="full run">    <span class="n">fb</span> <span class="o">=</span> <span class="n">FunctionBuilder</span><span class="o">.</span><span class="n">from_func</span><span class="p">(</span><span class="n">build_from</span> <span class="ow">or</span> <span class="n">func</span><span class="p">)</span></span>
+<span class="num"><a href="#99">99</a></span><span></span>
+<span class="num"><a href="#100">100</a></span><span class="full run">    <span class="k">for</span> <span class="n">arg</span> <span class="ow">in</span> <span class="n">injected</span><span class="p">:</span></span>
+<span class="num"><a href="#101">101</a></span><span class="full run">        <span class="k">try</span><span class="p">:</span></span>
+<span class="num"><a href="#102">102</a></span><span class="full run">            <span class="n">fb</span><span class="o">.</span><span class="n">remove_arg</span><span class="p">(</span><span class="n">arg</span><span class="p">)</span></span>
+<span class="num"><a href="#103">103</a></span><span class="full not_run">        <span class="k">except</span> <span class="n">MissingArgument</span><span class="p">:</span></span>
+<span class="num"><a href="#104">104</a></span><span class="full not_run">            <span class="k">if</span> <span class="n">inject_to_varkw</span> <span class="ow">and</span> <span class="n">fb</span><span class="o">.</span><span class="n">varkw</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span></span>
+<span class="num"><a href="#105">105</a></span><span class="full not_run">                <span class="k">continue</span>  <span class="c1"># keyword arg will be caught by the varkw</span></span>
+<span class="num"><a href="#106">106</a></span><span class="full not_run">            <span class="k">raise</span></span>
+<span class="num"><a href="#107">107</a></span><span></span>
+<span class="num"><a href="#108">108</a></span><span class="full run">    <span class="k">for</span> <span class="n">arg</span><span class="p">,</span> <span class="n">default</span><span class="p">,</span> <span class="n">kwonly</span> <span class="ow">in</span> <span class="n">expected_items</span><span class="p">:</span></span>
+<span class="num"><a href="#109">109</a></span><span class="full not_run">        <span class="n">fb</span><span class="o">.</span><span class="n">add_arg</span><span class="p">(</span><span class="n">arg</span><span class="p">,</span> <span class="n">default</span><span class="p">,</span> <span class="n">kwonly</span><span class="o">=</span><span class="n">kwonly</span><span class="p">)</span>  <span class="c1"># may raise ExistingArgument</span></span>
+<span class="num"><a href="#110">110</a></span><span></span>
+<span class="num"><a href="#111">111</a></span><span class="full run">    <span class="n">invocation_str</span> <span class="o">=</span> <span class="n">fb</span><span class="o">.</span><span class="n">get_invocation_str</span><span class="p">(</span><span class="n">target</span><span class="o">=</span><span class="n">wrapper</span><span class="p">)</span></span>
+<span class="num"><a href="#112">112</a></span><span class="full run">    <span class="k">if</span> <span class="n">fb</span><span class="o">.</span><span class="n">is_async</span><span class="p">:</span></span>
+<span class="num"><a href="#113">113</a></span><span class="full not_run">        <span class="n">fb</span><span class="o">.</span><span class="n">body</span> <span class="o">=</span> <span class="s1">'return await _call(</span><span class="si">%s</span><span class="s1">)'</span> <span class="o">%</span> <span class="n">invocation_str</span></span>
+<span class="num"><a href="#114">114</a></span><span>    <span class="k">else</span><span class="p">:</span></span>
+<span class="num"><a href="#115">115</a></span><span class="full run">        <span class="n">fb</span><span class="o">.</span><span class="n">body</span> <span class="o">=</span> <span class="s1">'return _call(</span><span class="si">%s</span><span class="s1">)'</span> <span class="o">%</span> <span class="n">invocation_str</span></span>
+<span class="num"><a href="#116">116</a></span><span></span>
+<span class="num"><a href="#117">117</a></span><span class="full run">    <span class="n">execdict</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">_call</span><span class="o">=</span><span class="n">wrapper</span><span class="p">,</span> <span class="n">_func</span><span class="o">=</span><span class="n">func</span><span class="p">)</span></span>
+<span class="num"><a href="#118">118</a></span><span class="full run">    <span class="n">fully_wrapped</span> <span class="o">=</span> <span class="n">fb</span><span class="o">.</span><span class="n">get_func</span><span class="p">(</span><span class="n">execdict</span><span class="p">,</span> <span class="n">with_dict</span><span class="o">=</span><span class="n">update_dict</span><span class="p">)</span></span>
+<span class="num"><a href="#119">119</a></span><span></span>
+<span class="num"><a href="#120">120</a></span><span class="full run">    <span class="k">if</span> <span class="n">hide_wrapped</span> <span class="ow">and</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">fully_wrapped</span><span class="p">,</span> <span class="s1">'__wrapped__'</span><span class="p">):</span></span>
+<span class="num"><a href="#121">121</a></span><span class="full not_run">        <span class="k">del</span> <span class="n">fully_wrapped</span><span class="o">.</span><span class="vm">__dict__</span><span class="p">[</span><span class="s1">'__wrapped__'</span><span class="p">]</span></span>
+<span class="num"><a href="#122">122</a></span><span class="full run">    <span class="k">elif</span> <span class="ow">not</span> <span class="n">hide_wrapped</span><span class="p">:</span></span>
+<span class="num"><a href="#123">123</a></span><span class="full run">        <span class="n">fully_wrapped</span><span class="o">.</span><span class="n">__wrapped__</span> <span class="o">=</span> <span class="n">func</span>  <span class="c1"># ref to the original function (#115)</span></span>
+<span class="num"><a href="#124">124</a></span><span></span>
+<span class="num"><a href="#125">125</a></span><span class="full run">    <span class="k">return</span> <span class="n">fully_wrapped</span></span>
+            </pre>
+            <hr>
+            <h3 id="call-2">boltons.funcutils.update_wrapper (1)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.02 (1/44)
+                </button>
+                <button>
+                    Path pos: 5 out of 14
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">update_wrapper</span><span class="p">(</span><span class="n">wrapper</span><span class="p">,</span> <span class="n">func</span><span class="p">,</span> <span class="n">injected</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">expected</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">build_from</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="o">**</span><span class="n">kw</span><span class="p">):</span></span>
+<span class="num"><a href="#2">2</a></span><span><span class="w">    </span><span class="sd">"""Modeled after the built-in :func:`functools.update_wrapper`,</span></span>
+<span class="num"><a href="#3">3</a></span><span><span class="sd">    this function is used to make your wrapper function reflect the</span></span>
+<span class="num"><a href="#4">4</a></span><span><span class="sd">    wrapped function's:</span></span>
+<span class="num"><a href="#5">5</a></span><span></span>
+<span class="num"><a href="#6">6</a></span><span><span class="sd">      * Name</span></span>
+<span class="num"><a href="#7">7</a></span><span><span class="sd">      * Documentation</span></span>
+<span class="num"><a href="#8">8</a></span><span><span class="sd">      * Module</span></span>
+<span class="num"><a href="#9">9</a></span><span><span class="sd">      * Signature</span></span>
+<span class="num"><a href="#10">10</a></span><span></span>
+<span class="num"><a href="#11">11</a></span><span><span class="sd">    The built-in :func:`functools.update_wrapper` copies the first three, but</span></span>
+<span class="num"><a href="#12">12</a></span><span><span class="sd">    does not copy the signature. This version of ``update_wrapper`` can copy</span></span>
+<span class="num"><a href="#13">13</a></span><span><span class="sd">    the inner function's signature exactly, allowing seamless usage</span></span>
+<span class="num"><a href="#14">14</a></span><span><span class="sd">    and :mod:`introspection &lt;inspect&gt;`. Usage is identical to the</span></span>
+<span class="num"><a href="#15">15</a></span><span><span class="sd">    built-in version::</span></span>
+<span class="num"><a href="#16">16</a></span><span></span>
+<span class="num"><a href="#17">17</a></span><span><span class="sd">        &gt;&gt;&gt; from boltons.funcutils import update_wrapper</span></span>
+<span class="num"><a href="#18">18</a></span><span><span class="sd">        &gt;&gt;&gt;</span></span>
+<span class="num"><a href="#19">19</a></span><span><span class="sd">        &gt;&gt;&gt; def print_return(func):</span></span>
+<span class="num"><a href="#20">20</a></span><span><span class="sd">        ...     def wrapper(*args, **kwargs):</span></span>
+<span class="num"><a href="#21">21</a></span><span><span class="sd">        ...         ret = func(*args, **kwargs)</span></span>
+<span class="num"><a href="#22">22</a></span><span><span class="sd">        ...         print(ret)</span></span>
+<span class="num"><a href="#23">23</a></span><span><span class="sd">        ...         return ret</span></span>
+<span class="num"><a href="#24">24</a></span><span><span class="sd">        ...     return update_wrapper(wrapper, func)</span></span>
+<span class="num"><a href="#25">25</a></span><span><span class="sd">        ...</span></span>
+<span class="num"><a href="#26">26</a></span><span><span class="sd">        &gt;&gt;&gt; @print_return</span></span>
+<span class="num"><a href="#27">27</a></span><span><span class="sd">        ... def example():</span></span>
+<span class="num"><a href="#28">28</a></span><span><span class="sd">        ...     '''docstring'''</span></span>
+<span class="num"><a href="#29">29</a></span><span><span class="sd">        ...     return 'example return value'</span></span>
+<span class="num"><a href="#30">30</a></span><span><span class="sd">        &gt;&gt;&gt;</span></span>
+<span class="num"><a href="#31">31</a></span><span><span class="sd">        &gt;&gt;&gt; val = example()</span></span>
+<span class="num"><a href="#32">32</a></span><span><span class="sd">        example return value</span></span>
+<span class="num"><a href="#33">33</a></span><span><span class="sd">        &gt;&gt;&gt; example.__name__</span></span>
+<span class="num"><a href="#34">34</a></span><span><span class="sd">        'example'</span></span>
+<span class="num"><a href="#35">35</a></span><span><span class="sd">        &gt;&gt;&gt; example.__doc__</span></span>
+<span class="num"><a href="#36">36</a></span><span><span class="sd">        'docstring'</span></span>
+<span class="num"><a href="#37">37</a></span><span></span>
+<span class="num"><a href="#38">38</a></span><span><span class="sd">    In addition, the boltons version of update_wrapper supports</span></span>
+<span class="num"><a href="#39">39</a></span><span><span class="sd">    modifying the outer signature. By passing a list of</span></span>
+<span class="num"><a href="#40">40</a></span><span><span class="sd">    *injected* argument names, those arguments will be removed from</span></span>
+<span class="num"><a href="#41">41</a></span><span><span class="sd">    the outer wrapper's signature, allowing your decorator to provide</span></span>
+<span class="num"><a href="#42">42</a></span><span><span class="sd">    arguments that aren't passed in.</span></span>
+<span class="num"><a href="#43">43</a></span><span></span>
+<span class="num"><a href="#44">44</a></span><span><span class="sd">    Args:</span></span>
+<span class="num"><a href="#45">45</a></span><span></span>
+<span class="num"><a href="#46">46</a></span><span><span class="sd">        wrapper (function) : The callable to which the attributes of</span></span>
+<span class="num"><a href="#47">47</a></span><span><span class="sd">            *func* are to be copied.</span></span>
+<span class="num"><a href="#48">48</a></span><span><span class="sd">        func (function): The callable whose attributes are to be copied.</span></span>
+<span class="num"><a href="#49">49</a></span><span><span class="sd">        injected (list): An optional list of argument names which</span></span>
+<span class="num"><a href="#50">50</a></span><span><span class="sd">            should not appear in the new wrapper's signature.</span></span>
+<span class="num"><a href="#51">51</a></span><span><span class="sd">        expected (list): An optional list of argument names (or (name,</span></span>
+<span class="num"><a href="#52">52</a></span><span><span class="sd">            default) pairs, or (name, default, kwonly) triples)</span></span>
+<span class="num"><a href="#53">53</a></span><span><span class="sd">            representing new arguments introduced by the wrapper (the</span></span>
+<span class="num"><a href="#54">54</a></span><span><span class="sd">            opposite of *injected*). Pass ``kwonly=True`` in a triple</span></span>
+<span class="num"><a href="#55">55</a></span><span><span class="sd">            to add a keyword-only argument. See</span></span>
+<span class="num"><a href="#56">56</a></span><span><span class="sd">            :meth:`FunctionBuilder.add_arg()` for more details.</span></span>
+<span class="num"><a href="#57">57</a></span><span><span class="sd">        build_from (function): The callable from which the new wrapper</span></span>
+<span class="num"><a href="#58">58</a></span><span><span class="sd">            is built. Defaults to *func*, unless *wrapper* is partial object</span></span>
+<span class="num"><a href="#59">59</a></span><span><span class="sd">            built from *func*, in which case it defaults to *wrapper*.</span></span>
+<span class="num"><a href="#60">60</a></span><span><span class="sd">            Useful in some specific cases where *wrapper* and *func* have the</span></span>
+<span class="num"><a href="#61">61</a></span><span><span class="sd">            same arguments but differ on which are keyword-only and positional-only.</span></span>
+<span class="num"><a href="#62">62</a></span><span><span class="sd">        update_dict (bool): Whether to copy other, non-standard</span></span>
+<span class="num"><a href="#63">63</a></span><span><span class="sd">            attributes of *func* over to the wrapper. Defaults to True.</span></span>
+<span class="num"><a href="#64">64</a></span><span><span class="sd">        inject_to_varkw (bool): Ignore missing arguments when a</span></span>
+<span class="num"><a href="#65">65</a></span><span><span class="sd">            ``**kwargs``-type catch-all is present. Defaults to True.</span></span>
+<span class="num"><a href="#66">66</a></span><span><span class="sd">        hide_wrapped (bool): Remove reference to the wrapped function(s)</span></span>
+<span class="num"><a href="#67">67</a></span><span><span class="sd">            in the updated function.</span></span>
+<span class="num"><a href="#68">68</a></span><span></span>
+<span class="num"><a href="#69">69</a></span><span><span class="sd">    In opposition to the built-in :func:`functools.update_wrapper` bolton's</span></span>
+<span class="num"><a href="#70">70</a></span><span><span class="sd">    version returns a copy of the function and does not modify anything in place.</span></span>
+<span class="num"><a href="#71">71</a></span><span><span class="sd">    For more in-depth wrapping of functions, see the</span></span>
+<span class="num"><a href="#72">72</a></span><span><span class="sd">    :class:`FunctionBuilder` type, on which update_wrapper was built.</span></span>
+<span class="num"><a href="#73">73</a></span><span><span class="sd">    """</span></span>
+<span class="num"><a href="#74">74</a></span><span class="full run">    <span class="k">if</span> <span class="n">injected</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span></span>
+<span class="num"><a href="#75">75</a></span><span class="full not_run">        <span class="n">injected</span> <span class="o">=</span> <span class="p">[]</span></span>
+<span class="num"><a href="#76">76</a></span><span class="full run">    <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">injected</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span></span>
+<span class="num"><a href="#77">77</a></span><span class="full run">        <span class="n">injected</span> <span class="o">=</span> <span class="p">[</span><span class="n">injected</span><span class="p">]</span></span>
+<span class="num"><a href="#78">78</a></span><span>    <span class="k">else</span><span class="p">:</span></span>
+<span class="num"><a href="#79">79</a></span><span class="full not_run">        <span class="n">injected</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">injected</span><span class="p">)</span></span>
+<span class="num"><a href="#80">80</a></span><span></span>
+<span class="num"><a href="#81">81</a></span><span class="full run">    <span class="n">expected_items</span> <span class="o">=</span> <span class="n">_parse_wraps_expected</span><span class="p">(</span><span class="n">expected</span><span class="p">)</span></span>
+<span class="num"><a href="#82">82</a></span><span></span>
+<span class="num"><a href="#83">83</a></span><span class="full run">    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">func</span><span class="p">,</span> <span class="p">(</span><span class="nb">classmethod</span><span class="p">,</span> <span class="nb">staticmethod</span><span class="p">)):</span></span>
+<span class="num"><a href="#84">84</a></span><span class="full not_run">        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s1">'wraps does not support wrapping classmethods and'</span></span>
+<span class="num"><a href="#85">85</a></span><span>                        <span class="s1">' staticmethods, change the order of wrapping to'</span></span>
+<span class="num"><a href="#86">86</a></span><span>                        <span class="s1">' wrap the underlying function: </span><span class="si">%r</span><span class="s1">'</span></span>
+<span class="num"><a href="#87">87</a></span><span class="full not_run">                        <span class="o">%</span> <span class="p">(</span><span class="nb">getattr</span><span class="p">(</span><span class="n">func</span><span class="p">,</span> <span class="s1">'__func__'</span><span class="p">,</span> <span class="kc">None</span><span class="p">),))</span></span>
+<span class="num"><a href="#88">88</a></span><span></span>
+<span class="num"><a href="#89">89</a></span><span class="full run">    <span class="n">update_dict</span> <span class="o">=</span> <span class="n">kw</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s1">'update_dict'</span><span class="p">,</span> <span class="kc">True</span><span class="p">)</span></span>
+<span class="num"><a href="#90">90</a></span><span class="full run">    <span class="n">inject_to_varkw</span> <span class="o">=</span> <span class="n">kw</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s1">'inject_to_varkw'</span><span class="p">,</span> <span class="kc">True</span><span class="p">)</span></span>
+<span class="num"><a href="#91">91</a></span><span class="full run">    <span class="n">hide_wrapped</span> <span class="o">=</span> <span class="n">kw</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s1">'hide_wrapped'</span><span class="p">,</span> <span class="kc">False</span><span class="p">)</span></span>
+<span class="num"><a href="#92">92</a></span><span class="full run">    <span class="k">if</span> <span class="n">kw</span><span class="p">:</span></span>
+<span class="num"><a href="#93">93</a></span><span class="full not_run">        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s1">'unexpected kwargs: </span><span class="si">%r</span><span class="s1">'</span> <span class="o">%</span> <span class="n">kw</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span></span>
+<span class="num"><a href="#94">94</a></span><span></span>
+<span class="num"><a href="#95">95</a></span><span class="full run">    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">wrapper</span><span class="p">,</span> <span class="n">functools</span><span class="o">.</span><span class="n">partial</span><span class="p">)</span> <span class="ow">and</span> <span class="n">func</span> <span class="ow">is</span> <span class="n">wrapper</span><span class="o">.</span><span class="n">func</span><span class="p">:</span></span>
+<span class="num"><a href="#96">96</a></span><span class="full not_run">        <span class="n">build_from</span> <span class="o">=</span> <span class="n">build_from</span> <span class="ow">or</span> <span class="n">wrapper</span></span>
+<span class="num"><a href="#97">97</a></span><span></span>
+<span class="num"><a href="#98">98</a></span><span class="full run">    <span class="n">fb</span> <span class="o">=</span> <span class="n">FunctionBuilder</span><span class="o">.</span><span class="n">from_func</span><span class="p">(</span><span class="n">build_from</span> <span class="ow">or</span> <span class="n">func</span><span class="p">)</span></span>
+<span class="num"><a href="#99">99</a></span><span></span>
+<span class="num"><a href="#100">100</a></span><span class="full run">    <span class="k">for</span> <span class="n">arg</span> <span class="ow">in</span> <span class="n">injected</span><span class="p">:</span></span>
+<span class="num"><a href="#101">101</a></span><span class="full run">        <span class="k">try</span><span class="p">:</span></span>
+<span class="num"><a href="#102">102</a></span><span class="full run">            <span class="n">fb</span><span class="o">.</span><span class="n">remove_arg</span><span class="p">(</span><span class="n">arg</span><span class="p">)</span></span>
+<span class="num"><a href="#103">103</a></span><span class="full not_run">        <span class="k">except</span> <span class="n">MissingArgument</span><span class="p">:</span></span>
+<span class="num"><a href="#104">104</a></span><span class="full not_run">            <span class="k">if</span> <span class="n">inject_to_varkw</span> <span class="ow">and</span> <span class="n">fb</span><span class="o">.</span><span class="n">varkw</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span></span>
+<span class="num"><a href="#105">105</a></span><span class="full not_run">                <span class="k">continue</span>  <span class="c1"># keyword arg will be caught by the varkw</span></span>
+<span class="num"><a href="#106">106</a></span><span class="full not_run">            <span class="k">raise</span></span>
+<span class="num"><a href="#107">107</a></span><span></span>
+<span class="num"><a href="#108">108</a></span><span class="full run">    <span class="k">for</span> <span class="n">arg</span><span class="p">,</span> <span class="n">default</span><span class="p">,</span> <span class="n">kwonly</span> <span class="ow">in</span> <span class="n">expected_items</span><span class="p">:</span></span>
+<span class="num"><a href="#109">109</a></span><span class="full not_run">        <span class="n">fb</span><span class="o">.</span><span class="n">add_arg</span><span class="p">(</span><span class="n">arg</span><span class="p">,</span> <span class="n">default</span><span class="p">,</span> <span class="n">kwonly</span><span class="o">=</span><span class="n">kwonly</span><span class="p">)</span>  <span class="c1"># may raise ExistingArgument</span></span>
+<span class="num"><a href="#110">110</a></span><span></span>
+<span class="num"><a href="#111">111</a></span><span class="full run">    <span class="n">invocation_str</span> <span class="o">=</span> <span class="n">fb</span><span class="o">.</span><span class="n">get_invocation_str</span><span class="p">(</span><span class="n">target</span><span class="o">=</span><span class="n">wrapper</span><span class="p">)</span></span>
+<span class="num"><a href="#112">112</a></span><span class="full run">    <span class="k">if</span> <span class="n">fb</span><span class="o">.</span><span class="n">is_async</span><span class="p">:</span></span>
+<span class="num"><a href="#113">113</a></span><span class="full not_run">        <span class="n">fb</span><span class="o">.</span><span class="n">body</span> <span class="o">=</span> <span class="s1">'return await _call(</span><span class="si">%s</span><span class="s1">)'</span> <span class="o">%</span> <span class="n">invocation_str</span></span>
+<span class="num"><a href="#114">114</a></span><span>    <span class="k">else</span><span class="p">:</span></span>
+<span class="num"><a href="#115">115</a></span><span class="full run">        <span class="n">fb</span><span class="o">.</span><span class="n">body</span> <span class="o">=</span> <span class="s1">'return _call(</span><span class="si">%s</span><span class="s1">)'</span> <span class="o">%</span> <span class="n">invocation_str</span></span>
+<span class="num"><a href="#116">116</a></span><span></span>
+<span class="num"><a href="#117">117</a></span><span class="full run">    <span class="n">execdict</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">_call</span><span class="o">=</span><span class="n">wrapper</span><span class="p">,</span> <span class="n">_func</span><span class="o">=</span><span class="n">func</span><span class="p">)</span></span>
+<span class="num"><a href="#118">118</a></span><span class="full run">    <span class="n">fully_wrapped</span> <span class="o">=</span> <span class="n">fb</span><span class="o">.</span><span class="n">get_func</span><span class="p">(</span><span class="n">execdict</span><span class="p">,</span> <span class="n">with_dict</span><span class="o">=</span><span class="n">update_dict</span><span class="p">)</span></span>
+<span class="num"><a href="#119">119</a></span><span></span>
+<span class="num"><a href="#120">120</a></span><span class="full run">    <span class="k">if</span> <span class="n">hide_wrapped</span> <span class="ow">and</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">fully_wrapped</span><span class="p">,</span> <span class="s1">'__wrapped__'</span><span class="p">):</span></span>
+<span class="num"><a href="#121">121</a></span><span class="full not_run">        <span class="k">del</span> <span class="n">fully_wrapped</span><span class="o">.</span><span class="vm">__dict__</span><span class="p">[</span><span class="s1">'__wrapped__'</span><span class="p">]</span></span>
+<span class="num"><a href="#122">122</a></span><span class="full run">    <span class="k">elif</span> <span class="ow">not</span> <span class="n">hide_wrapped</span><span class="p">:</span></span>
+<span class="num"><a href="#123">123</a></span><span class="full not_run">        <span class="n">fully_wrapped</span><span class="o">.</span><span class="n">__wrapped__</span> <span class="o">=</span> <span class="n">func</span>  <span class="c1"># ref to the original function (#115)</span></span>
+<span class="num"><a href="#124">124</a></span><span></span>
+<span class="num"><a href="#125">125</a></span><span class="full run">    <span class="k">return</span> <span class="n">fully_wrapped</span></span>
+            </pre>
+            <hr>
+            <h3 id="call-3">boltons.funcutils.update_wrapper (1)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.02 (1/44)
+                </button>
+                <button>
+                    Path pos: 5 out of 14
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">update_wrapper</span><span class="p">(</span><span class="n">wrapper</span><span class="p">,</span> <span class="n">func</span><span class="p">,</span> <span class="n">injected</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">expected</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">build_from</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="o">**</span><span class="n">kw</span><span class="p">):</span></span>
+<span class="num"><a href="#2">2</a></span><span><span class="w">    </span><span class="sd">"""Modeled after the built-in :func:`functools.update_wrapper`,</span></span>
+<span class="num"><a href="#3">3</a></span><span><span class="sd">    this function is used to make your wrapper function reflect the</span></span>
+<span class="num"><a href="#4">4</a></span><span><span class="sd">    wrapped function's:</span></span>
+<span class="num"><a href="#5">5</a></span><span></span>
+<span class="num"><a href="#6">6</a></span><span><span class="sd">      * Name</span></span>
+<span class="num"><a href="#7">7</a></span><span><span class="sd">      * Documentation</span></span>
+<span class="num"><a href="#8">8</a></span><span><span class="sd">      * Module</span></span>
+<span class="num"><a href="#9">9</a></span><span><span class="sd">      * Signature</span></span>
+<span class="num"><a href="#10">10</a></span><span></span>
+<span class="num"><a href="#11">11</a></span><span><span class="sd">    The built-in :func:`functools.update_wrapper` copies the first three, but</span></span>
+<span class="num"><a href="#12">12</a></span><span><span class="sd">    does not copy the signature. This version of ``update_wrapper`` can copy</span></span>
+<span class="num"><a href="#13">13</a></span><span><span class="sd">    the inner function's signature exactly, allowing seamless usage</span></span>
+<span class="num"><a href="#14">14</a></span><span><span class="sd">    and :mod:`introspection &lt;inspect&gt;`. Usage is identical to the</span></span>
+<span class="num"><a href="#15">15</a></span><span><span class="sd">    built-in version::</span></span>
+<span class="num"><a href="#16">16</a></span><span></span>
+<span class="num"><a href="#17">17</a></span><span><span class="sd">        &gt;&gt;&gt; from boltons.funcutils import update_wrapper</span></span>
+<span class="num"><a href="#18">18</a></span><span><span class="sd">        &gt;&gt;&gt;</span></span>
+<span class="num"><a href="#19">19</a></span><span><span class="sd">        &gt;&gt;&gt; def print_return(func):</span></span>
+<span class="num"><a href="#20">20</a></span><span><span class="sd">        ...     def wrapper(*args, **kwargs):</span></span>
+<span class="num"><a href="#21">21</a></span><span><span class="sd">        ...         ret = func(*args, **kwargs)</span></span>
+<span class="num"><a href="#22">22</a></span><span><span class="sd">        ...         print(ret)</span></span>
+<span class="num"><a href="#23">23</a></span><span><span class="sd">        ...         return ret</span></span>
+<span class="num"><a href="#24">24</a></span><span><span class="sd">        ...     return update_wrapper(wrapper, func)</span></span>
+<span class="num"><a href="#25">25</a></span><span><span class="sd">        ...</span></span>
+<span class="num"><a href="#26">26</a></span><span><span class="sd">        &gt;&gt;&gt; @print_return</span></span>
+<span class="num"><a href="#27">27</a></span><span><span class="sd">        ... def example():</span></span>
+<span class="num"><a href="#28">28</a></span><span><span class="sd">        ...     '''docstring'''</span></span>
+<span class="num"><a href="#29">29</a></span><span><span class="sd">        ...     return 'example return value'</span></span>
+<span class="num"><a href="#30">30</a></span><span><span class="sd">        &gt;&gt;&gt;</span></span>
+<span class="num"><a href="#31">31</a></span><span><span class="sd">        &gt;&gt;&gt; val = example()</span></span>
+<span class="num"><a href="#32">32</a></span><span><span class="sd">        example return value</span></span>
+<span class="num"><a href="#33">33</a></span><span><span class="sd">        &gt;&gt;&gt; example.__name__</span></span>
+<span class="num"><a href="#34">34</a></span><span><span class="sd">        'example'</span></span>
+<span class="num"><a href="#35">35</a></span><span><span class="sd">        &gt;&gt;&gt; example.__doc__</span></span>
+<span class="num"><a href="#36">36</a></span><span><span class="sd">        'docstring'</span></span>
+<span class="num"><a href="#37">37</a></span><span></span>
+<span class="num"><a href="#38">38</a></span><span><span class="sd">    In addition, the boltons version of update_wrapper supports</span></span>
+<span class="num"><a href="#39">39</a></span><span><span class="sd">    modifying the outer signature. By passing a list of</span></span>
+<span class="num"><a href="#40">40</a></span><span><span class="sd">    *injected* argument names, those arguments will be removed from</span></span>
+<span class="num"><a href="#41">41</a></span><span><span class="sd">    the outer wrapper's signature, allowing your decorator to provide</span></span>
+<span class="num"><a href="#42">42</a></span><span><span class="sd">    arguments that aren't passed in.</span></span>
+<span class="num"><a href="#43">43</a></span><span></span>
+<span class="num"><a href="#44">44</a></span><span><span class="sd">    Args:</span></span>
+<span class="num"><a href="#45">45</a></span><span></span>
+<span class="num"><a href="#46">46</a></span><span><span class="sd">        wrapper (function) : The callable to which the attributes of</span></span>
+<span class="num"><a href="#47">47</a></span><span><span class="sd">            *func* are to be copied.</span></span>
+<span class="num"><a href="#48">48</a></span><span><span class="sd">        func (function): The callable whose attributes are to be copied.</span></span>
+<span class="num"><a href="#49">49</a></span><span><span class="sd">        injected (list): An optional list of argument names which</span></span>
+<span class="num"><a href="#50">50</a></span><span><span class="sd">            should not appear in the new wrapper's signature.</span></span>
+<span class="num"><a href="#51">51</a></span><span><span class="sd">        expected (list): An optional list of argument names (or (name,</span></span>
+<span class="num"><a href="#52">52</a></span><span><span class="sd">            default) pairs, or (name, default, kwonly) triples)</span></span>
+<span class="num"><a href="#53">53</a></span><span><span class="sd">            representing new arguments introduced by the wrapper (the</span></span>
+<span class="num"><a href="#54">54</a></span><span><span class="sd">            opposite of *injected*). Pass ``kwonly=True`` in a triple</span></span>
+<span class="num"><a href="#55">55</a></span><span><span class="sd">            to add a keyword-only argument. See</span></span>
+<span class="num"><a href="#56">56</a></span><span><span class="sd">            :meth:`FunctionBuilder.add_arg()` for more details.</span></span>
+<span class="num"><a href="#57">57</a></span><span><span class="sd">        build_from (function): The callable from which the new wrapper</span></span>
+<span class="num"><a href="#58">58</a></span><span><span class="sd">            is built. Defaults to *func*, unless *wrapper* is partial object</span></span>
+<span class="num"><a href="#59">59</a></span><span><span class="sd">            built from *func*, in which case it defaults to *wrapper*.</span></span>
+<span class="num"><a href="#60">60</a></span><span><span class="sd">            Useful in some specific cases where *wrapper* and *func* have the</span></span>
+<span class="num"><a href="#61">61</a></span><span><span class="sd">            same arguments but differ on which are keyword-only and positional-only.</span></span>
+<span class="num"><a href="#62">62</a></span><span><span class="sd">        update_dict (bool): Whether to copy other, non-standard</span></span>
+<span class="num"><a href="#63">63</a></span><span><span class="sd">            attributes of *func* over to the wrapper. Defaults to True.</span></span>
+<span class="num"><a href="#64">64</a></span><span><span class="sd">        inject_to_varkw (bool): Ignore missing arguments when a</span></span>
+<span class="num"><a href="#65">65</a></span><span><span class="sd">            ``**kwargs``-type catch-all is present. Defaults to True.</span></span>
+<span class="num"><a href="#66">66</a></span><span><span class="sd">        hide_wrapped (bool): Remove reference to the wrapped function(s)</span></span>
+<span class="num"><a href="#67">67</a></span><span><span class="sd">            in the updated function.</span></span>
+<span class="num"><a href="#68">68</a></span><span></span>
+<span class="num"><a href="#69">69</a></span><span><span class="sd">    In opposition to the built-in :func:`functools.update_wrapper` bolton's</span></span>
+<span class="num"><a href="#70">70</a></span><span><span class="sd">    version returns a copy of the function and does not modify anything in place.</span></span>
+<span class="num"><a href="#71">71</a></span><span><span class="sd">    For more in-depth wrapping of functions, see the</span></span>
+<span class="num"><a href="#72">72</a></span><span><span class="sd">    :class:`FunctionBuilder` type, on which update_wrapper was built.</span></span>
+<span class="num"><a href="#73">73</a></span><span><span class="sd">    """</span></span>
+<span class="num"><a href="#74">74</a></span><span class="full run">    <span class="k">if</span> <span class="n">injected</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span></span>
+<span class="num"><a href="#75">75</a></span><span class="full not_run">        <span class="n">injected</span> <span class="o">=</span> <span class="p">[]</span></span>
+<span class="num"><a href="#76">76</a></span><span class="full run">    <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">injected</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span></span>
+<span class="num"><a href="#77">77</a></span><span class="full run">        <span class="n">injected</span> <span class="o">=</span> <span class="p">[</span><span class="n">injected</span><span class="p">]</span></span>
+<span class="num"><a href="#78">78</a></span><span>    <span class="k">else</span><span class="p">:</span></span>
+<span class="num"><a href="#79">79</a></span><span class="full not_run">        <span class="n">injected</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">injected</span><span class="p">)</span></span>
+<span class="num"><a href="#80">80</a></span><span></span>
+<span class="num"><a href="#81">81</a></span><span class="full run">    <span class="n">expected_items</span> <span class="o">=</span> <span class="n">_parse_wraps_expected</span><span class="p">(</span><span class="n">expected</span><span class="p">)</span></span>
+<span class="num"><a href="#82">82</a></span><span></span>
+<span class="num"><a href="#83">83</a></span><span class="full run">    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">func</span><span class="p">,</span> <span class="p">(</span><span class="nb">classmethod</span><span class="p">,</span> <span class="nb">staticmethod</span><span class="p">)):</span></span>
+<span class="num"><a href="#84">84</a></span><span class="full not_run">        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s1">'wraps does not support wrapping classmethods and'</span></span>
+<span class="num"><a href="#85">85</a></span><span>                        <span class="s1">' staticmethods, change the order of wrapping to'</span></span>
+<span class="num"><a href="#86">86</a></span><span>                        <span class="s1">' wrap the underlying function: </span><span class="si">%r</span><span class="s1">'</span></span>
+<span class="num"><a href="#87">87</a></span><span class="full not_run">                        <span class="o">%</span> <span class="p">(</span><span class="nb">getattr</span><span class="p">(</span><span class="n">func</span><span class="p">,</span> <span class="s1">'__func__'</span><span class="p">,</span> <span class="kc">None</span><span class="p">),))</span></span>
+<span class="num"><a href="#88">88</a></span><span></span>
+<span class="num"><a href="#89">89</a></span><span class="full run">    <span class="n">update_dict</span> <span class="o">=</span> <span class="n">kw</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s1">'update_dict'</span><span class="p">,</span> <span class="kc">True</span><span class="p">)</span></span>
+<span class="num"><a href="#90">90</a></span><span class="full run">    <span class="n">inject_to_varkw</span> <span class="o">=</span> <span class="n">kw</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s1">'inject_to_varkw'</span><span class="p">,</span> <span class="kc">True</span><span class="p">)</span></span>
+<span class="num"><a href="#91">91</a></span><span class="full run">    <span class="n">hide_wrapped</span> <span class="o">=</span> <span class="n">kw</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s1">'hide_wrapped'</span><span class="p">,</span> <span class="kc">False</span><span class="p">)</span></span>
+<span class="num"><a href="#92">92</a></span><span class="full run">    <span class="k">if</span> <span class="n">kw</span><span class="p">:</span></span>
+<span class="num"><a href="#93">93</a></span><span class="full not_run">        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s1">'unexpected kwargs: </span><span class="si">%r</span><span class="s1">'</span> <span class="o">%</span> <span class="n">kw</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span></span>
+<span class="num"><a href="#94">94</a></span><span></span>
+<span class="num"><a href="#95">95</a></span><span class="full run">    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">wrapper</span><span class="p">,</span> <span class="n">functools</span><span class="o">.</span><span class="n">partial</span><span class="p">)</span> <span class="ow">and</span> <span class="n">func</span> <span class="ow">is</span> <span class="n">wrapper</span><span class="o">.</span><span class="n">func</span><span class="p">:</span></span>
+<span class="num"><a href="#96">96</a></span><span class="full not_run">        <span class="n">build_from</span> <span class="o">=</span> <span class="n">build_from</span> <span class="ow">or</span> <span class="n">wrapper</span></span>
+<span class="num"><a href="#97">97</a></span><span></span>
+<span class="num"><a href="#98">98</a></span><span class="full run">    <span class="n">fb</span> <span class="o">=</span> <span class="n">FunctionBuilder</span><span class="o">.</span><span class="n">from_func</span><span class="p">(</span><span class="n">build_from</span> <span class="ow">or</span> <span class="n">func</span><span class="p">)</span></span>
+<span class="num"><a href="#99">99</a></span><span></span>
+<span class="num"><a href="#100">100</a></span><span class="full run">    <span class="k">for</span> <span class="n">arg</span> <span class="ow">in</span> <span class="n">injected</span><span class="p">:</span></span>
+<span class="num"><a href="#101">101</a></span><span class="full run">        <span class="k">try</span><span class="p">:</span></span>
+<span class="num"><a href="#102">102</a></span><span class="full run">            <span class="n">fb</span><span class="o">.</span><span class="n">remove_arg</span><span class="p">(</span><span class="n">arg</span><span class="p">)</span></span>
+<span class="num"><a href="#103">103</a></span><span class="full not_run">        <span class="k">except</span> <span class="n">MissingArgument</span><span class="p">:</span></span>
+<span class="num"><a href="#104">104</a></span><span class="full not_run">            <span class="k">if</span> <span class="n">inject_to_varkw</span> <span class="ow">and</span> <span class="n">fb</span><span class="o">.</span><span class="n">varkw</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span></span>
+<span class="num"><a href="#105">105</a></span><span class="full not_run">                <span class="k">continue</span>  <span class="c1"># keyword arg will be caught by the varkw</span></span>
+<span class="num"><a href="#106">106</a></span><span class="full not_run">            <span class="k">raise</span></span>
+<span class="num"><a href="#107">107</a></span><span></span>
+<span class="num"><a href="#108">108</a></span><span class="full run">    <span class="k">for</span> <span class="n">arg</span><span class="p">,</span> <span class="n">default</span><span class="p">,</span> <span class="n">kwonly</span> <span class="ow">in</span> <span class="n">expected_items</span><span class="p">:</span></span>
+<span class="num"><a href="#109">109</a></span><span class="full not_run">        <span class="n">fb</span><span class="o">.</span><span class="n">add_arg</span><span class="p">(</span><span class="n">arg</span><span class="p">,</span> <span class="n">default</span><span class="p">,</span> <span class="n">kwonly</span><span class="o">=</span><span class="n">kwonly</span><span class="p">)</span>  <span class="c1"># may raise ExistingArgument</span></span>
+<span class="num"><a href="#110">110</a></span><span></span>
+<span class="num"><a href="#111">111</a></span><span class="full run">    <span class="n">invocation_str</span> <span class="o">=</span> <span class="n">fb</span><span class="o">.</span><span class="n">get_invocation_str</span><span class="p">(</span><span class="n">target</span><span class="o">=</span><span class="n">wrapper</span><span class="p">)</span></span>
+<span class="num"><a href="#112">112</a></span><span class="full run">    <span class="k">if</span> <span class="n">fb</span><span class="o">.</span><span class="n">is_async</span><span class="p">:</span></span>
+<span class="num"><a href="#113">113</a></span><span class="full not_run">        <span class="n">fb</span><span class="o">.</span><span class="n">body</span> <span class="o">=</span> <span class="s1">'return await _call(</span><span class="si">%s</span><span class="s1">)'</span> <span class="o">%</span> <span class="n">invocation_str</span></span>
+<span class="num"><a href="#114">114</a></span><span>    <span class="k">else</span><span class="p">:</span></span>
+<span class="num"><a href="#115">115</a></span><span class="full run">        <span class="n">fb</span><span class="o">.</span><span class="n">body</span> <span class="o">=</span> <span class="s1">'return _call(</span><span class="si">%s</span><span class="s1">)'</span> <span class="o">%</span> <span class="n">invocation_str</span></span>
+<span class="num"><a href="#116">116</a></span><span></span>
+<span class="num"><a href="#117">117</a></span><span class="full run">    <span class="n">execdict</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">_call</span><span class="o">=</span><span class="n">wrapper</span><span class="p">,</span> <span class="n">_func</span><span class="o">=</span><span class="n">func</span><span class="p">)</span></span>
+<span class="num"><a href="#118">118</a></span><span class="full run">    <span class="n">fully_wrapped</span> <span class="o">=</span> <span class="n">fb</span><span class="o">.</span><span class="n">get_func</span><span class="p">(</span><span class="n">execdict</span><span class="p">,</span> <span class="n">with_dict</span><span class="o">=</span><span class="n">update_dict</span><span class="p">)</span></span>
+<span class="num"><a href="#119">119</a></span><span></span>
+<span class="num"><a href="#120">120</a></span><span class="full run">    <span class="k">if</span> <span class="n">hide_wrapped</span> <span class="ow">and</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">fully_wrapped</span><span class="p">,</span> <span class="s1">'__wrapped__'</span><span class="p">):</span></span>
+<span class="num"><a href="#121">121</a></span><span class="full run">        <span class="k">del</span> <span class="n">fully_wrapped</span><span class="o">.</span><span class="vm">__dict__</span><span class="p">[</span><span class="s1">'__wrapped__'</span><span class="p">]</span></span>
+<span class="num"><a href="#122">122</a></span><span class="full not_run">    <span class="k">elif</span> <span class="ow">not</span> <span class="n">hide_wrapped</span><span class="p">:</span></span>
+<span class="num"><a href="#123">123</a></span><span class="full not_run">        <span class="n">fully_wrapped</span><span class="o">.</span><span class="n">__wrapped__</span> <span class="o">=</span> <span class="n">func</span>  <span class="c1"># ref to the original function (#115)</span></span>
+<span class="num"><a href="#124">124</a></span><span></span>
+<span class="num"><a href="#125">125</a></span><span class="full run">    <span class="k">return</span> <span class="n">fully_wrapped</span></span>
+            </pre>
+        </div>
+    </div>
+</body>
+</html>

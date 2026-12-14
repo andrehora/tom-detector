@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <title>test.test_config.TestConfDict.test_load_module</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=emulateIE7" />
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>&#128270;</text></svg>">
+    <link rel="stylesheet" href="highlight.css" type="text/css">
+</head>
+<body class="pyfile">
+    <div id="source">
+        <div class="highlight">
+            <div id="header">
+                <div class="content">
+                    <h1>Test: test.test_config.TestConfDict.test_load_module</h1>
+                    <span>Methods: 1, </span>
+                    <span>Paths: 2, </span>
+                    <span>Calls: 2</span>
+                    <p>
+                        <button title="bottle.ConfigDict.load_module: path 1" onclick="location.hash = 'call-1'">1</button>
+                        <button title="bottle.ConfigDict.load_module: path 1" onclick="location.hash = 'call-2'">1</button>
+                    </p>
+                    <div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">test_load_module</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">c</span> <span class="o">=</span> <span class="n">ConfigDict</span><span class="p">()</span>
+        <span class="n">c</span><span class="o">.</span><span class="n">load_module</span><span class="p">(</span><span class="s1">'test.example_settings'</span><span class="p">,</span> <span class="kc">True</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">c</span><span class="p">[</span><span class="s1">'A.B.C'</span><span class="p">],</span> <span class="mi">3</span><span class="p">)</span>
+        <span class="n">c</span> <span class="o">=</span> <span class="n">ConfigDict</span><span class="p">()</span>
+        <span class="n">c</span><span class="o">.</span><span class="n">load_module</span><span class="p">(</span><span class="s1">'test.example_settings'</span><span class="p">,</span> <span class="kc">False</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">c</span><span class="p">[</span><span class="s1">'A'</span><span class="p">][</span><span class="s1">'B'</span><span class="p">][</span><span class="s1">'C'</span><span class="p">],</span> <span class="mi">3</span><span class="p">)</span>
+</pre></div>
+                    <span><a href="index.html">Home</a></span>
+                </div>
+            </div>
+            <hr>
+            <h3 id="call-1">bottle.ConfigDict.load_module (1)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.50 (1/2)
+                </button>
+                <button>
+                    Path pos: 1 out of 2
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">load_module</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">squash</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span></span>
+<span class="num"><a href="#2">2</a></span><span><span class="w">        </span><span class="sd">"""Load values from a Python module.</span></span>
+<span class="num"><a href="#3">3</a></span><span></span>
+<span class="num"><a href="#4">4</a></span><span><span class="sd">           Import a python module by name and add all upper-case module-level</span></span>
+<span class="num"><a href="#5">5</a></span><span><span class="sd">           variables to this config dict.</span></span>
+<span class="num"><a href="#6">6</a></span><span></span>
+<span class="num"><a href="#7">7</a></span><span><span class="sd">           :param name: Module name to import and load.</span></span>
+<span class="num"><a href="#8">8</a></span><span><span class="sd">           :param squash: If true (default), nested dicts are assumed to</span></span>
+<span class="num"><a href="#9">9</a></span><span><span class="sd">              represent namespaces and flattened (see :meth:`load_dict`).</span></span>
+<span class="num"><a href="#10">10</a></span><span><span class="sd">        """</span></span>
+<span class="num"><a href="#11">11</a></span><span class="full run">        <span class="n">config_obj</span> <span class="o">=</span> <span class="n">load</span><span class="p">(</span><span class="n">name</span><span class="p">)</span></span>
+<span class="num"><a href="#12">12</a></span><span class="full run">        <span class="n">obj</span> <span class="o">=</span> <span class="p">{</span><span class="n">key</span><span class="p">:</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">config_obj</span><span class="p">,</span> <span class="n">key</span><span class="p">)</span></span>
+<span class="num"><a href="#13">13</a></span><span class="full run">               <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="nb">dir</span><span class="p">(</span><span class="n">config_obj</span><span class="p">)</span> <span class="k">if</span> <span class="n">key</span><span class="o">.</span><span class="n">isupper</span><span class="p">()}</span></span>
+<span class="num"><a href="#14">14</a></span><span></span>
+<span class="num"><a href="#15">15</a></span><span class="full run">        <span class="k">if</span> <span class="n">squash</span><span class="p">:</span></span>
+<span class="num"><a href="#16">16</a></span><span class="full run">            <span class="bp">self</span><span class="o">.</span><span class="n">load_dict</span><span class="p">(</span><span class="n">obj</span><span class="p">)</span></span>
+<span class="num"><a href="#17">17</a></span><span>        <span class="k">else</span><span class="p">:</span></span>
+<span class="num"><a href="#18">18</a></span><span class="full not_run">            <span class="bp">self</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">obj</span><span class="p">)</span></span>
+<span class="num"><a href="#19">19</a></span><span class="full run">        <span class="k">return</span> <span class="bp">self</span></span>
+            </pre>
+            <hr>
+            <h3 id="call-2">bottle.ConfigDict.load_module (1)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.50 (1/2)
+                </button>
+                <button>
+                    Path pos: 1 out of 2
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">load_module</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">squash</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span></span>
+<span class="num"><a href="#2">2</a></span><span><span class="w">        </span><span class="sd">"""Load values from a Python module.</span></span>
+<span class="num"><a href="#3">3</a></span><span></span>
+<span class="num"><a href="#4">4</a></span><span><span class="sd">           Import a python module by name and add all upper-case module-level</span></span>
+<span class="num"><a href="#5">5</a></span><span><span class="sd">           variables to this config dict.</span></span>
+<span class="num"><a href="#6">6</a></span><span></span>
+<span class="num"><a href="#7">7</a></span><span><span class="sd">           :param name: Module name to import and load.</span></span>
+<span class="num"><a href="#8">8</a></span><span><span class="sd">           :param squash: If true (default), nested dicts are assumed to</span></span>
+<span class="num"><a href="#9">9</a></span><span><span class="sd">              represent namespaces and flattened (see :meth:`load_dict`).</span></span>
+<span class="num"><a href="#10">10</a></span><span><span class="sd">        """</span></span>
+<span class="num"><a href="#11">11</a></span><span class="full run">        <span class="n">config_obj</span> <span class="o">=</span> <span class="n">load</span><span class="p">(</span><span class="n">name</span><span class="p">)</span></span>
+<span class="num"><a href="#12">12</a></span><span class="full run">        <span class="n">obj</span> <span class="o">=</span> <span class="p">{</span><span class="n">key</span><span class="p">:</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">config_obj</span><span class="p">,</span> <span class="n">key</span><span class="p">)</span></span>
+<span class="num"><a href="#13">13</a></span><span class="full run">               <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="nb">dir</span><span class="p">(</span><span class="n">config_obj</span><span class="p">)</span> <span class="k">if</span> <span class="n">key</span><span class="o">.</span><span class="n">isupper</span><span class="p">()}</span></span>
+<span class="num"><a href="#14">14</a></span><span></span>
+<span class="num"><a href="#15">15</a></span><span class="full run">        <span class="k">if</span> <span class="n">squash</span><span class="p">:</span></span>
+<span class="num"><a href="#16">16</a></span><span class="full not_run">            <span class="bp">self</span><span class="o">.</span><span class="n">load_dict</span><span class="p">(</span><span class="n">obj</span><span class="p">)</span></span>
+<span class="num"><a href="#17">17</a></span><span>        <span class="k">else</span><span class="p">:</span></span>
+<span class="num"><a href="#18">18</a></span><span class="full run">            <span class="bp">self</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">obj</span><span class="p">)</span></span>
+<span class="num"><a href="#19">19</a></span><span class="full run">        <span class="k">return</span> <span class="bp">self</span></span>
+            </pre>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <title>test_cli.test_scriptinfo</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=emulateIE7" />
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>&#128270;</text></svg>">
+    <link rel="stylesheet" href="highlight.css" type="text/css">
+</head>
+<body class="pyfile">
+    <div id="source">
+        <div class="highlight">
+            <div id="header">
+                <div class="content">
+                    <h1>Test: test_cli.test_scriptinfo</h1>
+                    <span>Methods: 1, </span>
+                    <span>Paths: 5, </span>
+                    <span>Calls: 11</span>
+                    <p>
+                        <button title="flask.cli.ScriptInfo.load_app: path 1" onclick="location.hash = 'call-1'">1</button>
+                        <button title="flask.cli.ScriptInfo.load_app: path 2" onclick="location.hash = 'call-2'">2</button>
+                        <button title="flask.cli.ScriptInfo.load_app: path 3" onclick="location.hash = 'call-3'">3</button>
+                        <button title="flask.cli.ScriptInfo.load_app: path 4" onclick="location.hash = 'call-4'">4</button>
+                        <button title="flask.cli.ScriptInfo.load_app: path 5" onclick="location.hash = 'call-5'">5</button>
+                    </p>
+                    <div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">test_scriptinfo</span><span class="p">(</span><span class="n">test_apps</span><span class="p">,</span> <span class="n">monkeypatch</span><span class="p">):</span>
+    <span class="n">obj</span> <span class="o">=</span> <span class="n">ScriptInfo</span><span class="p">(</span><span class="n">app_import_path</span><span class="o">=</span><span class="s2">"cliapp.app:testapp"</span><span class="p">)</span>
+    <span class="n">app</span> <span class="o">=</span> <span class="n">obj</span><span class="o">.</span><span class="n">load_app</span><span class="p">()</span>
+    <span class="k">assert</span> <span class="n">app</span><span class="o">.</span><span class="n">name</span> <span class="o">==</span> <span class="s2">"testapp"</span>
+    <span class="k">assert</span> <span class="n">obj</span><span class="o">.</span><span class="n">load_app</span><span class="p">()</span> <span class="ow">is</span> <span class="n">app</span>
+    <span class="c1"># import app with module's absolute path</span>
+    <span class="n">cli_app_path</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">test_path</span> <span class="o">/</span> <span class="s2">"cliapp"</span> <span class="o">/</span> <span class="s2">"app.py"</span><span class="p">)</span>
+    <span class="n">obj</span> <span class="o">=</span> <span class="n">ScriptInfo</span><span class="p">(</span><span class="n">app_import_path</span><span class="o">=</span><span class="n">cli_app_path</span><span class="p">)</span>
+    <span class="n">app</span> <span class="o">=</span> <span class="n">obj</span><span class="o">.</span><span class="n">load_app</span><span class="p">()</span>
+    <span class="k">assert</span> <span class="n">app</span><span class="o">.</span><span class="n">name</span> <span class="o">==</span> <span class="s2">"testapp"</span>
+    <span class="k">assert</span> <span class="n">obj</span><span class="o">.</span><span class="n">load_app</span><span class="p">()</span> <span class="ow">is</span> <span class="n">app</span>
+    <span class="n">obj</span> <span class="o">=</span> <span class="n">ScriptInfo</span><span class="p">(</span><span class="n">app_import_path</span><span class="o">=</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">cli_app_path</span><span class="si">}</span><span class="s2">:testapp"</span><span class="p">)</span>
+    <span class="n">app</span> <span class="o">=</span> <span class="n">obj</span><span class="o">.</span><span class="n">load_app</span><span class="p">()</span>
+    <span class="k">assert</span> <span class="n">app</span><span class="o">.</span><span class="n">name</span> <span class="o">==</span> <span class="s2">"testapp"</span>
+    <span class="k">assert</span> <span class="n">obj</span><span class="o">.</span><span class="n">load_app</span><span class="p">()</span> <span class="ow">is</span> <span class="n">app</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">create_app</span><span class="p">():</span>
+        <span class="k">return</span> <span class="n">Flask</span><span class="p">(</span><span class="s2">"createapp"</span><span class="p">)</span>
+    <span class="n">obj</span> <span class="o">=</span> <span class="n">ScriptInfo</span><span class="p">(</span><span class="n">create_app</span><span class="o">=</span><span class="n">create_app</span><span class="p">)</span>
+    <span class="n">app</span> <span class="o">=</span> <span class="n">obj</span><span class="o">.</span><span class="n">load_app</span><span class="p">()</span>
+    <span class="k">assert</span> <span class="n">app</span><span class="o">.</span><span class="n">name</span> <span class="o">==</span> <span class="s2">"createapp"</span>
+    <span class="k">assert</span> <span class="n">obj</span><span class="o">.</span><span class="n">load_app</span><span class="p">()</span> <span class="ow">is</span> <span class="n">app</span>
+    <span class="n">obj</span> <span class="o">=</span> <span class="n">ScriptInfo</span><span class="p">()</span>
+    <span class="n">pytest</span><span class="o">.</span><span class="n">raises</span><span class="p">(</span><span class="n">NoAppException</span><span class="p">,</span> <span class="n">obj</span><span class="o">.</span><span class="n">load_app</span><span class="p">)</span>
+    <span class="c1"># import app from wsgi.py in current directory</span>
+    <span class="n">monkeypatch</span><span class="o">.</span><span class="n">chdir</span><span class="p">(</span><span class="n">test_path</span> <span class="o">/</span> <span class="s2">"helloworld"</span><span class="p">)</span>
+    <span class="n">obj</span> <span class="o">=</span> <span class="n">ScriptInfo</span><span class="p">()</span>
+    <span class="n">app</span> <span class="o">=</span> <span class="n">obj</span><span class="o">.</span><span class="n">load_app</span><span class="p">()</span>
+    <span class="k">assert</span> <span class="n">app</span><span class="o">.</span><span class="n">name</span> <span class="o">==</span> <span class="s2">"hello"</span>
+    <span class="c1"># import app from app.py in current directory</span>
+    <span class="n">monkeypatch</span><span class="o">.</span><span class="n">chdir</span><span class="p">(</span><span class="n">test_path</span> <span class="o">/</span> <span class="s2">"cliapp"</span><span class="p">)</span>
+    <span class="n">obj</span> <span class="o">=</span> <span class="n">ScriptInfo</span><span class="p">()</span>
+    <span class="n">app</span> <span class="o">=</span> <span class="n">obj</span><span class="o">.</span><span class="n">load_app</span><span class="p">()</span>
+    <span class="k">assert</span> <span class="n">app</span><span class="o">.</span><span class="n">name</span> <span class="o">==</span> <span class="s2">"testapp"</span>
+</pre></div>
+                    <span><a href="index.html">Home</a></span>
+                </div>
+            </div>
+            <hr>
+            <h3 id="call-1">flask.cli.ScriptInfo.load_app (1)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.60 (25/42)
+                </button>
+                <button>
+                    Path pos: 1 out of 7
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">load_app</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Flask</span><span class="p">:</span></span>
+<span class="num"><a href="#2">2</a></span><span><span class="w">        </span><span class="sd">"""Loads the Flask app (if not yet loaded) and returns it.  Calling</span></span>
+<span class="num"><a href="#3">3</a></span><span><span class="sd">        this multiple times will just result in the already loaded app to</span></span>
+<span class="num"><a href="#4">4</a></span><span><span class="sd">        be returned.</span></span>
+<span class="num"><a href="#5">5</a></span><span><span class="sd">        """</span></span>
+<span class="num"><a href="#6">6</a></span><span class="full run">        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_loaded_app</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span></span>
+<span class="num"><a href="#7">7</a></span><span class="full not_run">            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_loaded_app</span></span>
+<span class="num"><a href="#8">8</a></span><span class="full run">        <span class="n">app</span><span class="p">:</span> <span class="n">Flask</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span></span>
+<span class="num"><a href="#9">9</a></span><span class="full run">        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">create_app</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span></span>
+<span class="num"><a href="#10">10</a></span><span class="full run">            <span class="n">app</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">create_app</span><span class="p">()</span></span>
+<span class="num"><a href="#11">11</a></span><span>        <span class="k">else</span><span class="p">:</span></span>
+<span class="num"><a href="#12">12</a></span><span class="full not_run">            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">app_import_path</span><span class="p">:</span></span>
+<span class="num"><a href="#13">13</a></span><span class="full not_run">                <span class="n">path</span><span class="p">,</span> <span class="n">name</span> <span class="o">=</span> <span class="p">(</span></span>
+<span class="num"><a href="#14">14</a></span><span class="full not_run">                    <span class="n">re</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="sa">r</span><span class="s2">":(?![</span><span class="se">\\</span><span class="s2">/])"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">app_import_path</span><span class="p">,</span> <span class="n">maxsplit</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span> <span class="o">+</span> <span class="p">[</span><span class="kc">None</span><span class="p">]</span></span>
+<span class="num"><a href="#15">15</a></span><span class="full not_run">                <span class="p">)[:</span><span class="mi">2</span><span class="p">]</span></span>
+<span class="num"><a href="#16">16</a></span><span class="full not_run">                <span class="n">import_name</span> <span class="o">=</span> <span class="n">prepare_import</span><span class="p">(</span><span class="n">path</span><span class="p">)</span></span>
+<span class="num"><a href="#17">17</a></span><span class="full not_run">                <span class="n">app</span> <span class="o">=</span> <span class="n">locate_app</span><span class="p">(</span><span class="n">import_name</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span></span>
+<span class="num"><a href="#18">18</a></span><span>            <span class="k">else</span><span class="p">:</span></span>
+<span class="num"><a href="#19">19</a></span><span class="full not_run">                <span class="k">for</span> <span class="n">path</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"wsgi.py"</span><span class="p">,</span> <span class="s2">"app.py"</span><span class="p">):</span></span>
+<span class="num"><a href="#20">20</a></span><span class="full not_run">                    <span class="n">import_name</span> <span class="o">=</span> <span class="n">prepare_import</span><span class="p">(</span><span class="n">path</span><span class="p">)</span></span>
+<span class="num"><a href="#21">21</a></span><span class="full not_run">                    <span class="n">app</span> <span class="o">=</span> <span class="n">locate_app</span><span class="p">(</span><span class="n">import_name</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="n">raise_if_not_found</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span></span>
+<span class="num"><a href="#22">22</a></span><span></span>
+<span class="num"><a href="#23">23</a></span><span class="full not_run">                    <span class="k">if</span> <span class="n">app</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span></span>
+<span class="num"><a href="#24">24</a></span><span class="full not_run">                        <span class="k">break</span></span>
+<span class="num"><a href="#25">25</a></span><span></span>
+<span class="num"><a href="#26">26</a></span><span class="full run">        <span class="k">if</span> <span class="n">app</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span></span>
+<span class="num"><a href="#27">27</a></span><span class="full not_run">            <span class="k">raise</span> <span class="n">NoAppException</span><span class="p">(</span></span>
+<span class="num"><a href="#28">28</a></span><span class="full not_run">                <span class="s2">"Could not locate a Flask application. Use the"</span></span>
+<span class="num"><a href="#29">29</a></span><span>                <span class="s2">" 'flask --app' option, 'FLASK_APP' environment"</span></span>
+<span class="num"><a href="#30">30</a></span><span>                <span class="s2">" variable, or a 'wsgi.py' or 'app.py' file in the"</span></span>
+<span class="num"><a href="#31">31</a></span><span>                <span class="s2">" current directory."</span></span>
+<span class="num"><a href="#32">32</a></span><span>            <span class="p">)</span></span>
+<span class="num"><a href="#33">33</a></span><span></span>
+<span class="num"><a href="#34">34</a></span><span class="full run">        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">set_debug_flag</span><span class="p">:</span></span>
+<span class="num"><a href="#35">35</a></span><span>            <span class="c1"># Update the app's debug flag through the descriptor so that</span></span>
+<span class="num"><a href="#36">36</a></span><span>            <span class="c1"># other values repopulate as well.</span></span>
+<span class="num"><a href="#37">37</a></span><span class="full run">            <span class="n">app</span><span class="o">.</span><span class="n">debug</span> <span class="o">=</span> <span class="n">get_debug_flag</span><span class="p">()</span></span>
+<span class="num"><a href="#38">38</a></span><span></span>
+<span class="num"><a href="#39">39</a></span><span class="full run">        <span class="bp">self</span><span class="o">.</span><span class="n">_loaded_app</span> <span class="o">=</span> <span class="n">app</span></span>
+<span class="num"><a href="#40">40</a></span><span class="full run">        <span class="k">return</span> <span class="n">app</span></span>
+            </pre>
+            <hr>
+            <h3 id="call-2">flask.cli.ScriptInfo.load_app (4)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.14 (6/42)
+                </button>
+                <button>
+                    Path pos: 2 out of 7
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">load_app</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Flask</span><span class="p">:</span></span>
+<span class="num"><a href="#2">2</a></span><span><span class="w">        </span><span class="sd">"""Loads the Flask app (if not yet loaded) and returns it.  Calling</span></span>
+<span class="num"><a href="#3">3</a></span><span><span class="sd">        this multiple times will just result in the already loaded app to</span></span>
+<span class="num"><a href="#4">4</a></span><span><span class="sd">        be returned.</span></span>
+<span class="num"><a href="#5">5</a></span><span><span class="sd">        """</span></span>
+<span class="num"><a href="#6">6</a></span><span class="full run">        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_loaded_app</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span></span>
+<span class="num"><a href="#7">7</a></span><span class="full run">            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_loaded_app</span></span>
+<span class="num"><a href="#8">8</a></span><span class="full not_run">        <span class="n">app</span><span class="p">:</span> <span class="n">Flask</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span></span>
+<span class="num"><a href="#9">9</a></span><span class="full not_run">        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">create_app</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span></span>
+<span class="num"><a href="#10">10</a></span><span class="full not_run">            <span class="n">app</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">create_app</span><span class="p">()</span></span>
+<span class="num"><a href="#11">11</a></span><span>        <span class="k">else</span><span class="p">:</span></span>
+<span class="num"><a href="#12">12</a></span><span class="full not_run">            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">app_import_path</span><span class="p">:</span></span>
+<span class="num"><a href="#13">13</a></span><span class="full not_run">                <span class="n">path</span><span class="p">,</span> <span class="n">name</span> <span class="o">=</span> <span class="p">(</span></span>
+<span class="num"><a href="#14">14</a></span><span class="full not_run">                    <span class="n">re</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="sa">r</span><span class="s2">":(?![</span><span class="se">\\</span><span class="s2">/])"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">app_import_path</span><span class="p">,</span> <span class="n">maxsplit</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span> <span class="o">+</span> <span class="p">[</span><span class="kc">None</span><span class="p">]</span></span>
+<span class="num"><a href="#15">15</a></span><span class="full not_run">                <span class="p">)[:</span><span class="mi">2</span><span class="p">]</span></span>
+<span class="num"><a href="#16">16</a></span><span class="full not_run">                <span class="n">import_name</span> <span class="o">=</span> <span class="n">prepare_import</span><span class="p">(</span><span class="n">path</span><span class="p">)</span></span>
+<span class="num"><a href="#17">17</a></span><span class="full not_run">                <span class="n">app</span> <span class="o">=</span> <span class="n">locate_app</span><span class="p">(</span><span class="n">import_name</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span></span>
+<span class="num"><a href="#18">18</a></span><span>            <span class="k">else</span><span class="p">:</span></span>
+<span class="num"><a href="#19">19</a></span><span class="full not_run">                <span class="k">for</span> <span class="n">path</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"wsgi.py"</span><span class="p">,</span> <span class="s2">"app.py"</span><span class="p">):</span></span>
+<span class="num"><a href="#20">20</a></span><span class="full not_run">                    <span class="n">import_name</span> <span class="o">=</span> <span class="n">prepare_import</span><span class="p">(</span><span class="n">path</span><span class="p">)</span></span>
+<span class="num"><a href="#21">21</a></span><span class="full not_run">                    <span class="n">app</span> <span class="o">=</span> <span class="n">locate_app</span><span class="p">(</span><span class="n">import_name</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="n">raise_if_not_found</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span></span>
+<span class="num"><a href="#22">22</a></span><span></span>
+<span class="num"><a href="#23">23</a></span><span class="full not_run">                    <span class="k">if</span> <span class="n">app</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span></span>
+<span class="num"><a href="#24">24</a></span><span class="full not_run">                        <span class="k">break</span></span>
+<span class="num"><a href="#25">25</a></span><span></span>
+<span class="num"><a href="#26">26</a></span><span class="full not_run">        <span class="k">if</span> <span class="n">app</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span></span>
+<span class="num"><a href="#27">27</a></span><span class="full not_run">            <span class="k">raise</span> <span class="n">NoAppException</span><span class="p">(</span></span>
+<span class="num"><a href="#28">28</a></span><span class="full not_run">                <span class="s2">"Could not locate a Flask application. Use the"</span></span>
+<span class="num"><a href="#29">29</a></span><span>                <span class="s2">" 'flask --app' option, 'FLASK_APP' environment"</span></span>
+<span class="num"><a href="#30">30</a></span><span>                <span class="s2">" variable, or a 'wsgi.py' or 'app.py' file in the"</span></span>
+<span class="num"><a href="#31">31</a></span><span>                <span class="s2">" current directory."</span></span>
+<span class="num"><a href="#32">32</a></span><span>            <span class="p">)</span></span>
+<span class="num"><a href="#33">33</a></span><span></span>
+<span class="num"><a href="#34">34</a></span><span class="full not_run">        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">set_debug_flag</span><span class="p">:</span></span>
+<span class="num"><a href="#35">35</a></span><span>            <span class="c1"># Update the app's debug flag through the descriptor so that</span></span>
+<span class="num"><a href="#36">36</a></span><span>            <span class="c1"># other values repopulate as well.</span></span>
+<span class="num"><a href="#37">37</a></span><span class="full not_run">            <span class="n">app</span><span class="o">.</span><span class="n">debug</span> <span class="o">=</span> <span class="n">get_debug_flag</span><span class="p">()</span></span>
+<span class="num"><a href="#38">38</a></span><span></span>
+<span class="num"><a href="#39">39</a></span><span class="full not_run">        <span class="bp">self</span><span class="o">.</span><span class="n">_loaded_app</span> <span class="o">=</span> <span class="n">app</span></span>
+<span class="num"><a href="#40">40</a></span><span class="full not_run">        <span class="k">return</span> <span class="n">app</span></span>
+            </pre>
+            <hr>
+            <h3 id="call-3">flask.cli.ScriptInfo.load_app (1)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.10 (4/42)
+                </button>
+                <button>
+                    Path pos: 3 out of 7
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">load_app</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Flask</span><span class="p">:</span></span>
+<span class="num"><a href="#2">2</a></span><span><span class="w">        </span><span class="sd">"""Loads the Flask app (if not yet loaded) and returns it.  Calling</span></span>
+<span class="num"><a href="#3">3</a></span><span><span class="sd">        this multiple times will just result in the already loaded app to</span></span>
+<span class="num"><a href="#4">4</a></span><span><span class="sd">        be returned.</span></span>
+<span class="num"><a href="#5">5</a></span><span><span class="sd">        """</span></span>
+<span class="num"><a href="#6">6</a></span><span class="full run">        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_loaded_app</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span></span>
+<span class="num"><a href="#7">7</a></span><span class="full not_run">            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_loaded_app</span></span>
+<span class="num"><a href="#8">8</a></span><span class="full run">        <span class="n">app</span><span class="p">:</span> <span class="n">Flask</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span></span>
+<span class="num"><a href="#9">9</a></span><span class="full run">        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">create_app</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span></span>
+<span class="num"><a href="#10">10</a></span><span class="full not_run">            <span class="n">app</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">create_app</span><span class="p">()</span></span>
+<span class="num"><a href="#11">11</a></span><span>        <span class="k">else</span><span class="p">:</span></span>
+<span class="num"><a href="#12">12</a></span><span class="full run">            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">app_import_path</span><span class="p">:</span></span>
+<span class="num"><a href="#13">13</a></span><span class="full not_run">                <span class="n">path</span><span class="p">,</span> <span class="n">name</span> <span class="o">=</span> <span class="p">(</span></span>
+<span class="num"><a href="#14">14</a></span><span class="full not_run">                    <span class="n">re</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="sa">r</span><span class="s2">":(?![</span><span class="se">\\</span><span class="s2">/])"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">app_import_path</span><span class="p">,</span> <span class="n">maxsplit</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span> <span class="o">+</span> <span class="p">[</span><span class="kc">None</span><span class="p">]</span></span>
+<span class="num"><a href="#15">15</a></span><span class="full not_run">                <span class="p">)[:</span><span class="mi">2</span><span class="p">]</span></span>
+<span class="num"><a href="#16">16</a></span><span class="full not_run">                <span class="n">import_name</span> <span class="o">=</span> <span class="n">prepare_import</span><span class="p">(</span><span class="n">path</span><span class="p">)</span></span>
+<span class="num"><a href="#17">17</a></span><span class="full not_run">                <span class="n">app</span> <span class="o">=</span> <span class="n">locate_app</span><span class="p">(</span><span class="n">import_name</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span></span>
+<span class="num"><a href="#18">18</a></span><span>            <span class="k">else</span><span class="p">:</span></span>
+<span class="num"><a href="#19">19</a></span><span class="full run">                <span class="k">for</span> <span class="n">path</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"wsgi.py"</span><span class="p">,</span> <span class="s2">"app.py"</span><span class="p">):</span></span>
+<span class="num"><a href="#20">20</a></span><span class="full run">                    <span class="n">import_name</span> <span class="o">=</span> <span class="n">prepare_import</span><span class="p">(</span><span class="n">path</span><span class="p">)</span></span>
+<span class="num"><a href="#21">21</a></span><span class="full run">                    <span class="n">app</span> <span class="o">=</span> <span class="n">locate_app</span><span class="p">(</span><span class="n">import_name</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="n">raise_if_not_found</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span></span>
+<span class="num"><a href="#22">22</a></span><span></span>
+<span class="num"><a href="#23">23</a></span><span class="full run">                    <span class="k">if</span> <span class="n">app</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span></span>
+<span class="num"><a href="#24">24</a></span><span class="full not_run">                        <span class="k">break</span></span>
+<span class="num"><a href="#25">25</a></span><span></span>
+<span class="num"><a href="#26">26</a></span><span class="full run">        <span class="k">if</span> <span class="n">app</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span></span>
+<span class="num"><a href="#27">27</a></span><span class="full run">            <span class="k">raise</span> <span class="n">NoAppException</span><span class="p">(</span></span>
+<span class="num"><a href="#28">28</a></span><span class="full run">                <span class="s2">"Could not locate a Flask application. Use the"</span></span>
+<span class="num"><a href="#29">29</a></span><span>                <span class="s2">" 'flask --app' option, 'FLASK_APP' environment"</span></span>
+<span class="num"><a href="#30">30</a></span><span>                <span class="s2">" variable, or a 'wsgi.py' or 'app.py' file in the"</span></span>
+<span class="num"><a href="#31">31</a></span><span>                <span class="s2">" current directory."</span></span>
+<span class="num"><a href="#32">32</a></span><span>            <span class="p">)</span></span>
+<span class="num"><a href="#33">33</a></span><span></span>
+<span class="num"><a href="#34">34</a></span><span class="full not_run">        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">set_debug_flag</span><span class="p">:</span></span>
+<span class="num"><a href="#35">35</a></span><span>            <span class="c1"># Update the app's debug flag through the descriptor so that</span></span>
+<span class="num"><a href="#36">36</a></span><span>            <span class="c1"># other values repopulate as well.</span></span>
+<span class="num"><a href="#37">37</a></span><span class="full not_run">            <span class="n">app</span><span class="o">.</span><span class="n">debug</span> <span class="o">=</span> <span class="n">get_debug_flag</span><span class="p">()</span></span>
+<span class="num"><a href="#38">38</a></span><span></span>
+<span class="num"><a href="#39">39</a></span><span class="full not_run">        <span class="bp">self</span><span class="o">.</span><span class="n">_loaded_app</span> <span class="o">=</span> <span class="n">app</span></span>
+<span class="num"><a href="#40">40</a></span><span class="full not_run">        <span class="k">return</span> <span class="n">app</span></span>
+            </pre>
+            <hr>
+            <h3 id="call-4">flask.cli.ScriptInfo.load_app (3)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.07 (3/42)
+                </button>
+                <button>
+                    Path pos: 4 out of 7
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">load_app</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Flask</span><span class="p">:</span></span>
+<span class="num"><a href="#2">2</a></span><span><span class="w">        </span><span class="sd">"""Loads the Flask app (if not yet loaded) and returns it.  Calling</span></span>
+<span class="num"><a href="#3">3</a></span><span><span class="sd">        this multiple times will just result in the already loaded app to</span></span>
+<span class="num"><a href="#4">4</a></span><span><span class="sd">        be returned.</span></span>
+<span class="num"><a href="#5">5</a></span><span><span class="sd">        """</span></span>
+<span class="num"><a href="#6">6</a></span><span class="full run">        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_loaded_app</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span></span>
+<span class="num"><a href="#7">7</a></span><span class="full not_run">            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_loaded_app</span></span>
+<span class="num"><a href="#8">8</a></span><span class="full run">        <span class="n">app</span><span class="p">:</span> <span class="n">Flask</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span></span>
+<span class="num"><a href="#9">9</a></span><span class="full run">        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">create_app</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span></span>
+<span class="num"><a href="#10">10</a></span><span class="full not_run">            <span class="n">app</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">create_app</span><span class="p">()</span></span>
+<span class="num"><a href="#11">11</a></span><span>        <span class="k">else</span><span class="p">:</span></span>
+<span class="num"><a href="#12">12</a></span><span class="full run">            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">app_import_path</span><span class="p">:</span></span>
+<span class="num"><a href="#13">13</a></span><span class="full run">                <span class="n">path</span><span class="p">,</span> <span class="n">name</span> <span class="o">=</span> <span class="p">(</span></span>
+<span class="num"><a href="#14">14</a></span><span class="full run">                    <span class="n">re</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="sa">r</span><span class="s2">":(?![</span><span class="se">\\</span><span class="s2">/])"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">app_import_path</span><span class="p">,</span> <span class="n">maxsplit</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span> <span class="o">+</span> <span class="p">[</span><span class="kc">None</span><span class="p">]</span></span>
+<span class="num"><a href="#15">15</a></span><span class="full run">                <span class="p">)[:</span><span class="mi">2</span><span class="p">]</span></span>
+<span class="num"><a href="#16">16</a></span><span class="full run">                <span class="n">import_name</span> <span class="o">=</span> <span class="n">prepare_import</span><span class="p">(</span><span class="n">path</span><span class="p">)</span></span>
+<span class="num"><a href="#17">17</a></span><span class="full run">                <span class="n">app</span> <span class="o">=</span> <span class="n">locate_app</span><span class="p">(</span><span class="n">import_name</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span></span>
+<span class="num"><a href="#18">18</a></span><span>            <span class="k">else</span><span class="p">:</span></span>
+<span class="num"><a href="#19">19</a></span><span class="full not_run">                <span class="k">for</span> <span class="n">path</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"wsgi.py"</span><span class="p">,</span> <span class="s2">"app.py"</span><span class="p">):</span></span>
+<span class="num"><a href="#20">20</a></span><span class="full not_run">                    <span class="n">import_name</span> <span class="o">=</span> <span class="n">prepare_import</span><span class="p">(</span><span class="n">path</span><span class="p">)</span></span>
+<span class="num"><a href="#21">21</a></span><span class="full not_run">                    <span class="n">app</span> <span class="o">=</span> <span class="n">locate_app</span><span class="p">(</span><span class="n">import_name</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="n">raise_if_not_found</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span></span>
+<span class="num"><a href="#22">22</a></span><span></span>
+<span class="num"><a href="#23">23</a></span><span class="full not_run">                    <span class="k">if</span> <span class="n">app</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span></span>
+<span class="num"><a href="#24">24</a></span><span class="full not_run">                        <span class="k">break</span></span>
+<span class="num"><a href="#25">25</a></span><span></span>
+<span class="num"><a href="#26">26</a></span><span class="full run">        <span class="k">if</span> <span class="n">app</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span></span>
+<span class="num"><a href="#27">27</a></span><span class="full not_run">            <span class="k">raise</span> <span class="n">NoAppException</span><span class="p">(</span></span>
+<span class="num"><a href="#28">28</a></span><span class="full not_run">                <span class="s2">"Could not locate a Flask application. Use the"</span></span>
+<span class="num"><a href="#29">29</a></span><span>                <span class="s2">" 'flask --app' option, 'FLASK_APP' environment"</span></span>
+<span class="num"><a href="#30">30</a></span><span>                <span class="s2">" variable, or a 'wsgi.py' or 'app.py' file in the"</span></span>
+<span class="num"><a href="#31">31</a></span><span>                <span class="s2">" current directory."</span></span>
+<span class="num"><a href="#32">32</a></span><span>            <span class="p">)</span></span>
+<span class="num"><a href="#33">33</a></span><span></span>
+<span class="num"><a href="#34">34</a></span><span class="full run">        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">set_debug_flag</span><span class="p">:</span></span>
+<span class="num"><a href="#35">35</a></span><span>            <span class="c1"># Update the app's debug flag through the descriptor so that</span></span>
+<span class="num"><a href="#36">36</a></span><span>            <span class="c1"># other values repopulate as well.</span></span>
+<span class="num"><a href="#37">37</a></span><span class="full run">            <span class="n">app</span><span class="o">.</span><span class="n">debug</span> <span class="o">=</span> <span class="n">get_debug_flag</span><span class="p">()</span></span>
+<span class="num"><a href="#38">38</a></span><span></span>
+<span class="num"><a href="#39">39</a></span><span class="full run">        <span class="bp">self</span><span class="o">.</span><span class="n">_loaded_app</span> <span class="o">=</span> <span class="n">app</span></span>
+<span class="num"><a href="#40">40</a></span><span class="full run">        <span class="k">return</span> <span class="n">app</span></span>
+            </pre>
+            <hr>
+            <h3 id="call-5">flask.cli.ScriptInfo.load_app (2)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.05 (2/42)
+                </button>
+                <button>
+                    Path pos: 5 out of 7
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">load_app</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Flask</span><span class="p">:</span></span>
+<span class="num"><a href="#2">2</a></span><span><span class="w">        </span><span class="sd">"""Loads the Flask app (if not yet loaded) and returns it.  Calling</span></span>
+<span class="num"><a href="#3">3</a></span><span><span class="sd">        this multiple times will just result in the already loaded app to</span></span>
+<span class="num"><a href="#4">4</a></span><span><span class="sd">        be returned.</span></span>
+<span class="num"><a href="#5">5</a></span><span><span class="sd">        """</span></span>
+<span class="num"><a href="#6">6</a></span><span class="full run">        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_loaded_app</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span></span>
+<span class="num"><a href="#7">7</a></span><span class="full not_run">            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_loaded_app</span></span>
+<span class="num"><a href="#8">8</a></span><span class="full run">        <span class="n">app</span><span class="p">:</span> <span class="n">Flask</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span></span>
+<span class="num"><a href="#9">9</a></span><span class="full run">        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">create_app</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span></span>
+<span class="num"><a href="#10">10</a></span><span class="full not_run">            <span class="n">app</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">create_app</span><span class="p">()</span></span>
+<span class="num"><a href="#11">11</a></span><span>        <span class="k">else</span><span class="p">:</span></span>
+<span class="num"><a href="#12">12</a></span><span class="full run">            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">app_import_path</span><span class="p">:</span></span>
+<span class="num"><a href="#13">13</a></span><span class="full not_run">                <span class="n">path</span><span class="p">,</span> <span class="n">name</span> <span class="o">=</span> <span class="p">(</span></span>
+<span class="num"><a href="#14">14</a></span><span class="full not_run">                    <span class="n">re</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="sa">r</span><span class="s2">":(?![</span><span class="se">\\</span><span class="s2">/])"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">app_import_path</span><span class="p">,</span> <span class="n">maxsplit</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span> <span class="o">+</span> <span class="p">[</span><span class="kc">None</span><span class="p">]</span></span>
+<span class="num"><a href="#15">15</a></span><span class="full not_run">                <span class="p">)[:</span><span class="mi">2</span><span class="p">]</span></span>
+<span class="num"><a href="#16">16</a></span><span class="full not_run">                <span class="n">import_name</span> <span class="o">=</span> <span class="n">prepare_import</span><span class="p">(</span><span class="n">path</span><span class="p">)</span></span>
+<span class="num"><a href="#17">17</a></span><span class="full not_run">                <span class="n">app</span> <span class="o">=</span> <span class="n">locate_app</span><span class="p">(</span><span class="n">import_name</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span></span>
+<span class="num"><a href="#18">18</a></span><span>            <span class="k">else</span><span class="p">:</span></span>
+<span class="num"><a href="#19">19</a></span><span class="full run">                <span class="k">for</span> <span class="n">path</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"wsgi.py"</span><span class="p">,</span> <span class="s2">"app.py"</span><span class="p">):</span></span>
+<span class="num"><a href="#20">20</a></span><span class="full run">                    <span class="n">import_name</span> <span class="o">=</span> <span class="n">prepare_import</span><span class="p">(</span><span class="n">path</span><span class="p">)</span></span>
+<span class="num"><a href="#21">21</a></span><span class="full run">                    <span class="n">app</span> <span class="o">=</span> <span class="n">locate_app</span><span class="p">(</span><span class="n">import_name</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="n">raise_if_not_found</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span></span>
+<span class="num"><a href="#22">22</a></span><span></span>
+<span class="num"><a href="#23">23</a></span><span class="full run">                    <span class="k">if</span> <span class="n">app</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span></span>
+<span class="num"><a href="#24">24</a></span><span class="full run">                        <span class="k">break</span></span>
+<span class="num"><a href="#25">25</a></span><span></span>
+<span class="num"><a href="#26">26</a></span><span class="full run">        <span class="k">if</span> <span class="n">app</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span></span>
+<span class="num"><a href="#27">27</a></span><span class="full not_run">            <span class="k">raise</span> <span class="n">NoAppException</span><span class="p">(</span></span>
+<span class="num"><a href="#28">28</a></span><span class="full not_run">                <span class="s2">"Could not locate a Flask application. Use the"</span></span>
+<span class="num"><a href="#29">29</a></span><span>                <span class="s2">" 'flask --app' option, 'FLASK_APP' environment"</span></span>
+<span class="num"><a href="#30">30</a></span><span>                <span class="s2">" variable, or a 'wsgi.py' or 'app.py' file in the"</span></span>
+<span class="num"><a href="#31">31</a></span><span>                <span class="s2">" current directory."</span></span>
+<span class="num"><a href="#32">32</a></span><span>            <span class="p">)</span></span>
+<span class="num"><a href="#33">33</a></span><span></span>
+<span class="num"><a href="#34">34</a></span><span class="full run">        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">set_debug_flag</span><span class="p">:</span></span>
+<span class="num"><a href="#35">35</a></span><span>            <span class="c1"># Update the app's debug flag through the descriptor so that</span></span>
+<span class="num"><a href="#36">36</a></span><span>            <span class="c1"># other values repopulate as well.</span></span>
+<span class="num"><a href="#37">37</a></span><span class="full run">            <span class="n">app</span><span class="o">.</span><span class="n">debug</span> <span class="o">=</span> <span class="n">get_debug_flag</span><span class="p">()</span></span>
+<span class="num"><a href="#38">38</a></span><span></span>
+<span class="num"><a href="#39">39</a></span><span class="full run">        <span class="bp">self</span><span class="o">.</span><span class="n">_loaded_app</span> <span class="o">=</span> <span class="n">app</span></span>
+<span class="num"><a href="#40">40</a></span><span class="full run">        <span class="k">return</span> <span class="n">app</span></span>
+            </pre>
+        </div>
+    </div>
+</body>
+</html>

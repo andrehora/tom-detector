@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <title>tests.test_iterutils.TestRemap.test_drop_nones</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=emulateIE7" />
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>&#128270;</text></svg>">
+    <link rel="stylesheet" href="highlight.css" type="text/css">
+</head>
+<body class="pyfile">
+    <div id="source">
+        <div class="highlight">
+            <div id="header">
+                <div class="content">
+                    <h1>Test: tests.test_iterutils.TestRemap.test_drop_nones</h1>
+                    <span>Methods: 1, </span>
+                    <span>Paths: 2, </span>
+                    <span>Calls: 2</span>
+                    <p>
+                        <button title="boltons.iterutils.remap: path 5" onclick="location.hash = 'call-1'">5</button>
+                        <button title="boltons.iterutils.remap: path 5" onclick="location.hash = 'call-2'">5</button>
+                    </p>
+                    <div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">test_drop_nones</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">orig</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'a'</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s1">'b'</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span> <span class="s1">'c'</span><span class="p">:</span> <span class="p">[</span><span class="mi">3</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="kc">None</span><span class="p">]}</span>
+        <span class="n">ref</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'a'</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s1">'c'</span><span class="p">:</span> <span class="p">[</span><span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">]}</span>
+        <span class="n">drop_none</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">p</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span><span class="p">:</span> <span class="n">v</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+        <span class="n">remapped</span> <span class="o">=</span> <span class="n">remap</span><span class="p">(</span><span class="n">orig</span><span class="p">,</span> <span class="n">visit</span><span class="o">=</span><span class="n">drop_none</span><span class="p">)</span>
+        <span class="k">assert</span> <span class="n">remapped</span> <span class="o">==</span> <span class="n">ref</span>
+        <span class="n">orig</span> <span class="o">=</span> <span class="p">[</span><span class="kc">None</span><span class="p">]</span> <span class="o">*</span> <span class="mi">100</span>
+        <span class="n">remapped</span> <span class="o">=</span> <span class="n">remap</span><span class="p">(</span><span class="n">orig</span><span class="p">,</span> <span class="n">drop_none</span><span class="p">)</span>
+        <span class="k">assert</span> <span class="ow">not</span> <span class="n">remapped</span>
+</pre></div>
+                    <span><a href="index.html">Home</a></span>
+                </div>
+            </div>
+            <hr>
+            <h3 id="call-1">boltons.iterutils.remap (1)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.02 (1/41)
+                </button>
+                <button>
+                    Path pos: 5 out of 17
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">remap</span><span class="p">(</span></span>
+<span class="num"><a href="#2">2</a></span><span>        <span class="n">root</span><span class="p">,</span></span>
+<span class="num"><a href="#3">3</a></span><span>        <span class="n">visit</span><span class="o">=</span><span class="n">default_visit</span><span class="p">,</span></span>
+<span class="num"><a href="#4">4</a></span><span>        <span class="n">enter</span><span class="o">=</span><span class="n">default_enter</span><span class="p">,</span></span>
+<span class="num"><a href="#5">5</a></span><span>        <span class="n">exit</span><span class="o">=</span><span class="n">default_exit</span><span class="p">,</span></span>
+<span class="num"><a href="#6">6</a></span><span>        <span class="n">cache</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span></span>
+<span class="num"><a href="#7">7</a></span><span>        <span class="o">**</span><span class="n">kwargs</span><span class="p">,</span></span>
+<span class="num"><a href="#8">8</a></span><span><span class="p">):</span></span>
+<span class="num"><a href="#9">9</a></span><span><span class="w">    </span><span class="sd">"""The remap ("recursive map") function is used to traverse and</span></span>
+<span class="num"><a href="#10">10</a></span><span><span class="sd">    transform nested structures. Lists, tuples, sets, and dictionaries</span></span>
+<span class="num"><a href="#11">11</a></span><span><span class="sd">    are just a few of the data structures nested into heterogeneous</span></span>
+<span class="num"><a href="#12">12</a></span><span><span class="sd">    tree-like structures that are so common in programming.</span></span>
+<span class="num"><a href="#13">13</a></span><span><span class="sd">    Unfortunately, Python's built-in ways to manipulate collections</span></span>
+<span class="num"><a href="#14">14</a></span><span><span class="sd">    are almost all flat. List comprehensions may be fast and succinct,</span></span>
+<span class="num"><a href="#15">15</a></span><span><span class="sd">    but they do not recurse, making it tedious to apply quick changes</span></span>
+<span class="num"><a href="#16">16</a></span><span><span class="sd">    or complex transforms to real-world data.</span></span>
+<span class="num"><a href="#17">17</a></span><span></span>
+<span class="num"><a href="#18">18</a></span><span><span class="sd">    remap goes where list comprehensions cannot.</span></span>
+<span class="num"><a href="#19">19</a></span><span></span>
+<span class="num"><a href="#20">20</a></span><span><span class="sd">    Here's an example of removing all Nones from some data:</span></span>
+<span class="num"><a href="#21">21</a></span><span></span>
+<span class="num"><a href="#22">22</a></span><span><span class="sd">    &gt;&gt;&gt; from pprint import pprint</span></span>
+<span class="num"><a href="#23">23</a></span><span><span class="sd">    &gt;&gt;&gt; reviews = {'Star Trek': {'TNG': 10, 'DS9': 8.5, 'ENT': None},</span></span>
+<span class="num"><a href="#24">24</a></span><span><span class="sd">    ...            'Babylon 5': 6, 'Dr. Who': None}</span></span>
+<span class="num"><a href="#25">25</a></span><span><span class="sd">    &gt;&gt;&gt; pprint(remap(reviews, lambda p, k, v: v is not None))</span></span>
+<span class="num"><a href="#26">26</a></span><span><span class="sd">    {'Babylon 5': 6, 'Star Trek': {'DS9': 8.5, 'TNG': 10}}</span></span>
+<span class="num"><a href="#27">27</a></span><span></span>
+<span class="num"><a href="#28">28</a></span><span><span class="sd">    Notice how both Nones have been removed despite the nesting in the</span></span>
+<span class="num"><a href="#29">29</a></span><span><span class="sd">    dictionary. Not bad for a one-liner, and that's just the beginning.</span></span>
+<span class="num"><a href="#30">30</a></span><span><span class="sd">    See `this remap cookbook`_ for more delicious recipes.</span></span>
+<span class="num"><a href="#31">31</a></span><span></span>
+<span class="num"><a href="#32">32</a></span><span><span class="sd">    .. _this remap cookbook: http://sedimental.org/remap.html</span></span>
+<span class="num"><a href="#33">33</a></span><span></span>
+<span class="num"><a href="#34">34</a></span><span><span class="sd">    remap takes four main arguments: the object to traverse and three</span></span>
+<span class="num"><a href="#35">35</a></span><span><span class="sd">    optional callables which determine how the remapped object will be</span></span>
+<span class="num"><a href="#36">36</a></span><span><span class="sd">    created.</span></span>
+<span class="num"><a href="#37">37</a></span><span></span>
+<span class="num"><a href="#38">38</a></span><span><span class="sd">    Args:</span></span>
+<span class="num"><a href="#39">39</a></span><span></span>
+<span class="num"><a href="#40">40</a></span><span><span class="sd">        root: The target object to traverse. By default, remap</span></span>
+<span class="num"><a href="#41">41</a></span><span><span class="sd">            supports iterables like :class:`list`, :class:`tuple`,</span></span>
+<span class="num"><a href="#42">42</a></span><span><span class="sd">            :class:`dict`, and :class:`set`, but any object traversable by</span></span>
+<span class="num"><a href="#43">43</a></span><span><span class="sd">            *enter* will work.</span></span>
+<span class="num"><a href="#44">44</a></span><span><span class="sd">        visit (callable): This function is called on every item in</span></span>
+<span class="num"><a href="#45">45</a></span><span><span class="sd">            *root*. It must accept three positional arguments, *path*,</span></span>
+<span class="num"><a href="#46">46</a></span><span><span class="sd">            *key*, and *value*. *path* is simply a tuple of parents'</span></span>
+<span class="num"><a href="#47">47</a></span><span><span class="sd">            keys. *visit* should return the new key-value pair. It may</span></span>
+<span class="num"><a href="#48">48</a></span><span><span class="sd">            also return ``True`` as shorthand to keep the old item</span></span>
+<span class="num"><a href="#49">49</a></span><span><span class="sd">            unmodified, or ``False`` to drop the item from the new</span></span>
+<span class="num"><a href="#50">50</a></span><span><span class="sd">            structure. *visit* is called after *enter*, on the new parent.</span></span>
+<span class="num"><a href="#51">51</a></span><span></span>
+<span class="num"><a href="#52">52</a></span><span><span class="sd">            The *visit* function is called for every item in root,</span></span>
+<span class="num"><a href="#53">53</a></span><span><span class="sd">            including duplicate items. For traversable values, it is</span></span>
+<span class="num"><a href="#54">54</a></span><span><span class="sd">            called on the new parent object, after all its children</span></span>
+<span class="num"><a href="#55">55</a></span><span><span class="sd">            have been visited. The default visit behavior simply</span></span>
+<span class="num"><a href="#56">56</a></span><span><span class="sd">            returns the key-value pair unmodified.</span></span>
+<span class="num"><a href="#57">57</a></span><span><span class="sd">        enter (callable): This function controls which items in *root*</span></span>
+<span class="num"><a href="#58">58</a></span><span><span class="sd">            are traversed. It accepts the same arguments as *visit*: the</span></span>
+<span class="num"><a href="#59">59</a></span><span><span class="sd">            path, the key, and the value of the current item. It returns a</span></span>
+<span class="num"><a href="#60">60</a></span><span><span class="sd">            pair of the blank new parent, and an iterator over the items</span></span>
+<span class="num"><a href="#61">61</a></span><span><span class="sd">            which should be visited. If ``False`` is returned instead of</span></span>
+<span class="num"><a href="#62">62</a></span><span><span class="sd">            an iterator, the value will not be traversed.</span></span>
+<span class="num"><a href="#63">63</a></span><span></span>
+<span class="num"><a href="#64">64</a></span><span><span class="sd">            The *enter* function is only called once per unique value. The</span></span>
+<span class="num"><a href="#65">65</a></span><span><span class="sd">            default enter behavior support mappings, sequences, and</span></span>
+<span class="num"><a href="#66">66</a></span><span><span class="sd">            sets. Strings and all other iterables will not be traversed.</span></span>
+<span class="num"><a href="#67">67</a></span><span><span class="sd">        exit (callable): This function determines how to handle items</span></span>
+<span class="num"><a href="#68">68</a></span><span><span class="sd">            once they have been visited. It gets the same three</span></span>
+<span class="num"><a href="#69">69</a></span><span><span class="sd">            arguments as the other functions -- *path*, *key*, *value*</span></span>
+<span class="num"><a href="#70">70</a></span><span><span class="sd">            -- plus two more: the blank new parent object returned</span></span>
+<span class="num"><a href="#71">71</a></span><span><span class="sd">            from *enter*, and a list of the new items, as remapped by</span></span>
+<span class="num"><a href="#72">72</a></span><span><span class="sd">            *visit*.</span></span>
+<span class="num"><a href="#73">73</a></span><span></span>
+<span class="num"><a href="#74">74</a></span><span><span class="sd">            Like *enter*, the *exit* function is only called once per</span></span>
+<span class="num"><a href="#75">75</a></span><span><span class="sd">            unique value. The default exit behavior is to simply add</span></span>
+<span class="num"><a href="#76">76</a></span><span><span class="sd">            all new items to the new parent, e.g., using</span></span>
+<span class="num"><a href="#77">77</a></span><span><span class="sd">            :meth:`list.extend` and :meth:`dict.update` to add to the</span></span>
+<span class="num"><a href="#78">78</a></span><span><span class="sd">            new parent. Immutable objects, such as a :class:`tuple` or</span></span>
+<span class="num"><a href="#79">79</a></span><span><span class="sd">            :class:`namedtuple`, must be recreated from scratch, but</span></span>
+<span class="num"><a href="#80">80</a></span><span><span class="sd">            use the same type as the new parent passed back from the</span></span>
+<span class="num"><a href="#81">81</a></span><span><span class="sd">            *enter* function.</span></span>
+<span class="num"><a href="#82">82</a></span><span><span class="sd">        cache (bool): Controls whether to cache transformed</span></span>
+<span class="num"><a href="#83">83</a></span><span><span class="sd">            objects. Uses object identity for the cache. For example</span></span>
+<span class="num"><a href="#84">84</a></span><span><span class="sd">            this is turned off for applications like `research` which</span></span>
+<span class="num"><a href="#85">85</a></span><span><span class="sd">            need to traverse all trees.</span></span>
+<span class="num"><a href="#86">86</a></span><span><span class="sd">        reraise_visit (bool): A pragmatic convenience for the *visit*</span></span>
+<span class="num"><a href="#87">87</a></span><span><span class="sd">            callable. When set to ``False``, remap ignores any errors</span></span>
+<span class="num"><a href="#88">88</a></span><span><span class="sd">            raised by the *visit* callback. Items causing exceptions</span></span>
+<span class="num"><a href="#89">89</a></span><span><span class="sd">            are kept. See examples for more details.</span></span>
+<span class="num"><a href="#90">90</a></span><span><span class="sd">        trace (bool): Pass ``trace=True`` to print out the entire</span></span>
+<span class="num"><a href="#91">91</a></span><span><span class="sd">            traversal. Or pass a tuple of ``'visit'``, ``'enter'``,</span></span>
+<span class="num"><a href="#92">92</a></span><span><span class="sd">            or ``'exit'`` to print only the selected events.</span></span>
+<span class="num"><a href="#93">93</a></span><span></span>
+<span class="num"><a href="#94">94</a></span><span><span class="sd">    remap is designed to cover the majority of cases with just the</span></span>
+<span class="num"><a href="#95">95</a></span><span><span class="sd">    *visit* callable. While passing in multiple callables is very</span></span>
+<span class="num"><a href="#96">96</a></span><span><span class="sd">    empowering, remap is designed so very few cases should require</span></span>
+<span class="num"><a href="#97">97</a></span><span><span class="sd">    passing more than one function.</span></span>
+<span class="num"><a href="#98">98</a></span><span></span>
+<span class="num"><a href="#99">99</a></span><span><span class="sd">    When passing *enter* and *exit*, it's common and easiest to build</span></span>
+<span class="num"><a href="#100">100</a></span><span><span class="sd">    on the default behavior. Simply add ``from boltons.iterutils import</span></span>
+<span class="num"><a href="#101">101</a></span><span><span class="sd">    default_enter`` (or ``default_exit``), and have your enter/exit</span></span>
+<span class="num"><a href="#102">102</a></span><span><span class="sd">    function call the default behavior before or after your custom</span></span>
+<span class="num"><a href="#103">103</a></span><span><span class="sd">    logic. See `this example`_.</span></span>
+<span class="num"><a href="#104">104</a></span><span></span>
+<span class="num"><a href="#105">105</a></span><span><span class="sd">    Duplicate and self-referential objects (aka reference loops) are</span></span>
+<span class="num"><a href="#106">106</a></span><span><span class="sd">    automatically handled internally, `as shown here`_.</span></span>
+<span class="num"><a href="#107">107</a></span><span></span>
+<span class="num"><a href="#108">108</a></span><span><span class="sd">    .. _this example: http://sedimental.org/remap.html#sort_all_lists</span></span>
+<span class="num"><a href="#109">109</a></span><span><span class="sd">    .. _as shown here: http://sedimental.org/remap.html#corner_cases</span></span>
+<span class="num"><a href="#110">110</a></span><span></span>
+<span class="num"><a href="#111">111</a></span><span><span class="sd">    """</span></span>
+<span class="num"><a href="#112">112</a></span><span>    <span class="c1"># TODO: improve argument formatting in sphinx doc</span></span>
+<span class="num"><a href="#113">113</a></span><span>    <span class="c1"># TODO: enter() return (False, items) to continue traverse but cancel copy?</span></span>
+<span class="num"><a href="#114">114</a></span><span class="full run">    <span class="k">if</span> <span class="ow">not</span> <span class="nb">callable</span><span class="p">(</span><span class="n">visit</span><span class="p">):</span></span>
+<span class="num"><a href="#115">115</a></span><span class="full not_run">        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s1">'visit expected callable, not: </span><span class="si">%r</span><span class="s1">'</span> <span class="o">%</span> <span class="n">visit</span><span class="p">)</span></span>
+<span class="num"><a href="#116">116</a></span><span class="full run">    <span class="k">if</span> <span class="ow">not</span> <span class="nb">callable</span><span class="p">(</span><span class="n">enter</span><span class="p">):</span></span>
+<span class="num"><a href="#117">117</a></span><span class="full not_run">        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s1">'enter expected callable, not: </span><span class="si">%r</span><span class="s1">'</span> <span class="o">%</span> <span class="n">enter</span><span class="p">)</span></span>
+<span class="num"><a href="#118">118</a></span><span class="full run">    <span class="k">if</span> <span class="ow">not</span> <span class="nb">callable</span><span class="p">(</span><span class="n">exit</span><span class="p">):</span></span>
+<span class="num"><a href="#119">119</a></span><span class="full not_run">        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s1">'exit expected callable, not: </span><span class="si">%r</span><span class="s1">'</span> <span class="o">%</span> <span class="n">exit</span><span class="p">)</span></span>
+<span class="num"><a href="#120">120</a></span><span class="full run">    <span class="n">reraise_visit</span> <span class="o">=</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s1">'reraise_visit'</span><span class="p">,</span> <span class="kc">True</span><span class="p">)</span></span>
+<span class="num"><a href="#121">121</a></span><span class="full run">    <span class="n">trace</span> <span class="o">=</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s1">'trace'</span><span class="p">,</span> <span class="p">())</span></span>
+<span class="num"><a href="#122">122</a></span><span class="full run">    <span class="k">if</span> <span class="n">trace</span> <span class="ow">is</span> <span class="kc">True</span><span class="p">:</span></span>
+<span class="num"><a href="#123">123</a></span><span class="full not_run">        <span class="n">trace</span> <span class="o">=</span> <span class="p">(</span><span class="s1">'visit'</span><span class="p">,</span> <span class="s1">'enter'</span><span class="p">,</span> <span class="s1">'exit'</span><span class="p">)</span></span>
+<span class="num"><a href="#124">124</a></span><span class="full run">    <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">trace</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span></span>
+<span class="num"><a href="#125">125</a></span><span class="full not_run">        <span class="n">trace</span> <span class="o">=</span> <span class="p">(</span><span class="n">trace</span><span class="p">,)</span></span>
+<span class="num"><a href="#126">126</a></span><span class="full run">    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">trace</span><span class="p">,</span> <span class="p">(</span><span class="nb">tuple</span><span class="p">,</span> <span class="nb">list</span><span class="p">,</span> <span class="nb">set</span><span class="p">)):</span></span>
+<span class="num"><a href="#127">127</a></span><span class="full not_run">        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s1">'trace expected tuple of event names, not: </span><span class="si">%r</span><span class="s1">'</span> <span class="o">%</span> <span class="n">trace</span><span class="p">)</span></span>
+<span class="num"><a href="#128">128</a></span><span class="full run">    <span class="n">trace_enter</span><span class="p">,</span> <span class="n">trace_exit</span><span class="p">,</span> <span class="n">trace_visit</span> <span class="o">=</span> <span class="s1">'enter'</span> <span class="ow">in</span> <span class="n">trace</span><span class="p">,</span> <span class="s1">'exit'</span> <span class="ow">in</span> <span class="n">trace</span><span class="p">,</span> <span class="s1">'visit'</span> <span class="ow">in</span> <span class="n">trace</span></span>
+<span class="num"><a href="#129">129</a></span><span></span>
+<span class="num"><a href="#130">130</a></span><span class="full run">    <span class="k">if</span> <span class="n">kwargs</span><span class="p">:</span></span>
+<span class="num"><a href="#131">131</a></span><span class="full not_run">        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s1">'unexpected keyword arguments: </span><span class="si">%r</span><span class="s1">'</span> <span class="o">%</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span></span>
+<span class="num"><a href="#132">132</a></span><span></span>
+<span class="num"><a href="#133">133</a></span><span class="full run">    <span class="n">path</span><span class="p">,</span> <span class="n">registry</span><span class="p">,</span> <span class="n">stack</span> <span class="o">=</span> <span class="p">(),</span> <span class="p">{},</span> <span class="p">[(</span><span class="kc">None</span><span class="p">,</span> <span class="n">root</span><span class="p">)]</span></span>
+<span class="num"><a href="#134">134</a></span><span class="full run">    <span class="n">new_items_stack</span> <span class="o">=</span> <span class="p">[]</span></span>
+<span class="num"><a href="#135">135</a></span><span class="full run">    <span class="k">while</span> <span class="n">stack</span><span class="p">:</span></span>
+<span class="num"><a href="#136">136</a></span><span class="full run">        <span class="n">key</span><span class="p">,</span> <span class="n">value</span> <span class="o">=</span> <span class="n">stack</span><span class="o">.</span><span class="n">pop</span><span class="p">()</span></span>
+<span class="num"><a href="#137">137</a></span><span class="full run">        <span class="n">id_value</span> <span class="o">=</span> <span class="nb">id</span><span class="p">(</span><span class="n">value</span><span class="p">)</span></span>
+<span class="num"><a href="#138">138</a></span><span class="full run">        <span class="k">if</span> <span class="n">key</span> <span class="ow">is</span> <span class="n">_REMAP_EXIT</span><span class="p">:</span></span>
+<span class="num"><a href="#139">139</a></span><span class="full run">            <span class="n">key</span><span class="p">,</span> <span class="n">new_parent</span><span class="p">,</span> <span class="n">old_parent</span> <span class="o">=</span> <span class="n">value</span></span>
+<span class="num"><a href="#140">140</a></span><span class="full run">            <span class="n">id_value</span> <span class="o">=</span> <span class="nb">id</span><span class="p">(</span><span class="n">old_parent</span><span class="p">)</span></span>
+<span class="num"><a href="#141">141</a></span><span class="full run">            <span class="n">path</span><span class="p">,</span> <span class="n">new_items</span> <span class="o">=</span> <span class="n">new_items_stack</span><span class="o">.</span><span class="n">pop</span><span class="p">()</span></span>
+<span class="num"><a href="#142">142</a></span><span class="full run">            <span class="k">if</span> <span class="n">trace_exit</span><span class="p">:</span></span>
+<span class="num"><a href="#143">143</a></span><span class="full not_run">                <span class="nb">print</span><span class="p">(</span><span class="s1">' .. remap exit:'</span><span class="p">,</span> <span class="n">path</span><span class="p">,</span> <span class="s1">'-'</span><span class="p">,</span> <span class="n">key</span><span class="p">,</span> <span class="s1">'-'</span><span class="p">,</span></span>
+<span class="num"><a href="#144">144</a></span><span class="full not_run">                      <span class="n">old_parent</span><span class="p">,</span> <span class="s1">'-'</span><span class="p">,</span> <span class="n">new_parent</span><span class="p">,</span> <span class="s1">'-'</span><span class="p">,</span> <span class="n">new_items</span><span class="p">)</span></span>
+<span class="num"><a href="#145">145</a></span><span class="full run">            <span class="n">value</span> <span class="o">=</span> <span class="n">exit</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">key</span><span class="p">,</span> <span class="n">old_parent</span><span class="p">,</span> <span class="n">new_parent</span><span class="p">,</span> <span class="n">new_items</span><span class="p">)</span></span>
+<span class="num"><a href="#146">146</a></span><span class="full run">            <span class="k">if</span> <span class="n">trace_exit</span><span class="p">:</span></span>
+<span class="num"><a href="#147">147</a></span><span class="full not_run">                <span class="nb">print</span><span class="p">(</span><span class="s1">' .. remap exit result:'</span><span class="p">,</span> <span class="n">value</span><span class="p">)</span></span>
+<span class="num"><a href="#148">148</a></span><span class="full run">            <span class="n">registry</span><span class="p">[</span><span class="n">id_value</span><span class="p">]</span> <span class="o">=</span> <span class="n">value</span></span>
+<span class="num"><a href="#149">149</a></span><span class="full run">            <span class="k">if</span> <span class="ow">not</span> <span class="n">new_items_stack</span><span class="p">:</span></span>
+<span class="num"><a href="#150">150</a></span><span class="full run">                <span class="k">continue</span></span>
+<span class="num"><a href="#151">151</a></span><span class="full run">        <span class="k">elif</span> <span class="n">cache</span> <span class="ow">and</span> <span class="n">id_value</span> <span class="ow">in</span> <span class="n">registry</span><span class="p">:</span></span>
+<span class="num"><a href="#152">152</a></span><span class="full not_run">            <span class="n">value</span> <span class="o">=</span> <span class="n">registry</span><span class="p">[</span><span class="n">id_value</span><span class="p">]</span></span>
+<span class="num"><a href="#153">153</a></span><span>        <span class="k">else</span><span class="p">:</span></span>
+<span class="num"><a href="#154">154</a></span><span class="full run">            <span class="k">if</span> <span class="n">trace_enter</span><span class="p">:</span></span>
+<span class="num"><a href="#155">155</a></span><span class="full not_run">                <span class="nb">print</span><span class="p">(</span><span class="s1">' .. remap enter:'</span><span class="p">,</span> <span class="n">path</span><span class="p">,</span> <span class="s1">'-'</span><span class="p">,</span> <span class="n">key</span><span class="p">,</span> <span class="s1">'-'</span><span class="p">,</span> <span class="n">value</span><span class="p">)</span></span>
+<span class="num"><a href="#156">156</a></span><span class="full run">            <span class="n">res</span> <span class="o">=</span> <span class="n">enter</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span><span class="p">)</span></span>
+<span class="num"><a href="#157">157</a></span><span class="full run">            <span class="k">if</span> <span class="n">trace_enter</span><span class="p">:</span></span>
+<span class="num"><a href="#158">158</a></span><span class="full not_run">                <span class="nb">print</span><span class="p">(</span><span class="s1">' .. remap enter result:'</span><span class="p">,</span> <span class="n">res</span><span class="p">)</span></span>
+<span class="num"><a href="#159">159</a></span><span class="full run">            <span class="k">try</span><span class="p">:</span></span>
+<span class="num"><a href="#160">160</a></span><span class="full run">                <span class="n">new_parent</span><span class="p">,</span> <span class="n">new_items</span> <span class="o">=</span> <span class="n">res</span></span>
+<span class="num"><a href="#161">161</a></span><span class="full not_run">            <span class="k">except</span> <span class="ne">TypeError</span><span class="p">:</span></span>
+<span class="num"><a href="#162">162</a></span><span>                <span class="c1"># TODO: handle False?</span></span>
+<span class="num"><a href="#163">163</a></span><span class="full not_run">                <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s1">'enter should return a tuple of (new_parent,'</span></span>
+<span class="num"><a href="#164">164</a></span><span class="full not_run">                                <span class="s1">' items_iterator), not: </span><span class="si">%r</span><span class="s1">'</span> <span class="o">%</span> <span class="n">res</span><span class="p">)</span></span>
+<span class="num"><a href="#165">165</a></span><span class="full run">            <span class="k">if</span> <span class="n">new_items</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">False</span><span class="p">:</span></span>
+<span class="num"><a href="#166">166</a></span><span>                <span class="c1"># traverse unless False is explicitly passed</span></span>
+<span class="num"><a href="#167">167</a></span><span class="full run">                <span class="n">registry</span><span class="p">[</span><span class="n">id_value</span><span class="p">]</span> <span class="o">=</span> <span class="n">new_parent</span></span>
+<span class="num"><a href="#168">168</a></span><span class="full run">                <span class="n">new_items_stack</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">path</span><span class="p">,</span> <span class="p">[]))</span></span>
+<span class="num"><a href="#169">169</a></span><span class="full run">                <span class="k">if</span> <span class="n">value</span> <span class="ow">is</span> <span class="ow">not</span> <span class="n">root</span><span class="p">:</span></span>
+<span class="num"><a href="#170">170</a></span><span class="full run">                    <span class="n">path</span> <span class="o">+=</span> <span class="p">(</span><span class="n">key</span><span class="p">,)</span></span>
+<span class="num"><a href="#171">171</a></span><span class="full run">                <span class="n">stack</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">_REMAP_EXIT</span><span class="p">,</span> <span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="n">new_parent</span><span class="p">,</span> <span class="n">value</span><span class="p">)))</span></span>
+<span class="num"><a href="#172">172</a></span><span class="full run">                <span class="k">if</span> <span class="n">new_items</span><span class="p">:</span></span>
+<span class="num"><a href="#173">173</a></span><span class="full run">                    <span class="n">stack</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="nb">reversed</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">new_items</span><span class="p">)))</span></span>
+<span class="num"><a href="#174">174</a></span><span class="full run">                <span class="k">if</span> <span class="n">trace_enter</span><span class="p">:</span></span>
+<span class="num"><a href="#175">175</a></span><span class="full not_run">                    <span class="nb">print</span><span class="p">(</span><span class="s1">' .. remap stack size now:'</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">stack</span><span class="p">))</span></span>
+<span class="num"><a href="#176">176</a></span><span class="full run">                <span class="k">continue</span></span>
+<span class="num"><a href="#177">177</a></span><span class="full run">        <span class="k">if</span> <span class="n">visit</span> <span class="ow">is</span> <span class="n">_orig_default_visit</span><span class="p">:</span></span>
+<span class="num"><a href="#178">178</a></span><span>            <span class="c1"># avoid function call overhead by inlining identity operation</span></span>
+<span class="num"><a href="#179">179</a></span><span class="full not_run">            <span class="n">visited_item</span> <span class="o">=</span> <span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="n">value</span><span class="p">)</span></span>
+<span class="num"><a href="#180">180</a></span><span>        <span class="k">else</span><span class="p">:</span></span>
+<span class="num"><a href="#181">181</a></span><span class="full run">            <span class="k">try</span><span class="p">:</span></span>
+<span class="num"><a href="#182">182</a></span><span class="full run">                <span class="k">if</span> <span class="n">trace_visit</span><span class="p">:</span></span>
+<span class="num"><a href="#183">183</a></span><span class="full not_run">                    <span class="nb">print</span><span class="p">(</span><span class="s1">' .. remap visit:'</span><span class="p">,</span> <span class="n">path</span><span class="p">,</span> <span class="s1">'-'</span><span class="p">,</span> <span class="n">key</span><span class="p">,</span> <span class="s1">'-'</span><span class="p">,</span> <span class="n">value</span><span class="p">)</span></span>
+<span class="num"><a href="#184">184</a></span><span class="full run">                <span class="n">visited_item</span> <span class="o">=</span> <span class="n">visit</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span><span class="p">)</span></span>
+<span class="num"><a href="#185">185</a></span><span class="full not_run">            <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span></span>
+<span class="num"><a href="#186">186</a></span><span class="full not_run">                <span class="k">if</span> <span class="n">reraise_visit</span><span class="p">:</span></span>
+<span class="num"><a href="#187">187</a></span><span class="full not_run">                    <span class="k">raise</span></span>
+<span class="num"><a href="#188">188</a></span><span class="full not_run">                <span class="n">visited_item</span> <span class="o">=</span> <span class="kc">True</span></span>
+<span class="num"><a href="#189">189</a></span><span class="full run">            <span class="k">if</span> <span class="n">visited_item</span> <span class="ow">is</span> <span class="kc">False</span><span class="p">:</span></span>
+<span class="num"><a href="#190">190</a></span><span class="full run">                <span class="k">if</span> <span class="n">trace_visit</span><span class="p">:</span></span>
+<span class="num"><a href="#191">191</a></span><span class="full not_run">                    <span class="nb">print</span><span class="p">(</span><span class="s1">' .. remap visit result: &lt;drop&gt;'</span><span class="p">)</span></span>
+<span class="num"><a href="#192">192</a></span><span class="full run">                <span class="k">continue</span>  <span class="c1"># drop</span></span>
+<span class="num"><a href="#193">193</a></span><span class="full run">            <span class="k">elif</span> <span class="n">visited_item</span> <span class="ow">is</span> <span class="kc">True</span><span class="p">:</span></span>
+<span class="num"><a href="#194">194</a></span><span class="full run">                <span class="n">visited_item</span> <span class="o">=</span> <span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="n">value</span><span class="p">)</span></span>
+<span class="num"><a href="#195">195</a></span><span class="full run">            <span class="k">if</span> <span class="n">trace_visit</span><span class="p">:</span></span>
+<span class="num"><a href="#196">196</a></span><span class="full not_run">                <span class="nb">print</span><span class="p">(</span><span class="s1">' .. remap visit result:'</span><span class="p">,</span> <span class="n">visited_item</span><span class="p">)</span></span>
+<span class="num"><a href="#197">197</a></span><span>            <span class="c1"># TODO: typecheck?</span></span>
+<span class="num"><a href="#198">198</a></span><span>            <span class="c1">#    raise TypeError('expected (key, value) from visit(),'</span></span>
+<span class="num"><a href="#199">199</a></span><span>            <span class="c1">#                    ' not: %r' % visited_item)</span></span>
+<span class="num"><a href="#200">200</a></span><span class="full run">        <span class="k">try</span><span class="p">:</span></span>
+<span class="num"><a href="#201">201</a></span><span class="full run">            <span class="n">new_items_stack</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">visited_item</span><span class="p">)</span></span>
+<span class="num"><a href="#202">202</a></span><span class="full not_run">        <span class="k">except</span> <span class="ne">IndexError</span><span class="p">:</span></span>
+<span class="num"><a href="#203">203</a></span><span class="full not_run">            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s1">'expected remappable root, not: </span><span class="si">%r</span><span class="s1">'</span> <span class="o">%</span> <span class="n">root</span><span class="p">)</span></span>
+<span class="num"><a href="#204">204</a></span><span class="full run">    <span class="k">return</span> <span class="n">value</span></span>
+            </pre>
+            <hr>
+            <h3 id="call-2">boltons.iterutils.remap (1)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.02 (1/41)
+                </button>
+                <button>
+                    Path pos: 5 out of 17
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">remap</span><span class="p">(</span></span>
+<span class="num"><a href="#2">2</a></span><span>        <span class="n">root</span><span class="p">,</span></span>
+<span class="num"><a href="#3">3</a></span><span>        <span class="n">visit</span><span class="o">=</span><span class="n">default_visit</span><span class="p">,</span></span>
+<span class="num"><a href="#4">4</a></span><span>        <span class="n">enter</span><span class="o">=</span><span class="n">default_enter</span><span class="p">,</span></span>
+<span class="num"><a href="#5">5</a></span><span>        <span class="n">exit</span><span class="o">=</span><span class="n">default_exit</span><span class="p">,</span></span>
+<span class="num"><a href="#6">6</a></span><span>        <span class="n">cache</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span></span>
+<span class="num"><a href="#7">7</a></span><span>        <span class="o">**</span><span class="n">kwargs</span><span class="p">,</span></span>
+<span class="num"><a href="#8">8</a></span><span><span class="p">):</span></span>
+<span class="num"><a href="#9">9</a></span><span><span class="w">    </span><span class="sd">"""The remap ("recursive map") function is used to traverse and</span></span>
+<span class="num"><a href="#10">10</a></span><span><span class="sd">    transform nested structures. Lists, tuples, sets, and dictionaries</span></span>
+<span class="num"><a href="#11">11</a></span><span><span class="sd">    are just a few of the data structures nested into heterogeneous</span></span>
+<span class="num"><a href="#12">12</a></span><span><span class="sd">    tree-like structures that are so common in programming.</span></span>
+<span class="num"><a href="#13">13</a></span><span><span class="sd">    Unfortunately, Python's built-in ways to manipulate collections</span></span>
+<span class="num"><a href="#14">14</a></span><span><span class="sd">    are almost all flat. List comprehensions may be fast and succinct,</span></span>
+<span class="num"><a href="#15">15</a></span><span><span class="sd">    but they do not recurse, making it tedious to apply quick changes</span></span>
+<span class="num"><a href="#16">16</a></span><span><span class="sd">    or complex transforms to real-world data.</span></span>
+<span class="num"><a href="#17">17</a></span><span></span>
+<span class="num"><a href="#18">18</a></span><span><span class="sd">    remap goes where list comprehensions cannot.</span></span>
+<span class="num"><a href="#19">19</a></span><span></span>
+<span class="num"><a href="#20">20</a></span><span><span class="sd">    Here's an example of removing all Nones from some data:</span></span>
+<span class="num"><a href="#21">21</a></span><span></span>
+<span class="num"><a href="#22">22</a></span><span><span class="sd">    &gt;&gt;&gt; from pprint import pprint</span></span>
+<span class="num"><a href="#23">23</a></span><span><span class="sd">    &gt;&gt;&gt; reviews = {'Star Trek': {'TNG': 10, 'DS9': 8.5, 'ENT': None},</span></span>
+<span class="num"><a href="#24">24</a></span><span><span class="sd">    ...            'Babylon 5': 6, 'Dr. Who': None}</span></span>
+<span class="num"><a href="#25">25</a></span><span><span class="sd">    &gt;&gt;&gt; pprint(remap(reviews, lambda p, k, v: v is not None))</span></span>
+<span class="num"><a href="#26">26</a></span><span><span class="sd">    {'Babylon 5': 6, 'Star Trek': {'DS9': 8.5, 'TNG': 10}}</span></span>
+<span class="num"><a href="#27">27</a></span><span></span>
+<span class="num"><a href="#28">28</a></span><span><span class="sd">    Notice how both Nones have been removed despite the nesting in the</span></span>
+<span class="num"><a href="#29">29</a></span><span><span class="sd">    dictionary. Not bad for a one-liner, and that's just the beginning.</span></span>
+<span class="num"><a href="#30">30</a></span><span><span class="sd">    See `this remap cookbook`_ for more delicious recipes.</span></span>
+<span class="num"><a href="#31">31</a></span><span></span>
+<span class="num"><a href="#32">32</a></span><span><span class="sd">    .. _this remap cookbook: http://sedimental.org/remap.html</span></span>
+<span class="num"><a href="#33">33</a></span><span></span>
+<span class="num"><a href="#34">34</a></span><span><span class="sd">    remap takes four main arguments: the object to traverse and three</span></span>
+<span class="num"><a href="#35">35</a></span><span><span class="sd">    optional callables which determine how the remapped object will be</span></span>
+<span class="num"><a href="#36">36</a></span><span><span class="sd">    created.</span></span>
+<span class="num"><a href="#37">37</a></span><span></span>
+<span class="num"><a href="#38">38</a></span><span><span class="sd">    Args:</span></span>
+<span class="num"><a href="#39">39</a></span><span></span>
+<span class="num"><a href="#40">40</a></span><span><span class="sd">        root: The target object to traverse. By default, remap</span></span>
+<span class="num"><a href="#41">41</a></span><span><span class="sd">            supports iterables like :class:`list`, :class:`tuple`,</span></span>
+<span class="num"><a href="#42">42</a></span><span><span class="sd">            :class:`dict`, and :class:`set`, but any object traversable by</span></span>
+<span class="num"><a href="#43">43</a></span><span><span class="sd">            *enter* will work.</span></span>
+<span class="num"><a href="#44">44</a></span><span><span class="sd">        visit (callable): This function is called on every item in</span></span>
+<span class="num"><a href="#45">45</a></span><span><span class="sd">            *root*. It must accept three positional arguments, *path*,</span></span>
+<span class="num"><a href="#46">46</a></span><span><span class="sd">            *key*, and *value*. *path* is simply a tuple of parents'</span></span>
+<span class="num"><a href="#47">47</a></span><span><span class="sd">            keys. *visit* should return the new key-value pair. It may</span></span>
+<span class="num"><a href="#48">48</a></span><span><span class="sd">            also return ``True`` as shorthand to keep the old item</span></span>
+<span class="num"><a href="#49">49</a></span><span><span class="sd">            unmodified, or ``False`` to drop the item from the new</span></span>
+<span class="num"><a href="#50">50</a></span><span><span class="sd">            structure. *visit* is called after *enter*, on the new parent.</span></span>
+<span class="num"><a href="#51">51</a></span><span></span>
+<span class="num"><a href="#52">52</a></span><span><span class="sd">            The *visit* function is called for every item in root,</span></span>
+<span class="num"><a href="#53">53</a></span><span><span class="sd">            including duplicate items. For traversable values, it is</span></span>
+<span class="num"><a href="#54">54</a></span><span><span class="sd">            called on the new parent object, after all its children</span></span>
+<span class="num"><a href="#55">55</a></span><span><span class="sd">            have been visited. The default visit behavior simply</span></span>
+<span class="num"><a href="#56">56</a></span><span><span class="sd">            returns the key-value pair unmodified.</span></span>
+<span class="num"><a href="#57">57</a></span><span><span class="sd">        enter (callable): This function controls which items in *root*</span></span>
+<span class="num"><a href="#58">58</a></span><span><span class="sd">            are traversed. It accepts the same arguments as *visit*: the</span></span>
+<span class="num"><a href="#59">59</a></span><span><span class="sd">            path, the key, and the value of the current item. It returns a</span></span>
+<span class="num"><a href="#60">60</a></span><span><span class="sd">            pair of the blank new parent, and an iterator over the items</span></span>
+<span class="num"><a href="#61">61</a></span><span><span class="sd">            which should be visited. If ``False`` is returned instead of</span></span>
+<span class="num"><a href="#62">62</a></span><span><span class="sd">            an iterator, the value will not be traversed.</span></span>
+<span class="num"><a href="#63">63</a></span><span></span>
+<span class="num"><a href="#64">64</a></span><span><span class="sd">            The *enter* function is only called once per unique value. The</span></span>
+<span class="num"><a href="#65">65</a></span><span><span class="sd">            default enter behavior support mappings, sequences, and</span></span>
+<span class="num"><a href="#66">66</a></span><span><span class="sd">            sets. Strings and all other iterables will not be traversed.</span></span>
+<span class="num"><a href="#67">67</a></span><span><span class="sd">        exit (callable): This function determines how to handle items</span></span>
+<span class="num"><a href="#68">68</a></span><span><span class="sd">            once they have been visited. It gets the same three</span></span>
+<span class="num"><a href="#69">69</a></span><span><span class="sd">            arguments as the other functions -- *path*, *key*, *value*</span></span>
+<span class="num"><a href="#70">70</a></span><span><span class="sd">            -- plus two more: the blank new parent object returned</span></span>
+<span class="num"><a href="#71">71</a></span><span><span class="sd">            from *enter*, and a list of the new items, as remapped by</span></span>
+<span class="num"><a href="#72">72</a></span><span><span class="sd">            *visit*.</span></span>
+<span class="num"><a href="#73">73</a></span><span></span>
+<span class="num"><a href="#74">74</a></span><span><span class="sd">            Like *enter*, the *exit* function is only called once per</span></span>
+<span class="num"><a href="#75">75</a></span><span><span class="sd">            unique value. The default exit behavior is to simply add</span></span>
+<span class="num"><a href="#76">76</a></span><span><span class="sd">            all new items to the new parent, e.g., using</span></span>
+<span class="num"><a href="#77">77</a></span><span><span class="sd">            :meth:`list.extend` and :meth:`dict.update` to add to the</span></span>
+<span class="num"><a href="#78">78</a></span><span><span class="sd">            new parent. Immutable objects, such as a :class:`tuple` or</span></span>
+<span class="num"><a href="#79">79</a></span><span><span class="sd">            :class:`namedtuple`, must be recreated from scratch, but</span></span>
+<span class="num"><a href="#80">80</a></span><span><span class="sd">            use the same type as the new parent passed back from the</span></span>
+<span class="num"><a href="#81">81</a></span><span><span class="sd">            *enter* function.</span></span>
+<span class="num"><a href="#82">82</a></span><span><span class="sd">        cache (bool): Controls whether to cache transformed</span></span>
+<span class="num"><a href="#83">83</a></span><span><span class="sd">            objects. Uses object identity for the cache. For example</span></span>
+<span class="num"><a href="#84">84</a></span><span><span class="sd">            this is turned off for applications like `research` which</span></span>
+<span class="num"><a href="#85">85</a></span><span><span class="sd">            need to traverse all trees.</span></span>
+<span class="num"><a href="#86">86</a></span><span><span class="sd">        reraise_visit (bool): A pragmatic convenience for the *visit*</span></span>
+<span class="num"><a href="#87">87</a></span><span><span class="sd">            callable. When set to ``False``, remap ignores any errors</span></span>
+<span class="num"><a href="#88">88</a></span><span><span class="sd">            raised by the *visit* callback. Items causing exceptions</span></span>
+<span class="num"><a href="#89">89</a></span><span><span class="sd">            are kept. See examples for more details.</span></span>
+<span class="num"><a href="#90">90</a></span><span><span class="sd">        trace (bool): Pass ``trace=True`` to print out the entire</span></span>
+<span class="num"><a href="#91">91</a></span><span><span class="sd">            traversal. Or pass a tuple of ``'visit'``, ``'enter'``,</span></span>
+<span class="num"><a href="#92">92</a></span><span><span class="sd">            or ``'exit'`` to print only the selected events.</span></span>
+<span class="num"><a href="#93">93</a></span><span></span>
+<span class="num"><a href="#94">94</a></span><span><span class="sd">    remap is designed to cover the majority of cases with just the</span></span>
+<span class="num"><a href="#95">95</a></span><span><span class="sd">    *visit* callable. While passing in multiple callables is very</span></span>
+<span class="num"><a href="#96">96</a></span><span><span class="sd">    empowering, remap is designed so very few cases should require</span></span>
+<span class="num"><a href="#97">97</a></span><span><span class="sd">    passing more than one function.</span></span>
+<span class="num"><a href="#98">98</a></span><span></span>
+<span class="num"><a href="#99">99</a></span><span><span class="sd">    When passing *enter* and *exit*, it's common and easiest to build</span></span>
+<span class="num"><a href="#100">100</a></span><span><span class="sd">    on the default behavior. Simply add ``from boltons.iterutils import</span></span>
+<span class="num"><a href="#101">101</a></span><span><span class="sd">    default_enter`` (or ``default_exit``), and have your enter/exit</span></span>
+<span class="num"><a href="#102">102</a></span><span><span class="sd">    function call the default behavior before or after your custom</span></span>
+<span class="num"><a href="#103">103</a></span><span><span class="sd">    logic. See `this example`_.</span></span>
+<span class="num"><a href="#104">104</a></span><span></span>
+<span class="num"><a href="#105">105</a></span><span><span class="sd">    Duplicate and self-referential objects (aka reference loops) are</span></span>
+<span class="num"><a href="#106">106</a></span><span><span class="sd">    automatically handled internally, `as shown here`_.</span></span>
+<span class="num"><a href="#107">107</a></span><span></span>
+<span class="num"><a href="#108">108</a></span><span><span class="sd">    .. _this example: http://sedimental.org/remap.html#sort_all_lists</span></span>
+<span class="num"><a href="#109">109</a></span><span><span class="sd">    .. _as shown here: http://sedimental.org/remap.html#corner_cases</span></span>
+<span class="num"><a href="#110">110</a></span><span></span>
+<span class="num"><a href="#111">111</a></span><span><span class="sd">    """</span></span>
+<span class="num"><a href="#112">112</a></span><span>    <span class="c1"># TODO: improve argument formatting in sphinx doc</span></span>
+<span class="num"><a href="#113">113</a></span><span>    <span class="c1"># TODO: enter() return (False, items) to continue traverse but cancel copy?</span></span>
+<span class="num"><a href="#114">114</a></span><span class="full run">    <span class="k">if</span> <span class="ow">not</span> <span class="nb">callable</span><span class="p">(</span><span class="n">visit</span><span class="p">):</span></span>
+<span class="num"><a href="#115">115</a></span><span class="full not_run">        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s1">'visit expected callable, not: </span><span class="si">%r</span><span class="s1">'</span> <span class="o">%</span> <span class="n">visit</span><span class="p">)</span></span>
+<span class="num"><a href="#116">116</a></span><span class="full run">    <span class="k">if</span> <span class="ow">not</span> <span class="nb">callable</span><span class="p">(</span><span class="n">enter</span><span class="p">):</span></span>
+<span class="num"><a href="#117">117</a></span><span class="full not_run">        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s1">'enter expected callable, not: </span><span class="si">%r</span><span class="s1">'</span> <span class="o">%</span> <span class="n">enter</span><span class="p">)</span></span>
+<span class="num"><a href="#118">118</a></span><span class="full run">    <span class="k">if</span> <span class="ow">not</span> <span class="nb">callable</span><span class="p">(</span><span class="n">exit</span><span class="p">):</span></span>
+<span class="num"><a href="#119">119</a></span><span class="full not_run">        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s1">'exit expected callable, not: </span><span class="si">%r</span><span class="s1">'</span> <span class="o">%</span> <span class="n">exit</span><span class="p">)</span></span>
+<span class="num"><a href="#120">120</a></span><span class="full run">    <span class="n">reraise_visit</span> <span class="o">=</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s1">'reraise_visit'</span><span class="p">,</span> <span class="kc">True</span><span class="p">)</span></span>
+<span class="num"><a href="#121">121</a></span><span class="full run">    <span class="n">trace</span> <span class="o">=</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s1">'trace'</span><span class="p">,</span> <span class="p">())</span></span>
+<span class="num"><a href="#122">122</a></span><span class="full run">    <span class="k">if</span> <span class="n">trace</span> <span class="ow">is</span> <span class="kc">True</span><span class="p">:</span></span>
+<span class="num"><a href="#123">123</a></span><span class="full not_run">        <span class="n">trace</span> <span class="o">=</span> <span class="p">(</span><span class="s1">'visit'</span><span class="p">,</span> <span class="s1">'enter'</span><span class="p">,</span> <span class="s1">'exit'</span><span class="p">)</span></span>
+<span class="num"><a href="#124">124</a></span><span class="full run">    <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">trace</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span></span>
+<span class="num"><a href="#125">125</a></span><span class="full not_run">        <span class="n">trace</span> <span class="o">=</span> <span class="p">(</span><span class="n">trace</span><span class="p">,)</span></span>
+<span class="num"><a href="#126">126</a></span><span class="full run">    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">trace</span><span class="p">,</span> <span class="p">(</span><span class="nb">tuple</span><span class="p">,</span> <span class="nb">list</span><span class="p">,</span> <span class="nb">set</span><span class="p">)):</span></span>
+<span class="num"><a href="#127">127</a></span><span class="full not_run">        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s1">'trace expected tuple of event names, not: </span><span class="si">%r</span><span class="s1">'</span> <span class="o">%</span> <span class="n">trace</span><span class="p">)</span></span>
+<span class="num"><a href="#128">128</a></span><span class="full run">    <span class="n">trace_enter</span><span class="p">,</span> <span class="n">trace_exit</span><span class="p">,</span> <span class="n">trace_visit</span> <span class="o">=</span> <span class="s1">'enter'</span> <span class="ow">in</span> <span class="n">trace</span><span class="p">,</span> <span class="s1">'exit'</span> <span class="ow">in</span> <span class="n">trace</span><span class="p">,</span> <span class="s1">'visit'</span> <span class="ow">in</span> <span class="n">trace</span></span>
+<span class="num"><a href="#129">129</a></span><span></span>
+<span class="num"><a href="#130">130</a></span><span class="full run">    <span class="k">if</span> <span class="n">kwargs</span><span class="p">:</span></span>
+<span class="num"><a href="#131">131</a></span><span class="full not_run">        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s1">'unexpected keyword arguments: </span><span class="si">%r</span><span class="s1">'</span> <span class="o">%</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span></span>
+<span class="num"><a href="#132">132</a></span><span></span>
+<span class="num"><a href="#133">133</a></span><span class="full run">    <span class="n">path</span><span class="p">,</span> <span class="n">registry</span><span class="p">,</span> <span class="n">stack</span> <span class="o">=</span> <span class="p">(),</span> <span class="p">{},</span> <span class="p">[(</span><span class="kc">None</span><span class="p">,</span> <span class="n">root</span><span class="p">)]</span></span>
+<span class="num"><a href="#134">134</a></span><span class="full run">    <span class="n">new_items_stack</span> <span class="o">=</span> <span class="p">[]</span></span>
+<span class="num"><a href="#135">135</a></span><span class="full run">    <span class="k">while</span> <span class="n">stack</span><span class="p">:</span></span>
+<span class="num"><a href="#136">136</a></span><span class="full run">        <span class="n">key</span><span class="p">,</span> <span class="n">value</span> <span class="o">=</span> <span class="n">stack</span><span class="o">.</span><span class="n">pop</span><span class="p">()</span></span>
+<span class="num"><a href="#137">137</a></span><span class="full run">        <span class="n">id_value</span> <span class="o">=</span> <span class="nb">id</span><span class="p">(</span><span class="n">value</span><span class="p">)</span></span>
+<span class="num"><a href="#138">138</a></span><span class="full run">        <span class="k">if</span> <span class="n">key</span> <span class="ow">is</span> <span class="n">_REMAP_EXIT</span><span class="p">:</span></span>
+<span class="num"><a href="#139">139</a></span><span class="full run">            <span class="n">key</span><span class="p">,</span> <span class="n">new_parent</span><span class="p">,</span> <span class="n">old_parent</span> <span class="o">=</span> <span class="n">value</span></span>
+<span class="num"><a href="#140">140</a></span><span class="full run">            <span class="n">id_value</span> <span class="o">=</span> <span class="nb">id</span><span class="p">(</span><span class="n">old_parent</span><span class="p">)</span></span>
+<span class="num"><a href="#141">141</a></span><span class="full run">            <span class="n">path</span><span class="p">,</span> <span class="n">new_items</span> <span class="o">=</span> <span class="n">new_items_stack</span><span class="o">.</span><span class="n">pop</span><span class="p">()</span></span>
+<span class="num"><a href="#142">142</a></span><span class="full run">            <span class="k">if</span> <span class="n">trace_exit</span><span class="p">:</span></span>
+<span class="num"><a href="#143">143</a></span><span class="full not_run">                <span class="nb">print</span><span class="p">(</span><span class="s1">' .. remap exit:'</span><span class="p">,</span> <span class="n">path</span><span class="p">,</span> <span class="s1">'-'</span><span class="p">,</span> <span class="n">key</span><span class="p">,</span> <span class="s1">'-'</span><span class="p">,</span></span>
+<span class="num"><a href="#144">144</a></span><span class="full not_run">                      <span class="n">old_parent</span><span class="p">,</span> <span class="s1">'-'</span><span class="p">,</span> <span class="n">new_parent</span><span class="p">,</span> <span class="s1">'-'</span><span class="p">,</span> <span class="n">new_items</span><span class="p">)</span></span>
+<span class="num"><a href="#145">145</a></span><span class="full run">            <span class="n">value</span> <span class="o">=</span> <span class="n">exit</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">key</span><span class="p">,</span> <span class="n">old_parent</span><span class="p">,</span> <span class="n">new_parent</span><span class="p">,</span> <span class="n">new_items</span><span class="p">)</span></span>
+<span class="num"><a href="#146">146</a></span><span class="full run">            <span class="k">if</span> <span class="n">trace_exit</span><span class="p">:</span></span>
+<span class="num"><a href="#147">147</a></span><span class="full not_run">                <span class="nb">print</span><span class="p">(</span><span class="s1">' .. remap exit result:'</span><span class="p">,</span> <span class="n">value</span><span class="p">)</span></span>
+<span class="num"><a href="#148">148</a></span><span class="full run">            <span class="n">registry</span><span class="p">[</span><span class="n">id_value</span><span class="p">]</span> <span class="o">=</span> <span class="n">value</span></span>
+<span class="num"><a href="#149">149</a></span><span class="full run">            <span class="k">if</span> <span class="ow">not</span> <span class="n">new_items_stack</span><span class="p">:</span></span>
+<span class="num"><a href="#150">150</a></span><span class="full run">                <span class="k">continue</span></span>
+<span class="num"><a href="#151">151</a></span><span class="full run">        <span class="k">elif</span> <span class="n">cache</span> <span class="ow">and</span> <span class="n">id_value</span> <span class="ow">in</span> <span class="n">registry</span><span class="p">:</span></span>
+<span class="num"><a href="#152">152</a></span><span class="full not_run">            <span class="n">value</span> <span class="o">=</span> <span class="n">registry</span><span class="p">[</span><span class="n">id_value</span><span class="p">]</span></span>
+<span class="num"><a href="#153">153</a></span><span>        <span class="k">else</span><span class="p">:</span></span>
+<span class="num"><a href="#154">154</a></span><span class="full run">            <span class="k">if</span> <span class="n">trace_enter</span><span class="p">:</span></span>
+<span class="num"><a href="#155">155</a></span><span class="full not_run">                <span class="nb">print</span><span class="p">(</span><span class="s1">' .. remap enter:'</span><span class="p">,</span> <span class="n">path</span><span class="p">,</span> <span class="s1">'-'</span><span class="p">,</span> <span class="n">key</span><span class="p">,</span> <span class="s1">'-'</span><span class="p">,</span> <span class="n">value</span><span class="p">)</span></span>
+<span class="num"><a href="#156">156</a></span><span class="full run">            <span class="n">res</span> <span class="o">=</span> <span class="n">enter</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span><span class="p">)</span></span>
+<span class="num"><a href="#157">157</a></span><span class="full run">            <span class="k">if</span> <span class="n">trace_enter</span><span class="p">:</span></span>
+<span class="num"><a href="#158">158</a></span><span class="full not_run">                <span class="nb">print</span><span class="p">(</span><span class="s1">' .. remap enter result:'</span><span class="p">,</span> <span class="n">res</span><span class="p">)</span></span>
+<span class="num"><a href="#159">159</a></span><span class="full run">            <span class="k">try</span><span class="p">:</span></span>
+<span class="num"><a href="#160">160</a></span><span class="full run">                <span class="n">new_parent</span><span class="p">,</span> <span class="n">new_items</span> <span class="o">=</span> <span class="n">res</span></span>
+<span class="num"><a href="#161">161</a></span><span class="full not_run">            <span class="k">except</span> <span class="ne">TypeError</span><span class="p">:</span></span>
+<span class="num"><a href="#162">162</a></span><span>                <span class="c1"># TODO: handle False?</span></span>
+<span class="num"><a href="#163">163</a></span><span class="full not_run">                <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s1">'enter should return a tuple of (new_parent,'</span></span>
+<span class="num"><a href="#164">164</a></span><span class="full not_run">                                <span class="s1">' items_iterator), not: </span><span class="si">%r</span><span class="s1">'</span> <span class="o">%</span> <span class="n">res</span><span class="p">)</span></span>
+<span class="num"><a href="#165">165</a></span><span class="full run">            <span class="k">if</span> <span class="n">new_items</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">False</span><span class="p">:</span></span>
+<span class="num"><a href="#166">166</a></span><span>                <span class="c1"># traverse unless False is explicitly passed</span></span>
+<span class="num"><a href="#167">167</a></span><span class="full run">                <span class="n">registry</span><span class="p">[</span><span class="n">id_value</span><span class="p">]</span> <span class="o">=</span> <span class="n">new_parent</span></span>
+<span class="num"><a href="#168">168</a></span><span class="full run">                <span class="n">new_items_stack</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">path</span><span class="p">,</span> <span class="p">[]))</span></span>
+<span class="num"><a href="#169">169</a></span><span class="full run">                <span class="k">if</span> <span class="n">value</span> <span class="ow">is</span> <span class="ow">not</span> <span class="n">root</span><span class="p">:</span></span>
+<span class="num"><a href="#170">170</a></span><span class="full not_run">                    <span class="n">path</span> <span class="o">+=</span> <span class="p">(</span><span class="n">key</span><span class="p">,)</span></span>
+<span class="num"><a href="#171">171</a></span><span class="full run">                <span class="n">stack</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">_REMAP_EXIT</span><span class="p">,</span> <span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="n">new_parent</span><span class="p">,</span> <span class="n">value</span><span class="p">)))</span></span>
+<span class="num"><a href="#172">172</a></span><span class="full run">                <span class="k">if</span> <span class="n">new_items</span><span class="p">:</span></span>
+<span class="num"><a href="#173">173</a></span><span class="full run">                    <span class="n">stack</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="nb">reversed</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">new_items</span><span class="p">)))</span></span>
+<span class="num"><a href="#174">174</a></span><span class="full run">                <span class="k">if</span> <span class="n">trace_enter</span><span class="p">:</span></span>
+<span class="num"><a href="#175">175</a></span><span class="full not_run">                    <span class="nb">print</span><span class="p">(</span><span class="s1">' .. remap stack size now:'</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">stack</span><span class="p">))</span></span>
+<span class="num"><a href="#176">176</a></span><span class="full run">                <span class="k">continue</span></span>
+<span class="num"><a href="#177">177</a></span><span class="full run">        <span class="k">if</span> <span class="n">visit</span> <span class="ow">is</span> <span class="n">_orig_default_visit</span><span class="p">:</span></span>
+<span class="num"><a href="#178">178</a></span><span>            <span class="c1"># avoid function call overhead by inlining identity operation</span></span>
+<span class="num"><a href="#179">179</a></span><span class="full not_run">            <span class="n">visited_item</span> <span class="o">=</span> <span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="n">value</span><span class="p">)</span></span>
+<span class="num"><a href="#180">180</a></span><span>        <span class="k">else</span><span class="p">:</span></span>
+<span class="num"><a href="#181">181</a></span><span class="full run">            <span class="k">try</span><span class="p">:</span></span>
+<span class="num"><a href="#182">182</a></span><span class="full run">                <span class="k">if</span> <span class="n">trace_visit</span><span class="p">:</span></span>
+<span class="num"><a href="#183">183</a></span><span class="full not_run">                    <span class="nb">print</span><span class="p">(</span><span class="s1">' .. remap visit:'</span><span class="p">,</span> <span class="n">path</span><span class="p">,</span> <span class="s1">'-'</span><span class="p">,</span> <span class="n">key</span><span class="p">,</span> <span class="s1">'-'</span><span class="p">,</span> <span class="n">value</span><span class="p">)</span></span>
+<span class="num"><a href="#184">184</a></span><span class="full run">                <span class="n">visited_item</span> <span class="o">=</span> <span class="n">visit</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span><span class="p">)</span></span>
+<span class="num"><a href="#185">185</a></span><span class="full not_run">            <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span></span>
+<span class="num"><a href="#186">186</a></span><span class="full not_run">                <span class="k">if</span> <span class="n">reraise_visit</span><span class="p">:</span></span>
+<span class="num"><a href="#187">187</a></span><span class="full not_run">                    <span class="k">raise</span></span>
+<span class="num"><a href="#188">188</a></span><span class="full not_run">                <span class="n">visited_item</span> <span class="o">=</span> <span class="kc">True</span></span>
+<span class="num"><a href="#189">189</a></span><span class="full run">            <span class="k">if</span> <span class="n">visited_item</span> <span class="ow">is</span> <span class="kc">False</span><span class="p">:</span></span>
+<span class="num"><a href="#190">190</a></span><span class="full run">                <span class="k">if</span> <span class="n">trace_visit</span><span class="p">:</span></span>
+<span class="num"><a href="#191">191</a></span><span class="full not_run">                    <span class="nb">print</span><span class="p">(</span><span class="s1">' .. remap visit result: &lt;drop&gt;'</span><span class="p">)</span></span>
+<span class="num"><a href="#192">192</a></span><span class="full run">                <span class="k">continue</span>  <span class="c1"># drop</span></span>
+<span class="num"><a href="#193">193</a></span><span class="full not_run">            <span class="k">elif</span> <span class="n">visited_item</span> <span class="ow">is</span> <span class="kc">True</span><span class="p">:</span></span>
+<span class="num"><a href="#194">194</a></span><span class="full not_run">                <span class="n">visited_item</span> <span class="o">=</span> <span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="n">value</span><span class="p">)</span></span>
+<span class="num"><a href="#195">195</a></span><span class="full not_run">            <span class="k">if</span> <span class="n">trace_visit</span><span class="p">:</span></span>
+<span class="num"><a href="#196">196</a></span><span class="full not_run">                <span class="nb">print</span><span class="p">(</span><span class="s1">' .. remap visit result:'</span><span class="p">,</span> <span class="n">visited_item</span><span class="p">)</span></span>
+<span class="num"><a href="#197">197</a></span><span>            <span class="c1"># TODO: typecheck?</span></span>
+<span class="num"><a href="#198">198</a></span><span>            <span class="c1">#    raise TypeError('expected (key, value) from visit(),'</span></span>
+<span class="num"><a href="#199">199</a></span><span>            <span class="c1">#                    ' not: %r' % visited_item)</span></span>
+<span class="num"><a href="#200">200</a></span><span class="full not_run">        <span class="k">try</span><span class="p">:</span></span>
+<span class="num"><a href="#201">201</a></span><span class="full not_run">            <span class="n">new_items_stack</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">visited_item</span><span class="p">)</span></span>
+<span class="num"><a href="#202">202</a></span><span class="full not_run">        <span class="k">except</span> <span class="ne">IndexError</span><span class="p">:</span></span>
+<span class="num"><a href="#203">203</a></span><span class="full not_run">            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s1">'expected remappable root, not: </span><span class="si">%r</span><span class="s1">'</span> <span class="o">%</span> <span class="n">root</span><span class="p">)</span></span>
+<span class="num"><a href="#204">204</a></span><span class="full run">    <span class="k">return</span> <span class="n">value</span></span>
+            </pre>
+        </div>
+    </div>
+</body>
+</html>

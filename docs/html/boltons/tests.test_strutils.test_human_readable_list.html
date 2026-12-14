@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <title>tests.test_strutils.test_human_readable_list</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=emulateIE7" />
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>&#128270;</text></svg>">
+    <link rel="stylesheet" href="highlight.css" type="text/css">
+</head>
+<body class="pyfile">
+    <div id="source">
+        <div class="highlight">
+            <div id="header">
+                <div class="content">
+                    <h1>Test: tests.test_strutils.test_human_readable_list</h1>
+                    <span>Methods: 1, </span>
+                    <span>Paths: 4, </span>
+                    <span>Calls: 26</span>
+                    <p>
+                        <button title="boltons.strutils.human_readable_list: path 1" onclick="location.hash = 'call-1'">1</button>
+                        <button title="boltons.strutils.human_readable_list: path 2" onclick="location.hash = 'call-2'">2</button>
+                        <button title="boltons.strutils.human_readable_list: path 3" onclick="location.hash = 'call-3'">3</button>
+                        <button title="boltons.strutils.human_readable_list: path 4" onclick="location.hash = 'call-4'">4</button>
+                    </p>
+                    <div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">test_human_readable_list</span><span class="p">():</span>
+<span class="w">    </span><span class="sd">"""Test the human_readable_list function with various inputs."""</span>
+    <span class="c1"># Test empty list</span>
+    <span class="k">assert</span> <span class="n">strutils</span><span class="o">.</span><span class="n">human_readable_list</span><span class="p">([])</span> <span class="o">==</span> <span class="s1">''</span>
+    <span class="c1"># Test single item</span>
+    <span class="k">assert</span> <span class="n">strutils</span><span class="o">.</span><span class="n">human_readable_list</span><span class="p">([</span><span class="s1">'apple'</span><span class="p">])</span> <span class="o">==</span> <span class="s1">'apple'</span>
+    <span class="c1"># Test two items (no Oxford comma applies)</span>
+    <span class="k">assert</span> <span class="n">strutils</span><span class="o">.</span><span class="n">human_readable_list</span><span class="p">([</span><span class="s1">'apple'</span><span class="p">,</span> <span class="s1">'banana'</span><span class="p">])</span> <span class="o">==</span> <span class="s1">'apple and banana'</span>
+    <span class="c1"># Test three items with Oxford comma (default)</span>
+    <span class="k">assert</span> <span class="n">strutils</span><span class="o">.</span><span class="n">human_readable_list</span><span class="p">([</span><span class="s1">'apple'</span><span class="p">,</span> <span class="s1">'banana'</span><span class="p">,</span> <span class="s1">'cherry'</span><span class="p">])</span> <span class="o">==</span> <span class="s1">'apple, banana, and cherry'</span>
+    <span class="c1"># Test three items without Oxford comma</span>
+    <span class="k">assert</span> <span class="n">strutils</span><span class="o">.</span><span class="n">human_readable_list</span><span class="p">([</span><span class="s1">'apple'</span><span class="p">,</span> <span class="s1">'banana'</span><span class="p">,</span> <span class="s1">'cherry'</span><span class="p">],</span> <span class="n">oxford</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span> <span class="o">==</span> <span class="s1">'apple, banana and cherry'</span>
+    <span class="c1"># Test four items with Oxford comma</span>
+    <span class="k">assert</span> <span class="n">strutils</span><span class="o">.</span><span class="n">human_readable_list</span><span class="p">([</span><span class="s1">'apple'</span><span class="p">,</span> <span class="s1">'banana'</span><span class="p">,</span> <span class="s1">'cherry'</span><span class="p">,</span> <span class="s1">'date'</span><span class="p">])</span> <span class="o">==</span> <span class="s1">'apple, banana, cherry, and date'</span>
+    <span class="c1"># Test four items without Oxford comma</span>
+    <span class="k">assert</span> <span class="n">strutils</span><span class="o">.</span><span class="n">human_readable_list</span><span class="p">([</span><span class="s1">'apple'</span><span class="p">,</span> <span class="s1">'banana'</span><span class="p">,</span> <span class="s1">'cherry'</span><span class="p">,</span> <span class="s1">'date'</span><span class="p">],</span> <span class="n">oxford</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span> <span class="o">==</span> <span class="s1">'apple, banana, cherry and date'</span>
+    <span class="c1"># Test custom delimiter</span>
+    <span class="k">assert</span> <span class="n">strutils</span><span class="o">.</span><span class="n">human_readable_list</span><span class="p">([</span><span class="s1">'apple'</span><span class="p">,</span> <span class="s1">'banana'</span><span class="p">,</span> <span class="s1">'cherry'</span><span class="p">],</span> <span class="n">delimiter</span><span class="o">=</span><span class="s1">';'</span><span class="p">)</span> <span class="o">==</span> <span class="s1">'apple; banana; and cherry'</span>
+    <span class="c1"># Test custom conjunction</span>
+    <span class="k">assert</span> <span class="n">strutils</span><span class="o">.</span><span class="n">human_readable_list</span><span class="p">([</span><span class="s1">'apple'</span><span class="p">,</span> <span class="s1">'banana'</span><span class="p">,</span> <span class="s1">'cherry'</span><span class="p">],</span> <span class="n">conjunction</span><span class="o">=</span><span class="s1">'or'</span><span class="p">)</span> <span class="o">==</span> <span class="s1">'apple, banana, or cherry'</span>
+    <span class="c1"># Test custom delimiter and conjunction</span>
+    <span class="k">assert</span> <span class="n">strutils</span><span class="o">.</span><span class="n">human_readable_list</span><span class="p">([</span><span class="s1">'apple'</span><span class="p">,</span> <span class="s1">'banana'</span><span class="p">,</span> <span class="s1">'cherry'</span><span class="p">],</span> <span class="n">delimiter</span><span class="o">=</span><span class="s1">'|'</span><span class="p">,</span> <span class="n">conjunction</span><span class="o">=</span><span class="s1">'plus'</span><span class="p">)</span> <span class="o">==</span> <span class="s1">'apple| banana| plus cherry'</span>
+    <span class="c1"># Test custom conjunction without Oxford comma</span>
+    <span class="k">assert</span> <span class="n">strutils</span><span class="o">.</span><span class="n">human_readable_list</span><span class="p">([</span><span class="s1">'apple'</span><span class="p">,</span> <span class="s1">'banana'</span><span class="p">,</span> <span class="s1">'cherry'</span><span class="p">],</span> <span class="n">conjunction</span><span class="o">=</span><span class="s1">'or'</span><span class="p">,</span> <span class="n">oxford</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span> <span class="o">==</span> <span class="s1">'apple, banana or cherry'</span>
+    <span class="c1"># Test delimiter with extra spaces (should be stripped)</span>
+    <span class="k">assert</span> <span class="n">strutils</span><span class="o">.</span><span class="n">human_readable_list</span><span class="p">([</span><span class="s1">'apple'</span><span class="p">,</span> <span class="s1">'banana'</span><span class="p">,</span> <span class="s1">'cherry'</span><span class="p">],</span> <span class="n">delimiter</span><span class="o">=</span><span class="s1">' , '</span><span class="p">)</span> <span class="o">==</span> <span class="s1">'apple, banana, and cherry'</span>
+    <span class="c1"># Test conjunction with extra spaces (should be stripped)</span>
+    <span class="k">assert</span> <span class="n">strutils</span><span class="o">.</span><span class="n">human_readable_list</span><span class="p">([</span><span class="s1">'apple'</span><span class="p">,</span> <span class="s1">'banana'</span><span class="p">,</span> <span class="s1">'cherry'</span><span class="p">],</span> <span class="n">conjunction</span><span class="o">=</span><span class="s1">' or '</span><span class="p">)</span> <span class="o">==</span> <span class="s1">'apple, banana, or cherry'</span>
+    <span class="c1"># Test with empty strings in the list</span>
+    <span class="k">assert</span> <span class="n">strutils</span><span class="o">.</span><span class="n">human_readable_list</span><span class="p">([</span><span class="s1">'apple'</span><span class="p">,</span> <span class="s1">''</span><span class="p">,</span> <span class="s1">'cherry'</span><span class="p">])</span> <span class="o">==</span> <span class="s1">'apple, , and cherry'</span>
+    <span class="c1"># Test with whitespace strings</span>
+    <span class="k">assert</span> <span class="n">strutils</span><span class="o">.</span><span class="n">human_readable_list</span><span class="p">([</span><span class="s1">'apple'</span><span class="p">,</span> <span class="s1">'  '</span><span class="p">,</span> <span class="s1">'cherry'</span><span class="p">])</span> <span class="o">==</span> <span class="s1">'apple,   , and cherry'</span>
+    <span class="c1"># Test with special characters</span>
+    <span class="k">assert</span> <span class="n">strutils</span><span class="o">.</span><span class="n">human_readable_list</span><span class="p">([</span><span class="s1">'apple &amp; pear'</span><span class="p">,</span> <span class="s1">'banana/plantain'</span><span class="p">,</span> <span class="s1">'cherry-bomb'</span><span class="p">])</span> <span class="o">==</span> <span class="s1">'apple &amp; pear, banana/plantain, and cherry-bomb'</span>
+    <span class="c1"># Test with unicode characters</span>
+    <span class="k">assert</span> <span class="n">strutils</span><span class="o">.</span><span class="n">human_readable_list</span><span class="p">([</span><span class="s1">'&#127822;'</span><span class="p">,</span> <span class="s1">'&#127820;'</span><span class="p">,</span> <span class="s1">'&#127826;'</span><span class="p">])</span> <span class="o">==</span> <span class="s1">'&#127822;, &#127820;, and &#127826;'</span>
+    <span class="c1"># Test with numbers as strings</span>
+    <span class="k">assert</span> <span class="n">strutils</span><span class="o">.</span><span class="n">human_readable_list</span><span class="p">([</span><span class="s1">'1'</span><span class="p">,</span> <span class="s1">'2'</span><span class="p">,</span> <span class="s1">'3'</span><span class="p">])</span> <span class="o">==</span> <span class="s1">'1, 2, and 3'</span>
+    <span class="c1"># Test edge case with only delimiter character as items</span>
+    <span class="k">assert</span> <span class="n">strutils</span><span class="o">.</span><span class="n">human_readable_list</span><span class="p">([</span><span class="s1">','</span><span class="p">,</span> <span class="s1">','</span><span class="p">,</span> <span class="s1">','</span><span class="p">])</span> <span class="o">==</span> <span class="s1">',, ,, and ,'</span>
+    <span class="c1"># Test long list to ensure pattern consistency</span>
+    <span class="n">long_list</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'a'</span><span class="p">,</span> <span class="s1">'b'</span><span class="p">,</span> <span class="s1">'c'</span><span class="p">,</span> <span class="s1">'d'</span><span class="p">,</span> <span class="s1">'e'</span><span class="p">,</span> <span class="s1">'f'</span><span class="p">]</span>
+    <span class="k">assert</span> <span class="n">strutils</span><span class="o">.</span><span class="n">human_readable_list</span><span class="p">(</span><span class="n">long_list</span><span class="p">)</span> <span class="o">==</span> <span class="s1">'a, b, c, d, e, and f'</span>
+    <span class="k">assert</span> <span class="n">strutils</span><span class="o">.</span><span class="n">human_readable_list</span><span class="p">(</span><span class="n">long_list</span><span class="p">,</span> <span class="n">oxford</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span> <span class="o">==</span> <span class="s1">'a, b, c, d, e and f'</span>
+    <span class="c1"># Edge cases</span>
+    <span class="c1"># Test with empty delimiter</span>
+    <span class="k">assert</span> <span class="n">strutils</span><span class="o">.</span><span class="n">human_readable_list</span><span class="p">([</span><span class="s1">'apple'</span><span class="p">,</span> <span class="s1">'banana'</span><span class="p">,</span> <span class="s1">'cherry'</span><span class="p">],</span> <span class="n">delimiter</span><span class="o">=</span><span class="s1">''</span><span class="p">)</span> <span class="o">==</span> <span class="s1">'applebananaand cherry'</span>
+    <span class="c1"># Test with empty conjunction</span>
+    <span class="k">assert</span> <span class="n">strutils</span><span class="o">.</span><span class="n">human_readable_list</span><span class="p">([</span><span class="s1">'apple'</span><span class="p">,</span> <span class="s1">'banana'</span><span class="p">,</span> <span class="s1">'cherry'</span><span class="p">],</span> <span class="n">conjunction</span><span class="o">=</span><span class="s1">''</span><span class="p">)</span> <span class="o">==</span> <span class="s1">'apple, banana,  cherry'</span>
+    <span class="c1"># Test two items with custom delimiter and conjunction</span>
+    <span class="k">assert</span> <span class="n">strutils</span><span class="o">.</span><span class="n">human_readable_list</span><span class="p">([</span><span class="s1">'apple'</span><span class="p">,</span> <span class="s1">'banana'</span><span class="p">],</span> <span class="n">delimiter</span><span class="o">=</span><span class="s1">';'</span><span class="p">,</span> <span class="n">conjunction</span><span class="o">=</span><span class="s1">'or'</span><span class="p">)</span> <span class="o">==</span> <span class="s1">'apple or banana'</span>
+    <span class="c1"># Test single item with custom parameters (should ignore them)</span>
+    <span class="k">assert</span> <span class="n">strutils</span><span class="o">.</span><span class="n">human_readable_list</span><span class="p">([</span><span class="s1">'apple'</span><span class="p">],</span> <span class="n">delimiter</span><span class="o">=</span><span class="s1">'|'</span><span class="p">,</span> <span class="n">conjunction</span><span class="o">=</span><span class="s1">'plus'</span><span class="p">,</span> <span class="n">oxford</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span> <span class="o">==</span> <span class="s1">'apple'</span>
+    <span class="c1"># Test very long strings</span>
+    <span class="n">long_item1</span> <span class="o">=</span> <span class="s1">'a'</span> <span class="o">*</span> <span class="mi">100</span>
+    <span class="n">long_item2</span> <span class="o">=</span> <span class="s1">'b'</span> <span class="o">*</span> <span class="mi">100</span>
+    <span class="n">result</span> <span class="o">=</span> <span class="n">strutils</span><span class="o">.</span><span class="n">human_readable_list</span><span class="p">([</span><span class="n">long_item1</span><span class="p">,</span> <span class="n">long_item2</span><span class="p">])</span>
+    <span class="k">assert</span> <span class="n">result</span> <span class="o">==</span> <span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">long_item1</span><span class="si">}</span><span class="s1"> and </span><span class="si">{</span><span class="n">long_item2</span><span class="si">}</span><span class="s1">'</span>
+</pre></div>
+                    <span><a href="index.html">Home</a></span>
+                </div>
+            </div>
+            <hr>
+            <h3 id="call-1">boltons.strutils.human_readable_list (20)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.79 (23/29)
+                </button>
+                <button>
+                    Path pos: 1 out of 4
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">human_readable_list</span><span class="p">(</span><span class="n">items</span><span class="p">:</span> <span class="n">typing</span><span class="o">.</span><span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="n">delimiter</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">','</span><span class="p">,</span> <span class="n">conjunction</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">'and'</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">oxford</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span></span>
+<span class="num"><a href="#2">2</a></span><span><span class="w">    </span><span class="sd">"""</span></span>
+<span class="num"><a href="#3">3</a></span><span><span class="sd">    Given a list of strings, return a human readable string with</span></span>
+<span class="num"><a href="#4">4</a></span><span><span class="sd">    appropriate delimiters and the conjunction word.</span></span>
+<span class="num"><a href="#5">5</a></span><span></span>
+<span class="num"><a href="#6">6</a></span><span><span class="sd">    Args:</span></span>
+<span class="num"><a href="#7">7</a></span><span><span class="sd">        items: The list of strings to join.</span></span>
+<span class="num"><a href="#8">8</a></span><span><span class="sd">        delimiter (optional): The delimiter to use between items.</span></span>
+<span class="num"><a href="#9">9</a></span><span><span class="sd">        conjunction (optional): The word to use before the last item.</span></span>
+<span class="num"><a href="#10">10</a></span><span><span class="sd">        oxford (optional): Whether to use the Oxford comma/delimiter before</span></span>
+<span class="num"><a href="#11">11</a></span><span><span class="sd">            the conjunction in lists of 3+ items.</span></span>
+<span class="num"><a href="#12">12</a></span><span></span>
+<span class="num"><a href="#13">13</a></span><span><span class="sd">    Returns:</span></span>
+<span class="num"><a href="#14">14</a></span><span><span class="sd">        str: The human readable string.</span></span>
+<span class="num"><a href="#15">15</a></span><span><span class="sd">    """</span></span>
+<span class="num"><a href="#16">16</a></span><span class="full run">    <span class="k">if</span> <span class="ow">not</span> <span class="n">items</span><span class="p">:</span></span>
+<span class="num"><a href="#17">17</a></span><span class="full not_run">        <span class="k">return</span> <span class="s1">''</span></span>
+<span class="num"><a href="#18">18</a></span><span></span>
+<span class="num"><a href="#19">19</a></span><span class="full run">    <span class="n">delimiter</span> <span class="o">=</span> <span class="n">delimiter</span> <span class="ow">and</span> <span class="n">delimiter</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="o">+</span> <span class="s1">' '</span></span>
+<span class="num"><a href="#20">20</a></span><span class="full run">    <span class="n">conjunction</span> <span class="o">=</span> <span class="n">conjunction</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span></span>
+<span class="num"><a href="#21">21</a></span><span></span>
+<span class="num"><a href="#22">22</a></span><span class="full run">    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">items</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span></span>
+<span class="num"><a href="#23">23</a></span><span class="full not_run">        <span class="k">return</span> <span class="n">items</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span></span>
+<span class="num"><a href="#24">24</a></span><span></span>
+<span class="num"><a href="#25">25</a></span><span class="full run">    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">items</span><span class="p">)</span> <span class="o">==</span> <span class="mi">2</span><span class="p">:</span></span>
+<span class="num"><a href="#26">26</a></span><span class="full not_run">        <span class="k">return</span> <span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">items</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s1"> </span><span class="si">{</span><span class="n">conjunction</span><span class="si">}</span><span class="s1"> </span><span class="si">{</span><span class="n">items</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="s1">'</span></span>
+<span class="num"><a href="#27">27</a></span><span></span>
+<span class="num"><a href="#28">28</a></span><span class="full run">    <span class="k">return</span> <span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">delimiter</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">items</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span><span class="si">}{</span><span class="n">delimiter</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">oxford</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s2">" "</span><span class="si">}{</span><span class="n">conjunction</span><span class="si">}</span><span class="s1"> </span><span class="si">{</span><span class="n">items</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="s1">'</span></span>
+            </pre>
+            <hr>
+            <h3 id="call-2">boltons.strutils.human_readable_list (3)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.10 (3/29)
+                </button>
+                <button>
+                    Path pos: 2 out of 4
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">human_readable_list</span><span class="p">(</span><span class="n">items</span><span class="p">:</span> <span class="n">typing</span><span class="o">.</span><span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="n">delimiter</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">','</span><span class="p">,</span> <span class="n">conjunction</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">'and'</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">oxford</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span></span>
+<span class="num"><a href="#2">2</a></span><span><span class="w">    </span><span class="sd">"""</span></span>
+<span class="num"><a href="#3">3</a></span><span><span class="sd">    Given a list of strings, return a human readable string with</span></span>
+<span class="num"><a href="#4">4</a></span><span><span class="sd">    appropriate delimiters and the conjunction word.</span></span>
+<span class="num"><a href="#5">5</a></span><span></span>
+<span class="num"><a href="#6">6</a></span><span><span class="sd">    Args:</span></span>
+<span class="num"><a href="#7">7</a></span><span><span class="sd">        items: The list of strings to join.</span></span>
+<span class="num"><a href="#8">8</a></span><span><span class="sd">        delimiter (optional): The delimiter to use between items.</span></span>
+<span class="num"><a href="#9">9</a></span><span><span class="sd">        conjunction (optional): The word to use before the last item.</span></span>
+<span class="num"><a href="#10">10</a></span><span><span class="sd">        oxford (optional): Whether to use the Oxford comma/delimiter before</span></span>
+<span class="num"><a href="#11">11</a></span><span><span class="sd">            the conjunction in lists of 3+ items.</span></span>
+<span class="num"><a href="#12">12</a></span><span></span>
+<span class="num"><a href="#13">13</a></span><span><span class="sd">    Returns:</span></span>
+<span class="num"><a href="#14">14</a></span><span><span class="sd">        str: The human readable string.</span></span>
+<span class="num"><a href="#15">15</a></span><span><span class="sd">    """</span></span>
+<span class="num"><a href="#16">16</a></span><span class="full run">    <span class="k">if</span> <span class="ow">not</span> <span class="n">items</span><span class="p">:</span></span>
+<span class="num"><a href="#17">17</a></span><span class="full not_run">        <span class="k">return</span> <span class="s1">''</span></span>
+<span class="num"><a href="#18">18</a></span><span></span>
+<span class="num"><a href="#19">19</a></span><span class="full run">    <span class="n">delimiter</span> <span class="o">=</span> <span class="n">delimiter</span> <span class="ow">and</span> <span class="n">delimiter</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="o">+</span> <span class="s1">' '</span></span>
+<span class="num"><a href="#20">20</a></span><span class="full run">    <span class="n">conjunction</span> <span class="o">=</span> <span class="n">conjunction</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span></span>
+<span class="num"><a href="#21">21</a></span><span></span>
+<span class="num"><a href="#22">22</a></span><span class="full run">    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">items</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span></span>
+<span class="num"><a href="#23">23</a></span><span class="full not_run">        <span class="k">return</span> <span class="n">items</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span></span>
+<span class="num"><a href="#24">24</a></span><span></span>
+<span class="num"><a href="#25">25</a></span><span class="full run">    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">items</span><span class="p">)</span> <span class="o">==</span> <span class="mi">2</span><span class="p">:</span></span>
+<span class="num"><a href="#26">26</a></span><span class="full run">        <span class="k">return</span> <span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">items</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s1"> </span><span class="si">{</span><span class="n">conjunction</span><span class="si">}</span><span class="s1"> </span><span class="si">{</span><span class="n">items</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="s1">'</span></span>
+<span class="num"><a href="#27">27</a></span><span></span>
+<span class="num"><a href="#28">28</a></span><span class="full not_run">    <span class="k">return</span> <span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">delimiter</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">items</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span><span class="si">}{</span><span class="n">delimiter</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">oxford</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s2">" "</span><span class="si">}{</span><span class="n">conjunction</span><span class="si">}</span><span class="s1"> </span><span class="si">{</span><span class="n">items</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="s1">'</span></span>
+            </pre>
+            <hr>
+            <h3 id="call-3">boltons.strutils.human_readable_list (2)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.07 (2/29)
+                </button>
+                <button>
+                    Path pos: 3 out of 4
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">human_readable_list</span><span class="p">(</span><span class="n">items</span><span class="p">:</span> <span class="n">typing</span><span class="o">.</span><span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="n">delimiter</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">','</span><span class="p">,</span> <span class="n">conjunction</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">'and'</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">oxford</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span></span>
+<span class="num"><a href="#2">2</a></span><span><span class="w">    </span><span class="sd">"""</span></span>
+<span class="num"><a href="#3">3</a></span><span><span class="sd">    Given a list of strings, return a human readable string with</span></span>
+<span class="num"><a href="#4">4</a></span><span><span class="sd">    appropriate delimiters and the conjunction word.</span></span>
+<span class="num"><a href="#5">5</a></span><span></span>
+<span class="num"><a href="#6">6</a></span><span><span class="sd">    Args:</span></span>
+<span class="num"><a href="#7">7</a></span><span><span class="sd">        items: The list of strings to join.</span></span>
+<span class="num"><a href="#8">8</a></span><span><span class="sd">        delimiter (optional): The delimiter to use between items.</span></span>
+<span class="num"><a href="#9">9</a></span><span><span class="sd">        conjunction (optional): The word to use before the last item.</span></span>
+<span class="num"><a href="#10">10</a></span><span><span class="sd">        oxford (optional): Whether to use the Oxford comma/delimiter before</span></span>
+<span class="num"><a href="#11">11</a></span><span><span class="sd">            the conjunction in lists of 3+ items.</span></span>
+<span class="num"><a href="#12">12</a></span><span></span>
+<span class="num"><a href="#13">13</a></span><span><span class="sd">    Returns:</span></span>
+<span class="num"><a href="#14">14</a></span><span><span class="sd">        str: The human readable string.</span></span>
+<span class="num"><a href="#15">15</a></span><span><span class="sd">    """</span></span>
+<span class="num"><a href="#16">16</a></span><span class="full run">    <span class="k">if</span> <span class="ow">not</span> <span class="n">items</span><span class="p">:</span></span>
+<span class="num"><a href="#17">17</a></span><span class="full not_run">        <span class="k">return</span> <span class="s1">''</span></span>
+<span class="num"><a href="#18">18</a></span><span></span>
+<span class="num"><a href="#19">19</a></span><span class="full run">    <span class="n">delimiter</span> <span class="o">=</span> <span class="n">delimiter</span> <span class="ow">and</span> <span class="n">delimiter</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="o">+</span> <span class="s1">' '</span></span>
+<span class="num"><a href="#20">20</a></span><span class="full run">    <span class="n">conjunction</span> <span class="o">=</span> <span class="n">conjunction</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span></span>
+<span class="num"><a href="#21">21</a></span><span></span>
+<span class="num"><a href="#22">22</a></span><span class="full run">    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">items</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span></span>
+<span class="num"><a href="#23">23</a></span><span class="full run">        <span class="k">return</span> <span class="n">items</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span></span>
+<span class="num"><a href="#24">24</a></span><span></span>
+<span class="num"><a href="#25">25</a></span><span class="full not_run">    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">items</span><span class="p">)</span> <span class="o">==</span> <span class="mi">2</span><span class="p">:</span></span>
+<span class="num"><a href="#26">26</a></span><span class="full not_run">        <span class="k">return</span> <span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">items</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s1"> </span><span class="si">{</span><span class="n">conjunction</span><span class="si">}</span><span class="s1"> </span><span class="si">{</span><span class="n">items</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="s1">'</span></span>
+<span class="num"><a href="#27">27</a></span><span></span>
+<span class="num"><a href="#28">28</a></span><span class="full not_run">    <span class="k">return</span> <span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">delimiter</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">items</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span><span class="si">}{</span><span class="n">delimiter</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">oxford</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s2">" "</span><span class="si">}{</span><span class="n">conjunction</span><span class="si">}</span><span class="s1"> </span><span class="si">{</span><span class="n">items</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="s1">'</span></span>
+            </pre>
+            <hr>
+            <h3 id="call-4">boltons.strutils.human_readable_list (1)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.03 (1/29)
+                </button>
+                <button>
+                    Path pos: 4 out of 4
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">human_readable_list</span><span class="p">(</span><span class="n">items</span><span class="p">:</span> <span class="n">typing</span><span class="o">.</span><span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="n">delimiter</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">','</span><span class="p">,</span> <span class="n">conjunction</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">'and'</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">oxford</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span></span>
+<span class="num"><a href="#2">2</a></span><span><span class="w">    </span><span class="sd">"""</span></span>
+<span class="num"><a href="#3">3</a></span><span><span class="sd">    Given a list of strings, return a human readable string with</span></span>
+<span class="num"><a href="#4">4</a></span><span><span class="sd">    appropriate delimiters and the conjunction word.</span></span>
+<span class="num"><a href="#5">5</a></span><span></span>
+<span class="num"><a href="#6">6</a></span><span><span class="sd">    Args:</span></span>
+<span class="num"><a href="#7">7</a></span><span><span class="sd">        items: The list of strings to join.</span></span>
+<span class="num"><a href="#8">8</a></span><span><span class="sd">        delimiter (optional): The delimiter to use between items.</span></span>
+<span class="num"><a href="#9">9</a></span><span><span class="sd">        conjunction (optional): The word to use before the last item.</span></span>
+<span class="num"><a href="#10">10</a></span><span><span class="sd">        oxford (optional): Whether to use the Oxford comma/delimiter before</span></span>
+<span class="num"><a href="#11">11</a></span><span><span class="sd">            the conjunction in lists of 3+ items.</span></span>
+<span class="num"><a href="#12">12</a></span><span></span>
+<span class="num"><a href="#13">13</a></span><span><span class="sd">    Returns:</span></span>
+<span class="num"><a href="#14">14</a></span><span><span class="sd">        str: The human readable string.</span></span>
+<span class="num"><a href="#15">15</a></span><span><span class="sd">    """</span></span>
+<span class="num"><a href="#16">16</a></span><span class="full run">    <span class="k">if</span> <span class="ow">not</span> <span class="n">items</span><span class="p">:</span></span>
+<span class="num"><a href="#17">17</a></span><span class="full run">        <span class="k">return</span> <span class="s1">''</span></span>
+<span class="num"><a href="#18">18</a></span><span></span>
+<span class="num"><a href="#19">19</a></span><span class="full not_run">    <span class="n">delimiter</span> <span class="o">=</span> <span class="n">delimiter</span> <span class="ow">and</span> <span class="n">delimiter</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="o">+</span> <span class="s1">' '</span></span>
+<span class="num"><a href="#20">20</a></span><span class="full not_run">    <span class="n">conjunction</span> <span class="o">=</span> <span class="n">conjunction</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span></span>
+<span class="num"><a href="#21">21</a></span><span></span>
+<span class="num"><a href="#22">22</a></span><span class="full not_run">    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">items</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span></span>
+<span class="num"><a href="#23">23</a></span><span class="full not_run">        <span class="k">return</span> <span class="n">items</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span></span>
+<span class="num"><a href="#24">24</a></span><span></span>
+<span class="num"><a href="#25">25</a></span><span class="full not_run">    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">items</span><span class="p">)</span> <span class="o">==</span> <span class="mi">2</span><span class="p">:</span></span>
+<span class="num"><a href="#26">26</a></span><span class="full not_run">        <span class="k">return</span> <span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">items</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s1"> </span><span class="si">{</span><span class="n">conjunction</span><span class="si">}</span><span class="s1"> </span><span class="si">{</span><span class="n">items</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="s1">'</span></span>
+<span class="num"><a href="#27">27</a></span><span></span>
+<span class="num"><a href="#28">28</a></span><span class="full not_run">    <span class="k">return</span> <span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">delimiter</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">items</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span><span class="si">}{</span><span class="n">delimiter</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">oxford</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s2">" "</span><span class="si">}{</span><span class="n">conjunction</span><span class="si">}</span><span class="s1"> </span><span class="si">{</span><span class="n">items</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="s1">'</span></span>
+            </pre>
+        </div>
+    </div>
+</body>
+</html>

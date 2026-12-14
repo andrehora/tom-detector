@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <title>tests.test_arrow.TestArrowUtil.test_get_iteration_params</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=emulateIE7" />
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>&#128270;</text></svg>">
+    <link rel="stylesheet" href="highlight.css" type="text/css">
+</head>
+<body class="pyfile">
+    <div id="source">
+        <div class="highlight">
+            <div id="header">
+                <div class="content">
+                    <h1>Test: tests.test_arrow.TestArrowUtil.test_get_iteration_params</h1>
+                    <span>Methods: 1, </span>
+                    <span>Paths: 4, </span>
+                    <span>Calls: 4</span>
+                    <p>
+                        <button title="arrow.arrow.Arrow._get_iteration_params: path 1" onclick="location.hash = 'call-1'">1</button>
+                        <button title="arrow.arrow.Arrow._get_iteration_params: path 2" onclick="location.hash = 'call-2'">2</button>
+                        <button title="arrow.arrow.Arrow._get_iteration_params: path 3" onclick="location.hash = 'call-3'">3</button>
+                        <button title="arrow.arrow.Arrow._get_iteration_params: path 3" onclick="location.hash = 'call-4'">3</button>
+                    </p>
+                    <div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">test_get_iteration_params</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">assert</span> <span class="n">arrow</span><span class="o">.</span><span class="n">Arrow</span><span class="o">.</span><span class="n">_get_iteration_params</span><span class="p">(</span><span class="s2">"end"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span> <span class="o">==</span> <span class="p">(</span><span class="s2">"end"</span><span class="p">,</span> <span class="n">sys</span><span class="o">.</span><span class="n">maxsize</span><span class="p">)</span>
+        <span class="k">assert</span> <span class="n">arrow</span><span class="o">.</span><span class="n">Arrow</span><span class="o">.</span><span class="n">_get_iteration_params</span><span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="mi">100</span><span class="p">)</span> <span class="o">==</span> <span class="p">(</span><span class="n">arrow</span><span class="o">.</span><span class="n">Arrow</span><span class="o">.</span><span class="n">max</span><span class="p">,</span> <span class="mi">100</span><span class="p">)</span>
+        <span class="k">assert</span> <span class="n">arrow</span><span class="o">.</span><span class="n">Arrow</span><span class="o">.</span><span class="n">_get_iteration_params</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">120</span><span class="p">)</span> <span class="o">==</span> <span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">120</span><span class="p">)</span>
+        <span class="k">with</span> <span class="n">pytest</span><span class="o">.</span><span class="n">raises</span><span class="p">(</span><span class="ne">ValueError</span><span class="p">):</span>
+            <span class="n">arrow</span><span class="o">.</span><span class="n">Arrow</span><span class="o">.</span><span class="n">_get_iteration_params</span><span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+</pre></div>
+                    <span><a href="index.html">Home</a></span>
+                </div>
+            </div>
+            <hr>
+            <h3 id="call-1">arrow.arrow.Arrow._get_iteration_params (1)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.81 (39/48)
+                </button>
+                <button>
+                    Path pos: 1 out of 4
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="nd">@classmethod</span></span>
+<span class="num"><a href="#2">2</a></span><span>    <span class="k">def</span><span class="w"> </span><span class="nf">_get_iteration_params</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">end</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="n">limit</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">Any</span><span class="p">,</span> <span class="nb">int</span><span class="p">]:</span></span>
+<span class="num"><a href="#3">3</a></span><span><span class="w">        </span><span class="sd">"""Sets default end and limit values for range method."""</span></span>
+<span class="num"><a href="#4">4</a></span><span class="full run">        <span class="k">if</span> <span class="n">end</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span></span>
+<span class="num"><a href="#5">5</a></span><span class="full not_run">            <span class="k">if</span> <span class="n">limit</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span></span>
+<span class="num"><a href="#6">6</a></span><span class="full not_run">                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"One of 'end' or 'limit' is required."</span><span class="p">)</span></span>
+<span class="num"><a href="#7">7</a></span><span></span>
+<span class="num"><a href="#8">8</a></span><span class="full not_run">            <span class="k">return</span> <span class="bp">cls</span><span class="o">.</span><span class="n">max</span><span class="p">,</span> <span class="n">limit</span></span>
+<span class="num"><a href="#9">9</a></span><span></span>
+<span class="num"><a href="#10">10</a></span><span>        <span class="k">else</span><span class="p">:</span></span>
+<span class="num"><a href="#11">11</a></span><span class="full run">            <span class="k">if</span> <span class="n">limit</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span></span>
+<span class="num"><a href="#12">12</a></span><span class="full run">                <span class="k">return</span> <span class="n">end</span><span class="p">,</span> <span class="n">sys</span><span class="o">.</span><span class="n">maxsize</span></span>
+<span class="num"><a href="#13">13</a></span><span class="full not_run">            <span class="k">return</span> <span class="n">end</span><span class="p">,</span> <span class="n">limit</span></span>
+            </pre>
+            <hr>
+            <h3 id="call-2">arrow.arrow.Arrow._get_iteration_params (1)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.15 (7/48)
+                </button>
+                <button>
+                    Path pos: 2 out of 4
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="nd">@classmethod</span></span>
+<span class="num"><a href="#2">2</a></span><span>    <span class="k">def</span><span class="w"> </span><span class="nf">_get_iteration_params</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">end</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="n">limit</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">Any</span><span class="p">,</span> <span class="nb">int</span><span class="p">]:</span></span>
+<span class="num"><a href="#3">3</a></span><span><span class="w">        </span><span class="sd">"""Sets default end and limit values for range method."""</span></span>
+<span class="num"><a href="#4">4</a></span><span class="full run">        <span class="k">if</span> <span class="n">end</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span></span>
+<span class="num"><a href="#5">5</a></span><span class="full run">            <span class="k">if</span> <span class="n">limit</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span></span>
+<span class="num"><a href="#6">6</a></span><span class="full not_run">                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"One of 'end' or 'limit' is required."</span><span class="p">)</span></span>
+<span class="num"><a href="#7">7</a></span><span></span>
+<span class="num"><a href="#8">8</a></span><span class="full run">            <span class="k">return</span> <span class="bp">cls</span><span class="o">.</span><span class="n">max</span><span class="p">,</span> <span class="n">limit</span></span>
+<span class="num"><a href="#9">9</a></span><span></span>
+<span class="num"><a href="#10">10</a></span><span>        <span class="k">else</span><span class="p">:</span></span>
+<span class="num"><a href="#11">11</a></span><span class="full not_run">            <span class="k">if</span> <span class="n">limit</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span></span>
+<span class="num"><a href="#12">12</a></span><span class="full not_run">                <span class="k">return</span> <span class="n">end</span><span class="p">,</span> <span class="n">sys</span><span class="o">.</span><span class="n">maxsize</span></span>
+<span class="num"><a href="#13">13</a></span><span class="full not_run">            <span class="k">return</span> <span class="n">end</span><span class="p">,</span> <span class="n">limit</span></span>
+            </pre>
+            <hr>
+            <h3 id="call-3">arrow.arrow.Arrow._get_iteration_params (1)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.02 (1/48)
+                </button>
+                <button>
+                    Path pos: 3 out of 4
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="nd">@classmethod</span></span>
+<span class="num"><a href="#2">2</a></span><span>    <span class="k">def</span><span class="w"> </span><span class="nf">_get_iteration_params</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">end</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="n">limit</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">Any</span><span class="p">,</span> <span class="nb">int</span><span class="p">]:</span></span>
+<span class="num"><a href="#3">3</a></span><span><span class="w">        </span><span class="sd">"""Sets default end and limit values for range method."""</span></span>
+<span class="num"><a href="#4">4</a></span><span class="full run">        <span class="k">if</span> <span class="n">end</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span></span>
+<span class="num"><a href="#5">5</a></span><span class="full not_run">            <span class="k">if</span> <span class="n">limit</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span></span>
+<span class="num"><a href="#6">6</a></span><span class="full not_run">                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"One of 'end' or 'limit' is required."</span><span class="p">)</span></span>
+<span class="num"><a href="#7">7</a></span><span></span>
+<span class="num"><a href="#8">8</a></span><span class="full not_run">            <span class="k">return</span> <span class="bp">cls</span><span class="o">.</span><span class="n">max</span><span class="p">,</span> <span class="n">limit</span></span>
+<span class="num"><a href="#9">9</a></span><span></span>
+<span class="num"><a href="#10">10</a></span><span>        <span class="k">else</span><span class="p">:</span></span>
+<span class="num"><a href="#11">11</a></span><span class="full run">            <span class="k">if</span> <span class="n">limit</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span></span>
+<span class="num"><a href="#12">12</a></span><span class="full not_run">                <span class="k">return</span> <span class="n">end</span><span class="p">,</span> <span class="n">sys</span><span class="o">.</span><span class="n">maxsize</span></span>
+<span class="num"><a href="#13">13</a></span><span class="full run">            <span class="k">return</span> <span class="n">end</span><span class="p">,</span> <span class="n">limit</span></span>
+            </pre>
+            <hr>
+            <h3 id="call-4">arrow.arrow.Arrow._get_iteration_params (1)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.02 (1/48)
+                </button>
+                <button>
+                    Path pos: 3 out of 4
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="nd">@classmethod</span></span>
+<span class="num"><a href="#2">2</a></span><span>    <span class="k">def</span><span class="w"> </span><span class="nf">_get_iteration_params</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">end</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="n">limit</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">Any</span><span class="p">,</span> <span class="nb">int</span><span class="p">]:</span></span>
+<span class="num"><a href="#3">3</a></span><span><span class="w">        </span><span class="sd">"""Sets default end and limit values for range method."""</span></span>
+<span class="num"><a href="#4">4</a></span><span class="full run">        <span class="k">if</span> <span class="n">end</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span></span>
+<span class="num"><a href="#5">5</a></span><span class="full run">            <span class="k">if</span> <span class="n">limit</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span></span>
+<span class="num"><a href="#6">6</a></span><span class="full run">                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"One of 'end' or 'limit' is required."</span><span class="p">)</span></span>
+<span class="num"><a href="#7">7</a></span><span></span>
+<span class="num"><a href="#8">8</a></span><span class="full not_run">            <span class="k">return</span> <span class="bp">cls</span><span class="o">.</span><span class="n">max</span><span class="p">,</span> <span class="n">limit</span></span>
+<span class="num"><a href="#9">9</a></span><span></span>
+<span class="num"><a href="#10">10</a></span><span>        <span class="k">else</span><span class="p">:</span></span>
+<span class="num"><a href="#11">11</a></span><span class="full not_run">            <span class="k">if</span> <span class="n">limit</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span></span>
+<span class="num"><a href="#12">12</a></span><span class="full not_run">                <span class="k">return</span> <span class="n">end</span><span class="p">,</span> <span class="n">sys</span><span class="o">.</span><span class="n">maxsize</span></span>
+<span class="num"><a href="#13">13</a></span><span class="full not_run">            <span class="k">return</span> <span class="n">end</span><span class="p">,</span> <span class="n">limit</span></span>
+            </pre>
+        </div>
+    </div>
+</body>
+</html>

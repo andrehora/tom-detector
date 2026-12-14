@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <title>__main__.CookieTests.test_request_path</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=emulateIE7" />
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>&#128270;</text></svg>">
+    <link rel="stylesheet" href="highlight.css" type="text/css">
+</head>
+<body class="pyfile">
+    <div id="source">
+        <div class="highlight">
+            <div id="header">
+                <div class="content">
+                    <h1>Test: __main__.CookieTests.test_request_path</h1>
+                    <span>Methods: 1, </span>
+                    <span>Paths: 2, </span>
+                    <span>Calls: 3</span>
+                    <p>
+                        <button title="http.cookiejar.request_path: path 1" onclick="location.hash = 'call-1'">1</button>
+                        <button title="http.cookiejar.request_path: path 2" onclick="location.hash = 'call-2'">2</button>
+                    </p>
+                    <div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">test_request_path</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="c1"># with parameters</span>
+        <span class="n">req</span> <span class="o">=</span> <span class="n">urllib</span><span class="o">.</span><span class="n">request</span><span class="o">.</span><span class="n">Request</span><span class="p">(</span>
+            <span class="s2">"http://www.example.com/rheum/rhaponticum;"</span>
+            <span class="s2">"foo=bar;sing=song?apples=pears&amp;spam=eggs#ni"</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">request_path</span><span class="p">(</span><span class="n">req</span><span class="p">),</span>
+                         <span class="s2">"/rheum/rhaponticum;foo=bar;sing=song"</span><span class="p">)</span>
+        <span class="c1"># without parameters</span>
+        <span class="n">req</span> <span class="o">=</span> <span class="n">urllib</span><span class="o">.</span><span class="n">request</span><span class="o">.</span><span class="n">Request</span><span class="p">(</span>
+            <span class="s2">"http://www.example.com/rheum/rhaponticum?"</span>
+            <span class="s2">"apples=pears&amp;spam=eggs#ni"</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">request_path</span><span class="p">(</span><span class="n">req</span><span class="p">),</span> <span class="s2">"/rheum/rhaponticum"</span><span class="p">)</span>
+        <span class="c1"># missing final slash</span>
+        <span class="n">req</span> <span class="o">=</span> <span class="n">urllib</span><span class="o">.</span><span class="n">request</span><span class="o">.</span><span class="n">Request</span><span class="p">(</span><span class="s2">"http://www.example.com"</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">request_path</span><span class="p">(</span><span class="n">req</span><span class="p">),</span> <span class="s2">"/"</span><span class="p">)</span>
+</pre></div>
+                    <span><a href="index.html">Home</a></span>
+                </div>
+            </div>
+            <hr>
+            <h3 id="call-1">http.cookiejar.request_path (2)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.90 (275/304)
+                </button>
+                <button>
+                    Path pos: 1 out of 2
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">request_path</span><span class="p">(</span><span class="n">request</span><span class="p">):</span></span>
+<span class="num"><a href="#2">2</a></span><span><span class="w">    </span><span class="sd">"""Path component of request-URI, as defined by RFC 2965."""</span></span>
+<span class="num"><a href="#3">3</a></span><span class="full run">    <span class="n">url</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">get_full_url</span><span class="p">()</span></span>
+<span class="num"><a href="#4">4</a></span><span class="full run">    <span class="n">parts</span> <span class="o">=</span> <span class="n">urllib</span><span class="o">.</span><span class="n">parse</span><span class="o">.</span><span class="n">urlsplit</span><span class="p">(</span><span class="n">url</span><span class="p">)</span></span>
+<span class="num"><a href="#5">5</a></span><span class="full run">    <span class="n">path</span> <span class="o">=</span> <span class="n">escape_path</span><span class="p">(</span><span class="n">parts</span><span class="o">.</span><span class="n">path</span><span class="p">)</span></span>
+<span class="num"><a href="#6">6</a></span><span class="full run">    <span class="k">if</span> <span class="ow">not</span> <span class="n">path</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"/"</span><span class="p">):</span></span>
+<span class="num"><a href="#7">7</a></span><span>        <span class="c1"># fix bad RFC 2396 absoluteURI</span></span>
+<span class="num"><a href="#8">8</a></span><span class="full not_run">        <span class="n">path</span> <span class="o">=</span> <span class="s2">"/"</span> <span class="o">+</span> <span class="n">path</span></span>
+<span class="num"><a href="#9">9</a></span><span class="full run">    <span class="k">return</span> <span class="n">path</span></span>
+            </pre>
+            <hr>
+            <h3 id="call-2">http.cookiejar.request_path (1)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.10 (29/304)
+                </button>
+                <button>
+                    Path pos: 2 out of 2
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">request_path</span><span class="p">(</span><span class="n">request</span><span class="p">):</span></span>
+<span class="num"><a href="#2">2</a></span><span><span class="w">    </span><span class="sd">"""Path component of request-URI, as defined by RFC 2965."""</span></span>
+<span class="num"><a href="#3">3</a></span><span class="full run">    <span class="n">url</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">get_full_url</span><span class="p">()</span></span>
+<span class="num"><a href="#4">4</a></span><span class="full run">    <span class="n">parts</span> <span class="o">=</span> <span class="n">urllib</span><span class="o">.</span><span class="n">parse</span><span class="o">.</span><span class="n">urlsplit</span><span class="p">(</span><span class="n">url</span><span class="p">)</span></span>
+<span class="num"><a href="#5">5</a></span><span class="full run">    <span class="n">path</span> <span class="o">=</span> <span class="n">escape_path</span><span class="p">(</span><span class="n">parts</span><span class="o">.</span><span class="n">path</span><span class="p">)</span></span>
+<span class="num"><a href="#6">6</a></span><span class="full run">    <span class="k">if</span> <span class="ow">not</span> <span class="n">path</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"/"</span><span class="p">):</span></span>
+<span class="num"><a href="#7">7</a></span><span>        <span class="c1"># fix bad RFC 2396 absoluteURI</span></span>
+<span class="num"><a href="#8">8</a></span><span class="full run">        <span class="n">path</span> <span class="o">=</span> <span class="s2">"/"</span> <span class="o">+</span> <span class="n">path</span></span>
+<span class="num"><a href="#9">9</a></span><span class="full run">    <span class="k">return</span> <span class="n">path</span></span>
+            </pre>
+        </div>
+    </div>
+</body>
+</html>

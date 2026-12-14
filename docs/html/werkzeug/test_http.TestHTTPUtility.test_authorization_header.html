@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <title>test_http.TestHTTPUtility.test_authorization_header</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=emulateIE7" />
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>&#128270;</text></svg>">
+    <link rel="stylesheet" href="highlight.css" type="text/css">
+</head>
+<body class="pyfile">
+    <div id="source">
+        <div class="highlight">
+            <div id="header">
+                <div class="content">
+                    <h1>Test: test_http.TestHTTPUtility.test_authorization_header</h1>
+                    <span>Methods: 1, </span>
+                    <span>Paths: 4, </span>
+                    <span>Calls: 8</span>
+                    <p>
+                        <button title="werkzeug.datastructures.auth.Authorization.from_header: path 1" onclick="location.hash = 'call-1'">1</button>
+                        <button title="werkzeug.datastructures.auth.Authorization.from_header: path 2" onclick="location.hash = 'call-2'">2</button>
+                        <button title="werkzeug.datastructures.auth.Authorization.from_header: path 2" onclick="location.hash = 'call-3'">2</button>
+                        <button title="werkzeug.datastructures.auth.Authorization.from_header: path 4" onclick="location.hash = 'call-4'">4</button>
+                    </p>
+                    <div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">test_authorization_header</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">a</span> <span class="o">=</span> <span class="n">Authorization</span><span class="o">.</span><span class="n">from_header</span><span class="p">(</span><span class="s2">"Basic QWxhZGRpbjpvcGVuIHNlc2FtZQ=="</span><span class="p">)</span>
+        <span class="k">assert</span> <span class="n">a</span><span class="o">.</span><span class="n">type</span> <span class="o">==</span> <span class="s2">"basic"</span>
+        <span class="k">assert</span> <span class="n">a</span><span class="o">.</span><span class="n">username</span> <span class="o">==</span> <span class="s2">"Aladdin"</span>
+        <span class="k">assert</span> <span class="n">a</span><span class="o">.</span><span class="n">password</span> <span class="o">==</span> <span class="s2">"open sesame"</span>
+        <span class="n">a</span> <span class="o">=</span> <span class="n">Authorization</span><span class="o">.</span><span class="n">from_header</span><span class="p">(</span><span class="s2">"Basic 0YDRg9GB0YHQutC40IE60JHRg9C60LLRiw=="</span><span class="p">)</span>
+        <span class="k">assert</span> <span class="n">a</span><span class="o">.</span><span class="n">type</span> <span class="o">==</span> <span class="s2">"basic"</span>
+        <span class="k">assert</span> <span class="n">a</span><span class="o">.</span><span class="n">username</span> <span class="o">==</span> <span class="s2">"&#1088;&#1091;&#1089;&#1089;&#1082;&#1080;&#1025;"</span>
+        <span class="k">assert</span> <span class="n">a</span><span class="o">.</span><span class="n">password</span> <span class="o">==</span> <span class="s2">"&#1041;&#1091;&#1082;&#1074;&#1099;"</span>
+        <span class="n">a</span> <span class="o">=</span> <span class="n">Authorization</span><span class="o">.</span><span class="n">from_header</span><span class="p">(</span><span class="s2">"Basic 5pmu6YCa6K+dOuS4reaWhw=="</span><span class="p">)</span>
+        <span class="k">assert</span> <span class="n">a</span><span class="o">.</span><span class="n">type</span> <span class="o">==</span> <span class="s2">"basic"</span>
+        <span class="k">assert</span> <span class="n">a</span><span class="o">.</span><span class="n">username</span> <span class="o">==</span> <span class="s2">"&#26222;&#36890;&#35805;"</span>
+        <span class="k">assert</span> <span class="n">a</span><span class="o">.</span><span class="n">password</span> <span class="o">==</span> <span class="s2">"&#20013;&#25991;"</span>
+        <span class="n">a</span> <span class="o">=</span> <span class="n">Authorization</span><span class="o">.</span><span class="n">from_header</span><span class="p">(</span>
+            <span class="s1">'Digest username="Mufasa",'</span>
+            <span class="s1">' realm="testrealm@host.invalid",'</span>
+            <span class="s1">' nonce="dcd98b7102dd2f0e8b11d0f600bfb0c093",'</span>
+            <span class="s1">' uri="/dir/index.html",'</span>
+            <span class="s2">" qop=auth, nc=00000001,"</span>
+            <span class="s1">' cnonce="0a4f113b",'</span>
+            <span class="s1">' response="6629fae49393a05397450978507c4ef1",'</span>
+            <span class="s1">' opaque="5ccc069c403ebaf9f0171e9517f40e41"'</span>
+        <span class="p">)</span>
+        <span class="k">assert</span> <span class="n">a</span><span class="o">.</span><span class="n">type</span> <span class="o">==</span> <span class="s2">"digest"</span>
+        <span class="k">assert</span> <span class="n">a</span><span class="o">.</span><span class="n">parameters</span> <span class="o">==</span> <span class="p">{</span>
+            <span class="s2">"username"</span><span class="p">:</span> <span class="s2">"Mufasa"</span><span class="p">,</span>
+            <span class="s2">"realm"</span><span class="p">:</span> <span class="s2">"testrealm@host.invalid"</span><span class="p">,</span>
+            <span class="s2">"nonce"</span><span class="p">:</span> <span class="s2">"dcd98b7102dd2f0e8b11d0f600bfb0c093"</span><span class="p">,</span>
+            <span class="s2">"uri"</span><span class="p">:</span> <span class="s2">"/dir/index.html"</span><span class="p">,</span>
+            <span class="s2">"qop"</span><span class="p">:</span> <span class="s2">"auth"</span><span class="p">,</span>
+            <span class="s2">"nc"</span><span class="p">:</span> <span class="s2">"00000001"</span><span class="p">,</span>
+            <span class="s2">"cnonce"</span><span class="p">:</span> <span class="s2">"0a4f113b"</span><span class="p">,</span>
+            <span class="s2">"response"</span><span class="p">:</span> <span class="s2">"6629fae49393a05397450978507c4ef1"</span><span class="p">,</span>
+            <span class="s2">"opaque"</span><span class="p">:</span> <span class="s2">"5ccc069c403ebaf9f0171e9517f40e41"</span><span class="p">,</span>
+        <span class="p">}</span>
+        <span class="n">a</span> <span class="o">=</span> <span class="n">Authorization</span><span class="o">.</span><span class="n">from_header</span><span class="p">(</span>
+            <span class="s1">'Digest username="Mufasa",'</span>
+            <span class="s1">' realm="testrealm@host.invalid",'</span>
+            <span class="s1">' nonce="dcd98b7102dd2f0e8b11d0f600bfb0c093",'</span>
+            <span class="s1">' uri="/dir/index.html",'</span>
+            <span class="s1">' response="e257afa1414a3340d93d30955171dd0e",'</span>
+            <span class="s1">' opaque="5ccc069c403ebaf9f0171e9517f40e41"'</span>
+        <span class="p">)</span>
+        <span class="k">assert</span> <span class="n">a</span><span class="o">.</span><span class="n">type</span> <span class="o">==</span> <span class="s2">"digest"</span>
+        <span class="k">assert</span> <span class="n">a</span><span class="o">.</span><span class="n">parameters</span> <span class="o">==</span> <span class="p">{</span>
+            <span class="s2">"username"</span><span class="p">:</span> <span class="s2">"Mufasa"</span><span class="p">,</span>
+            <span class="s2">"realm"</span><span class="p">:</span> <span class="s2">"testrealm@host.invalid"</span><span class="p">,</span>
+            <span class="s2">"nonce"</span><span class="p">:</span> <span class="s2">"dcd98b7102dd2f0e8b11d0f600bfb0c093"</span><span class="p">,</span>
+            <span class="s2">"uri"</span><span class="p">:</span> <span class="s2">"/dir/index.html"</span><span class="p">,</span>
+            <span class="s2">"response"</span><span class="p">:</span> <span class="s2">"e257afa1414a3340d93d30955171dd0e"</span><span class="p">,</span>
+            <span class="s2">"opaque"</span><span class="p">:</span> <span class="s2">"5ccc069c403ebaf9f0171e9517f40e41"</span><span class="p">,</span>
+        <span class="p">}</span>
+        <span class="k">assert</span> <span class="n">Authorization</span><span class="o">.</span><span class="n">from_header</span><span class="p">(</span><span class="s2">""</span><span class="p">)</span> <span class="ow">is</span> <span class="kc">None</span>
+        <span class="k">assert</span> <span class="n">Authorization</span><span class="o">.</span><span class="n">from_header</span><span class="p">(</span><span class="kc">None</span><span class="p">)</span> <span class="ow">is</span> <span class="kc">None</span>
+        <span class="k">assert</span> <span class="n">Authorization</span><span class="o">.</span><span class="n">from_header</span><span class="p">(</span><span class="s2">"foo"</span><span class="p">)</span><span class="o">.</span><span class="n">type</span> <span class="o">==</span> <span class="s2">"foo"</span>
+</pre></div>
+                    <span><a href="index.html">Home</a></span>
+                </div>
+            </div>
+            <hr>
+            <h3 id="call-1">werkzeug.datastructures.auth.Authorization.from_header (3)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.41 (9/22)
+                </button>
+                <button>
+                    Path pos: 1 out of 5
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="nd">@classmethod</span></span>
+<span class="num"><a href="#2">2</a></span><span>    <span class="k">def</span><span class="w"> </span><span class="nf">from_header</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">t</span><span class="o">.</span><span class="n">Self</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span></span>
+<span class="num"><a href="#3">3</a></span><span><span class="w">        </span><span class="sd">"""Parse an ``Authorization`` header value and create an instance of</span></span>
+<span class="num"><a href="#4">4</a></span><span><span class="sd">        this class, or ``None`` if the value is empty.</span></span>
+<span class="num"><a href="#5">5</a></span><span></span>
+<span class="num"><a href="#6">6</a></span><span><span class="sd">        :param value: The header value to parse.</span></span>
+<span class="num"><a href="#7">7</a></span><span></span>
+<span class="num"><a href="#8">8</a></span><span><span class="sd">        .. versionadded:: 2.3</span></span>
+<span class="num"><a href="#9">9</a></span><span><span class="sd">        """</span></span>
+<span class="num"><a href="#10">10</a></span><span class="full run">        <span class="k">if</span> <span class="ow">not</span> <span class="n">value</span><span class="p">:</span></span>
+<span class="num"><a href="#11">11</a></span><span class="full not_run">            <span class="k">return</span> <span class="kc">None</span></span>
+<span class="num"><a href="#12">12</a></span><span></span>
+<span class="num"><a href="#13">13</a></span><span class="full run">        <span class="n">scheme</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">rest</span> <span class="o">=</span> <span class="n">value</span><span class="o">.</span><span class="n">partition</span><span class="p">(</span><span class="s2">" "</span><span class="p">)</span></span>
+<span class="num"><a href="#14">14</a></span><span class="full run">        <span class="n">scheme</span> <span class="o">=</span> <span class="n">scheme</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span></span>
+<span class="num"><a href="#15">15</a></span><span class="full run">        <span class="n">rest</span> <span class="o">=</span> <span class="n">rest</span><span class="o">.</span><span class="n">strip</span><span class="p">(</span><span class="s2">" </span><span class="se">\t</span><span class="s2">"</span><span class="p">)</span></span>
+<span class="num"><a href="#16">16</a></span><span></span>
+<span class="num"><a href="#17">17</a></span><span class="full run">        <span class="k">if</span> <span class="n">scheme</span> <span class="o">==</span> <span class="s2">"basic"</span><span class="p">:</span></span>
+<span class="num"><a href="#18">18</a></span><span class="full run">            <span class="k">try</span><span class="p">:</span></span>
+<span class="num"><a href="#19">19</a></span><span class="full run">                <span class="n">username</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">password</span> <span class="o">=</span> <span class="p">(</span></span>
+<span class="num"><a href="#20">20</a></span><span class="full run">                    <span class="n">base64</span><span class="o">.</span><span class="n">b64decode</span><span class="p">(</span><span class="n">rest</span><span class="p">,</span> <span class="n">validate</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">decode</span><span class="p">()</span><span class="o">.</span><span class="n">partition</span><span class="p">(</span><span class="s2">":"</span><span class="p">)</span></span>
+<span class="num"><a href="#21">21</a></span><span>                <span class="p">)</span></span>
+<span class="num"><a href="#22">22</a></span><span class="full not_run">            <span class="k">except</span> <span class="p">(</span><span class="n">binascii</span><span class="o">.</span><span class="n">Error</span><span class="p">,</span> <span class="ne">UnicodeError</span><span class="p">):</span></span>
+<span class="num"><a href="#23">23</a></span><span class="full not_run">                <span class="k">return</span> <span class="kc">None</span></span>
+<span class="num"><a href="#24">24</a></span><span></span>
+<span class="num"><a href="#25">25</a></span><span class="full run">            <span class="k">return</span> <span class="bp">cls</span><span class="p">(</span><span class="n">scheme</span><span class="p">,</span> <span class="p">{</span><span class="s2">"username"</span><span class="p">:</span> <span class="n">username</span><span class="p">,</span> <span class="s2">"password"</span><span class="p">:</span> <span class="n">password</span><span class="p">})</span></span>
+<span class="num"><a href="#26">26</a></span><span></span>
+<span class="num"><a href="#27">27</a></span><span class="full not_run">        <span class="k">if</span> <span class="s2">"="</span> <span class="ow">in</span> <span class="n">rest</span><span class="o">.</span><span class="n">rstrip</span><span class="p">(</span><span class="s2">"="</span><span class="p">):</span></span>
+<span class="num"><a href="#28">28</a></span><span>            <span class="c1"># = that is not trailing, this is parameters.</span></span>
+<span class="num"><a href="#29">29</a></span><span class="full not_run">            <span class="k">return</span> <span class="bp">cls</span><span class="p">(</span><span class="n">scheme</span><span class="p">,</span> <span class="n">parse_dict_header</span><span class="p">(</span><span class="n">rest</span><span class="p">),</span> <span class="kc">None</span><span class="p">)</span></span>
+<span class="num"><a href="#30">30</a></span><span></span>
+<span class="num"><a href="#31">31</a></span><span>        <span class="c1"># No = or only trailing =, this is a token.</span></span>
+<span class="num"><a href="#32">32</a></span><span class="full not_run">        <span class="k">return</span> <span class="bp">cls</span><span class="p">(</span><span class="n">scheme</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="n">rest</span><span class="p">)</span></span>
+            </pre>
+            <hr>
+            <h3 id="call-2">werkzeug.datastructures.auth.Authorization.from_header (2)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.18 (4/22)
+                </button>
+                <button>
+                    Path pos: 2 out of 5
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="nd">@classmethod</span></span>
+<span class="num"><a href="#2">2</a></span><span>    <span class="k">def</span><span class="w"> </span><span class="nf">from_header</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">t</span><span class="o">.</span><span class="n">Self</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span></span>
+<span class="num"><a href="#3">3</a></span><span><span class="w">        </span><span class="sd">"""Parse an ``Authorization`` header value and create an instance of</span></span>
+<span class="num"><a href="#4">4</a></span><span><span class="sd">        this class, or ``None`` if the value is empty.</span></span>
+<span class="num"><a href="#5">5</a></span><span></span>
+<span class="num"><a href="#6">6</a></span><span><span class="sd">        :param value: The header value to parse.</span></span>
+<span class="num"><a href="#7">7</a></span><span></span>
+<span class="num"><a href="#8">8</a></span><span><span class="sd">        .. versionadded:: 2.3</span></span>
+<span class="num"><a href="#9">9</a></span><span><span class="sd">        """</span></span>
+<span class="num"><a href="#10">10</a></span><span class="full run">        <span class="k">if</span> <span class="ow">not</span> <span class="n">value</span><span class="p">:</span></span>
+<span class="num"><a href="#11">11</a></span><span class="full not_run">            <span class="k">return</span> <span class="kc">None</span></span>
+<span class="num"><a href="#12">12</a></span><span></span>
+<span class="num"><a href="#13">13</a></span><span class="full run">        <span class="n">scheme</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">rest</span> <span class="o">=</span> <span class="n">value</span><span class="o">.</span><span class="n">partition</span><span class="p">(</span><span class="s2">" "</span><span class="p">)</span></span>
+<span class="num"><a href="#14">14</a></span><span class="full run">        <span class="n">scheme</span> <span class="o">=</span> <span class="n">scheme</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span></span>
+<span class="num"><a href="#15">15</a></span><span class="full run">        <span class="n">rest</span> <span class="o">=</span> <span class="n">rest</span><span class="o">.</span><span class="n">strip</span><span class="p">(</span><span class="s2">" </span><span class="se">\t</span><span class="s2">"</span><span class="p">)</span></span>
+<span class="num"><a href="#16">16</a></span><span></span>
+<span class="num"><a href="#17">17</a></span><span class="full run">        <span class="k">if</span> <span class="n">scheme</span> <span class="o">==</span> <span class="s2">"basic"</span><span class="p">:</span></span>
+<span class="num"><a href="#18">18</a></span><span class="full not_run">            <span class="k">try</span><span class="p">:</span></span>
+<span class="num"><a href="#19">19</a></span><span class="full not_run">                <span class="n">username</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">password</span> <span class="o">=</span> <span class="p">(</span></span>
+<span class="num"><a href="#20">20</a></span><span class="full not_run">                    <span class="n">base64</span><span class="o">.</span><span class="n">b64decode</span><span class="p">(</span><span class="n">rest</span><span class="p">,</span> <span class="n">validate</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">decode</span><span class="p">()</span><span class="o">.</span><span class="n">partition</span><span class="p">(</span><span class="s2">":"</span><span class="p">)</span></span>
+<span class="num"><a href="#21">21</a></span><span>                <span class="p">)</span></span>
+<span class="num"><a href="#22">22</a></span><span class="full not_run">            <span class="k">except</span> <span class="p">(</span><span class="n">binascii</span><span class="o">.</span><span class="n">Error</span><span class="p">,</span> <span class="ne">UnicodeError</span><span class="p">):</span></span>
+<span class="num"><a href="#23">23</a></span><span class="full not_run">                <span class="k">return</span> <span class="kc">None</span></span>
+<span class="num"><a href="#24">24</a></span><span></span>
+<span class="num"><a href="#25">25</a></span><span class="full not_run">            <span class="k">return</span> <span class="bp">cls</span><span class="p">(</span><span class="n">scheme</span><span class="p">,</span> <span class="p">{</span><span class="s2">"username"</span><span class="p">:</span> <span class="n">username</span><span class="p">,</span> <span class="s2">"password"</span><span class="p">:</span> <span class="n">password</span><span class="p">})</span></span>
+<span class="num"><a href="#26">26</a></span><span></span>
+<span class="num"><a href="#27">27</a></span><span class="full run">        <span class="k">if</span> <span class="s2">"="</span> <span class="ow">in</span> <span class="n">rest</span><span class="o">.</span><span class="n">rstrip</span><span class="p">(</span><span class="s2">"="</span><span class="p">):</span></span>
+<span class="num"><a href="#28">28</a></span><span>            <span class="c1"># = that is not trailing, this is parameters.</span></span>
+<span class="num"><a href="#29">29</a></span><span class="full run">            <span class="k">return</span> <span class="bp">cls</span><span class="p">(</span><span class="n">scheme</span><span class="p">,</span> <span class="n">parse_dict_header</span><span class="p">(</span><span class="n">rest</span><span class="p">),</span> <span class="kc">None</span><span class="p">)</span></span>
+<span class="num"><a href="#30">30</a></span><span></span>
+<span class="num"><a href="#31">31</a></span><span>        <span class="c1"># No = or only trailing =, this is a token.</span></span>
+<span class="num"><a href="#32">32</a></span><span class="full not_run">        <span class="k">return</span> <span class="bp">cls</span><span class="p">(</span><span class="n">scheme</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="n">rest</span><span class="p">)</span></span>
+            </pre>
+            <hr>
+            <h3 id="call-3">werkzeug.datastructures.auth.Authorization.from_header (1)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.18 (4/22)
+                </button>
+                <button>
+                    Path pos: 2 out of 5
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="nd">@classmethod</span></span>
+<span class="num"><a href="#2">2</a></span><span>    <span class="k">def</span><span class="w"> </span><span class="nf">from_header</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">t</span><span class="o">.</span><span class="n">Self</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span></span>
+<span class="num"><a href="#3">3</a></span><span><span class="w">        </span><span class="sd">"""Parse an ``Authorization`` header value and create an instance of</span></span>
+<span class="num"><a href="#4">4</a></span><span><span class="sd">        this class, or ``None`` if the value is empty.</span></span>
+<span class="num"><a href="#5">5</a></span><span></span>
+<span class="num"><a href="#6">6</a></span><span><span class="sd">        :param value: The header value to parse.</span></span>
+<span class="num"><a href="#7">7</a></span><span></span>
+<span class="num"><a href="#8">8</a></span><span><span class="sd">        .. versionadded:: 2.3</span></span>
+<span class="num"><a href="#9">9</a></span><span><span class="sd">        """</span></span>
+<span class="num"><a href="#10">10</a></span><span class="full run">        <span class="k">if</span> <span class="ow">not</span> <span class="n">value</span><span class="p">:</span></span>
+<span class="num"><a href="#11">11</a></span><span class="full not_run">            <span class="k">return</span> <span class="kc">None</span></span>
+<span class="num"><a href="#12">12</a></span><span></span>
+<span class="num"><a href="#13">13</a></span><span class="full run">        <span class="n">scheme</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">rest</span> <span class="o">=</span> <span class="n">value</span><span class="o">.</span><span class="n">partition</span><span class="p">(</span><span class="s2">" "</span><span class="p">)</span></span>
+<span class="num"><a href="#14">14</a></span><span class="full run">        <span class="n">scheme</span> <span class="o">=</span> <span class="n">scheme</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span></span>
+<span class="num"><a href="#15">15</a></span><span class="full run">        <span class="n">rest</span> <span class="o">=</span> <span class="n">rest</span><span class="o">.</span><span class="n">strip</span><span class="p">(</span><span class="s2">" </span><span class="se">\t</span><span class="s2">"</span><span class="p">)</span></span>
+<span class="num"><a href="#16">16</a></span><span></span>
+<span class="num"><a href="#17">17</a></span><span class="full run">        <span class="k">if</span> <span class="n">scheme</span> <span class="o">==</span> <span class="s2">"basic"</span><span class="p">:</span></span>
+<span class="num"><a href="#18">18</a></span><span class="full not_run">            <span class="k">try</span><span class="p">:</span></span>
+<span class="num"><a href="#19">19</a></span><span class="full not_run">                <span class="n">username</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">password</span> <span class="o">=</span> <span class="p">(</span></span>
+<span class="num"><a href="#20">20</a></span><span class="full not_run">                    <span class="n">base64</span><span class="o">.</span><span class="n">b64decode</span><span class="p">(</span><span class="n">rest</span><span class="p">,</span> <span class="n">validate</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">decode</span><span class="p">()</span><span class="o">.</span><span class="n">partition</span><span class="p">(</span><span class="s2">":"</span><span class="p">)</span></span>
+<span class="num"><a href="#21">21</a></span><span>                <span class="p">)</span></span>
+<span class="num"><a href="#22">22</a></span><span class="full not_run">            <span class="k">except</span> <span class="p">(</span><span class="n">binascii</span><span class="o">.</span><span class="n">Error</span><span class="p">,</span> <span class="ne">UnicodeError</span><span class="p">):</span></span>
+<span class="num"><a href="#23">23</a></span><span class="full not_run">                <span class="k">return</span> <span class="kc">None</span></span>
+<span class="num"><a href="#24">24</a></span><span></span>
+<span class="num"><a href="#25">25</a></span><span class="full not_run">            <span class="k">return</span> <span class="bp">cls</span><span class="p">(</span><span class="n">scheme</span><span class="p">,</span> <span class="p">{</span><span class="s2">"username"</span><span class="p">:</span> <span class="n">username</span><span class="p">,</span> <span class="s2">"password"</span><span class="p">:</span> <span class="n">password</span><span class="p">})</span></span>
+<span class="num"><a href="#26">26</a></span><span></span>
+<span class="num"><a href="#27">27</a></span><span class="full run">        <span class="k">if</span> <span class="s2">"="</span> <span class="ow">in</span> <span class="n">rest</span><span class="o">.</span><span class="n">rstrip</span><span class="p">(</span><span class="s2">"="</span><span class="p">):</span></span>
+<span class="num"><a href="#28">28</a></span><span>            <span class="c1"># = that is not trailing, this is parameters.</span></span>
+<span class="num"><a href="#29">29</a></span><span class="full not_run">            <span class="k">return</span> <span class="bp">cls</span><span class="p">(</span><span class="n">scheme</span><span class="p">,</span> <span class="n">parse_dict_header</span><span class="p">(</span><span class="n">rest</span><span class="p">),</span> <span class="kc">None</span><span class="p">)</span></span>
+<span class="num"><a href="#30">30</a></span><span></span>
+<span class="num"><a href="#31">31</a></span><span>        <span class="c1"># No = or only trailing =, this is a token.</span></span>
+<span class="num"><a href="#32">32</a></span><span class="full run">        <span class="k">return</span> <span class="bp">cls</span><span class="p">(</span><span class="n">scheme</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="n">rest</span><span class="p">)</span></span>
+            </pre>
+            <hr>
+            <h3 id="call-4">werkzeug.datastructures.auth.Authorization.from_header (2)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.09 (2/22)
+                </button>
+                <button>
+                    Path pos: 4 out of 5
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="nd">@classmethod</span></span>
+<span class="num"><a href="#2">2</a></span><span>    <span class="k">def</span><span class="w"> </span><span class="nf">from_header</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">t</span><span class="o">.</span><span class="n">Self</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span></span>
+<span class="num"><a href="#3">3</a></span><span><span class="w">        </span><span class="sd">"""Parse an ``Authorization`` header value and create an instance of</span></span>
+<span class="num"><a href="#4">4</a></span><span><span class="sd">        this class, or ``None`` if the value is empty.</span></span>
+<span class="num"><a href="#5">5</a></span><span></span>
+<span class="num"><a href="#6">6</a></span><span><span class="sd">        :param value: The header value to parse.</span></span>
+<span class="num"><a href="#7">7</a></span><span></span>
+<span class="num"><a href="#8">8</a></span><span><span class="sd">        .. versionadded:: 2.3</span></span>
+<span class="num"><a href="#9">9</a></span><span><span class="sd">        """</span></span>
+<span class="num"><a href="#10">10</a></span><span class="full run">        <span class="k">if</span> <span class="ow">not</span> <span class="n">value</span><span class="p">:</span></span>
+<span class="num"><a href="#11">11</a></span><span class="full run">            <span class="k">return</span> <span class="kc">None</span></span>
+<span class="num"><a href="#12">12</a></span><span></span>
+<span class="num"><a href="#13">13</a></span><span class="full not_run">        <span class="n">scheme</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">rest</span> <span class="o">=</span> <span class="n">value</span><span class="o">.</span><span class="n">partition</span><span class="p">(</span><span class="s2">" "</span><span class="p">)</span></span>
+<span class="num"><a href="#14">14</a></span><span class="full not_run">        <span class="n">scheme</span> <span class="o">=</span> <span class="n">scheme</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span></span>
+<span class="num"><a href="#15">15</a></span><span class="full not_run">        <span class="n">rest</span> <span class="o">=</span> <span class="n">rest</span><span class="o">.</span><span class="n">strip</span><span class="p">(</span><span class="s2">" </span><span class="se">\t</span><span class="s2">"</span><span class="p">)</span></span>
+<span class="num"><a href="#16">16</a></span><span></span>
+<span class="num"><a href="#17">17</a></span><span class="full not_run">        <span class="k">if</span> <span class="n">scheme</span> <span class="o">==</span> <span class="s2">"basic"</span><span class="p">:</span></span>
+<span class="num"><a href="#18">18</a></span><span class="full not_run">            <span class="k">try</span><span class="p">:</span></span>
+<span class="num"><a href="#19">19</a></span><span class="full not_run">                <span class="n">username</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">password</span> <span class="o">=</span> <span class="p">(</span></span>
+<span class="num"><a href="#20">20</a></span><span class="full not_run">                    <span class="n">base64</span><span class="o">.</span><span class="n">b64decode</span><span class="p">(</span><span class="n">rest</span><span class="p">,</span> <span class="n">validate</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">decode</span><span class="p">()</span><span class="o">.</span><span class="n">partition</span><span class="p">(</span><span class="s2">":"</span><span class="p">)</span></span>
+<span class="num"><a href="#21">21</a></span><span>                <span class="p">)</span></span>
+<span class="num"><a href="#22">22</a></span><span class="full not_run">            <span class="k">except</span> <span class="p">(</span><span class="n">binascii</span><span class="o">.</span><span class="n">Error</span><span class="p">,</span> <span class="ne">UnicodeError</span><span class="p">):</span></span>
+<span class="num"><a href="#23">23</a></span><span class="full not_run">                <span class="k">return</span> <span class="kc">None</span></span>
+<span class="num"><a href="#24">24</a></span><span></span>
+<span class="num"><a href="#25">25</a></span><span class="full not_run">            <span class="k">return</span> <span class="bp">cls</span><span class="p">(</span><span class="n">scheme</span><span class="p">,</span> <span class="p">{</span><span class="s2">"username"</span><span class="p">:</span> <span class="n">username</span><span class="p">,</span> <span class="s2">"password"</span><span class="p">:</span> <span class="n">password</span><span class="p">})</span></span>
+<span class="num"><a href="#26">26</a></span><span></span>
+<span class="num"><a href="#27">27</a></span><span class="full not_run">        <span class="k">if</span> <span class="s2">"="</span> <span class="ow">in</span> <span class="n">rest</span><span class="o">.</span><span class="n">rstrip</span><span class="p">(</span><span class="s2">"="</span><span class="p">):</span></span>
+<span class="num"><a href="#28">28</a></span><span>            <span class="c1"># = that is not trailing, this is parameters.</span></span>
+<span class="num"><a href="#29">29</a></span><span class="full not_run">            <span class="k">return</span> <span class="bp">cls</span><span class="p">(</span><span class="n">scheme</span><span class="p">,</span> <span class="n">parse_dict_header</span><span class="p">(</span><span class="n">rest</span><span class="p">),</span> <span class="kc">None</span><span class="p">)</span></span>
+<span class="num"><a href="#30">30</a></span><span></span>
+<span class="num"><a href="#31">31</a></span><span>        <span class="c1"># No = or only trailing =, this is a token.</span></span>
+<span class="num"><a href="#32">32</a></span><span class="full not_run">        <span class="k">return</span> <span class="bp">cls</span><span class="p">(</span><span class="n">scheme</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="n">rest</span><span class="p">)</span></span>
+            </pre>
+        </div>
+    </div>
+</body>
+</html>

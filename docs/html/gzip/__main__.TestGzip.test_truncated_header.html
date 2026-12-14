@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <title>__main__.TestGzip.test_truncated_header</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=emulateIE7" />
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>&#128270;</text></svg>">
+    <link rel="stylesheet" href="highlight.css" type="text/css">
+</head>
+<body class="pyfile">
+    <div id="source">
+        <div class="highlight">
+            <div id="header">
+                <div class="content">
+                    <h1>Test: __main__.TestGzip.test_truncated_header</h1>
+                    <span>Methods: 1, </span>
+                    <span>Paths: 2, </span>
+                    <span>Calls: 6</span>
+                    <p>
+                        <button title="gzip.decompress: path 2" onclick="location.hash = 'call-1'">2</button>
+                        <button title="gzip.decompress: path 2" onclick="location.hash = 'call-2'">2</button>
+                    </p>
+                    <div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">test_truncated_header</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">truncated_headers</span> <span class="o">=</span> <span class="p">[</span>
+            <span class="sa">b</span><span class="s2">"</span><span class="se">\x1f\x8b\x08\x00\x00\x00\x00\x00\x00</span><span class="s2">"</span><span class="p">,</span>             <span class="c1"># Missing OS byte</span>
+            <span class="sa">b</span><span class="s2">"</span><span class="se">\x1f\x8b\x08\x02\x00\x00\x00\x00\x00\xff</span><span class="s2">"</span><span class="p">,</span>         <span class="c1"># FHRC, but no checksum</span>
+            <span class="sa">b</span><span class="s2">"</span><span class="se">\x1f\x8b\x08\x04\x00\x00\x00\x00\x00\xff</span><span class="s2">"</span><span class="p">,</span>         <span class="c1"># FEXTRA, but no xlen</span>
+            <span class="sa">b</span><span class="s2">"</span><span class="se">\x1f\x8b\x08\x04\x00\x00\x00\x00\x00\xff\xaa\x00</span><span class="s2">"</span><span class="p">,</span> <span class="c1"># FEXTRA, xlen, but no data</span>
+            <span class="sa">b</span><span class="s2">"</span><span class="se">\x1f\x8b\x08\x08\x00\x00\x00\x00\x00\xff</span><span class="s2">"</span><span class="p">,</span>         <span class="c1"># FNAME but no fname</span>
+            <span class="sa">b</span><span class="s2">"</span><span class="se">\x1f\x8b\x08\x10\x00\x00\x00\x00\x00\xff</span><span class="s2">"</span><span class="p">,</span>         <span class="c1"># FCOMMENT, but no fcomment</span>
+        <span class="p">]</span>
+        <span class="k">for</span> <span class="n">header</span> <span class="ow">in</span> <span class="n">truncated_headers</span><span class="p">:</span>
+            <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">subTest</span><span class="p">(</span><span class="n">header</span><span class="o">=</span><span class="n">header</span><span class="p">):</span>
+                <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">assertRaises</span><span class="p">(</span><span class="ne">EOFError</span><span class="p">):</span>
+                    <span class="n">gzip</span><span class="o">.</span><span class="n">decompress</span><span class="p">(</span><span class="n">header</span><span class="p">)</span>
+</pre></div>
+                    <span><a href="index.html">Home</a></span>
+                </div>
+            </div>
+            <hr>
+            <h3 id="call-1">gzip.decompress (4)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.20 (5/25)
+                </button>
+                <button>
+                    Path pos: 2 out of 3
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">decompress</span><span class="p">(</span><span class="n">data</span><span class="p">):</span></span>
+<span class="num"><a href="#2">2</a></span><span><span class="w">    </span><span class="sd">"""Decompress a gzip compressed string in one shot.</span></span>
+<span class="num"><a href="#3">3</a></span><span><span class="sd">    Return the decompressed string.</span></span>
+<span class="num"><a href="#4">4</a></span><span><span class="sd">    """</span></span>
+<span class="num"><a href="#5">5</a></span><span class="full run">    <span class="n">decompressed_members</span> <span class="o">=</span> <span class="p">[]</span></span>
+<span class="num"><a href="#6">6</a></span><span class="full run">    <span class="k">while</span> <span class="kc">True</span><span class="p">:</span></span>
+<span class="num"><a href="#7">7</a></span><span class="full run">        <span class="n">fp</span> <span class="o">=</span> <span class="n">io</span><span class="o">.</span><span class="n">BytesIO</span><span class="p">(</span><span class="n">data</span><span class="p">)</span></span>
+<span class="num"><a href="#8">8</a></span><span class="full run">        <span class="k">if</span> <span class="n">_read_gzip_header</span><span class="p">(</span><span class="n">fp</span><span class="p">)</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span></span>
+<span class="num"><a href="#9">9</a></span><span class="full not_run">            <span class="k">return</span> <span class="sa">b</span><span class="s2">""</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">decompressed_members</span><span class="p">)</span></span>
+<span class="num"><a href="#10">10</a></span><span>        <span class="c1"># Use a zlib raw deflate compressor</span></span>
+<span class="num"><a href="#11">11</a></span><span class="full not_run">        <span class="n">do</span> <span class="o">=</span> <span class="n">zlib</span><span class="o">.</span><span class="n">decompressobj</span><span class="p">(</span><span class="n">wbits</span><span class="o">=-</span><span class="n">zlib</span><span class="o">.</span><span class="n">MAX_WBITS</span><span class="p">)</span></span>
+<span class="num"><a href="#12">12</a></span><span>        <span class="c1"># Read all the data except the header</span></span>
+<span class="num"><a href="#13">13</a></span><span class="full not_run">        <span class="n">decompressed</span> <span class="o">=</span> <span class="n">do</span><span class="o">.</span><span class="n">decompress</span><span class="p">(</span><span class="n">data</span><span class="p">[</span><span class="n">fp</span><span class="o">.</span><span class="n">tell</span><span class="p">():])</span></span>
+<span class="num"><a href="#14">14</a></span><span class="full not_run">        <span class="k">if</span> <span class="ow">not</span> <span class="n">do</span><span class="o">.</span><span class="n">eof</span> <span class="ow">or</span> <span class="nb">len</span><span class="p">(</span><span class="n">do</span><span class="o">.</span><span class="n">unused_data</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">8</span><span class="p">:</span></span>
+<span class="num"><a href="#15">15</a></span><span class="full not_run">            <span class="k">raise</span> <span class="ne">EOFError</span><span class="p">(</span><span class="s2">"Compressed file ended before the end-of-stream "</span></span>
+<span class="num"><a href="#16">16</a></span><span>                           <span class="s2">"marker was reached"</span><span class="p">)</span></span>
+<span class="num"><a href="#17">17</a></span><span class="full not_run">        <span class="n">crc</span><span class="p">,</span> <span class="n">length</span> <span class="o">=</span> <span class="n">struct</span><span class="o">.</span><span class="n">unpack</span><span class="p">(</span><span class="s2">"&lt;II"</span><span class="p">,</span> <span class="n">do</span><span class="o">.</span><span class="n">unused_data</span><span class="p">[:</span><span class="mi">8</span><span class="p">])</span></span>
+<span class="num"><a href="#18">18</a></span><span class="full not_run">        <span class="k">if</span> <span class="n">crc</span> <span class="o">!=</span> <span class="n">zlib</span><span class="o">.</span><span class="n">crc32</span><span class="p">(</span><span class="n">decompressed</span><span class="p">):</span></span>
+<span class="num"><a href="#19">19</a></span><span class="full not_run">            <span class="k">raise</span> <span class="n">BadGzipFile</span><span class="p">(</span><span class="s2">"CRC check failed"</span><span class="p">)</span></span>
+<span class="num"><a href="#20">20</a></span><span class="full not_run">        <span class="k">if</span> <span class="n">length</span> <span class="o">!=</span> <span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">decompressed</span><span class="p">)</span> <span class="o">&amp;</span> <span class="mh">0xffffffff</span><span class="p">):</span></span>
+<span class="num"><a href="#21">21</a></span><span class="full not_run">            <span class="k">raise</span> <span class="n">BadGzipFile</span><span class="p">(</span><span class="s2">"Incorrect length of data produced"</span><span class="p">)</span></span>
+<span class="num"><a href="#22">22</a></span><span class="full not_run">        <span class="n">decompressed_members</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">decompressed</span><span class="p">)</span></span>
+<span class="num"><a href="#23">23</a></span><span class="full not_run">        <span class="n">data</span> <span class="o">=</span> <span class="n">do</span><span class="o">.</span><span class="n">unused_data</span><span class="p">[</span><span class="mi">8</span><span class="p">:]</span><span class="o">.</span><span class="n">lstrip</span><span class="p">(</span><span class="sa">b</span><span class="s2">"</span><span class="se">\x00</span><span class="s2">"</span><span class="p">)</span></span>
+            </pre>
+            <hr>
+            <h3 id="call-2">gzip.decompress (2)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.20 (5/25)
+                </button>
+                <button>
+                    Path pos: 2 out of 3
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">decompress</span><span class="p">(</span><span class="n">data</span><span class="p">):</span></span>
+<span class="num"><a href="#2">2</a></span><span><span class="w">    </span><span class="sd">"""Decompress a gzip compressed string in one shot.</span></span>
+<span class="num"><a href="#3">3</a></span><span><span class="sd">    Return the decompressed string.</span></span>
+<span class="num"><a href="#4">4</a></span><span><span class="sd">    """</span></span>
+<span class="num"><a href="#5">5</a></span><span class="full run">    <span class="n">decompressed_members</span> <span class="o">=</span> <span class="p">[]</span></span>
+<span class="num"><a href="#6">6</a></span><span class="full run">    <span class="k">while</span> <span class="kc">True</span><span class="p">:</span></span>
+<span class="num"><a href="#7">7</a></span><span class="full run">        <span class="n">fp</span> <span class="o">=</span> <span class="n">io</span><span class="o">.</span><span class="n">BytesIO</span><span class="p">(</span><span class="n">data</span><span class="p">)</span></span>
+<span class="num"><a href="#8">8</a></span><span class="full run">        <span class="k">if</span> <span class="n">_read_gzip_header</span><span class="p">(</span><span class="n">fp</span><span class="p">)</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span></span>
+<span class="num"><a href="#9">9</a></span><span class="full not_run">            <span class="k">return</span> <span class="sa">b</span><span class="s2">""</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">decompressed_members</span><span class="p">)</span></span>
+<span class="num"><a href="#10">10</a></span><span>        <span class="c1"># Use a zlib raw deflate compressor</span></span>
+<span class="num"><a href="#11">11</a></span><span class="full run">        <span class="n">do</span> <span class="o">=</span> <span class="n">zlib</span><span class="o">.</span><span class="n">decompressobj</span><span class="p">(</span><span class="n">wbits</span><span class="o">=-</span><span class="n">zlib</span><span class="o">.</span><span class="n">MAX_WBITS</span><span class="p">)</span></span>
+<span class="num"><a href="#12">12</a></span><span>        <span class="c1"># Read all the data except the header</span></span>
+<span class="num"><a href="#13">13</a></span><span class="full run">        <span class="n">decompressed</span> <span class="o">=</span> <span class="n">do</span><span class="o">.</span><span class="n">decompress</span><span class="p">(</span><span class="n">data</span><span class="p">[</span><span class="n">fp</span><span class="o">.</span><span class="n">tell</span><span class="p">():])</span></span>
+<span class="num"><a href="#14">14</a></span><span class="full run">        <span class="k">if</span> <span class="ow">not</span> <span class="n">do</span><span class="o">.</span><span class="n">eof</span> <span class="ow">or</span> <span class="nb">len</span><span class="p">(</span><span class="n">do</span><span class="o">.</span><span class="n">unused_data</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">8</span><span class="p">:</span></span>
+<span class="num"><a href="#15">15</a></span><span class="full run">            <span class="k">raise</span> <span class="ne">EOFError</span><span class="p">(</span><span class="s2">"Compressed file ended before the end-of-stream "</span></span>
+<span class="num"><a href="#16">16</a></span><span>                           <span class="s2">"marker was reached"</span><span class="p">)</span></span>
+<span class="num"><a href="#17">17</a></span><span class="full not_run">        <span class="n">crc</span><span class="p">,</span> <span class="n">length</span> <span class="o">=</span> <span class="n">struct</span><span class="o">.</span><span class="n">unpack</span><span class="p">(</span><span class="s2">"&lt;II"</span><span class="p">,</span> <span class="n">do</span><span class="o">.</span><span class="n">unused_data</span><span class="p">[:</span><span class="mi">8</span><span class="p">])</span></span>
+<span class="num"><a href="#18">18</a></span><span class="full not_run">        <span class="k">if</span> <span class="n">crc</span> <span class="o">!=</span> <span class="n">zlib</span><span class="o">.</span><span class="n">crc32</span><span class="p">(</span><span class="n">decompressed</span><span class="p">):</span></span>
+<span class="num"><a href="#19">19</a></span><span class="full not_run">            <span class="k">raise</span> <span class="n">BadGzipFile</span><span class="p">(</span><span class="s2">"CRC check failed"</span><span class="p">)</span></span>
+<span class="num"><a href="#20">20</a></span><span class="full not_run">        <span class="k">if</span> <span class="n">length</span> <span class="o">!=</span> <span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">decompressed</span><span class="p">)</span> <span class="o">&amp;</span> <span class="mh">0xffffffff</span><span class="p">):</span></span>
+<span class="num"><a href="#21">21</a></span><span class="full not_run">            <span class="k">raise</span> <span class="n">BadGzipFile</span><span class="p">(</span><span class="s2">"Incorrect length of data produced"</span><span class="p">)</span></span>
+<span class="num"><a href="#22">22</a></span><span class="full not_run">        <span class="n">decompressed_members</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">decompressed</span><span class="p">)</span></span>
+<span class="num"><a href="#23">23</a></span><span class="full not_run">        <span class="n">data</span> <span class="o">=</span> <span class="n">do</span><span class="o">.</span><span class="n">unused_data</span><span class="p">[</span><span class="mi">8</span><span class="p">:]</span><span class="o">.</span><span class="n">lstrip</span><span class="p">(</span><span class="sa">b</span><span class="s2">"</span><span class="se">\x00</span><span class="s2">"</span><span class="p">)</span></span>
+            </pre>
+        </div>
+    </div>
+</body>
+</html>

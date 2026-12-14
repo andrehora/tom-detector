@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <title>test_utils.TestHelpers.test_autoescape_select</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=emulateIE7" />
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>&#128270;</text></svg>">
+    <link rel="stylesheet" href="highlight.css" type="text/css">
+</head>
+<body class="pyfile">
+    <div id="source">
+        <div class="highlight">
+            <div id="header">
+                <div class="content">
+                    <h1>Test: test_utils.TestHelpers.test_autoescape_select</h1>
+                    <span>Methods: 1, </span>
+                    <span>Paths: 4, </span>
+                    <span>Calls: 7</span>
+                    <p>
+                        <button title="jinja2.utils.select_autoescape.<locals>.autoescape: path 1" onclick="location.hash = 'call-1'">1</button>
+                        <button title="jinja2.utils.select_autoescape.<locals>.autoescape: path 2" onclick="location.hash = 'call-2'">2</button>
+                        <button title="jinja2.utils.select_autoescape.<locals>.autoescape: path 3" onclick="location.hash = 'call-3'">3</button>
+                        <button title="jinja2.utils.select_autoescape.<locals>.autoescape: path 3" onclick="location.hash = 'call-4'">3</button>
+                    </p>
+                    <div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">test_autoescape_select</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">func</span> <span class="o">=</span> <span class="n">select_autoescape</span><span class="p">(</span>
+            <span class="n">enabled_extensions</span><span class="o">=</span><span class="p">(</span><span class="s2">"html"</span><span class="p">,</span> <span class="s2">".htm"</span><span class="p">),</span>
+            <span class="n">disabled_extensions</span><span class="o">=</span><span class="p">(</span><span class="s2">"txt"</span><span class="p">,),</span>
+            <span class="n">default_for_string</span><span class="o">=</span><span class="s2">"STRING"</span><span class="p">,</span>
+            <span class="n">default</span><span class="o">=</span><span class="s2">"NONE"</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="k">assert</span> <span class="n">func</span><span class="p">(</span><span class="kc">None</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"STRING"</span>
+        <span class="k">assert</span> <span class="n">func</span><span class="p">(</span><span class="s2">"unknown.foo"</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"NONE"</span>
+        <span class="k">assert</span> <span class="n">func</span><span class="p">(</span><span class="s2">"foo.html"</span><span class="p">)</span>
+        <span class="k">assert</span> <span class="n">func</span><span class="p">(</span><span class="s2">"foo.htm"</span><span class="p">)</span>
+        <span class="k">assert</span> <span class="ow">not</span> <span class="n">func</span><span class="p">(</span><span class="s2">"foo.txt"</span><span class="p">)</span>
+        <span class="k">assert</span> <span class="n">func</span><span class="p">(</span><span class="s2">"FOO.HTML"</span><span class="p">)</span>
+        <span class="k">assert</span> <span class="ow">not</span> <span class="n">func</span><span class="p">(</span><span class="s2">"FOO.TXT"</span><span class="p">)</span>
+</pre></div>
+                    <span><a href="index.html">Home</a></span>
+                </div>
+            </div>
+            <hr>
+            <h3 id="call-1">jinja2.utils.select_autoescape.<locals>.autoescape (3)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.43 (3/7)
+                </button>
+                <button>
+                    Path pos: 1 out of 4
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">autoescape</span><span class="p">(</span><span class="n">template_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span></span>
+<span class="num"><a href="#2">2</a></span><span class="full run">        <span class="k">if</span> <span class="n">template_name</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span></span>
+<span class="num"><a href="#3">3</a></span><span class="full not_run">            <span class="k">return</span> <span class="n">default_for_string</span></span>
+<span class="num"><a href="#4">4</a></span><span class="full run">        <span class="n">template_name</span> <span class="o">=</span> <span class="n">template_name</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span></span>
+<span class="num"><a href="#5">5</a></span><span class="full run">        <span class="k">if</span> <span class="n">template_name</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="n">enabled_patterns</span><span class="p">):</span></span>
+<span class="num"><a href="#6">6</a></span><span class="full run">            <span class="k">return</span> <span class="kc">True</span></span>
+<span class="num"><a href="#7">7</a></span><span class="full not_run">        <span class="k">if</span> <span class="n">template_name</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="n">disabled_patterns</span><span class="p">):</span></span>
+<span class="num"><a href="#8">8</a></span><span class="full not_run">            <span class="k">return</span> <span class="kc">False</span></span>
+<span class="num"><a href="#9">9</a></span><span class="full not_run">        <span class="k">return</span> <span class="n">default</span></span>
+            </pre>
+            <hr>
+            <h3 id="call-2">jinja2.utils.select_autoescape.<locals>.autoescape (2)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.29 (2/7)
+                </button>
+                <button>
+                    Path pos: 2 out of 4
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">autoescape</span><span class="p">(</span><span class="n">template_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span></span>
+<span class="num"><a href="#2">2</a></span><span class="full run">        <span class="k">if</span> <span class="n">template_name</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span></span>
+<span class="num"><a href="#3">3</a></span><span class="full not_run">            <span class="k">return</span> <span class="n">default_for_string</span></span>
+<span class="num"><a href="#4">4</a></span><span class="full run">        <span class="n">template_name</span> <span class="o">=</span> <span class="n">template_name</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span></span>
+<span class="num"><a href="#5">5</a></span><span class="full run">        <span class="k">if</span> <span class="n">template_name</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="n">enabled_patterns</span><span class="p">):</span></span>
+<span class="num"><a href="#6">6</a></span><span class="full not_run">            <span class="k">return</span> <span class="kc">True</span></span>
+<span class="num"><a href="#7">7</a></span><span class="full run">        <span class="k">if</span> <span class="n">template_name</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="n">disabled_patterns</span><span class="p">):</span></span>
+<span class="num"><a href="#8">8</a></span><span class="full run">            <span class="k">return</span> <span class="kc">False</span></span>
+<span class="num"><a href="#9">9</a></span><span class="full not_run">        <span class="k">return</span> <span class="n">default</span></span>
+            </pre>
+            <hr>
+            <h3 id="call-3">jinja2.utils.select_autoescape.<locals>.autoescape (1)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.14 (1/7)
+                </button>
+                <button>
+                    Path pos: 3 out of 4
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">autoescape</span><span class="p">(</span><span class="n">template_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span></span>
+<span class="num"><a href="#2">2</a></span><span class="full run">        <span class="k">if</span> <span class="n">template_name</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span></span>
+<span class="num"><a href="#3">3</a></span><span class="full run">            <span class="k">return</span> <span class="n">default_for_string</span></span>
+<span class="num"><a href="#4">4</a></span><span class="full not_run">        <span class="n">template_name</span> <span class="o">=</span> <span class="n">template_name</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span></span>
+<span class="num"><a href="#5">5</a></span><span class="full not_run">        <span class="k">if</span> <span class="n">template_name</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="n">enabled_patterns</span><span class="p">):</span></span>
+<span class="num"><a href="#6">6</a></span><span class="full not_run">            <span class="k">return</span> <span class="kc">True</span></span>
+<span class="num"><a href="#7">7</a></span><span class="full not_run">        <span class="k">if</span> <span class="n">template_name</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="n">disabled_patterns</span><span class="p">):</span></span>
+<span class="num"><a href="#8">8</a></span><span class="full not_run">            <span class="k">return</span> <span class="kc">False</span></span>
+<span class="num"><a href="#9">9</a></span><span class="full not_run">        <span class="k">return</span> <span class="n">default</span></span>
+            </pre>
+            <hr>
+            <h3 id="call-4">jinja2.utils.select_autoescape.<locals>.autoescape (1)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.14 (1/7)
+                </button>
+                <button>
+                    Path pos: 3 out of 4
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">autoescape</span><span class="p">(</span><span class="n">template_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span></span>
+<span class="num"><a href="#2">2</a></span><span class="full run">        <span class="k">if</span> <span class="n">template_name</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span></span>
+<span class="num"><a href="#3">3</a></span><span class="full not_run">            <span class="k">return</span> <span class="n">default_for_string</span></span>
+<span class="num"><a href="#4">4</a></span><span class="full run">        <span class="n">template_name</span> <span class="o">=</span> <span class="n">template_name</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span></span>
+<span class="num"><a href="#5">5</a></span><span class="full run">        <span class="k">if</span> <span class="n">template_name</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="n">enabled_patterns</span><span class="p">):</span></span>
+<span class="num"><a href="#6">6</a></span><span class="full not_run">            <span class="k">return</span> <span class="kc">True</span></span>
+<span class="num"><a href="#7">7</a></span><span class="full run">        <span class="k">if</span> <span class="n">template_name</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="n">disabled_patterns</span><span class="p">):</span></span>
+<span class="num"><a href="#8">8</a></span><span class="full not_run">            <span class="k">return</span> <span class="kc">False</span></span>
+<span class="num"><a href="#9">9</a></span><span class="full run">        <span class="k">return</span> <span class="n">default</span></span>
+            </pre>
+        </div>
+    </div>
+</body>
+</html>

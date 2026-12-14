@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <title>__main__.CommandLineTestCase.test_option_width</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=emulateIE7" />
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>&#128270;</text></svg>">
+    <link rel="stylesheet" href="highlight.css" type="text/css">
+</head>
+<body class="pyfile">
+    <div id="source">
+        <div class="highlight">
+            <div id="header">
+                <div class="content">
+                    <h1>Test: __main__.CommandLineTestCase.test_option_width</h1>
+                    <span>Methods: 1, </span>
+                    <span>Paths: 2, </span>
+                    <span>Calls: 4</span>
+                    <p>
+                        <button title="calendar.main: path 1" onclick="location.hash = 'call-1'">1</button>
+                        <button title="calendar.main: path 2" onclick="location.hash = 'call-2'">2</button>
+                    </p>
+                    <div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">test_option_width</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertFailure</span><span class="p">(</span><span class="s1">'-w'</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertFailure</span><span class="p">(</span><span class="s1">'--width'</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertFailure</span><span class="p">(</span><span class="s1">'-w'</span><span class="p">,</span> <span class="s1">'spam'</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">run</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">runners</span><span class="p">:</span>
+            <span class="n">output</span> <span class="o">=</span> <span class="n">run</span><span class="p">(</span><span class="s1">'--width'</span><span class="p">,</span> <span class="s1">'3'</span><span class="p">,</span> <span class="s1">'2004'</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">assertIn</span><span class="p">(</span><span class="sa">b</span><span class="s1">'Mon Tue Wed Thu Fri Sat Sun'</span><span class="p">,</span> <span class="n">output</span><span class="p">)</span>
+</pre></div>
+                    <span><a href="index.html">Home</a></span>
+                </div>
+            </div>
+            <hr>
+            <h3 id="call-1">calendar.main (3)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.64 (28/44)
+                </button>
+                <button>
+                    Path pos: 1 out of 11
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">args</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span></span>
+<span class="num"><a href="#2">2</a></span><span class="full run">    <span class="kn">import</span><span class="w"> </span><span class="nn">argparse</span></span>
+<span class="num"><a href="#3">3</a></span><span class="full run">    <span class="n">parser</span> <span class="o">=</span> <span class="n">argparse</span><span class="o">.</span><span class="n">ArgumentParser</span><span class="p">(</span></span>
+<span class="num"><a href="#4">4</a></span><span class="full run">        <span class="n">formatter_class</span><span class="o">=</span><span class="n">argparse</span><span class="o">.</span><span class="n">ArgumentDefaultsHelpFormatter</span><span class="p">,</span></span>
+<span class="num"><a href="#5">5</a></span><span>    <span class="p">)</span></span>
+<span class="num"><a href="#6">6</a></span><span class="full run">    <span class="n">textgroup</span> <span class="o">=</span> <span class="n">parser</span><span class="o">.</span><span class="n">add_argument_group</span><span class="p">(</span><span class="s1">'text only arguments'</span><span class="p">)</span></span>
+<span class="num"><a href="#7">7</a></span><span class="full run">    <span class="n">htmlgroup</span> <span class="o">=</span> <span class="n">parser</span><span class="o">.</span><span class="n">add_argument_group</span><span class="p">(</span><span class="s1">'html only arguments'</span><span class="p">)</span></span>
+<span class="num"><a href="#8">8</a></span><span class="full run">    <span class="n">textgroup</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span></span>
+<span class="num"><a href="#9">9</a></span><span class="full run">        <span class="s2">"-w"</span><span class="p">,</span> <span class="s2">"--width"</span><span class="p">,</span></span>
+<span class="num"><a href="#10">10</a></span><span class="full run">        <span class="nb">type</span><span class="o">=</span><span class="nb">int</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span></span>
+<span class="num"><a href="#11">11</a></span><span class="full run">        <span class="n">help</span><span class="o">=</span><span class="s2">"width of date column"</span></span>
+<span class="num"><a href="#12">12</a></span><span>    <span class="p">)</span></span>
+<span class="num"><a href="#13">13</a></span><span class="full run">    <span class="n">textgroup</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span></span>
+<span class="num"><a href="#14">14</a></span><span class="full run">        <span class="s2">"-l"</span><span class="p">,</span> <span class="s2">"--lines"</span><span class="p">,</span></span>
+<span class="num"><a href="#15">15</a></span><span class="full run">        <span class="nb">type</span><span class="o">=</span><span class="nb">int</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span></span>
+<span class="num"><a href="#16">16</a></span><span class="full run">        <span class="n">help</span><span class="o">=</span><span class="s2">"number of lines for each week"</span></span>
+<span class="num"><a href="#17">17</a></span><span>    <span class="p">)</span></span>
+<span class="num"><a href="#18">18</a></span><span class="full run">    <span class="n">textgroup</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span></span>
+<span class="num"><a href="#19">19</a></span><span class="full run">        <span class="s2">"-s"</span><span class="p">,</span> <span class="s2">"--spacing"</span><span class="p">,</span></span>
+<span class="num"><a href="#20">20</a></span><span class="full run">        <span class="nb">type</span><span class="o">=</span><span class="nb">int</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span></span>
+<span class="num"><a href="#21">21</a></span><span class="full run">        <span class="n">help</span><span class="o">=</span><span class="s2">"spacing between months"</span></span>
+<span class="num"><a href="#22">22</a></span><span>    <span class="p">)</span></span>
+<span class="num"><a href="#23">23</a></span><span class="full run">    <span class="n">textgroup</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span></span>
+<span class="num"><a href="#24">24</a></span><span class="full run">        <span class="s2">"-m"</span><span class="p">,</span> <span class="s2">"--months"</span><span class="p">,</span></span>
+<span class="num"><a href="#25">25</a></span><span class="full run">        <span class="nb">type</span><span class="o">=</span><span class="nb">int</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span></span>
+<span class="num"><a href="#26">26</a></span><span class="full run">        <span class="n">help</span><span class="o">=</span><span class="s2">"months per row"</span></span>
+<span class="num"><a href="#27">27</a></span><span>    <span class="p">)</span></span>
+<span class="num"><a href="#28">28</a></span><span class="full run">    <span class="n">htmlgroup</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span></span>
+<span class="num"><a href="#29">29</a></span><span class="full run">        <span class="s2">"-c"</span><span class="p">,</span> <span class="s2">"--css"</span><span class="p">,</span></span>
+<span class="num"><a href="#30">30</a></span><span class="full run">        <span class="n">default</span><span class="o">=</span><span class="s2">"calendar.css"</span><span class="p">,</span></span>
+<span class="num"><a href="#31">31</a></span><span class="full run">        <span class="n">help</span><span class="o">=</span><span class="s2">"CSS to use for page"</span></span>
+<span class="num"><a href="#32">32</a></span><span>    <span class="p">)</span></span>
+<span class="num"><a href="#33">33</a></span><span class="full run">    <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span></span>
+<span class="num"><a href="#34">34</a></span><span class="full run">        <span class="s2">"-L"</span><span class="p">,</span> <span class="s2">"--locale"</span><span class="p">,</span></span>
+<span class="num"><a href="#35">35</a></span><span class="full run">        <span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span></span>
+<span class="num"><a href="#36">36</a></span><span class="full run">        <span class="n">help</span><span class="o">=</span><span class="s2">"locale to use for month and weekday names"</span></span>
+<span class="num"><a href="#37">37</a></span><span>    <span class="p">)</span></span>
+<span class="num"><a href="#38">38</a></span><span class="full run">    <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span></span>
+<span class="num"><a href="#39">39</a></span><span class="full run">        <span class="s2">"-e"</span><span class="p">,</span> <span class="s2">"--encoding"</span><span class="p">,</span></span>
+<span class="num"><a href="#40">40</a></span><span class="full run">        <span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span></span>
+<span class="num"><a href="#41">41</a></span><span class="full run">        <span class="n">help</span><span class="o">=</span><span class="s2">"encoding to use for output"</span></span>
+<span class="num"><a href="#42">42</a></span><span>    <span class="p">)</span></span>
+<span class="num"><a href="#43">43</a></span><span class="full run">    <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span></span>
+<span class="num"><a href="#44">44</a></span><span class="full run">        <span class="s2">"-t"</span><span class="p">,</span> <span class="s2">"--type"</span><span class="p">,</span></span>
+<span class="num"><a href="#45">45</a></span><span class="full run">        <span class="n">default</span><span class="o">=</span><span class="s2">"text"</span><span class="p">,</span></span>
+<span class="num"><a href="#46">46</a></span><span class="full run">        <span class="n">choices</span><span class="o">=</span><span class="p">(</span><span class="s2">"text"</span><span class="p">,</span> <span class="s2">"html"</span><span class="p">),</span></span>
+<span class="num"><a href="#47">47</a></span><span class="full run">        <span class="n">help</span><span class="o">=</span><span class="s2">"output type (`text` or `html`)"</span></span>
+<span class="num"><a href="#48">48</a></span><span>    <span class="p">)</span></span>
+<span class="num"><a href="#49">49</a></span><span class="full run">    <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span></span>
+<span class="num"><a href="#50">50</a></span><span class="full run">        <span class="s2">"-f"</span><span class="p">,</span> <span class="s2">"--first-weekday"</span><span class="p">,</span></span>
+<span class="num"><a href="#51">51</a></span><span class="full run">        <span class="nb">type</span><span class="o">=</span><span class="nb">int</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span></span>
+<span class="num"><a href="#52">52</a></span><span class="full run">        <span class="n">help</span><span class="o">=</span><span class="s2">"weekday (0 is Monday, 6 is Sunday) to start each week"</span></span>
+<span class="num"><a href="#53">53</a></span><span>    <span class="p">)</span></span>
+<span class="num"><a href="#54">54</a></span><span class="full run">    <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span></span>
+<span class="num"><a href="#55">55</a></span><span class="full run">        <span class="s2">"year"</span><span class="p">,</span></span>
+<span class="num"><a href="#56">56</a></span><span class="full run">        <span class="n">nargs</span><span class="o">=</span><span class="s1">'?'</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="nb">int</span><span class="p">,</span></span>
+<span class="num"><a href="#57">57</a></span><span class="full run">        <span class="n">help</span><span class="o">=</span><span class="s2">"year number"</span></span>
+<span class="num"><a href="#58">58</a></span><span>    <span class="p">)</span></span>
+<span class="num"><a href="#59">59</a></span><span class="full run">    <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span></span>
+<span class="num"><a href="#60">60</a></span><span class="full run">        <span class="s2">"month"</span><span class="p">,</span></span>
+<span class="num"><a href="#61">61</a></span><span class="full run">        <span class="n">nargs</span><span class="o">=</span><span class="s1">'?'</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="nb">int</span><span class="p">,</span></span>
+<span class="num"><a href="#62">62</a></span><span class="full run">        <span class="n">help</span><span class="o">=</span><span class="s2">"month number (1-12)"</span></span>
+<span class="num"><a href="#63">63</a></span><span>    <span class="p">)</span></span>
+<span class="num"><a href="#64">64</a></span><span></span>
+<span class="num"><a href="#65">65</a></span><span class="full run">    <span class="n">options</span> <span class="o">=</span> <span class="n">parser</span><span class="o">.</span><span class="n">parse_args</span><span class="p">(</span><span class="n">args</span><span class="p">)</span></span>
+<span class="num"><a href="#66">66</a></span><span></span>
+<span class="num"><a href="#67">67</a></span><span class="full not_run">    <span class="k">if</span> <span class="n">options</span><span class="o">.</span><span class="n">locale</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">options</span><span class="o">.</span><span class="n">encoding</span><span class="p">:</span></span>
+<span class="num"><a href="#68">68</a></span><span class="full not_run">        <span class="n">parser</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="s2">"if --locale is specified --encoding is required"</span><span class="p">)</span></span>
+<span class="num"><a href="#69">69</a></span><span class="full not_run">        <span class="n">sys</span><span class="o">.</span><span class="n">exit</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span></span>
+<span class="num"><a href="#70">70</a></span><span></span>
+<span class="num"><a href="#71">71</a></span><span class="full not_run">    <span class="n">locale</span> <span class="o">=</span> <span class="n">options</span><span class="o">.</span><span class="n">locale</span><span class="p">,</span> <span class="n">options</span><span class="o">.</span><span class="n">encoding</span></span>
+<span class="num"><a href="#72">72</a></span><span class="full not_run">    <span class="n">today</span> <span class="o">=</span> <span class="n">datetime</span><span class="o">.</span><span class="n">date</span><span class="o">.</span><span class="n">today</span><span class="p">()</span></span>
+<span class="num"><a href="#73">73</a></span><span></span>
+<span class="num"><a href="#74">74</a></span><span class="full not_run">    <span class="k">if</span> <span class="n">options</span><span class="o">.</span><span class="n">type</span> <span class="o">==</span> <span class="s2">"html"</span><span class="p">:</span></span>
+<span class="num"><a href="#75">75</a></span><span class="full not_run">        <span class="k">if</span> <span class="n">options</span><span class="o">.</span><span class="n">locale</span><span class="p">:</span></span>
+<span class="num"><a href="#76">76</a></span><span class="full not_run">            <span class="n">cal</span> <span class="o">=</span> <span class="n">LocaleHTMLCalendar</span><span class="p">(</span><span class="n">locale</span><span class="o">=</span><span class="n">locale</span><span class="p">)</span></span>
+<span class="num"><a href="#77">77</a></span><span>        <span class="k">else</span><span class="p">:</span></span>
+<span class="num"><a href="#78">78</a></span><span class="full not_run">            <span class="n">cal</span> <span class="o">=</span> <span class="n">HTMLCalendar</span><span class="p">()</span></span>
+<span class="num"><a href="#79">79</a></span><span class="full not_run">        <span class="n">cal</span><span class="o">.</span><span class="n">setfirstweekday</span><span class="p">(</span><span class="n">options</span><span class="o">.</span><span class="n">first_weekday</span><span class="p">)</span></span>
+<span class="num"><a href="#80">80</a></span><span class="full not_run">        <span class="n">encoding</span> <span class="o">=</span> <span class="n">options</span><span class="o">.</span><span class="n">encoding</span></span>
+<span class="num"><a href="#81">81</a></span><span class="full not_run">        <span class="k">if</span> <span class="n">encoding</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span></span>
+<span class="num"><a href="#82">82</a></span><span class="full not_run">            <span class="n">encoding</span> <span class="o">=</span> <span class="s1">'utf-8'</span></span>
+<span class="num"><a href="#83">83</a></span><span class="full not_run">        <span class="n">optdict</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="n">encoding</span><span class="p">,</span> <span class="n">css</span><span class="o">=</span><span class="n">options</span><span class="o">.</span><span class="n">css</span><span class="p">)</span></span>
+<span class="num"><a href="#84">84</a></span><span class="full not_run">        <span class="n">write</span> <span class="o">=</span> <span class="n">sys</span><span class="o">.</span><span class="n">stdout</span><span class="o">.</span><span class="n">buffer</span><span class="o">.</span><span class="n">write</span></span>
+<span class="num"><a href="#85">85</a></span><span></span>
+<span class="num"><a href="#86">86</a></span><span class="full not_run">        <span class="k">if</span> <span class="n">options</span><span class="o">.</span><span class="n">year</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span></span>
+<span class="num"><a href="#87">87</a></span><span class="full not_run">            <span class="n">write</span><span class="p">(</span><span class="n">cal</span><span class="o">.</span><span class="n">formatyearpage</span><span class="p">(</span><span class="n">today</span><span class="o">.</span><span class="n">year</span><span class="p">,</span> <span class="o">**</span><span class="n">optdict</span><span class="p">))</span></span>
+<span class="num"><a href="#88">88</a></span><span>        <span class="k">else</span><span class="p">:</span></span>
+<span class="num"><a href="#89">89</a></span><span class="full not_run">            <span class="k">if</span> <span class="n">options</span><span class="o">.</span><span class="n">month</span><span class="p">:</span></span>
+<span class="num"><a href="#90">90</a></span><span class="full not_run">                <span class="n">write</span><span class="p">(</span><span class="n">cal</span><span class="o">.</span><span class="n">formatmonthpage</span><span class="p">(</span><span class="n">options</span><span class="o">.</span><span class="n">year</span><span class="p">,</span> <span class="n">options</span><span class="o">.</span><span class="n">month</span><span class="p">,</span> <span class="o">**</span><span class="n">optdict</span><span class="p">))</span></span>
+<span class="num"><a href="#91">91</a></span><span>            <span class="k">else</span><span class="p">:</span></span>
+<span class="num"><a href="#92">92</a></span><span class="full not_run">                <span class="n">write</span><span class="p">(</span><span class="n">cal</span><span class="o">.</span><span class="n">formatyearpage</span><span class="p">(</span><span class="n">options</span><span class="o">.</span><span class="n">year</span><span class="p">,</span> <span class="o">**</span><span class="n">optdict</span><span class="p">))</span></span>
+<span class="num"><a href="#93">93</a></span><span>    <span class="k">else</span><span class="p">:</span></span>
+<span class="num"><a href="#94">94</a></span><span class="full not_run">        <span class="k">if</span> <span class="n">options</span><span class="o">.</span><span class="n">locale</span><span class="p">:</span></span>
+<span class="num"><a href="#95">95</a></span><span class="full not_run">            <span class="n">cal</span> <span class="o">=</span> <span class="n">_CLIDemoLocaleCalendar</span><span class="p">(</span><span class="n">highlight_day</span><span class="o">=</span><span class="n">today</span><span class="p">,</span> <span class="n">locale</span><span class="o">=</span><span class="n">locale</span><span class="p">)</span></span>
+<span class="num"><a href="#96">96</a></span><span>        <span class="k">else</span><span class="p">:</span></span>
+<span class="num"><a href="#97">97</a></span><span class="full not_run">            <span class="n">cal</span> <span class="o">=</span> <span class="n">_CLIDemoCalendar</span><span class="p">(</span><span class="n">highlight_day</span><span class="o">=</span><span class="n">today</span><span class="p">)</span></span>
+<span class="num"><a href="#98">98</a></span><span class="full not_run">        <span class="n">cal</span><span class="o">.</span><span class="n">setfirstweekday</span><span class="p">(</span><span class="n">options</span><span class="o">.</span><span class="n">first_weekday</span><span class="p">)</span></span>
+<span class="num"><a href="#99">99</a></span><span class="full not_run">        <span class="n">optdict</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">w</span><span class="o">=</span><span class="n">options</span><span class="o">.</span><span class="n">width</span><span class="p">,</span> <span class="n">l</span><span class="o">=</span><span class="n">options</span><span class="o">.</span><span class="n">lines</span><span class="p">)</span></span>
+<span class="num"><a href="#100">100</a></span><span class="full not_run">        <span class="k">if</span> <span class="n">options</span><span class="o">.</span><span class="n">month</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span></span>
+<span class="num"><a href="#101">101</a></span><span class="full not_run">            <span class="n">optdict</span><span class="p">[</span><span class="s2">"c"</span><span class="p">]</span> <span class="o">=</span> <span class="n">options</span><span class="o">.</span><span class="n">spacing</span></span>
+<span class="num"><a href="#102">102</a></span><span class="full not_run">            <span class="n">optdict</span><span class="p">[</span><span class="s2">"m"</span><span class="p">]</span> <span class="o">=</span> <span class="n">options</span><span class="o">.</span><span class="n">months</span></span>
+<span class="num"><a href="#103">103</a></span><span>        <span class="k">else</span><span class="p">:</span></span>
+<span class="num"><a href="#104">104</a></span><span class="full not_run">            <span class="n">_validate_month</span><span class="p">(</span><span class="n">options</span><span class="o">.</span><span class="n">month</span><span class="p">)</span></span>
+<span class="num"><a href="#105">105</a></span><span class="full not_run">        <span class="k">if</span> <span class="n">options</span><span class="o">.</span><span class="n">year</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span></span>
+<span class="num"><a href="#106">106</a></span><span class="full not_run">            <span class="n">result</span> <span class="o">=</span> <span class="n">cal</span><span class="o">.</span><span class="n">formatyear</span><span class="p">(</span><span class="n">today</span><span class="o">.</span><span class="n">year</span><span class="p">,</span> <span class="o">**</span><span class="n">optdict</span><span class="p">)</span></span>
+<span class="num"><a href="#107">107</a></span><span class="full not_run">        <span class="k">elif</span> <span class="n">options</span><span class="o">.</span><span class="n">month</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span></span>
+<span class="num"><a href="#108">108</a></span><span class="full not_run">            <span class="n">result</span> <span class="o">=</span> <span class="n">cal</span><span class="o">.</span><span class="n">formatyear</span><span class="p">(</span><span class="n">options</span><span class="o">.</span><span class="n">year</span><span class="p">,</span> <span class="o">**</span><span class="n">optdict</span><span class="p">)</span></span>
+<span class="num"><a href="#109">109</a></span><span>        <span class="k">else</span><span class="p">:</span></span>
+<span class="num"><a href="#110">110</a></span><span class="full not_run">            <span class="n">result</span> <span class="o">=</span> <span class="n">cal</span><span class="o">.</span><span class="n">formatmonth</span><span class="p">(</span><span class="n">options</span><span class="o">.</span><span class="n">year</span><span class="p">,</span> <span class="n">options</span><span class="o">.</span><span class="n">month</span><span class="p">,</span> <span class="o">**</span><span class="n">optdict</span><span class="p">)</span></span>
+<span class="num"><a href="#111">111</a></span><span class="full not_run">        <span class="n">write</span> <span class="o">=</span> <span class="n">sys</span><span class="o">.</span><span class="n">stdout</span><span class="o">.</span><span class="n">write</span></span>
+<span class="num"><a href="#112">112</a></span><span class="full not_run">        <span class="k">if</span> <span class="n">options</span><span class="o">.</span><span class="n">encoding</span><span class="p">:</span></span>
+<span class="num"><a href="#113">113</a></span><span class="full not_run">            <span class="n">result</span> <span class="o">=</span> <span class="n">result</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="n">options</span><span class="o">.</span><span class="n">encoding</span><span class="p">)</span></span>
+<span class="num"><a href="#114">114</a></span><span class="full not_run">            <span class="n">write</span> <span class="o">=</span> <span class="n">sys</span><span class="o">.</span><span class="n">stdout</span><span class="o">.</span><span class="n">buffer</span><span class="o">.</span><span class="n">write</span></span>
+<span class="num"><a href="#115">115</a></span><span class="full not_run">        <span class="n">write</span><span class="p">(</span><span class="n">result</span><span class="p">)</span></span>
+            </pre>
+            <hr>
+            <h3 id="call-2">calendar.main (1)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.14 (6/44)
+                </button>
+                <button>
+                    Path pos: 2 out of 11
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">args</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span></span>
+<span class="num"><a href="#2">2</a></span><span class="full run">    <span class="kn">import</span><span class="w"> </span><span class="nn">argparse</span></span>
+<span class="num"><a href="#3">3</a></span><span class="full run">    <span class="n">parser</span> <span class="o">=</span> <span class="n">argparse</span><span class="o">.</span><span class="n">ArgumentParser</span><span class="p">(</span></span>
+<span class="num"><a href="#4">4</a></span><span class="full run">        <span class="n">formatter_class</span><span class="o">=</span><span class="n">argparse</span><span class="o">.</span><span class="n">ArgumentDefaultsHelpFormatter</span><span class="p">,</span></span>
+<span class="num"><a href="#5">5</a></span><span>    <span class="p">)</span></span>
+<span class="num"><a href="#6">6</a></span><span class="full run">    <span class="n">textgroup</span> <span class="o">=</span> <span class="n">parser</span><span class="o">.</span><span class="n">add_argument_group</span><span class="p">(</span><span class="s1">'text only arguments'</span><span class="p">)</span></span>
+<span class="num"><a href="#7">7</a></span><span class="full run">    <span class="n">htmlgroup</span> <span class="o">=</span> <span class="n">parser</span><span class="o">.</span><span class="n">add_argument_group</span><span class="p">(</span><span class="s1">'html only arguments'</span><span class="p">)</span></span>
+<span class="num"><a href="#8">8</a></span><span class="full run">    <span class="n">textgroup</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span></span>
+<span class="num"><a href="#9">9</a></span><span class="full run">        <span class="s2">"-w"</span><span class="p">,</span> <span class="s2">"--width"</span><span class="p">,</span></span>
+<span class="num"><a href="#10">10</a></span><span class="full run">        <span class="nb">type</span><span class="o">=</span><span class="nb">int</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span></span>
+<span class="num"><a href="#11">11</a></span><span class="full run">        <span class="n">help</span><span class="o">=</span><span class="s2">"width of date column"</span></span>
+<span class="num"><a href="#12">12</a></span><span>    <span class="p">)</span></span>
+<span class="num"><a href="#13">13</a></span><span class="full run">    <span class="n">textgroup</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span></span>
+<span class="num"><a href="#14">14</a></span><span class="full run">        <span class="s2">"-l"</span><span class="p">,</span> <span class="s2">"--lines"</span><span class="p">,</span></span>
+<span class="num"><a href="#15">15</a></span><span class="full run">        <span class="nb">type</span><span class="o">=</span><span class="nb">int</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span></span>
+<span class="num"><a href="#16">16</a></span><span class="full run">        <span class="n">help</span><span class="o">=</span><span class="s2">"number of lines for each week"</span></span>
+<span class="num"><a href="#17">17</a></span><span>    <span class="p">)</span></span>
+<span class="num"><a href="#18">18</a></span><span class="full run">    <span class="n">textgroup</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span></span>
+<span class="num"><a href="#19">19</a></span><span class="full run">        <span class="s2">"-s"</span><span class="p">,</span> <span class="s2">"--spacing"</span><span class="p">,</span></span>
+<span class="num"><a href="#20">20</a></span><span class="full run">        <span class="nb">type</span><span class="o">=</span><span class="nb">int</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span></span>
+<span class="num"><a href="#21">21</a></span><span class="full run">        <span class="n">help</span><span class="o">=</span><span class="s2">"spacing between months"</span></span>
+<span class="num"><a href="#22">22</a></span><span>    <span class="p">)</span></span>
+<span class="num"><a href="#23">23</a></span><span class="full run">    <span class="n">textgroup</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span></span>
+<span class="num"><a href="#24">24</a></span><span class="full run">        <span class="s2">"-m"</span><span class="p">,</span> <span class="s2">"--months"</span><span class="p">,</span></span>
+<span class="num"><a href="#25">25</a></span><span class="full run">        <span class="nb">type</span><span class="o">=</span><span class="nb">int</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span></span>
+<span class="num"><a href="#26">26</a></span><span class="full run">        <span class="n">help</span><span class="o">=</span><span class="s2">"months per row"</span></span>
+<span class="num"><a href="#27">27</a></span><span>    <span class="p">)</span></span>
+<span class="num"><a href="#28">28</a></span><span class="full run">    <span class="n">htmlgroup</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span></span>
+<span class="num"><a href="#29">29</a></span><span class="full run">        <span class="s2">"-c"</span><span class="p">,</span> <span class="s2">"--css"</span><span class="p">,</span></span>
+<span class="num"><a href="#30">30</a></span><span class="full run">        <span class="n">default</span><span class="o">=</span><span class="s2">"calendar.css"</span><span class="p">,</span></span>
+<span class="num"><a href="#31">31</a></span><span class="full run">        <span class="n">help</span><span class="o">=</span><span class="s2">"CSS to use for page"</span></span>
+<span class="num"><a href="#32">32</a></span><span>    <span class="p">)</span></span>
+<span class="num"><a href="#33">33</a></span><span class="full run">    <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span></span>
+<span class="num"><a href="#34">34</a></span><span class="full run">        <span class="s2">"-L"</span><span class="p">,</span> <span class="s2">"--locale"</span><span class="p">,</span></span>
+<span class="num"><a href="#35">35</a></span><span class="full run">        <span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span></span>
+<span class="num"><a href="#36">36</a></span><span class="full run">        <span class="n">help</span><span class="o">=</span><span class="s2">"locale to use for month and weekday names"</span></span>
+<span class="num"><a href="#37">37</a></span><span>    <span class="p">)</span></span>
+<span class="num"><a href="#38">38</a></span><span class="full run">    <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span></span>
+<span class="num"><a href="#39">39</a></span><span class="full run">        <span class="s2">"-e"</span><span class="p">,</span> <span class="s2">"--encoding"</span><span class="p">,</span></span>
+<span class="num"><a href="#40">40</a></span><span class="full run">        <span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span></span>
+<span class="num"><a href="#41">41</a></span><span class="full run">        <span class="n">help</span><span class="o">=</span><span class="s2">"encoding to use for output"</span></span>
+<span class="num"><a href="#42">42</a></span><span>    <span class="p">)</span></span>
+<span class="num"><a href="#43">43</a></span><span class="full run">    <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span></span>
+<span class="num"><a href="#44">44</a></span><span class="full run">        <span class="s2">"-t"</span><span class="p">,</span> <span class="s2">"--type"</span><span class="p">,</span></span>
+<span class="num"><a href="#45">45</a></span><span class="full run">        <span class="n">default</span><span class="o">=</span><span class="s2">"text"</span><span class="p">,</span></span>
+<span class="num"><a href="#46">46</a></span><span class="full run">        <span class="n">choices</span><span class="o">=</span><span class="p">(</span><span class="s2">"text"</span><span class="p">,</span> <span class="s2">"html"</span><span class="p">),</span></span>
+<span class="num"><a href="#47">47</a></span><span class="full run">        <span class="n">help</span><span class="o">=</span><span class="s2">"output type (`text` or `html`)"</span></span>
+<span class="num"><a href="#48">48</a></span><span>    <span class="p">)</span></span>
+<span class="num"><a href="#49">49</a></span><span class="full run">    <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span></span>
+<span class="num"><a href="#50">50</a></span><span class="full run">        <span class="s2">"-f"</span><span class="p">,</span> <span class="s2">"--first-weekday"</span><span class="p">,</span></span>
+<span class="num"><a href="#51">51</a></span><span class="full run">        <span class="nb">type</span><span class="o">=</span><span class="nb">int</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span></span>
+<span class="num"><a href="#52">52</a></span><span class="full run">        <span class="n">help</span><span class="o">=</span><span class="s2">"weekday (0 is Monday, 6 is Sunday) to start each week"</span></span>
+<span class="num"><a href="#53">53</a></span><span>    <span class="p">)</span></span>
+<span class="num"><a href="#54">54</a></span><span class="full run">    <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span></span>
+<span class="num"><a href="#55">55</a></span><span class="full run">        <span class="s2">"year"</span><span class="p">,</span></span>
+<span class="num"><a href="#56">56</a></span><span class="full run">        <span class="n">nargs</span><span class="o">=</span><span class="s1">'?'</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="nb">int</span><span class="p">,</span></span>
+<span class="num"><a href="#57">57</a></span><span class="full run">        <span class="n">help</span><span class="o">=</span><span class="s2">"year number"</span></span>
+<span class="num"><a href="#58">58</a></span><span>    <span class="p">)</span></span>
+<span class="num"><a href="#59">59</a></span><span class="full run">    <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span></span>
+<span class="num"><a href="#60">60</a></span><span class="full run">        <span class="s2">"month"</span><span class="p">,</span></span>
+<span class="num"><a href="#61">61</a></span><span class="full run">        <span class="n">nargs</span><span class="o">=</span><span class="s1">'?'</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="nb">int</span><span class="p">,</span></span>
+<span class="num"><a href="#62">62</a></span><span class="full run">        <span class="n">help</span><span class="o">=</span><span class="s2">"month number (1-12)"</span></span>
+<span class="num"><a href="#63">63</a></span><span>    <span class="p">)</span></span>
+<span class="num"><a href="#64">64</a></span><span></span>
+<span class="num"><a href="#65">65</a></span><span class="full run">    <span class="n">options</span> <span class="o">=</span> <span class="n">parser</span><span class="o">.</span><span class="n">parse_args</span><span class="p">(</span><span class="n">args</span><span class="p">)</span></span>
+<span class="num"><a href="#66">66</a></span><span></span>
+<span class="num"><a href="#67">67</a></span><span class="full run">    <span class="k">if</span> <span class="n">options</span><span class="o">.</span><span class="n">locale</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">options</span><span class="o">.</span><span class="n">encoding</span><span class="p">:</span></span>
+<span class="num"><a href="#68">68</a></span><span class="full not_run">        <span class="n">parser</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="s2">"if --locale is specified --encoding is required"</span><span class="p">)</span></span>
+<span class="num"><a href="#69">69</a></span><span class="full not_run">        <span class="n">sys</span><span class="o">.</span><span class="n">exit</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span></span>
+<span class="num"><a href="#70">70</a></span><span></span>
+<span class="num"><a href="#71">71</a></span><span class="full run">    <span class="n">locale</span> <span class="o">=</span> <span class="n">options</span><span class="o">.</span><span class="n">locale</span><span class="p">,</span> <span class="n">options</span><span class="o">.</span><span class="n">encoding</span></span>
+<span class="num"><a href="#72">72</a></span><span class="full run">    <span class="n">today</span> <span class="o">=</span> <span class="n">datetime</span><span class="o">.</span><span class="n">date</span><span class="o">.</span><span class="n">today</span><span class="p">()</span></span>
+<span class="num"><a href="#73">73</a></span><span></span>
+<span class="num"><a href="#74">74</a></span><span class="full run">    <span class="k">if</span> <span class="n">options</span><span class="o">.</span><span class="n">type</span> <span class="o">==</span> <span class="s2">"html"</span><span class="p">:</span></span>
+<span class="num"><a href="#75">75</a></span><span class="full not_run">        <span class="k">if</span> <span class="n">options</span><span class="o">.</span><span class="n">locale</span><span class="p">:</span></span>
+<span class="num"><a href="#76">76</a></span><span class="full not_run">            <span class="n">cal</span> <span class="o">=</span> <span class="n">LocaleHTMLCalendar</span><span class="p">(</span><span class="n">locale</span><span class="o">=</span><span class="n">locale</span><span class="p">)</span></span>
+<span class="num"><a href="#77">77</a></span><span>        <span class="k">else</span><span class="p">:</span></span>
+<span class="num"><a href="#78">78</a></span><span class="full not_run">            <span class="n">cal</span> <span class="o">=</span> <span class="n">HTMLCalendar</span><span class="p">()</span></span>
+<span class="num"><a href="#79">79</a></span><span class="full not_run">        <span class="n">cal</span><span class="o">.</span><span class="n">setfirstweekday</span><span class="p">(</span><span class="n">options</span><span class="o">.</span><span class="n">first_weekday</span><span class="p">)</span></span>
+<span class="num"><a href="#80">80</a></span><span class="full not_run">        <span class="n">encoding</span> <span class="o">=</span> <span class="n">options</span><span class="o">.</span><span class="n">encoding</span></span>
+<span class="num"><a href="#81">81</a></span><span class="full not_run">        <span class="k">if</span> <span class="n">encoding</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span></span>
+<span class="num"><a href="#82">82</a></span><span class="full not_run">            <span class="n">encoding</span> <span class="o">=</span> <span class="s1">'utf-8'</span></span>
+<span class="num"><a href="#83">83</a></span><span class="full not_run">        <span class="n">optdict</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="n">encoding</span><span class="p">,</span> <span class="n">css</span><span class="o">=</span><span class="n">options</span><span class="o">.</span><span class="n">css</span><span class="p">)</span></span>
+<span class="num"><a href="#84">84</a></span><span class="full not_run">        <span class="n">write</span> <span class="o">=</span> <span class="n">sys</span><span class="o">.</span><span class="n">stdout</span><span class="o">.</span><span class="n">buffer</span><span class="o">.</span><span class="n">write</span></span>
+<span class="num"><a href="#85">85</a></span><span></span>
+<span class="num"><a href="#86">86</a></span><span class="full not_run">        <span class="k">if</span> <span class="n">options</span><span class="o">.</span><span class="n">year</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span></span>
+<span class="num"><a href="#87">87</a></span><span class="full not_run">            <span class="n">write</span><span class="p">(</span><span class="n">cal</span><span class="o">.</span><span class="n">formatyearpage</span><span class="p">(</span><span class="n">today</span><span class="o">.</span><span class="n">year</span><span class="p">,</span> <span class="o">**</span><span class="n">optdict</span><span class="p">))</span></span>
+<span class="num"><a href="#88">88</a></span><span>        <span class="k">else</span><span class="p">:</span></span>
+<span class="num"><a href="#89">89</a></span><span class="full not_run">            <span class="k">if</span> <span class="n">options</span><span class="o">.</span><span class="n">month</span><span class="p">:</span></span>
+<span class="num"><a href="#90">90</a></span><span class="full not_run">                <span class="n">write</span><span class="p">(</span><span class="n">cal</span><span class="o">.</span><span class="n">formatmonthpage</span><span class="p">(</span><span class="n">options</span><span class="o">.</span><span class="n">year</span><span class="p">,</span> <span class="n">options</span><span class="o">.</span><span class="n">month</span><span class="p">,</span> <span class="o">**</span><span class="n">optdict</span><span class="p">))</span></span>
+<span class="num"><a href="#91">91</a></span><span>            <span class="k">else</span><span class="p">:</span></span>
+<span class="num"><a href="#92">92</a></span><span class="full not_run">                <span class="n">write</span><span class="p">(</span><span class="n">cal</span><span class="o">.</span><span class="n">formatyearpage</span><span class="p">(</span><span class="n">options</span><span class="o">.</span><span class="n">year</span><span class="p">,</span> <span class="o">**</span><span class="n">optdict</span><span class="p">))</span></span>
+<span class="num"><a href="#93">93</a></span><span>    <span class="k">else</span><span class="p">:</span></span>
+<span class="num"><a href="#94">94</a></span><span class="full run">        <span class="k">if</span> <span class="n">options</span><span class="o">.</span><span class="n">locale</span><span class="p">:</span></span>
+<span class="num"><a href="#95">95</a></span><span class="full not_run">            <span class="n">cal</span> <span class="o">=</span> <span class="n">_CLIDemoLocaleCalendar</span><span class="p">(</span><span class="n">highlight_day</span><span class="o">=</span><span class="n">today</span><span class="p">,</span> <span class="n">locale</span><span class="o">=</span><span class="n">locale</span><span class="p">)</span></span>
+<span class="num"><a href="#96">96</a></span><span>        <span class="k">else</span><span class="p">:</span></span>
+<span class="num"><a href="#97">97</a></span><span class="full run">            <span class="n">cal</span> <span class="o">=</span> <span class="n">_CLIDemoCalendar</span><span class="p">(</span><span class="n">highlight_day</span><span class="o">=</span><span class="n">today</span><span class="p">)</span></span>
+<span class="num"><a href="#98">98</a></span><span class="full run">        <span class="n">cal</span><span class="o">.</span><span class="n">setfirstweekday</span><span class="p">(</span><span class="n">options</span><span class="o">.</span><span class="n">first_weekday</span><span class="p">)</span></span>
+<span class="num"><a href="#99">99</a></span><span class="full run">        <span class="n">optdict</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">w</span><span class="o">=</span><span class="n">options</span><span class="o">.</span><span class="n">width</span><span class="p">,</span> <span class="n">l</span><span class="o">=</span><span class="n">options</span><span class="o">.</span><span class="n">lines</span><span class="p">)</span></span>
+<span class="num"><a href="#100">100</a></span><span class="full run">        <span class="k">if</span> <span class="n">options</span><span class="o">.</span><span class="n">month</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span></span>
+<span class="num"><a href="#101">101</a></span><span class="full run">            <span class="n">optdict</span><span class="p">[</span><span class="s2">"c"</span><span class="p">]</span> <span class="o">=</span> <span class="n">options</span><span class="o">.</span><span class="n">spacing</span></span>
+<span class="num"><a href="#102">102</a></span><span class="full run">            <span class="n">optdict</span><span class="p">[</span><span class="s2">"m"</span><span class="p">]</span> <span class="o">=</span> <span class="n">options</span><span class="o">.</span><span class="n">months</span></span>
+<span class="num"><a href="#103">103</a></span><span>        <span class="k">else</span><span class="p">:</span></span>
+<span class="num"><a href="#104">104</a></span><span class="full not_run">            <span class="n">_validate_month</span><span class="p">(</span><span class="n">options</span><span class="o">.</span><span class="n">month</span><span class="p">)</span></span>
+<span class="num"><a href="#105">105</a></span><span class="full run">        <span class="k">if</span> <span class="n">options</span><span class="o">.</span><span class="n">year</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span></span>
+<span class="num"><a href="#106">106</a></span><span class="full not_run">            <span class="n">result</span> <span class="o">=</span> <span class="n">cal</span><span class="o">.</span><span class="n">formatyear</span><span class="p">(</span><span class="n">today</span><span class="o">.</span><span class="n">year</span><span class="p">,</span> <span class="o">**</span><span class="n">optdict</span><span class="p">)</span></span>
+<span class="num"><a href="#107">107</a></span><span class="full run">        <span class="k">elif</span> <span class="n">options</span><span class="o">.</span><span class="n">month</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span></span>
+<span class="num"><a href="#108">108</a></span><span class="full run">            <span class="n">result</span> <span class="o">=</span> <span class="n">cal</span><span class="o">.</span><span class="n">formatyear</span><span class="p">(</span><span class="n">options</span><span class="o">.</span><span class="n">year</span><span class="p">,</span> <span class="o">**</span><span class="n">optdict</span><span class="p">)</span></span>
+<span class="num"><a href="#109">109</a></span><span>        <span class="k">else</span><span class="p">:</span></span>
+<span class="num"><a href="#110">110</a></span><span class="full not_run">            <span class="n">result</span> <span class="o">=</span> <span class="n">cal</span><span class="o">.</span><span class="n">formatmonth</span><span class="p">(</span><span class="n">options</span><span class="o">.</span><span class="n">year</span><span class="p">,</span> <span class="n">options</span><span class="o">.</span><span class="n">month</span><span class="p">,</span> <span class="o">**</span><span class="n">optdict</span><span class="p">)</span></span>
+<span class="num"><a href="#111">111</a></span><span class="full run">        <span class="n">write</span> <span class="o">=</span> <span class="n">sys</span><span class="o">.</span><span class="n">stdout</span><span class="o">.</span><span class="n">write</span></span>
+<span class="num"><a href="#112">112</a></span><span class="full run">        <span class="k">if</span> <span class="n">options</span><span class="o">.</span><span class="n">encoding</span><span class="p">:</span></span>
+<span class="num"><a href="#113">113</a></span><span class="full not_run">            <span class="n">result</span> <span class="o">=</span> <span class="n">result</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="n">options</span><span class="o">.</span><span class="n">encoding</span><span class="p">)</span></span>
+<span class="num"><a href="#114">114</a></span><span class="full not_run">            <span class="n">write</span> <span class="o">=</span> <span class="n">sys</span><span class="o">.</span><span class="n">stdout</span><span class="o">.</span><span class="n">buffer</span><span class="o">.</span><span class="n">write</span></span>
+<span class="num"><a href="#115">115</a></span><span class="full run">        <span class="n">write</span><span class="p">(</span><span class="n">result</span><span class="p">)</span></span>
+            </pre>
+        </div>
+    </div>
+</body>
+</html>

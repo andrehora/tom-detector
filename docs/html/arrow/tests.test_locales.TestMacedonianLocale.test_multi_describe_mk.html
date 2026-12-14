@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <title>tests.test_locales.TestMacedonianLocale.test_multi_describe_mk</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=emulateIE7" />
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>&#128270;</text></svg>">
+    <link rel="stylesheet" href="highlight.css" type="text/css">
+</head>
+<body class="pyfile">
+    <div id="source">
+        <div class="highlight">
+            <div id="header">
+                <div class="content">
+                    <h1>Test: tests.test_locales.TestMacedonianLocale.test_multi_describe_mk</h1>
+                    <span>Methods: 1, </span>
+                    <span>Paths: 2, </span>
+                    <span>Calls: 11</span>
+                    <p>
+                        <button title="arrow.locales.Locale.describe_multi: path 1" onclick="location.hash = 'call-1'">1</button>
+                        <button title="arrow.locales.Locale.describe_multi: path 3" onclick="location.hash = 'call-2'">3</button>
+                    </p>
+                    <div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">test_multi_describe_mk</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">describe</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">locale</span><span class="o">.</span><span class="n">describe_multi</span>
+        <span class="n">fulltest</span> <span class="o">=</span> <span class="p">[(</span><span class="s2">"years"</span><span class="p">,</span> <span class="mi">5</span><span class="p">),</span> <span class="p">(</span><span class="s2">"weeks"</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="p">(</span><span class="s2">"hours"</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="p">(</span><span class="s2">"minutes"</span><span class="p">,</span> <span class="mi">6</span><span class="p">)]</span>
+        <span class="k">assert</span> <span class="n">describe</span><span class="p">(</span><span class="n">fulltest</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"&#1079;&#1072; 5 &#1075;&#1086;&#1076;&#1080;&#1085;&#1080; 1 &#1085;&#1077;&#1076;&#1077;&#1083;&#1072; 1 &#1089;&#1072;&#1072;&#1090; 6 &#1084;&#1080;&#1085;&#1091;&#1090;&#1080;"</span>
+        <span class="n">seconds4000_0days</span> <span class="o">=</span> <span class="p">[(</span><span class="s2">"days"</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="s2">"hours"</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="p">(</span><span class="s2">"minutes"</span><span class="p">,</span> <span class="mi">6</span><span class="p">)]</span>
+        <span class="k">assert</span> <span class="n">describe</span><span class="p">(</span><span class="n">seconds4000_0days</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"&#1079;&#1072; 0 &#1076;&#1077;&#1085;&#1072; 1 &#1089;&#1072;&#1072;&#1090; 6 &#1084;&#1080;&#1085;&#1091;&#1090;&#1080;"</span>
+        <span class="n">seconds4000</span> <span class="o">=</span> <span class="p">[(</span><span class="s2">"hours"</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="p">(</span><span class="s2">"minutes"</span><span class="p">,</span> <span class="mi">6</span><span class="p">)]</span>
+        <span class="k">assert</span> <span class="n">describe</span><span class="p">(</span><span class="n">seconds4000</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"&#1079;&#1072; 1 &#1089;&#1072;&#1072;&#1090; 6 &#1084;&#1080;&#1085;&#1091;&#1090;&#1080;"</span>
+        <span class="k">assert</span> <span class="n">describe</span><span class="p">(</span><span class="n">seconds4000</span><span class="p">,</span> <span class="n">only_distance</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"1 &#1089;&#1072;&#1072;&#1090; 6 &#1084;&#1080;&#1085;&#1091;&#1090;&#1080;"</span>
+        <span class="n">seconds3700</span> <span class="o">=</span> <span class="p">[(</span><span class="s2">"hours"</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="p">(</span><span class="s2">"minutes"</span><span class="p">,</span> <span class="mi">1</span><span class="p">)]</span>
+        <span class="k">assert</span> <span class="n">describe</span><span class="p">(</span><span class="n">seconds3700</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"&#1079;&#1072; 1 &#1089;&#1072;&#1072;&#1090; 1 &#1084;&#1080;&#1085;&#1091;&#1090;&#1072;"</span>
+        <span class="n">seconds300_0hours</span> <span class="o">=</span> <span class="p">[(</span><span class="s2">"hours"</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="s2">"minutes"</span><span class="p">,</span> <span class="mi">5</span><span class="p">)]</span>
+        <span class="k">assert</span> <span class="n">describe</span><span class="p">(</span><span class="n">seconds300_0hours</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"&#1079;&#1072; 0 &#1089;&#1072;&#1072;&#1090;&#1080; 5 &#1084;&#1080;&#1085;&#1091;&#1090;&#1080;"</span>
+        <span class="n">seconds300</span> <span class="o">=</span> <span class="p">[(</span><span class="s2">"minutes"</span><span class="p">,</span> <span class="mi">5</span><span class="p">)]</span>
+        <span class="k">assert</span> <span class="n">describe</span><span class="p">(</span><span class="n">seconds300</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"&#1079;&#1072; 5 &#1084;&#1080;&#1085;&#1091;&#1090;&#1080;"</span>
+        <span class="n">seconds60</span> <span class="o">=</span> <span class="p">[(</span><span class="s2">"minutes"</span><span class="p">,</span> <span class="mi">1</span><span class="p">)]</span>
+        <span class="k">assert</span> <span class="n">describe</span><span class="p">(</span><span class="n">seconds60</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"&#1079;&#1072; 1 &#1084;&#1080;&#1085;&#1091;&#1090;&#1072;"</span>
+        <span class="k">assert</span> <span class="n">describe</span><span class="p">(</span><span class="n">seconds60</span><span class="p">,</span> <span class="n">only_distance</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"1 &#1084;&#1080;&#1085;&#1091;&#1090;&#1072;"</span>
+        <span class="n">seconds60</span> <span class="o">=</span> <span class="p">[(</span><span class="s2">"seconds"</span><span class="p">,</span> <span class="mi">1</span><span class="p">)]</span>
+        <span class="k">assert</span> <span class="n">describe</span><span class="p">(</span><span class="n">seconds60</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"&#1079;&#1072; 1 &#1089;&#1077;&#1082;&#1091;&#1085;&#1076;&#1072;"</span>
+        <span class="k">assert</span> <span class="n">describe</span><span class="p">(</span><span class="n">seconds60</span><span class="p">,</span> <span class="n">only_distance</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"1 &#1089;&#1077;&#1082;&#1091;&#1085;&#1076;&#1072;"</span>
+</pre></div>
+                    <span><a href="index.html">Home</a></span>
+                </div>
+            </div>
+            <hr>
+            <h3 id="call-1">arrow.locales.Locale.describe_multi (8)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.55 (711/1283)
+                </button>
+                <button>
+                    Path pos: 1 out of 5
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">describe_multi</span><span class="p">(</span></span>
+<span class="num"><a href="#2">2</a></span><span>        <span class="bp">self</span><span class="p">,</span></span>
+<span class="num"><a href="#3">3</a></span><span>        <span class="n">timeframes</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">Tuple</span><span class="p">[</span><span class="n">TimeFrameLiteral</span><span class="p">,</span> <span class="n">Union</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">float</span><span class="p">]]],</span></span>
+<span class="num"><a href="#4">4</a></span><span>        <span class="n">only_distance</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span></span>
+<span class="num"><a href="#5">5</a></span><span>    <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span></span>
+<span class="num"><a href="#6">6</a></span><span><span class="w">        </span><span class="sd">"""Describes a delta within multiple timeframes in plain language.</span></span>
+<span class="num"><a href="#7">7</a></span><span></span>
+<span class="num"><a href="#8">8</a></span><span><span class="sd">        :param timeframes: a list of string, quantity pairs each representing a timeframe and delta.</span></span>
+<span class="num"><a href="#9">9</a></span><span><span class="sd">        :param only_distance: return only distance eg: "2 hours and 11 seconds" without "in" or "ago" keywords</span></span>
+<span class="num"><a href="#10">10</a></span><span><span class="sd">        """</span></span>
+<span class="num"><a href="#11">11</a></span><span></span>
+<span class="num"><a href="#12">12</a></span><span class="full run">        <span class="n">parts</span> <span class="o">=</span> <span class="p">[</span></span>
+<span class="num"><a href="#13">13</a></span><span class="full run">            <span class="bp">self</span><span class="o">.</span><span class="n">_format_timeframe</span><span class="p">(</span><span class="n">timeframe</span><span class="p">,</span> <span class="n">trunc</span><span class="p">(</span><span class="n">delta</span><span class="p">))</span></span>
+<span class="num"><a href="#14">14</a></span><span class="full run">            <span class="k">for</span> <span class="n">timeframe</span><span class="p">,</span> <span class="n">delta</span> <span class="ow">in</span> <span class="n">timeframes</span></span>
+<span class="num"><a href="#15">15</a></span><span>        <span class="p">]</span></span>
+<span class="num"><a href="#16">16</a></span><span class="full run">        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">and_word</span><span class="p">:</span></span>
+<span class="num"><a href="#17">17</a></span><span class="full not_run">            <span class="n">parts</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">and_word</span><span class="p">)</span></span>
+<span class="num"><a href="#18">18</a></span><span class="full run">        <span class="n">humanized</span> <span class="o">=</span> <span class="s2">" "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">parts</span><span class="p">)</span></span>
+<span class="num"><a href="#19">19</a></span><span></span>
+<span class="num"><a href="#20">20</a></span><span class="full run">        <span class="k">if</span> <span class="ow">not</span> <span class="n">only_distance</span><span class="p">:</span></span>
+<span class="num"><a href="#21">21</a></span><span>            <span class="c1"># Needed to determine the correct relative string to use</span></span>
+<span class="num"><a href="#22">22</a></span><span class="full run">            <span class="n">timeframe_value</span> <span class="o">=</span> <span class="mi">0</span></span>
+<span class="num"><a href="#23">23</a></span><span></span>
+<span class="num"><a href="#24">24</a></span><span class="full run">            <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">unit_value</span> <span class="ow">in</span> <span class="n">timeframes</span><span class="p">:</span></span>
+<span class="num"><a href="#25">25</a></span><span class="full run">                <span class="k">if</span> <span class="n">trunc</span><span class="p">(</span><span class="n">unit_value</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span></span>
+<span class="num"><a href="#26">26</a></span><span class="full run">                    <span class="n">timeframe_value</span> <span class="o">=</span> <span class="n">trunc</span><span class="p">(</span><span class="n">unit_value</span><span class="p">)</span></span>
+<span class="num"><a href="#27">27</a></span><span class="full run">                    <span class="k">break</span></span>
+<span class="num"><a href="#28">28</a></span><span></span>
+<span class="num"><a href="#29">29</a></span><span>            <span class="c1"># Note it doesn't matter the timeframe unit we use on the call, only the value</span></span>
+<span class="num"><a href="#30">30</a></span><span class="full run">            <span class="n">humanized</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_format_relative</span><span class="p">(</span><span class="n">humanized</span><span class="p">,</span> <span class="s2">"seconds"</span><span class="p">,</span> <span class="n">timeframe_value</span><span class="p">)</span></span>
+<span class="num"><a href="#31">31</a></span><span></span>
+<span class="num"><a href="#32">32</a></span><span class="full run">        <span class="k">return</span> <span class="n">humanized</span></span>
+            </pre>
+            <hr>
+            <h3 id="call-2">arrow.locales.Locale.describe_multi (3)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.01 (9/1283)
+                </button>
+                <button>
+                    Path pos: 3 out of 5
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">describe_multi</span><span class="p">(</span></span>
+<span class="num"><a href="#2">2</a></span><span>        <span class="bp">self</span><span class="p">,</span></span>
+<span class="num"><a href="#3">3</a></span><span>        <span class="n">timeframes</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">Tuple</span><span class="p">[</span><span class="n">TimeFrameLiteral</span><span class="p">,</span> <span class="n">Union</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">float</span><span class="p">]]],</span></span>
+<span class="num"><a href="#4">4</a></span><span>        <span class="n">only_distance</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span></span>
+<span class="num"><a href="#5">5</a></span><span>    <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span></span>
+<span class="num"><a href="#6">6</a></span><span><span class="w">        </span><span class="sd">"""Describes a delta within multiple timeframes in plain language.</span></span>
+<span class="num"><a href="#7">7</a></span><span></span>
+<span class="num"><a href="#8">8</a></span><span><span class="sd">        :param timeframes: a list of string, quantity pairs each representing a timeframe and delta.</span></span>
+<span class="num"><a href="#9">9</a></span><span><span class="sd">        :param only_distance: return only distance eg: "2 hours and 11 seconds" without "in" or "ago" keywords</span></span>
+<span class="num"><a href="#10">10</a></span><span><span class="sd">        """</span></span>
+<span class="num"><a href="#11">11</a></span><span></span>
+<span class="num"><a href="#12">12</a></span><span class="full run">        <span class="n">parts</span> <span class="o">=</span> <span class="p">[</span></span>
+<span class="num"><a href="#13">13</a></span><span class="full run">            <span class="bp">self</span><span class="o">.</span><span class="n">_format_timeframe</span><span class="p">(</span><span class="n">timeframe</span><span class="p">,</span> <span class="n">trunc</span><span class="p">(</span><span class="n">delta</span><span class="p">))</span></span>
+<span class="num"><a href="#14">14</a></span><span class="full run">            <span class="k">for</span> <span class="n">timeframe</span><span class="p">,</span> <span class="n">delta</span> <span class="ow">in</span> <span class="n">timeframes</span></span>
+<span class="num"><a href="#15">15</a></span><span>        <span class="p">]</span></span>
+<span class="num"><a href="#16">16</a></span><span class="full run">        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">and_word</span><span class="p">:</span></span>
+<span class="num"><a href="#17">17</a></span><span class="full not_run">            <span class="n">parts</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">and_word</span><span class="p">)</span></span>
+<span class="num"><a href="#18">18</a></span><span class="full run">        <span class="n">humanized</span> <span class="o">=</span> <span class="s2">" "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">parts</span><span class="p">)</span></span>
+<span class="num"><a href="#19">19</a></span><span></span>
+<span class="num"><a href="#20">20</a></span><span class="full run">        <span class="k">if</span> <span class="ow">not</span> <span class="n">only_distance</span><span class="p">:</span></span>
+<span class="num"><a href="#21">21</a></span><span>            <span class="c1"># Needed to determine the correct relative string to use</span></span>
+<span class="num"><a href="#22">22</a></span><span class="full not_run">            <span class="n">timeframe_value</span> <span class="o">=</span> <span class="mi">0</span></span>
+<span class="num"><a href="#23">23</a></span><span></span>
+<span class="num"><a href="#24">24</a></span><span class="full not_run">            <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">unit_value</span> <span class="ow">in</span> <span class="n">timeframes</span><span class="p">:</span></span>
+<span class="num"><a href="#25">25</a></span><span class="full not_run">                <span class="k">if</span> <span class="n">trunc</span><span class="p">(</span><span class="n">unit_value</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span></span>
+<span class="num"><a href="#26">26</a></span><span class="full not_run">                    <span class="n">timeframe_value</span> <span class="o">=</span> <span class="n">trunc</span><span class="p">(</span><span class="n">unit_value</span><span class="p">)</span></span>
+<span class="num"><a href="#27">27</a></span><span class="full not_run">                    <span class="k">break</span></span>
+<span class="num"><a href="#28">28</a></span><span></span>
+<span class="num"><a href="#29">29</a></span><span>            <span class="c1"># Note it doesn't matter the timeframe unit we use on the call, only the value</span></span>
+<span class="num"><a href="#30">30</a></span><span class="full not_run">            <span class="n">humanized</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_format_relative</span><span class="p">(</span><span class="n">humanized</span><span class="p">,</span> <span class="s2">"seconds"</span><span class="p">,</span> <span class="n">timeframe_value</span><span class="p">)</span></span>
+<span class="num"><a href="#31">31</a></span><span></span>
+<span class="num"><a href="#32">32</a></span><span class="full run">        <span class="k">return</span> <span class="n">humanized</span></span>
+            </pre>
+        </div>
+    </div>
+</body>
+</html>

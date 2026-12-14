@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <title>test_itsdangerous.test_timed.TestTimestampSigner.test_max_age</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=emulateIE7" />
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>&#128270;</text></svg>">
+    <link rel="stylesheet" href="highlight.css" type="text/css">
+</head>
+<body class="pyfile">
+    <div id="source">
+        <div class="highlight">
+            <div id="header">
+                <div class="content">
+                    <h1>Test: test_itsdangerous.test_timed.TestTimestampSigner.test_max_age</h1>
+                    <span>Methods: 1, </span>
+                    <span>Paths: 2, </span>
+                    <span>Calls: 2</span>
+                    <p>
+                        <button title="itsdangerous.timed.TimestampSigner.unsign: path 5" onclick="location.hash = 'call-1'">5</button>
+                        <button title="itsdangerous.timed.TimestampSigner.unsign: path 7" onclick="location.hash = 'call-2'">7</button>
+                    </p>
+                    <div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">test_max_age</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">signer</span><span class="p">,</span> <span class="n">ts</span><span class="p">,</span> <span class="n">freeze</span><span class="p">):</span>
+        <span class="n">signed</span> <span class="o">=</span> <span class="n">signer</span><span class="o">.</span><span class="n">sign</span><span class="p">(</span><span class="s2">"value"</span><span class="p">)</span>
+        <span class="n">freeze</span><span class="o">.</span><span class="n">tick</span><span class="p">()</span>
+        <span class="k">assert</span> <span class="n">signer</span><span class="o">.</span><span class="n">unsign</span><span class="p">(</span><span class="n">signed</span><span class="p">,</span> <span class="n">max_age</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span> <span class="o">==</span> <span class="sa">b</span><span class="s2">"value"</span>
+        <span class="n">freeze</span><span class="o">.</span><span class="n">tick</span><span class="p">(</span><span class="n">timedelta</span><span class="p">(</span><span class="n">seconds</span><span class="o">=</span><span class="mi">10</span><span class="p">))</span>
+        <span class="k">with</span> <span class="n">pytest</span><span class="o">.</span><span class="n">raises</span><span class="p">(</span><span class="n">SignatureExpired</span><span class="p">)</span> <span class="k">as</span> <span class="n">exc_info</span><span class="p">:</span>
+            <span class="n">signer</span><span class="o">.</span><span class="n">unsign</span><span class="p">(</span><span class="n">signed</span><span class="p">,</span> <span class="n">max_age</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
+        <span class="k">assert</span> <span class="n">exc_info</span><span class="o">.</span><span class="n">value</span><span class="o">.</span><span class="n">date_signed</span> <span class="o">==</span> <span class="n">ts</span>
+</pre></div>
+                    <span><a href="index.html">Home</a></span>
+                </div>
+            </div>
+            <hr>
+            <h3 id="call-1">itsdangerous.timed.TimestampSigner.unsign (1)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.03 (5/145)
+                </button>
+                <button>
+                    Path pos: 5 out of 11
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">unsign</span><span class="p">(</span></span>
+<span class="num"><a href="#2">2</a></span><span>        <span class="bp">self</span><span class="p">,</span></span>
+<span class="num"><a href="#3">3</a></span><span>        <span class="n">signed_value</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="nb">bytes</span><span class="p">,</span></span>
+<span class="num"><a href="#4">4</a></span><span>        <span class="n">max_age</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span></span>
+<span class="num"><a href="#5">5</a></span><span>        <span class="n">return_timestamp</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span></span>
+<span class="num"><a href="#6">6</a></span><span>    <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">bytes</span><span class="p">,</span> <span class="n">datetime</span><span class="p">]</span> <span class="o">|</span> <span class="nb">bytes</span><span class="p">:</span></span>
+<span class="num"><a href="#7">7</a></span><span><span class="w">        </span><span class="sd">"""Works like the regular :meth:`.Signer.unsign` but can also</span></span>
+<span class="num"><a href="#8">8</a></span><span><span class="sd">        validate the time. See the base docstring of the class for</span></span>
+<span class="num"><a href="#9">9</a></span><span><span class="sd">        the general behavior. If ``return_timestamp`` is ``True`` the</span></span>
+<span class="num"><a href="#10">10</a></span><span><span class="sd">        timestamp of the signature will be returned as an aware</span></span>
+<span class="num"><a href="#11">11</a></span><span><span class="sd">        :class:`datetime.datetime` object in UTC.</span></span>
+<span class="num"><a href="#12">12</a></span><span></span>
+<span class="num"><a href="#13">13</a></span><span><span class="sd">        .. versionchanged:: 2.0</span></span>
+<span class="num"><a href="#14">14</a></span><span><span class="sd">            The timestamp is returned as a timezone-aware ``datetime``</span></span>
+<span class="num"><a href="#15">15</a></span><span><span class="sd">            in UTC rather than a naive ``datetime`` assumed to be UTC.</span></span>
+<span class="num"><a href="#16">16</a></span><span><span class="sd">        """</span></span>
+<span class="num"><a href="#17">17</a></span><span class="full run">        <span class="k">try</span><span class="p">:</span></span>
+<span class="num"><a href="#18">18</a></span><span class="full run">            <span class="n">result</span> <span class="o">=</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">unsign</span><span class="p">(</span><span class="n">signed_value</span><span class="p">)</span></span>
+<span class="num"><a href="#19">19</a></span><span class="full run">            <span class="n">sig_error</span> <span class="o">=</span> <span class="kc">None</span></span>
+<span class="num"><a href="#20">20</a></span><span class="full not_run">        <span class="k">except</span> <span class="n">BadSignature</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span></span>
+<span class="num"><a href="#21">21</a></span><span class="full not_run">            <span class="n">sig_error</span> <span class="o">=</span> <span class="n">e</span></span>
+<span class="num"><a href="#22">22</a></span><span class="full not_run">            <span class="n">result</span> <span class="o">=</span> <span class="n">e</span><span class="o">.</span><span class="n">payload</span> <span class="ow">or</span> <span class="sa">b</span><span class="s2">""</span></span>
+<span class="num"><a href="#23">23</a></span><span></span>
+<span class="num"><a href="#24">24</a></span><span class="full run">        <span class="n">sep</span> <span class="o">=</span> <span class="n">want_bytes</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">sep</span><span class="p">)</span></span>
+<span class="num"><a href="#25">25</a></span><span></span>
+<span class="num"><a href="#26">26</a></span><span>        <span class="c1"># If there is no timestamp in the result there is something</span></span>
+<span class="num"><a href="#27">27</a></span><span>        <span class="c1"># seriously wrong. In case there was a signature error, we raise</span></span>
+<span class="num"><a href="#28">28</a></span><span>        <span class="c1"># that one directly, otherwise we have a weird situation in</span></span>
+<span class="num"><a href="#29">29</a></span><span>        <span class="c1"># which we shouldn't have come except someone uses a time-based</span></span>
+<span class="num"><a href="#30">30</a></span><span>        <span class="c1"># serializer on non-timestamp data, so catch that.</span></span>
+<span class="num"><a href="#31">31</a></span><span class="full run">        <span class="k">if</span> <span class="n">sep</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">result</span><span class="p">:</span></span>
+<span class="num"><a href="#32">32</a></span><span class="full not_run">            <span class="k">if</span> <span class="n">sig_error</span><span class="p">:</span></span>
+<span class="num"><a href="#33">33</a></span><span class="full not_run">                <span class="k">raise</span> <span class="n">sig_error</span></span>
+<span class="num"><a href="#34">34</a></span><span></span>
+<span class="num"><a href="#35">35</a></span><span class="full not_run">            <span class="k">raise</span> <span class="n">BadTimeSignature</span><span class="p">(</span><span class="s2">"timestamp missing"</span><span class="p">,</span> <span class="n">payload</span><span class="o">=</span><span class="n">result</span><span class="p">)</span></span>
+<span class="num"><a href="#36">36</a></span><span></span>
+<span class="num"><a href="#37">37</a></span><span class="full run">        <span class="n">value</span><span class="p">,</span> <span class="n">ts_bytes</span> <span class="o">=</span> <span class="n">result</span><span class="o">.</span><span class="n">rsplit</span><span class="p">(</span><span class="n">sep</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span></span>
+<span class="num"><a href="#38">38</a></span><span class="full run">        <span class="n">ts_int</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span></span>
+<span class="num"><a href="#39">39</a></span><span class="full run">        <span class="n">ts_dt</span><span class="p">:</span> <span class="n">datetime</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span></span>
+<span class="num"><a href="#40">40</a></span><span></span>
+<span class="num"><a href="#41">41</a></span><span class="full run">        <span class="k">try</span><span class="p">:</span></span>
+<span class="num"><a href="#42">42</a></span><span class="full run">            <span class="n">ts_int</span> <span class="o">=</span> <span class="n">bytes_to_int</span><span class="p">(</span><span class="n">base64_decode</span><span class="p">(</span><span class="n">ts_bytes</span><span class="p">))</span></span>
+<span class="num"><a href="#43">43</a></span><span class="full not_run">        <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span></span>
+<span class="num"><a href="#44">44</a></span><span class="full not_run">            <span class="k">pass</span></span>
+<span class="num"><a href="#45">45</a></span><span></span>
+<span class="num"><a href="#46">46</a></span><span>        <span class="c1"># Signature is *not* okay. Raise a proper error now that we have</span></span>
+<span class="num"><a href="#47">47</a></span><span>        <span class="c1"># split the value and the timestamp.</span></span>
+<span class="num"><a href="#48">48</a></span><span class="full run">        <span class="k">if</span> <span class="n">sig_error</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span></span>
+<span class="num"><a href="#49">49</a></span><span class="full not_run">            <span class="k">if</span> <span class="n">ts_int</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span></span>
+<span class="num"><a href="#50">50</a></span><span class="full not_run">                <span class="k">try</span><span class="p">:</span></span>
+<span class="num"><a href="#51">51</a></span><span class="full not_run">                    <span class="n">ts_dt</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">timestamp_to_datetime</span><span class="p">(</span><span class="n">ts_int</span><span class="p">)</span></span>
+<span class="num"><a href="#52">52</a></span><span class="full not_run">                <span class="k">except</span> <span class="p">(</span><span class="ne">ValueError</span><span class="p">,</span> <span class="ne">OSError</span><span class="p">,</span> <span class="ne">OverflowError</span><span class="p">)</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span></span>
+<span class="num"><a href="#53">53</a></span><span>                    <span class="c1"># Windows raises OSError</span></span>
+<span class="num"><a href="#54">54</a></span><span>                    <span class="c1"># 32-bit raises OverflowError</span></span>
+<span class="num"><a href="#55">55</a></span><span class="full not_run">                    <span class="k">raise</span> <span class="n">BadTimeSignature</span><span class="p">(</span></span>
+<span class="num"><a href="#56">56</a></span><span class="full not_run">                        <span class="s2">"Malformed timestamp"</span><span class="p">,</span> <span class="n">payload</span><span class="o">=</span><span class="n">value</span></span>
+<span class="num"><a href="#57">57</a></span><span class="full not_run">                    <span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">exc</span></span>
+<span class="num"><a href="#58">58</a></span><span></span>
+<span class="num"><a href="#59">59</a></span><span class="full not_run">            <span class="k">raise</span> <span class="n">BadTimeSignature</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">sig_error</span><span class="p">),</span> <span class="n">payload</span><span class="o">=</span><span class="n">value</span><span class="p">,</span> <span class="n">date_signed</span><span class="o">=</span><span class="n">ts_dt</span><span class="p">)</span></span>
+<span class="num"><a href="#60">60</a></span><span></span>
+<span class="num"><a href="#61">61</a></span><span>        <span class="c1"># Signature was okay but the timestamp is actually not there or</span></span>
+<span class="num"><a href="#62">62</a></span><span>        <span class="c1"># malformed. Should not happen, but we handle it anyway.</span></span>
+<span class="num"><a href="#63">63</a></span><span class="full run">        <span class="k">if</span> <span class="n">ts_int</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span></span>
+<span class="num"><a href="#64">64</a></span><span class="full not_run">            <span class="k">raise</span> <span class="n">BadTimeSignature</span><span class="p">(</span><span class="s2">"Malformed timestamp"</span><span class="p">,</span> <span class="n">payload</span><span class="o">=</span><span class="n">value</span><span class="p">)</span></span>
+<span class="num"><a href="#65">65</a></span><span></span>
+<span class="num"><a href="#66">66</a></span><span>        <span class="c1"># Check timestamp is not older than max_age</span></span>
+<span class="num"><a href="#67">67</a></span><span class="full run">        <span class="k">if</span> <span class="n">max_age</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span></span>
+<span class="num"><a href="#68">68</a></span><span class="full run">            <span class="n">age</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_timestamp</span><span class="p">()</span> <span class="o">-</span> <span class="n">ts_int</span></span>
+<span class="num"><a href="#69">69</a></span><span></span>
+<span class="num"><a href="#70">70</a></span><span class="full run">            <span class="k">if</span> <span class="n">age</span> <span class="o">&gt;</span> <span class="n">max_age</span><span class="p">:</span></span>
+<span class="num"><a href="#71">71</a></span><span class="full run">                <span class="k">raise</span> <span class="n">SignatureExpired</span><span class="p">(</span></span>
+<span class="num"><a href="#72">72</a></span><span class="full run">                    <span class="sa">f</span><span class="s2">"Signature age </span><span class="si">{</span><span class="n">age</span><span class="si">}</span><span class="s2"> &gt; </span><span class="si">{</span><span class="n">max_age</span><span class="si">}</span><span class="s2"> seconds"</span><span class="p">,</span></span>
+<span class="num"><a href="#73">73</a></span><span class="full run">                    <span class="n">payload</span><span class="o">=</span><span class="n">value</span><span class="p">,</span></span>
+<span class="num"><a href="#74">74</a></span><span class="full run">                    <span class="n">date_signed</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">timestamp_to_datetime</span><span class="p">(</span><span class="n">ts_int</span><span class="p">),</span></span>
+<span class="num"><a href="#75">75</a></span><span>                <span class="p">)</span></span>
+<span class="num"><a href="#76">76</a></span><span></span>
+<span class="num"><a href="#77">77</a></span><span class="full not_run">            <span class="k">if</span> <span class="n">age</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span></span>
+<span class="num"><a href="#78">78</a></span><span class="full not_run">                <span class="k">raise</span> <span class="n">SignatureExpired</span><span class="p">(</span></span>
+<span class="num"><a href="#79">79</a></span><span class="full not_run">                    <span class="sa">f</span><span class="s2">"Signature age </span><span class="si">{</span><span class="n">age</span><span class="si">}</span><span class="s2"> &lt; 0 seconds"</span><span class="p">,</span></span>
+<span class="num"><a href="#80">80</a></span><span class="full not_run">                    <span class="n">payload</span><span class="o">=</span><span class="n">value</span><span class="p">,</span></span>
+<span class="num"><a href="#81">81</a></span><span class="full not_run">                    <span class="n">date_signed</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">timestamp_to_datetime</span><span class="p">(</span><span class="n">ts_int</span><span class="p">),</span></span>
+<span class="num"><a href="#82">82</a></span><span>                <span class="p">)</span></span>
+<span class="num"><a href="#83">83</a></span><span></span>
+<span class="num"><a href="#84">84</a></span><span class="full not_run">        <span class="k">if</span> <span class="n">return_timestamp</span><span class="p">:</span></span>
+<span class="num"><a href="#85">85</a></span><span class="full not_run">            <span class="k">return</span> <span class="n">value</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">timestamp_to_datetime</span><span class="p">(</span><span class="n">ts_int</span><span class="p">)</span></span>
+<span class="num"><a href="#86">86</a></span><span></span>
+<span class="num"><a href="#87">87</a></span><span class="full not_run">        <span class="k">return</span> <span class="n">value</span></span>
+            </pre>
+            <hr>
+            <h3 id="call-2">itsdangerous.timed.TimestampSigner.unsign (1)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.01 (1/145)
+                </button>
+                <button>
+                    Path pos: 7 out of 11
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">unsign</span><span class="p">(</span></span>
+<span class="num"><a href="#2">2</a></span><span>        <span class="bp">self</span><span class="p">,</span></span>
+<span class="num"><a href="#3">3</a></span><span>        <span class="n">signed_value</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="nb">bytes</span><span class="p">,</span></span>
+<span class="num"><a href="#4">4</a></span><span>        <span class="n">max_age</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span></span>
+<span class="num"><a href="#5">5</a></span><span>        <span class="n">return_timestamp</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span></span>
+<span class="num"><a href="#6">6</a></span><span>    <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">bytes</span><span class="p">,</span> <span class="n">datetime</span><span class="p">]</span> <span class="o">|</span> <span class="nb">bytes</span><span class="p">:</span></span>
+<span class="num"><a href="#7">7</a></span><span><span class="w">        </span><span class="sd">"""Works like the regular :meth:`.Signer.unsign` but can also</span></span>
+<span class="num"><a href="#8">8</a></span><span><span class="sd">        validate the time. See the base docstring of the class for</span></span>
+<span class="num"><a href="#9">9</a></span><span><span class="sd">        the general behavior. If ``return_timestamp`` is ``True`` the</span></span>
+<span class="num"><a href="#10">10</a></span><span><span class="sd">        timestamp of the signature will be returned as an aware</span></span>
+<span class="num"><a href="#11">11</a></span><span><span class="sd">        :class:`datetime.datetime` object in UTC.</span></span>
+<span class="num"><a href="#12">12</a></span><span></span>
+<span class="num"><a href="#13">13</a></span><span><span class="sd">        .. versionchanged:: 2.0</span></span>
+<span class="num"><a href="#14">14</a></span><span><span class="sd">            The timestamp is returned as a timezone-aware ``datetime``</span></span>
+<span class="num"><a href="#15">15</a></span><span><span class="sd">            in UTC rather than a naive ``datetime`` assumed to be UTC.</span></span>
+<span class="num"><a href="#16">16</a></span><span><span class="sd">        """</span></span>
+<span class="num"><a href="#17">17</a></span><span class="full run">        <span class="k">try</span><span class="p">:</span></span>
+<span class="num"><a href="#18">18</a></span><span class="full run">            <span class="n">result</span> <span class="o">=</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">unsign</span><span class="p">(</span><span class="n">signed_value</span><span class="p">)</span></span>
+<span class="num"><a href="#19">19</a></span><span class="full run">            <span class="n">sig_error</span> <span class="o">=</span> <span class="kc">None</span></span>
+<span class="num"><a href="#20">20</a></span><span class="full not_run">        <span class="k">except</span> <span class="n">BadSignature</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span></span>
+<span class="num"><a href="#21">21</a></span><span class="full not_run">            <span class="n">sig_error</span> <span class="o">=</span> <span class="n">e</span></span>
+<span class="num"><a href="#22">22</a></span><span class="full not_run">            <span class="n">result</span> <span class="o">=</span> <span class="n">e</span><span class="o">.</span><span class="n">payload</span> <span class="ow">or</span> <span class="sa">b</span><span class="s2">""</span></span>
+<span class="num"><a href="#23">23</a></span><span></span>
+<span class="num"><a href="#24">24</a></span><span class="full run">        <span class="n">sep</span> <span class="o">=</span> <span class="n">want_bytes</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">sep</span><span class="p">)</span></span>
+<span class="num"><a href="#25">25</a></span><span></span>
+<span class="num"><a href="#26">26</a></span><span>        <span class="c1"># If there is no timestamp in the result there is something</span></span>
+<span class="num"><a href="#27">27</a></span><span>        <span class="c1"># seriously wrong. In case there was a signature error, we raise</span></span>
+<span class="num"><a href="#28">28</a></span><span>        <span class="c1"># that one directly, otherwise we have a weird situation in</span></span>
+<span class="num"><a href="#29">29</a></span><span>        <span class="c1"># which we shouldn't have come except someone uses a time-based</span></span>
+<span class="num"><a href="#30">30</a></span><span>        <span class="c1"># serializer on non-timestamp data, so catch that.</span></span>
+<span class="num"><a href="#31">31</a></span><span class="full run">        <span class="k">if</span> <span class="n">sep</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">result</span><span class="p">:</span></span>
+<span class="num"><a href="#32">32</a></span><span class="full not_run">            <span class="k">if</span> <span class="n">sig_error</span><span class="p">:</span></span>
+<span class="num"><a href="#33">33</a></span><span class="full not_run">                <span class="k">raise</span> <span class="n">sig_error</span></span>
+<span class="num"><a href="#34">34</a></span><span></span>
+<span class="num"><a href="#35">35</a></span><span class="full not_run">            <span class="k">raise</span> <span class="n">BadTimeSignature</span><span class="p">(</span><span class="s2">"timestamp missing"</span><span class="p">,</span> <span class="n">payload</span><span class="o">=</span><span class="n">result</span><span class="p">)</span></span>
+<span class="num"><a href="#36">36</a></span><span></span>
+<span class="num"><a href="#37">37</a></span><span class="full run">        <span class="n">value</span><span class="p">,</span> <span class="n">ts_bytes</span> <span class="o">=</span> <span class="n">result</span><span class="o">.</span><span class="n">rsplit</span><span class="p">(</span><span class="n">sep</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span></span>
+<span class="num"><a href="#38">38</a></span><span class="full run">        <span class="n">ts_int</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span></span>
+<span class="num"><a href="#39">39</a></span><span class="full run">        <span class="n">ts_dt</span><span class="p">:</span> <span class="n">datetime</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span></span>
+<span class="num"><a href="#40">40</a></span><span></span>
+<span class="num"><a href="#41">41</a></span><span class="full run">        <span class="k">try</span><span class="p">:</span></span>
+<span class="num"><a href="#42">42</a></span><span class="full run">            <span class="n">ts_int</span> <span class="o">=</span> <span class="n">bytes_to_int</span><span class="p">(</span><span class="n">base64_decode</span><span class="p">(</span><span class="n">ts_bytes</span><span class="p">))</span></span>
+<span class="num"><a href="#43">43</a></span><span class="full not_run">        <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span></span>
+<span class="num"><a href="#44">44</a></span><span class="full not_run">            <span class="k">pass</span></span>
+<span class="num"><a href="#45">45</a></span><span></span>
+<span class="num"><a href="#46">46</a></span><span>        <span class="c1"># Signature is *not* okay. Raise a proper error now that we have</span></span>
+<span class="num"><a href="#47">47</a></span><span>        <span class="c1"># split the value and the timestamp.</span></span>
+<span class="num"><a href="#48">48</a></span><span class="full run">        <span class="k">if</span> <span class="n">sig_error</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span></span>
+<span class="num"><a href="#49">49</a></span><span class="full not_run">            <span class="k">if</span> <span class="n">ts_int</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span></span>
+<span class="num"><a href="#50">50</a></span><span class="full not_run">                <span class="k">try</span><span class="p">:</span></span>
+<span class="num"><a href="#51">51</a></span><span class="full not_run">                    <span class="n">ts_dt</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">timestamp_to_datetime</span><span class="p">(</span><span class="n">ts_int</span><span class="p">)</span></span>
+<span class="num"><a href="#52">52</a></span><span class="full not_run">                <span class="k">except</span> <span class="p">(</span><span class="ne">ValueError</span><span class="p">,</span> <span class="ne">OSError</span><span class="p">,</span> <span class="ne">OverflowError</span><span class="p">)</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span></span>
+<span class="num"><a href="#53">53</a></span><span>                    <span class="c1"># Windows raises OSError</span></span>
+<span class="num"><a href="#54">54</a></span><span>                    <span class="c1"># 32-bit raises OverflowError</span></span>
+<span class="num"><a href="#55">55</a></span><span class="full not_run">                    <span class="k">raise</span> <span class="n">BadTimeSignature</span><span class="p">(</span></span>
+<span class="num"><a href="#56">56</a></span><span class="full not_run">                        <span class="s2">"Malformed timestamp"</span><span class="p">,</span> <span class="n">payload</span><span class="o">=</span><span class="n">value</span></span>
+<span class="num"><a href="#57">57</a></span><span class="full not_run">                    <span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">exc</span></span>
+<span class="num"><a href="#58">58</a></span><span></span>
+<span class="num"><a href="#59">59</a></span><span class="full not_run">            <span class="k">raise</span> <span class="n">BadTimeSignature</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">sig_error</span><span class="p">),</span> <span class="n">payload</span><span class="o">=</span><span class="n">value</span><span class="p">,</span> <span class="n">date_signed</span><span class="o">=</span><span class="n">ts_dt</span><span class="p">)</span></span>
+<span class="num"><a href="#60">60</a></span><span></span>
+<span class="num"><a href="#61">61</a></span><span>        <span class="c1"># Signature was okay but the timestamp is actually not there or</span></span>
+<span class="num"><a href="#62">62</a></span><span>        <span class="c1"># malformed. Should not happen, but we handle it anyway.</span></span>
+<span class="num"><a href="#63">63</a></span><span class="full run">        <span class="k">if</span> <span class="n">ts_int</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span></span>
+<span class="num"><a href="#64">64</a></span><span class="full not_run">            <span class="k">raise</span> <span class="n">BadTimeSignature</span><span class="p">(</span><span class="s2">"Malformed timestamp"</span><span class="p">,</span> <span class="n">payload</span><span class="o">=</span><span class="n">value</span><span class="p">)</span></span>
+<span class="num"><a href="#65">65</a></span><span></span>
+<span class="num"><a href="#66">66</a></span><span>        <span class="c1"># Check timestamp is not older than max_age</span></span>
+<span class="num"><a href="#67">67</a></span><span class="full run">        <span class="k">if</span> <span class="n">max_age</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span></span>
+<span class="num"><a href="#68">68</a></span><span class="full run">            <span class="n">age</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_timestamp</span><span class="p">()</span> <span class="o">-</span> <span class="n">ts_int</span></span>
+<span class="num"><a href="#69">69</a></span><span></span>
+<span class="num"><a href="#70">70</a></span><span class="full run">            <span class="k">if</span> <span class="n">age</span> <span class="o">&gt;</span> <span class="n">max_age</span><span class="p">:</span></span>
+<span class="num"><a href="#71">71</a></span><span class="full not_run">                <span class="k">raise</span> <span class="n">SignatureExpired</span><span class="p">(</span></span>
+<span class="num"><a href="#72">72</a></span><span class="full not_run">                    <span class="sa">f</span><span class="s2">"Signature age </span><span class="si">{</span><span class="n">age</span><span class="si">}</span><span class="s2"> &gt; </span><span class="si">{</span><span class="n">max_age</span><span class="si">}</span><span class="s2"> seconds"</span><span class="p">,</span></span>
+<span class="num"><a href="#73">73</a></span><span class="full not_run">                    <span class="n">payload</span><span class="o">=</span><span class="n">value</span><span class="p">,</span></span>
+<span class="num"><a href="#74">74</a></span><span class="full not_run">                    <span class="n">date_signed</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">timestamp_to_datetime</span><span class="p">(</span><span class="n">ts_int</span><span class="p">),</span></span>
+<span class="num"><a href="#75">75</a></span><span>                <span class="p">)</span></span>
+<span class="num"><a href="#76">76</a></span><span></span>
+<span class="num"><a href="#77">77</a></span><span class="full run">            <span class="k">if</span> <span class="n">age</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span></span>
+<span class="num"><a href="#78">78</a></span><span class="full not_run">                <span class="k">raise</span> <span class="n">SignatureExpired</span><span class="p">(</span></span>
+<span class="num"><a href="#79">79</a></span><span class="full not_run">                    <span class="sa">f</span><span class="s2">"Signature age </span><span class="si">{</span><span class="n">age</span><span class="si">}</span><span class="s2"> &lt; 0 seconds"</span><span class="p">,</span></span>
+<span class="num"><a href="#80">80</a></span><span class="full not_run">                    <span class="n">payload</span><span class="o">=</span><span class="n">value</span><span class="p">,</span></span>
+<span class="num"><a href="#81">81</a></span><span class="full not_run">                    <span class="n">date_signed</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">timestamp_to_datetime</span><span class="p">(</span><span class="n">ts_int</span><span class="p">),</span></span>
+<span class="num"><a href="#82">82</a></span><span>                <span class="p">)</span></span>
+<span class="num"><a href="#83">83</a></span><span></span>
+<span class="num"><a href="#84">84</a></span><span class="full run">        <span class="k">if</span> <span class="n">return_timestamp</span><span class="p">:</span></span>
+<span class="num"><a href="#85">85</a></span><span class="full not_run">            <span class="k">return</span> <span class="n">value</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">timestamp_to_datetime</span><span class="p">(</span><span class="n">ts_int</span><span class="p">)</span></span>
+<span class="num"><a href="#86">86</a></span><span></span>
+<span class="num"><a href="#87">87</a></span><span class="full run">        <span class="k">return</span> <span class="n">value</span></span>
+            </pre>
+        </div>
+    </div>
+</body>
+</html>

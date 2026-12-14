@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <title>tests.test_urlutils.test_register_scheme_reclassify</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=emulateIE7" />
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>&#128270;</text></svg>">
+    <link rel="stylesheet" href="highlight.css" type="text/css">
+</head>
+<body class="pyfile">
+    <div id="source">
+        <div class="highlight">
+            <div id="header">
+                <div class="content">
+                    <h1>Test: tests.test_urlutils.test_register_scheme_reclassify</h1>
+                    <span>Methods: 1, </span>
+                    <span>Paths: 2, </span>
+                    <span>Calls: 3</span>
+                    <p>
+                        <button title="boltons.urlutils.register_scheme: path 1" onclick="location.hash = 'call-1'">1</button>
+                        <button title="boltons.urlutils.register_scheme: path 2" onclick="location.hash = 'call-2'">2</button>
+                    </p>
+                    <div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">test_register_scheme_reclassify</span><span class="p">():</span>
+    <span class="n">scheme</span> <span class="o">=</span> <span class="s1">'boltons-test-reclassify'</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">urlutils</span><span class="o">.</span><span class="n">register_scheme</span><span class="p">(</span><span class="n">scheme</span><span class="p">,</span> <span class="n">uses_netloc</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">default_port</span><span class="o">=</span><span class="mi">9999</span><span class="p">)</span>
+        <span class="n">urlutils</span><span class="o">.</span><span class="n">register_scheme</span><span class="p">(</span><span class="n">scheme</span><span class="p">,</span> <span class="n">uses_netloc</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+        <span class="k">assert</span> <span class="n">scheme</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">urlutils</span><span class="o">.</span><span class="n">SCHEME_PORT_MAP</span>
+        <span class="k">assert</span> <span class="n">scheme</span> <span class="ow">in</span> <span class="n">urlutils</span><span class="o">.</span><span class="n">NO_NETLOC_SCHEMES</span>
+        <span class="n">urlutils</span><span class="o">.</span><span class="n">register_scheme</span><span class="p">(</span><span class="n">scheme</span><span class="p">,</span> <span class="n">uses_netloc</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">default_port</span><span class="o">=</span><span class="mi">9998</span><span class="p">)</span>
+        <span class="k">assert</span> <span class="n">urlutils</span><span class="o">.</span><span class="n">SCHEME_PORT_MAP</span><span class="p">[</span><span class="n">scheme</span><span class="p">]</span> <span class="o">==</span> <span class="mi">9998</span>
+        <span class="k">assert</span> <span class="n">scheme</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">urlutils</span><span class="o">.</span><span class="n">NO_NETLOC_SCHEMES</span>
+    <span class="k">finally</span><span class="p">:</span>
+        <span class="n">urlutils</span><span class="o">.</span><span class="n">SCHEME_PORT_MAP</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="n">scheme</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="n">urlutils</span><span class="o">.</span><span class="n">NO_NETLOC_SCHEMES</span><span class="o">.</span><span class="n">discard</span><span class="p">(</span><span class="n">scheme</span><span class="p">)</span>
+</pre></div>
+                    <span><a href="index.html">Home</a></span>
+                </div>
+            </div>
+            <hr>
+            <h3 id="call-1">boltons.urlutils.register_scheme (2)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.67 (2/3)
+                </button>
+                <button>
+                    Path pos: 1 out of 2
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">register_scheme</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">uses_netloc</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">default_port</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span></span>
+<span class="num"><a href="#2">2</a></span><span><span class="w">    </span><span class="sd">"""Registers new scheme information, resulting in correct port and</span></span>
+<span class="num"><a href="#3">3</a></span><span><span class="sd">    slash behavior from the URL object. There are dozens of standard</span></span>
+<span class="num"><a href="#4">4</a></span><span><span class="sd">    schemes preregistered, so this function is mostly meant for</span></span>
+<span class="num"><a href="#5">5</a></span><span><span class="sd">    proprietary internal customizations or stopgaps on missing</span></span>
+<span class="num"><a href="#6">6</a></span><span><span class="sd">    standards information. If a scheme seems to be missing, please</span></span>
+<span class="num"><a href="#7">7</a></span><span><span class="sd">    `file an issue`_!</span></span>
+<span class="num"><a href="#8">8</a></span><span></span>
+<span class="num"><a href="#9">9</a></span><span><span class="sd">    Args:</span></span>
+<span class="num"><a href="#10">10</a></span><span><span class="sd">        text (str): Text representing the scheme.</span></span>
+<span class="num"><a href="#11">11</a></span><span><span class="sd">           (the 'http' in 'http://hatnote.com')</span></span>
+<span class="num"><a href="#12">12</a></span><span><span class="sd">        uses_netloc (bool): Does the scheme support specifying a</span></span>
+<span class="num"><a href="#13">13</a></span><span><span class="sd">           network host? For instance, "http" does, "mailto" does not.</span></span>
+<span class="num"><a href="#14">14</a></span><span><span class="sd">        default_port (int): The default port, if any, for netloc-using</span></span>
+<span class="num"><a href="#15">15</a></span><span><span class="sd">           schemes.</span></span>
+<span class="num"><a href="#16">16</a></span><span></span>
+<span class="num"><a href="#17">17</a></span><span><span class="sd">    .. _file an issue: https://github.com/mahmoud/boltons/issues</span></span>
+<span class="num"><a href="#18">18</a></span><span><span class="sd">    """</span></span>
+<span class="num"><a href="#19">19</a></span><span class="full run">    <span class="n">text</span> <span class="o">=</span> <span class="n">text</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span></span>
+<span class="num"><a href="#20">20</a></span><span class="full run">    <span class="k">if</span> <span class="n">default_port</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span></span>
+<span class="num"><a href="#21">21</a></span><span class="full run">        <span class="k">try</span><span class="p">:</span></span>
+<span class="num"><a href="#22">22</a></span><span class="full run">            <span class="n">default_port</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">default_port</span><span class="p">)</span></span>
+<span class="num"><a href="#23">23</a></span><span class="full not_run">        <span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span></span>
+<span class="num"><a href="#24">24</a></span><span class="full not_run">            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">'default_port expected integer or None, not </span><span class="si">%r</span><span class="s1">'</span></span>
+<span class="num"><a href="#25">25</a></span><span class="full not_run">                             <span class="o">%</span> <span class="p">(</span><span class="n">default_port</span><span class="p">,))</span></span>
+<span class="num"><a href="#26">26</a></span><span></span>
+<span class="num"><a href="#27">27</a></span><span class="full run">    <span class="k">if</span> <span class="n">uses_netloc</span> <span class="ow">is</span> <span class="kc">True</span><span class="p">:</span></span>
+<span class="num"><a href="#28">28</a></span><span class="full run">        <span class="n">SCHEME_PORT_MAP</span><span class="p">[</span><span class="n">text</span><span class="p">]</span> <span class="o">=</span> <span class="n">default_port</span></span>
+<span class="num"><a href="#29">29</a></span><span class="full run">        <span class="n">NO_NETLOC_SCHEMES</span><span class="o">.</span><span class="n">discard</span><span class="p">(</span><span class="n">text</span><span class="p">)</span></span>
+<span class="num"><a href="#30">30</a></span><span class="full not_run">    <span class="k">elif</span> <span class="n">uses_netloc</span> <span class="ow">is</span> <span class="kc">False</span><span class="p">:</span></span>
+<span class="num"><a href="#31">31</a></span><span class="full not_run">        <span class="k">if</span> <span class="n">default_port</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span></span>
+<span class="num"><a href="#32">32</a></span><span class="full not_run">            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">'unexpected default port while specifying'</span></span>
+<span class="num"><a href="#33">33</a></span><span class="full not_run">                             <span class="s1">' non-netloc scheme: </span><span class="si">%r</span><span class="s1">'</span> <span class="o">%</span> <span class="n">default_port</span><span class="p">)</span></span>
+<span class="num"><a href="#34">34</a></span><span class="full not_run">        <span class="n">NO_NETLOC_SCHEMES</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">text</span><span class="p">)</span></span>
+<span class="num"><a href="#35">35</a></span><span class="full not_run">        <span class="n">SCHEME_PORT_MAP</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span></span>
+<span class="num"><a href="#36">36</a></span><span class="full not_run">    <span class="k">elif</span> <span class="n">uses_netloc</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span></span>
+<span class="num"><a href="#37">37</a></span><span class="full not_run">        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">'uses_netloc expected True, False, or None'</span><span class="p">)</span></span>
+<span class="num"><a href="#38">38</a></span><span></span>
+<span class="num"><a href="#39">39</a></span><span class="full run">    <span class="k">return</span></span>
+            </pre>
+            <hr>
+            <h3 id="call-2">boltons.urlutils.register_scheme (1)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.33 (1/3)
+                </button>
+                <button>
+                    Path pos: 2 out of 2
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">register_scheme</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">uses_netloc</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">default_port</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span></span>
+<span class="num"><a href="#2">2</a></span><span><span class="w">    </span><span class="sd">"""Registers new scheme information, resulting in correct port and</span></span>
+<span class="num"><a href="#3">3</a></span><span><span class="sd">    slash behavior from the URL object. There are dozens of standard</span></span>
+<span class="num"><a href="#4">4</a></span><span><span class="sd">    schemes preregistered, so this function is mostly meant for</span></span>
+<span class="num"><a href="#5">5</a></span><span><span class="sd">    proprietary internal customizations or stopgaps on missing</span></span>
+<span class="num"><a href="#6">6</a></span><span><span class="sd">    standards information. If a scheme seems to be missing, please</span></span>
+<span class="num"><a href="#7">7</a></span><span><span class="sd">    `file an issue`_!</span></span>
+<span class="num"><a href="#8">8</a></span><span></span>
+<span class="num"><a href="#9">9</a></span><span><span class="sd">    Args:</span></span>
+<span class="num"><a href="#10">10</a></span><span><span class="sd">        text (str): Text representing the scheme.</span></span>
+<span class="num"><a href="#11">11</a></span><span><span class="sd">           (the 'http' in 'http://hatnote.com')</span></span>
+<span class="num"><a href="#12">12</a></span><span><span class="sd">        uses_netloc (bool): Does the scheme support specifying a</span></span>
+<span class="num"><a href="#13">13</a></span><span><span class="sd">           network host? For instance, "http" does, "mailto" does not.</span></span>
+<span class="num"><a href="#14">14</a></span><span><span class="sd">        default_port (int): The default port, if any, for netloc-using</span></span>
+<span class="num"><a href="#15">15</a></span><span><span class="sd">           schemes.</span></span>
+<span class="num"><a href="#16">16</a></span><span></span>
+<span class="num"><a href="#17">17</a></span><span><span class="sd">    .. _file an issue: https://github.com/mahmoud/boltons/issues</span></span>
+<span class="num"><a href="#18">18</a></span><span><span class="sd">    """</span></span>
+<span class="num"><a href="#19">19</a></span><span class="full run">    <span class="n">text</span> <span class="o">=</span> <span class="n">text</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span></span>
+<span class="num"><a href="#20">20</a></span><span class="full run">    <span class="k">if</span> <span class="n">default_port</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span></span>
+<span class="num"><a href="#21">21</a></span><span class="full not_run">        <span class="k">try</span><span class="p">:</span></span>
+<span class="num"><a href="#22">22</a></span><span class="full not_run">            <span class="n">default_port</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">default_port</span><span class="p">)</span></span>
+<span class="num"><a href="#23">23</a></span><span class="full not_run">        <span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span></span>
+<span class="num"><a href="#24">24</a></span><span class="full not_run">            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">'default_port expected integer or None, not </span><span class="si">%r</span><span class="s1">'</span></span>
+<span class="num"><a href="#25">25</a></span><span class="full not_run">                             <span class="o">%</span> <span class="p">(</span><span class="n">default_port</span><span class="p">,))</span></span>
+<span class="num"><a href="#26">26</a></span><span></span>
+<span class="num"><a href="#27">27</a></span><span class="full run">    <span class="k">if</span> <span class="n">uses_netloc</span> <span class="ow">is</span> <span class="kc">True</span><span class="p">:</span></span>
+<span class="num"><a href="#28">28</a></span><span class="full not_run">        <span class="n">SCHEME_PORT_MAP</span><span class="p">[</span><span class="n">text</span><span class="p">]</span> <span class="o">=</span> <span class="n">default_port</span></span>
+<span class="num"><a href="#29">29</a></span><span class="full not_run">        <span class="n">NO_NETLOC_SCHEMES</span><span class="o">.</span><span class="n">discard</span><span class="p">(</span><span class="n">text</span><span class="p">)</span></span>
+<span class="num"><a href="#30">30</a></span><span class="full run">    <span class="k">elif</span> <span class="n">uses_netloc</span> <span class="ow">is</span> <span class="kc">False</span><span class="p">:</span></span>
+<span class="num"><a href="#31">31</a></span><span class="full run">        <span class="k">if</span> <span class="n">default_port</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span></span>
+<span class="num"><a href="#32">32</a></span><span class="full not_run">            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">'unexpected default port while specifying'</span></span>
+<span class="num"><a href="#33">33</a></span><span class="full not_run">                             <span class="s1">' non-netloc scheme: </span><span class="si">%r</span><span class="s1">'</span> <span class="o">%</span> <span class="n">default_port</span><span class="p">)</span></span>
+<span class="num"><a href="#34">34</a></span><span class="full run">        <span class="n">NO_NETLOC_SCHEMES</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">text</span><span class="p">)</span></span>
+<span class="num"><a href="#35">35</a></span><span class="full run">        <span class="n">SCHEME_PORT_MAP</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span></span>
+<span class="num"><a href="#36">36</a></span><span class="full not_run">    <span class="k">elif</span> <span class="n">uses_netloc</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span></span>
+<span class="num"><a href="#37">37</a></span><span class="full not_run">        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">'uses_netloc expected True, False, or None'</span><span class="p">)</span></span>
+<span class="num"><a href="#38">38</a></span><span></span>
+<span class="num"><a href="#39">39</a></span><span class="full run">    <span class="k">return</span></span>
+            </pre>
+        </div>
+    </div>
+</body>
+</html>

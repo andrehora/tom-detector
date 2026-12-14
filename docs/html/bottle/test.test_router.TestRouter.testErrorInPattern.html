@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <title>test.test_router.TestRouter.testErrorInPattern</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=emulateIE7" />
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>&#128270;</text></svg>">
+    <link rel="stylesheet" href="highlight.css" type="text/css">
+</head>
+<body class="pyfile">
+    <div id="source">
+        <div class="highlight">
+            <div id="header">
+                <div class="content">
+                    <h1>Test: test.test_router.TestRouter.testErrorInPattern</h1>
+                    <span>Methods: 1, </span>
+                    <span>Paths: 2, </span>
+                    <span>Calls: 2</span>
+                    <p>Also reported as:
+                        <br>test.test_router.TestRouterInCGIMode.testErrorInPattern
+                    </p>
+                    <p>
+                        <button title="bottle.Router.add: path 7" onclick="location.hash = 'call-1'">7</button>
+                        <button title="bottle.Router.add: path 7" onclick="location.hash = 'call-2'">7</button>
+                    </p>
+                    <div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">testErrorInPattern</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertRaises</span><span class="p">(</span><span class="ne">Exception</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">assertMatches</span><span class="p">,</span> <span class="s1">'/:bug#(#/'</span><span class="p">,</span> <span class="s1">'/foo/'</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertRaises</span><span class="p">(</span><span class="ne">Exception</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">assertMatches</span><span class="p">,</span> <span class="s1">'/&lt;:re:(&gt;/'</span><span class="p">,</span> <span class="s1">'/foo/'</span><span class="p">)</span>
+</pre></div>
+                    <span><a href="index.html">Home</a></span>
+                </div>
+            </div>
+            <hr>
+            <h3 id="call-1">bottle.Router.add (1)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.00 (2/480)
+                </button>
+                <button>
+                    Path pos: 7 out of 10
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">add</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rule</span><span class="p">,</span> <span class="n">method</span><span class="p">,</span> <span class="n">target</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span></span>
+<span class="num"><a href="#2">2</a></span><span><span class="w">        </span><span class="sd">""" Add a new rule or replace the target for an existing rule. """</span></span>
+<span class="num"><a href="#3">3</a></span><span class="full run">        <span class="n">anons</span> <span class="o">=</span> <span class="p">[]</span>  <span class="c1"># Generated names of anonymous wildcards</span></span>
+<span class="num"><a href="#4">4</a></span><span class="full run">        <span class="n">keys</span> <span class="o">=</span> <span class="p">[]</span>  <span class="c1"># Names of keys</span></span>
+<span class="num"><a href="#5">5</a></span><span class="full run">        <span class="n">pattern</span> <span class="o">=</span> <span class="s1">''</span>  <span class="c1"># Regular expression pattern with named groups</span></span>
+<span class="num"><a href="#6">6</a></span><span class="full run">        <span class="n">filters</span> <span class="o">=</span> <span class="p">[]</span>  <span class="c1"># Lists of wildcard input filters</span></span>
+<span class="num"><a href="#7">7</a></span><span class="full run">        <span class="n">builder</span> <span class="o">=</span> <span class="p">[]</span>  <span class="c1"># Data structure for the URL builder</span></span>
+<span class="num"><a href="#8">8</a></span><span class="full run">        <span class="n">is_static</span> <span class="o">=</span> <span class="kc">True</span></span>
+<span class="num"><a href="#9">9</a></span><span></span>
+<span class="num"><a href="#10">10</a></span><span class="full run">        <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">mode</span><span class="p">,</span> <span class="n">conf</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_itertokens</span><span class="p">(</span><span class="n">rule</span><span class="p">):</span></span>
+<span class="num"><a href="#11">11</a></span><span class="full run">            <span class="k">if</span> <span class="n">mode</span><span class="p">:</span></span>
+<span class="num"><a href="#12">12</a></span><span class="full run">                <span class="n">is_static</span> <span class="o">=</span> <span class="kc">False</span></span>
+<span class="num"><a href="#13">13</a></span><span class="full run">                <span class="k">if</span> <span class="n">mode</span> <span class="o">==</span> <span class="s1">'default'</span><span class="p">:</span> <span class="n">mode</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">default_filter</span></span>
+<span class="num"><a href="#14">14</a></span><span class="full run">                <span class="n">mask</span><span class="p">,</span> <span class="n">in_filter</span><span class="p">,</span> <span class="n">out_filter</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">filters</span><span class="p">[</span><span class="n">mode</span><span class="p">](</span><span class="n">conf</span><span class="p">)</span></span>
+<span class="num"><a href="#15">15</a></span><span class="full run">                <span class="k">if</span> <span class="ow">not</span> <span class="n">key</span><span class="p">:</span></span>
+<span class="num"><a href="#16">16</a></span><span class="full not_run">                    <span class="n">key</span> <span class="o">=</span> <span class="s1">'anon</span><span class="si">%d</span><span class="s1">'</span> <span class="o">%</span> <span class="nb">len</span><span class="p">(</span><span class="n">anons</span><span class="p">)</span></span>
+<span class="num"><a href="#17">17</a></span><span class="full not_run">                    <span class="n">anons</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">key</span><span class="p">)</span></span>
+<span class="num"><a href="#18">18</a></span><span class="full run">                <span class="n">pattern</span> <span class="o">+=</span> <span class="s1">'(?P&lt;</span><span class="si">%s</span><span class="s1">&gt;</span><span class="si">%s</span><span class="s1">)'</span> <span class="o">%</span> <span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="n">mask</span><span class="p">)</span></span>
+<span class="num"><a href="#19">19</a></span><span class="full run">                <span class="n">keys</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">key</span><span class="p">)</span></span>
+<span class="num"><a href="#20">20</a></span><span class="full run">                <span class="k">if</span> <span class="n">in_filter</span><span class="p">:</span> <span class="n">filters</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">key</span><span class="p">,</span> <span class="n">in_filter</span><span class="p">))</span></span>
+<span class="num"><a href="#21">21</a></span><span class="full run">                <span class="n">builder</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">key</span><span class="p">,</span> <span class="n">out_filter</span> <span class="ow">or</span> <span class="nb">str</span><span class="p">))</span></span>
+<span class="num"><a href="#22">22</a></span><span class="full run">            <span class="k">elif</span> <span class="n">key</span><span class="p">:</span></span>
+<span class="num"><a href="#23">23</a></span><span class="full run">                <span class="n">pattern</span> <span class="o">+=</span> <span class="n">re</span><span class="o">.</span><span class="n">escape</span><span class="p">(</span><span class="n">key</span><span class="p">)</span></span>
+<span class="num"><a href="#24">24</a></span><span class="full run">                <span class="n">builder</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="kc">None</span><span class="p">,</span> <span class="n">key</span><span class="p">))</span></span>
+<span class="num"><a href="#25">25</a></span><span></span>
+<span class="num"><a href="#26">26</a></span><span class="full run">        <span class="bp">self</span><span class="o">.</span><span class="n">builder</span><span class="p">[</span><span class="n">rule</span><span class="p">]</span> <span class="o">=</span> <span class="n">builder</span></span>
+<span class="num"><a href="#27">27</a></span><span class="full run">        <span class="k">if</span> <span class="n">name</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">builder</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">builder</span></span>
+<span class="num"><a href="#28">28</a></span><span></span>
+<span class="num"><a href="#29">29</a></span><span class="full run">        <span class="k">if</span> <span class="n">is_static</span> <span class="ow">and</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">strict_order</span><span class="p">:</span></span>
+<span class="num"><a href="#30">30</a></span><span class="full not_run">            <span class="bp">self</span><span class="o">.</span><span class="n">static</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="n">method</span><span class="p">,</span> <span class="p">{})</span></span>
+<span class="num"><a href="#31">31</a></span><span class="full not_run">            <span class="bp">self</span><span class="o">.</span><span class="n">static</span><span class="p">[</span><span class="n">method</span><span class="p">][</span><span class="bp">self</span><span class="o">.</span><span class="n">build</span><span class="p">(</span><span class="n">rule</span><span class="p">)]</span> <span class="o">=</span> <span class="p">(</span><span class="n">target</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span></span>
+<span class="num"><a href="#32">32</a></span><span class="full not_run">            <span class="k">return</span></span>
+<span class="num"><a href="#33">33</a></span><span></span>
+<span class="num"><a href="#34">34</a></span><span class="full run">        <span class="k">try</span><span class="p">:</span></span>
+<span class="num"><a href="#35">35</a></span><span class="full run">            <span class="n">re_pattern</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="s1">'^(</span><span class="si">%s</span><span class="s1">)$'</span> <span class="o">%</span> <span class="n">pattern</span><span class="p">)</span></span>
+<span class="num"><a href="#36">36</a></span><span class="full not_run">            <span class="n">re_match</span> <span class="o">=</span> <span class="n">re_pattern</span><span class="o">.</span><span class="n">match</span></span>
+<span class="num"><a href="#37">37</a></span><span class="full run">        <span class="k">except</span> <span class="n">re</span><span class="o">.</span><span class="n">error</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span></span>
+<span class="num"><a href="#38">38</a></span><span class="full run">            <span class="k">raise</span> <span class="n">RouteSyntaxError</span><span class="p">(</span><span class="s2">"Could not add Route: </span><span class="si">%s</span><span class="s2"> (</span><span class="si">%s</span><span class="s2">)"</span> <span class="o">%</span> <span class="p">(</span><span class="n">rule</span><span class="p">,</span> <span class="n">e</span><span class="p">))</span></span>
+<span class="num"><a href="#39">39</a></span><span></span>
+<span class="num"><a href="#40">40</a></span><span class="full not_run">        <span class="k">if</span> <span class="n">filters</span><span class="p">:</span></span>
+<span class="num"><a href="#41">41</a></span><span></span>
+<span class="num"><a href="#42">42</a></span><span class="full not_run">            <span class="k">def</span><span class="w"> </span><span class="nf">getargs</span><span class="p">(</span><span class="n">path</span><span class="p">):</span></span>
+<span class="num"><a href="#43">43</a></span><span class="full not_run">                <span class="n">url_args</span> <span class="o">=</span> <span class="n">re_match</span><span class="p">(</span><span class="n">path</span><span class="p">)</span><span class="o">.</span><span class="n">groupdict</span><span class="p">()</span></span>
+<span class="num"><a href="#44">44</a></span><span class="full not_run">                <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">wildcard_filter</span> <span class="ow">in</span> <span class="n">filters</span><span class="p">:</span></span>
+<span class="num"><a href="#45">45</a></span><span class="full not_run">                    <span class="k">try</span><span class="p">:</span></span>
+<span class="num"><a href="#46">46</a></span><span class="full not_run">                        <span class="n">url_args</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">wildcard_filter</span><span class="p">(</span><span class="n">url_args</span><span class="p">[</span><span class="n">name</span><span class="p">])</span></span>
+<span class="num"><a href="#47">47</a></span><span class="full not_run">                    <span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span></span>
+<span class="num"><a href="#48">48</a></span><span class="full not_run">                        <span class="k">raise</span> <span class="n">HTTPError</span><span class="p">(</span><span class="mi">400</span><span class="p">,</span> <span class="s1">'Path has wrong format.'</span><span class="p">)</span></span>
+<span class="num"><a href="#49">49</a></span><span class="full not_run">                <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">anons</span><span class="p">:</span></span>
+<span class="num"><a href="#50">50</a></span><span class="full not_run">                    <span class="k">del</span> <span class="n">url_args</span><span class="p">[</span><span class="n">key</span><span class="p">]</span></span>
+<span class="num"><a href="#51">51</a></span><span class="full not_run">                <span class="k">return</span> <span class="n">url_args</span></span>
+<span class="num"><a href="#52">52</a></span><span class="full not_run">        <span class="k">elif</span> <span class="n">re_pattern</span><span class="o">.</span><span class="n">groupindex</span><span class="p">:</span></span>
+<span class="num"><a href="#53">53</a></span><span></span>
+<span class="num"><a href="#54">54</a></span><span class="full not_run">            <span class="k">def</span><span class="w"> </span><span class="nf">getargs</span><span class="p">(</span><span class="n">path</span><span class="p">):</span></span>
+<span class="num"><a href="#55">55</a></span><span class="full not_run">                <span class="n">url_args</span> <span class="o">=</span> <span class="n">re_match</span><span class="p">(</span><span class="n">path</span><span class="p">)</span><span class="o">.</span><span class="n">groupdict</span><span class="p">()</span></span>
+<span class="num"><a href="#56">56</a></span><span class="full not_run">                <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">anons</span><span class="p">:</span></span>
+<span class="num"><a href="#57">57</a></span><span class="full not_run">                    <span class="k">del</span> <span class="n">url_args</span><span class="p">[</span><span class="n">key</span><span class="p">]</span></span>
+<span class="num"><a href="#58">58</a></span><span class="full not_run">                <span class="k">return</span> <span class="n">url_args</span></span>
+<span class="num"><a href="#59">59</a></span><span>        <span class="k">else</span><span class="p">:</span></span>
+<span class="num"><a href="#60">60</a></span><span class="full not_run">            <span class="n">getargs</span> <span class="o">=</span> <span class="kc">None</span></span>
+<span class="num"><a href="#61">61</a></span><span></span>
+<span class="num"><a href="#62">62</a></span><span class="full not_run">        <span class="n">flatpat</span> <span class="o">=</span> <span class="n">_re_flatten</span><span class="p">(</span><span class="n">pattern</span><span class="p">)</span></span>
+<span class="num"><a href="#63">63</a></span><span class="full not_run">        <span class="n">whole_rule</span> <span class="o">=</span> <span class="p">(</span><span class="n">rule</span><span class="p">,</span> <span class="n">flatpat</span><span class="p">,</span> <span class="n">target</span><span class="p">,</span> <span class="n">getargs</span><span class="p">)</span></span>
+<span class="num"><a href="#64">64</a></span><span></span>
+<span class="num"><a href="#65">65</a></span><span class="full not_run">        <span class="k">if</span> <span class="p">(</span><span class="n">flatpat</span><span class="p">,</span> <span class="n">method</span><span class="p">)</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_groups</span><span class="p">:</span></span>
+<span class="num"><a href="#66">66</a></span><span class="full not_run">            <span class="k">if</span> <span class="n">DEBUG</span><span class="p">:</span></span>
+<span class="num"><a href="#67">67</a></span><span class="full not_run">                <span class="n">msg</span> <span class="o">=</span> <span class="s1">'Route &lt;</span><span class="si">%s</span><span class="s1"> </span><span class="si">%s</span><span class="s1">&gt; overwrites a previously defined route'</span></span>
+<span class="num"><a href="#68">68</a></span><span class="full not_run">                <span class="n">warnings</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span><span class="n">msg</span> <span class="o">%</span> <span class="p">(</span><span class="n">method</span><span class="p">,</span> <span class="n">rule</span><span class="p">),</span> <span class="ne">RuntimeWarning</span><span class="p">,</span> <span class="n">stacklevel</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span></span>
+<span class="num"><a href="#69">69</a></span><span class="full not_run">            <span class="bp">self</span><span class="o">.</span><span class="n">dyna_routes</span><span class="p">[</span><span class="n">method</span><span class="p">][</span></span>
+<span class="num"><a href="#70">70</a></span><span class="full not_run">                <span class="bp">self</span><span class="o">.</span><span class="n">_groups</span><span class="p">[</span><span class="n">flatpat</span><span class="p">,</span> <span class="n">method</span><span class="p">]]</span> <span class="o">=</span> <span class="n">whole_rule</span></span>
+<span class="num"><a href="#71">71</a></span><span>        <span class="k">else</span><span class="p">:</span></span>
+<span class="num"><a href="#72">72</a></span><span class="full not_run">            <span class="bp">self</span><span class="o">.</span><span class="n">dyna_routes</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="n">method</span><span class="p">,</span> <span class="p">[])</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">whole_rule</span><span class="p">)</span></span>
+<span class="num"><a href="#73">73</a></span><span class="full not_run">            <span class="bp">self</span><span class="o">.</span><span class="n">_groups</span><span class="p">[</span><span class="n">flatpat</span><span class="p">,</span> <span class="n">method</span><span class="p">]</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">dyna_routes</span><span class="p">[</span><span class="n">method</span><span class="p">])</span> <span class="o">-</span> <span class="mi">1</span></span>
+<span class="num"><a href="#74">74</a></span><span></span>
+<span class="num"><a href="#75">75</a></span><span class="full not_run">        <span class="bp">self</span><span class="o">.</span><span class="n">_compile</span><span class="p">(</span><span class="n">method</span><span class="p">)</span></span>
+            </pre>
+            <hr>
+            <h3 id="call-2">bottle.Router.add (1)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.00 (2/480)
+                </button>
+                <button>
+                    Path pos: 7 out of 10
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">add</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rule</span><span class="p">,</span> <span class="n">method</span><span class="p">,</span> <span class="n">target</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span></span>
+<span class="num"><a href="#2">2</a></span><span><span class="w">        </span><span class="sd">""" Add a new rule or replace the target for an existing rule. """</span></span>
+<span class="num"><a href="#3">3</a></span><span class="full run">        <span class="n">anons</span> <span class="o">=</span> <span class="p">[]</span>  <span class="c1"># Generated names of anonymous wildcards</span></span>
+<span class="num"><a href="#4">4</a></span><span class="full run">        <span class="n">keys</span> <span class="o">=</span> <span class="p">[]</span>  <span class="c1"># Names of keys</span></span>
+<span class="num"><a href="#5">5</a></span><span class="full run">        <span class="n">pattern</span> <span class="o">=</span> <span class="s1">''</span>  <span class="c1"># Regular expression pattern with named groups</span></span>
+<span class="num"><a href="#6">6</a></span><span class="full run">        <span class="n">filters</span> <span class="o">=</span> <span class="p">[]</span>  <span class="c1"># Lists of wildcard input filters</span></span>
+<span class="num"><a href="#7">7</a></span><span class="full run">        <span class="n">builder</span> <span class="o">=</span> <span class="p">[]</span>  <span class="c1"># Data structure for the URL builder</span></span>
+<span class="num"><a href="#8">8</a></span><span class="full run">        <span class="n">is_static</span> <span class="o">=</span> <span class="kc">True</span></span>
+<span class="num"><a href="#9">9</a></span><span></span>
+<span class="num"><a href="#10">10</a></span><span class="full run">        <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">mode</span><span class="p">,</span> <span class="n">conf</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_itertokens</span><span class="p">(</span><span class="n">rule</span><span class="p">):</span></span>
+<span class="num"><a href="#11">11</a></span><span class="full run">            <span class="k">if</span> <span class="n">mode</span><span class="p">:</span></span>
+<span class="num"><a href="#12">12</a></span><span class="full run">                <span class="n">is_static</span> <span class="o">=</span> <span class="kc">False</span></span>
+<span class="num"><a href="#13">13</a></span><span class="full run">                <span class="k">if</span> <span class="n">mode</span> <span class="o">==</span> <span class="s1">'default'</span><span class="p">:</span> <span class="n">mode</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">default_filter</span></span>
+<span class="num"><a href="#14">14</a></span><span class="full run">                <span class="n">mask</span><span class="p">,</span> <span class="n">in_filter</span><span class="p">,</span> <span class="n">out_filter</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">filters</span><span class="p">[</span><span class="n">mode</span><span class="p">](</span><span class="n">conf</span><span class="p">)</span></span>
+<span class="num"><a href="#15">15</a></span><span class="full run">                <span class="k">if</span> <span class="ow">not</span> <span class="n">key</span><span class="p">:</span></span>
+<span class="num"><a href="#16">16</a></span><span class="full run">                    <span class="n">key</span> <span class="o">=</span> <span class="s1">'anon</span><span class="si">%d</span><span class="s1">'</span> <span class="o">%</span> <span class="nb">len</span><span class="p">(</span><span class="n">anons</span><span class="p">)</span></span>
+<span class="num"><a href="#17">17</a></span><span class="full run">                    <span class="n">anons</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">key</span><span class="p">)</span></span>
+<span class="num"><a href="#18">18</a></span><span class="full run">                <span class="n">pattern</span> <span class="o">+=</span> <span class="s1">'(?P&lt;</span><span class="si">%s</span><span class="s1">&gt;</span><span class="si">%s</span><span class="s1">)'</span> <span class="o">%</span> <span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="n">mask</span><span class="p">)</span></span>
+<span class="num"><a href="#19">19</a></span><span class="full run">                <span class="n">keys</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">key</span><span class="p">)</span></span>
+<span class="num"><a href="#20">20</a></span><span class="full run">                <span class="k">if</span> <span class="n">in_filter</span><span class="p">:</span> <span class="n">filters</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">key</span><span class="p">,</span> <span class="n">in_filter</span><span class="p">))</span></span>
+<span class="num"><a href="#21">21</a></span><span class="full run">                <span class="n">builder</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">key</span><span class="p">,</span> <span class="n">out_filter</span> <span class="ow">or</span> <span class="nb">str</span><span class="p">))</span></span>
+<span class="num"><a href="#22">22</a></span><span class="full run">            <span class="k">elif</span> <span class="n">key</span><span class="p">:</span></span>
+<span class="num"><a href="#23">23</a></span><span class="full run">                <span class="n">pattern</span> <span class="o">+=</span> <span class="n">re</span><span class="o">.</span><span class="n">escape</span><span class="p">(</span><span class="n">key</span><span class="p">)</span></span>
+<span class="num"><a href="#24">24</a></span><span class="full run">                <span class="n">builder</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="kc">None</span><span class="p">,</span> <span class="n">key</span><span class="p">))</span></span>
+<span class="num"><a href="#25">25</a></span><span></span>
+<span class="num"><a href="#26">26</a></span><span class="full run">        <span class="bp">self</span><span class="o">.</span><span class="n">builder</span><span class="p">[</span><span class="n">rule</span><span class="p">]</span> <span class="o">=</span> <span class="n">builder</span></span>
+<span class="num"><a href="#27">27</a></span><span class="full run">        <span class="k">if</span> <span class="n">name</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">builder</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">builder</span></span>
+<span class="num"><a href="#28">28</a></span><span></span>
+<span class="num"><a href="#29">29</a></span><span class="full run">        <span class="k">if</span> <span class="n">is_static</span> <span class="ow">and</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">strict_order</span><span class="p">:</span></span>
+<span class="num"><a href="#30">30</a></span><span class="full not_run">            <span class="bp">self</span><span class="o">.</span><span class="n">static</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="n">method</span><span class="p">,</span> <span class="p">{})</span></span>
+<span class="num"><a href="#31">31</a></span><span class="full not_run">            <span class="bp">self</span><span class="o">.</span><span class="n">static</span><span class="p">[</span><span class="n">method</span><span class="p">][</span><span class="bp">self</span><span class="o">.</span><span class="n">build</span><span class="p">(</span><span class="n">rule</span><span class="p">)]</span> <span class="o">=</span> <span class="p">(</span><span class="n">target</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span></span>
+<span class="num"><a href="#32">32</a></span><span class="full not_run">            <span class="k">return</span></span>
+<span class="num"><a href="#33">33</a></span><span></span>
+<span class="num"><a href="#34">34</a></span><span class="full run">        <span class="k">try</span><span class="p">:</span></span>
+<span class="num"><a href="#35">35</a></span><span class="full run">            <span class="n">re_pattern</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="s1">'^(</span><span class="si">%s</span><span class="s1">)$'</span> <span class="o">%</span> <span class="n">pattern</span><span class="p">)</span></span>
+<span class="num"><a href="#36">36</a></span><span class="full not_run">            <span class="n">re_match</span> <span class="o">=</span> <span class="n">re_pattern</span><span class="o">.</span><span class="n">match</span></span>
+<span class="num"><a href="#37">37</a></span><span class="full run">        <span class="k">except</span> <span class="n">re</span><span class="o">.</span><span class="n">error</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span></span>
+<span class="num"><a href="#38">38</a></span><span class="full run">            <span class="k">raise</span> <span class="n">RouteSyntaxError</span><span class="p">(</span><span class="s2">"Could not add Route: </span><span class="si">%s</span><span class="s2"> (</span><span class="si">%s</span><span class="s2">)"</span> <span class="o">%</span> <span class="p">(</span><span class="n">rule</span><span class="p">,</span> <span class="n">e</span><span class="p">))</span></span>
+<span class="num"><a href="#39">39</a></span><span></span>
+<span class="num"><a href="#40">40</a></span><span class="full not_run">        <span class="k">if</span> <span class="n">filters</span><span class="p">:</span></span>
+<span class="num"><a href="#41">41</a></span><span></span>
+<span class="num"><a href="#42">42</a></span><span class="full not_run">            <span class="k">def</span><span class="w"> </span><span class="nf">getargs</span><span class="p">(</span><span class="n">path</span><span class="p">):</span></span>
+<span class="num"><a href="#43">43</a></span><span class="full not_run">                <span class="n">url_args</span> <span class="o">=</span> <span class="n">re_match</span><span class="p">(</span><span class="n">path</span><span class="p">)</span><span class="o">.</span><span class="n">groupdict</span><span class="p">()</span></span>
+<span class="num"><a href="#44">44</a></span><span class="full not_run">                <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">wildcard_filter</span> <span class="ow">in</span> <span class="n">filters</span><span class="p">:</span></span>
+<span class="num"><a href="#45">45</a></span><span class="full not_run">                    <span class="k">try</span><span class="p">:</span></span>
+<span class="num"><a href="#46">46</a></span><span class="full not_run">                        <span class="n">url_args</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">wildcard_filter</span><span class="p">(</span><span class="n">url_args</span><span class="p">[</span><span class="n">name</span><span class="p">])</span></span>
+<span class="num"><a href="#47">47</a></span><span class="full not_run">                    <span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span></span>
+<span class="num"><a href="#48">48</a></span><span class="full not_run">                        <span class="k">raise</span> <span class="n">HTTPError</span><span class="p">(</span><span class="mi">400</span><span class="p">,</span> <span class="s1">'Path has wrong format.'</span><span class="p">)</span></span>
+<span class="num"><a href="#49">49</a></span><span class="full not_run">                <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">anons</span><span class="p">:</span></span>
+<span class="num"><a href="#50">50</a></span><span class="full not_run">                    <span class="k">del</span> <span class="n">url_args</span><span class="p">[</span><span class="n">key</span><span class="p">]</span></span>
+<span class="num"><a href="#51">51</a></span><span class="full not_run">                <span class="k">return</span> <span class="n">url_args</span></span>
+<span class="num"><a href="#52">52</a></span><span class="full not_run">        <span class="k">elif</span> <span class="n">re_pattern</span><span class="o">.</span><span class="n">groupindex</span><span class="p">:</span></span>
+<span class="num"><a href="#53">53</a></span><span></span>
+<span class="num"><a href="#54">54</a></span><span class="full not_run">            <span class="k">def</span><span class="w"> </span><span class="nf">getargs</span><span class="p">(</span><span class="n">path</span><span class="p">):</span></span>
+<span class="num"><a href="#55">55</a></span><span class="full not_run">                <span class="n">url_args</span> <span class="o">=</span> <span class="n">re_match</span><span class="p">(</span><span class="n">path</span><span class="p">)</span><span class="o">.</span><span class="n">groupdict</span><span class="p">()</span></span>
+<span class="num"><a href="#56">56</a></span><span class="full not_run">                <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">anons</span><span class="p">:</span></span>
+<span class="num"><a href="#57">57</a></span><span class="full not_run">                    <span class="k">del</span> <span class="n">url_args</span><span class="p">[</span><span class="n">key</span><span class="p">]</span></span>
+<span class="num"><a href="#58">58</a></span><span class="full not_run">                <span class="k">return</span> <span class="n">url_args</span></span>
+<span class="num"><a href="#59">59</a></span><span>        <span class="k">else</span><span class="p">:</span></span>
+<span class="num"><a href="#60">60</a></span><span class="full not_run">            <span class="n">getargs</span> <span class="o">=</span> <span class="kc">None</span></span>
+<span class="num"><a href="#61">61</a></span><span></span>
+<span class="num"><a href="#62">62</a></span><span class="full not_run">        <span class="n">flatpat</span> <span class="o">=</span> <span class="n">_re_flatten</span><span class="p">(</span><span class="n">pattern</span><span class="p">)</span></span>
+<span class="num"><a href="#63">63</a></span><span class="full not_run">        <span class="n">whole_rule</span> <span class="o">=</span> <span class="p">(</span><span class="n">rule</span><span class="p">,</span> <span class="n">flatpat</span><span class="p">,</span> <span class="n">target</span><span class="p">,</span> <span class="n">getargs</span><span class="p">)</span></span>
+<span class="num"><a href="#64">64</a></span><span></span>
+<span class="num"><a href="#65">65</a></span><span class="full not_run">        <span class="k">if</span> <span class="p">(</span><span class="n">flatpat</span><span class="p">,</span> <span class="n">method</span><span class="p">)</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_groups</span><span class="p">:</span></span>
+<span class="num"><a href="#66">66</a></span><span class="full not_run">            <span class="k">if</span> <span class="n">DEBUG</span><span class="p">:</span></span>
+<span class="num"><a href="#67">67</a></span><span class="full not_run">                <span class="n">msg</span> <span class="o">=</span> <span class="s1">'Route &lt;</span><span class="si">%s</span><span class="s1"> </span><span class="si">%s</span><span class="s1">&gt; overwrites a previously defined route'</span></span>
+<span class="num"><a href="#68">68</a></span><span class="full not_run">                <span class="n">warnings</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span><span class="n">msg</span> <span class="o">%</span> <span class="p">(</span><span class="n">method</span><span class="p">,</span> <span class="n">rule</span><span class="p">),</span> <span class="ne">RuntimeWarning</span><span class="p">,</span> <span class="n">stacklevel</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span></span>
+<span class="num"><a href="#69">69</a></span><span class="full not_run">            <span class="bp">self</span><span class="o">.</span><span class="n">dyna_routes</span><span class="p">[</span><span class="n">method</span><span class="p">][</span></span>
+<span class="num"><a href="#70">70</a></span><span class="full not_run">                <span class="bp">self</span><span class="o">.</span><span class="n">_groups</span><span class="p">[</span><span class="n">flatpat</span><span class="p">,</span> <span class="n">method</span><span class="p">]]</span> <span class="o">=</span> <span class="n">whole_rule</span></span>
+<span class="num"><a href="#71">71</a></span><span>        <span class="k">else</span><span class="p">:</span></span>
+<span class="num"><a href="#72">72</a></span><span class="full not_run">            <span class="bp">self</span><span class="o">.</span><span class="n">dyna_routes</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="n">method</span><span class="p">,</span> <span class="p">[])</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">whole_rule</span><span class="p">)</span></span>
+<span class="num"><a href="#73">73</a></span><span class="full not_run">            <span class="bp">self</span><span class="o">.</span><span class="n">_groups</span><span class="p">[</span><span class="n">flatpat</span><span class="p">,</span> <span class="n">method</span><span class="p">]</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">dyna_routes</span><span class="p">[</span><span class="n">method</span><span class="p">])</span> <span class="o">-</span> <span class="mi">1</span></span>
+<span class="num"><a href="#74">74</a></span><span></span>
+<span class="num"><a href="#75">75</a></span><span class="full not_run">        <span class="bp">self</span><span class="o">.</span><span class="n">_compile</span><span class="p">(</span><span class="n">method</span><span class="p">)</span></span>
+            </pre>
+        </div>
+    </div>
+</body>
+</html>

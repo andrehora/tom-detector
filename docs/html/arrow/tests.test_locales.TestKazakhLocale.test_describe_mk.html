@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <title>tests.test_locales.TestKazakhLocale.test_describe_mk</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=emulateIE7" />
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>&#128270;</text></svg>">
+    <link rel="stylesheet" href="highlight.css" type="text/css">
+</head>
+<body class="pyfile">
+    <div id="source">
+        <div class="highlight">
+            <div id="header">
+                <div class="content">
+                    <h1>Test: tests.test_locales.TestKazakhLocale.test_describe_mk</h1>
+                    <span>Methods: 1, </span>
+                    <span>Paths: 2, </span>
+                    <span>Calls: 14</span>
+                    <p>
+                        <button title="arrow.locales.Locale.describe: path 1" onclick="location.hash = 'call-1'">1</button>
+                        <button title="arrow.locales.Locale.describe: path 2" onclick="location.hash = 'call-2'">2</button>
+                    </p>
+                    <div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">test_describe_mk</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">locale</span><span class="o">.</span><span class="n">describe</span><span class="p">(</span><span class="s2">"second"</span><span class="p">,</span> <span class="n">only_distance</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"&#1073;&#1110;&#1088; &#1089;&#1077;&#1082;&#1091;&#1085;&#1076;"</span>
+        <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">locale</span><span class="o">.</span><span class="n">describe</span><span class="p">(</span><span class="s2">"second"</span><span class="p">,</span> <span class="n">only_distance</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"&#1073;&#1110;&#1088; &#1089;&#1077;&#1082;&#1091;&#1085;&#1076; &#1082;&#1077;&#1081;&#1110;&#1085;"</span>
+        <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">locale</span><span class="o">.</span><span class="n">describe</span><span class="p">(</span><span class="s2">"minute"</span><span class="p">,</span> <span class="n">only_distance</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"&#1073;&#1110;&#1088; &#1084;&#1080;&#1085;&#1091;&#1090;"</span>
+        <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">locale</span><span class="o">.</span><span class="n">describe</span><span class="p">(</span><span class="s2">"minute"</span><span class="p">,</span> <span class="n">only_distance</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"&#1073;&#1110;&#1088; &#1084;&#1080;&#1085;&#1091;&#1090; &#1082;&#1077;&#1081;&#1110;&#1085;"</span>
+        <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">locale</span><span class="o">.</span><span class="n">describe</span><span class="p">(</span><span class="s2">"hour"</span><span class="p">,</span> <span class="n">only_distance</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"&#1073;&#1110;&#1088; &#1089;&#1072;&#1171;&#1072;&#1090;"</span>
+        <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">locale</span><span class="o">.</span><span class="n">describe</span><span class="p">(</span><span class="s2">"hour"</span><span class="p">,</span> <span class="n">only_distance</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"&#1073;&#1110;&#1088; &#1089;&#1072;&#1171;&#1072;&#1090; &#1082;&#1077;&#1081;&#1110;&#1085;"</span>
+        <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">locale</span><span class="o">.</span><span class="n">describe</span><span class="p">(</span><span class="s2">"day"</span><span class="p">,</span> <span class="n">only_distance</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"&#1073;&#1110;&#1088; &#1082;&#1199;&#1085;"</span>
+        <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">locale</span><span class="o">.</span><span class="n">describe</span><span class="p">(</span><span class="s2">"day"</span><span class="p">,</span> <span class="n">only_distance</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"&#1073;&#1110;&#1088; &#1082;&#1199;&#1085; &#1082;&#1077;&#1081;&#1110;&#1085;"</span>
+        <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">locale</span><span class="o">.</span><span class="n">describe</span><span class="p">(</span><span class="s2">"week"</span><span class="p">,</span> <span class="n">only_distance</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"&#1073;&#1110;&#1088; &#1072;&#1087;&#1090;&#1072;"</span>
+        <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">locale</span><span class="o">.</span><span class="n">describe</span><span class="p">(</span><span class="s2">"week"</span><span class="p">,</span> <span class="n">only_distance</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"&#1073;&#1110;&#1088; &#1072;&#1087;&#1090;&#1072; &#1082;&#1077;&#1081;&#1110;&#1085;"</span>
+        <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">locale</span><span class="o">.</span><span class="n">describe</span><span class="p">(</span><span class="s2">"month"</span><span class="p">,</span> <span class="n">only_distance</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"&#1073;&#1110;&#1088; &#1072;&#1081;"</span>
+        <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">locale</span><span class="o">.</span><span class="n">describe</span><span class="p">(</span><span class="s2">"month"</span><span class="p">,</span> <span class="n">only_distance</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"&#1073;&#1110;&#1088; &#1072;&#1081; &#1082;&#1077;&#1081;&#1110;&#1085;"</span>
+        <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">locale</span><span class="o">.</span><span class="n">describe</span><span class="p">(</span><span class="s2">"year"</span><span class="p">,</span> <span class="n">only_distance</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"&#1073;&#1110;&#1088; &#1078;&#1099;&#1083;"</span>
+        <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">locale</span><span class="o">.</span><span class="n">describe</span><span class="p">(</span><span class="s2">"year"</span><span class="p">,</span> <span class="n">only_distance</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"&#1073;&#1110;&#1088; &#1078;&#1099;&#1083; &#1082;&#1077;&#1081;&#1110;&#1085;"</span>
+</pre></div>
+                    <span><a href="index.html">Home</a></span>
+                </div>
+            </div>
+            <hr>
+            <h3 id="call-1">arrow.locales.Locale.describe (7)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.83 (2817/3401)
+                </button>
+                <button>
+                    Path pos: 1 out of 3
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">describe</span><span class="p">(</span></span>
+<span class="num"><a href="#2">2</a></span><span>        <span class="bp">self</span><span class="p">,</span></span>
+<span class="num"><a href="#3">3</a></span><span>        <span class="n">timeframe</span><span class="p">:</span> <span class="n">TimeFrameLiteral</span><span class="p">,</span></span>
+<span class="num"><a href="#4">4</a></span><span>        <span class="n">delta</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span></span>
+<span class="num"><a href="#5">5</a></span><span>        <span class="n">only_distance</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span></span>
+<span class="num"><a href="#6">6</a></span><span>    <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span></span>
+<span class="num"><a href="#7">7</a></span><span><span class="w">        </span><span class="sd">"""Describes a delta within a timeframe in plain language.</span></span>
+<span class="num"><a href="#8">8</a></span><span></span>
+<span class="num"><a href="#9">9</a></span><span><span class="sd">        :param timeframe: a string representing a timeframe.</span></span>
+<span class="num"><a href="#10">10</a></span><span><span class="sd">        :param delta: a quantity representing a delta in a timeframe.</span></span>
+<span class="num"><a href="#11">11</a></span><span><span class="sd">        :param only_distance: return only distance eg: "11 seconds" without "in" or "ago" keywords</span></span>
+<span class="num"><a href="#12">12</a></span><span><span class="sd">        """</span></span>
+<span class="num"><a href="#13">13</a></span><span></span>
+<span class="num"><a href="#14">14</a></span><span class="full run">        <span class="n">humanized</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_format_timeframe</span><span class="p">(</span><span class="n">timeframe</span><span class="p">,</span> <span class="n">trunc</span><span class="p">(</span><span class="n">delta</span><span class="p">))</span></span>
+<span class="num"><a href="#15">15</a></span><span class="full run">        <span class="k">if</span> <span class="ow">not</span> <span class="n">only_distance</span><span class="p">:</span></span>
+<span class="num"><a href="#16">16</a></span><span class="full run">            <span class="n">humanized</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_format_relative</span><span class="p">(</span><span class="n">humanized</span><span class="p">,</span> <span class="n">timeframe</span><span class="p">,</span> <span class="n">delta</span><span class="p">)</span></span>
+<span class="num"><a href="#17">17</a></span><span></span>
+<span class="num"><a href="#18">18</a></span><span class="full run">        <span class="k">return</span> <span class="n">humanized</span></span>
+            </pre>
+            <hr>
+            <h3 id="call-2">arrow.locales.Locale.describe (7)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.17 (583/3401)
+                </button>
+                <button>
+                    Path pos: 2 out of 3
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">describe</span><span class="p">(</span></span>
+<span class="num"><a href="#2">2</a></span><span>        <span class="bp">self</span><span class="p">,</span></span>
+<span class="num"><a href="#3">3</a></span><span>        <span class="n">timeframe</span><span class="p">:</span> <span class="n">TimeFrameLiteral</span><span class="p">,</span></span>
+<span class="num"><a href="#4">4</a></span><span>        <span class="n">delta</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span></span>
+<span class="num"><a href="#5">5</a></span><span>        <span class="n">only_distance</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span></span>
+<span class="num"><a href="#6">6</a></span><span>    <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span></span>
+<span class="num"><a href="#7">7</a></span><span><span class="w">        </span><span class="sd">"""Describes a delta within a timeframe in plain language.</span></span>
+<span class="num"><a href="#8">8</a></span><span></span>
+<span class="num"><a href="#9">9</a></span><span><span class="sd">        :param timeframe: a string representing a timeframe.</span></span>
+<span class="num"><a href="#10">10</a></span><span><span class="sd">        :param delta: a quantity representing a delta in a timeframe.</span></span>
+<span class="num"><a href="#11">11</a></span><span><span class="sd">        :param only_distance: return only distance eg: "11 seconds" without "in" or "ago" keywords</span></span>
+<span class="num"><a href="#12">12</a></span><span><span class="sd">        """</span></span>
+<span class="num"><a href="#13">13</a></span><span></span>
+<span class="num"><a href="#14">14</a></span><span class="full run">        <span class="n">humanized</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_format_timeframe</span><span class="p">(</span><span class="n">timeframe</span><span class="p">,</span> <span class="n">trunc</span><span class="p">(</span><span class="n">delta</span><span class="p">))</span></span>
+<span class="num"><a href="#15">15</a></span><span class="full run">        <span class="k">if</span> <span class="ow">not</span> <span class="n">only_distance</span><span class="p">:</span></span>
+<span class="num"><a href="#16">16</a></span><span class="full not_run">            <span class="n">humanized</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_format_relative</span><span class="p">(</span><span class="n">humanized</span><span class="p">,</span> <span class="n">timeframe</span><span class="p">,</span> <span class="n">delta</span><span class="p">)</span></span>
+<span class="num"><a href="#17">17</a></span><span></span>
+<span class="num"><a href="#18">18</a></span><span class="full run">        <span class="k">return</span> <span class="n">humanized</span></span>
+            </pre>
+        </div>
+    </div>
+</body>
+</html>

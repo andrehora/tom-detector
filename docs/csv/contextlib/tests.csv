@@ -1,0 +1,5 @@
+"test_name","methods","paths","calls"
+"__main__.TestExitStack.test_callback","1","2","2"
+"__main__.TestExitStack.test_exit_exception_non_suppressing","1","2","2"
+"__main__.TestSuppress.test_cm_is_reentrant","1","2","4"
+"__main__.TestSuppress.test_exception_groups","1","2","6"

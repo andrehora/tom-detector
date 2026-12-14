@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <title>test_test.test_run_wsgi_app_closing_iterator</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=emulateIE7" />
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>&#128270;</text></svg>">
+    <link rel="stylesheet" href="highlight.css" type="text/css">
+</head>
+<body class="pyfile">
+    <div id="source">
+        <div class="highlight">
+            <div id="header">
+                <div class="content">
+                    <h1>Test: test_test.test_run_wsgi_app_closing_iterator</h1>
+                    <span>Methods: 1, </span>
+                    <span>Paths: 2, </span>
+                    <span>Calls: 2</span>
+                    <p>
+                        <button title="werkzeug.test.run_wsgi_app: path 1" onclick="location.hash = 'call-1'">1</button>
+                        <button title="werkzeug.test.run_wsgi_app: path 2" onclick="location.hash = 'call-2'">2</button>
+                    </p>
+                    <div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">test_run_wsgi_app_closing_iterator</span><span class="p">():</span>
+    <span class="n">got_close</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">class</span><span class="w"> </span><span class="nc">CloseIter</span><span class="p">:</span>
+        <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">iterated</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="k">def</span><span class="w"> </span><span class="fm">__iter__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+            <span class="k">return</span> <span class="bp">self</span>
+        <span class="k">def</span><span class="w"> </span><span class="nf">close</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+            <span class="n">got_close</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="kc">None</span><span class="p">)</span>
+        <span class="k">def</span><span class="w"> </span><span class="fm">__next__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">iterated</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">StopIteration</span><span class="p">()</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">iterated</span> <span class="o">=</span> <span class="kc">True</span>
+            <span class="k">return</span> <span class="s2">"bar"</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">bar</span><span class="p">(</span><span class="n">environ</span><span class="p">,</span> <span class="n">start_response</span><span class="p">):</span>
+        <span class="n">start_response</span><span class="p">(</span><span class="s2">"200 OK"</span><span class="p">,</span> <span class="p">[(</span><span class="s2">"Content-Type"</span><span class="p">,</span> <span class="s2">"text/plain"</span><span class="p">)])</span>
+        <span class="k">return</span> <span class="n">CloseIter</span><span class="p">()</span>
+    <span class="n">app_iter</span><span class="p">,</span> <span class="n">status</span><span class="p">,</span> <span class="n">headers</span> <span class="o">=</span> <span class="n">run_wsgi_app</span><span class="p">(</span><span class="n">bar</span><span class="p">,</span> <span class="p">{})</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="k">assert</span> <span class="n">status</span> <span class="o">==</span> <span class="s2">"200 OK"</span>
+        <span class="k">assert</span> <span class="nb">list</span><span class="p">(</span><span class="n">headers</span><span class="p">)</span> <span class="o">==</span> <span class="p">[(</span><span class="s2">"Content-Type"</span><span class="p">,</span> <span class="s2">"text/plain"</span><span class="p">)]</span>
+        <span class="k">assert</span> <span class="nb">next</span><span class="p">(</span><span class="n">app_iter</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"bar"</span>
+        <span class="n">pytest</span><span class="o">.</span><span class="n">raises</span><span class="p">(</span><span class="ne">StopIteration</span><span class="p">,</span> <span class="n">partial</span><span class="p">(</span><span class="nb">next</span><span class="p">,</span> <span class="n">app_iter</span><span class="p">))</span>
+    <span class="k">finally</span><span class="p">:</span>
+        <span class="n">app_iter</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+    <span class="k">assert</span> <span class="n">run_wsgi_app</span><span class="p">(</span><span class="n">bar</span><span class="p">,</span> <span class="p">{},</span> <span class="kc">True</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="p">[</span><span class="s2">"bar"</span><span class="p">]</span>
+    <span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">got_close</span><span class="p">)</span> <span class="o">==</span> <span class="mi">2</span>
+</pre></div>
+                    <span><a href="index.html">Home</a></span>
+                </div>
+            </div>
+            <hr>
+            <h3 id="call-1">werkzeug.test.run_wsgi_app (1)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.79 (152/193)
+                </button>
+                <button>
+                    Path pos: 1 out of 5
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">run_wsgi_app</span><span class="p">(</span></span>
+<span class="num"><a href="#2">2</a></span><span>    <span class="n">app</span><span class="p">:</span> <span class="n">wt</span><span class="o">.</span><span class="n">WSGIApplication</span><span class="p">,</span></span>
+<span class="num"><a href="#3">3</a></span><span>    <span class="n">environ</span><span class="p">:</span> <span class="n">wt</span><span class="o">.</span><span class="n">WSGIEnvironment</span> <span class="o">|</span> <span class="n">Request</span><span class="p">,</span></span>
+<span class="num"><a href="#4">4</a></span><span>    <span class="n">buffered</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span></span>
+<span class="num"><a href="#5">5</a></span><span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">t</span><span class="o">.</span><span class="n">Iterable</span><span class="p">[</span><span class="nb">bytes</span><span class="p">],</span> <span class="nb">str</span><span class="p">,</span> <span class="n">Headers</span><span class="p">]:</span></span>
+<span class="num"><a href="#6">6</a></span><span><span class="w">    </span><span class="sd">"""Run a WSGI application with request data to get response data.</span></span>
+<span class="num"><a href="#7">7</a></span><span></span>
+<span class="num"><a href="#8">8</a></span><span><span class="sd">    :param app: The WSGI application.</span></span>
+<span class="num"><a href="#9">9</a></span><span><span class="sd">    :param environ: The WSGI environment or request object.</span></span>
+<span class="num"><a href="#10">10</a></span><span><span class="sd">    :param buffered: Consume the response body iterator into a sequence. This</span></span>
+<span class="num"><a href="#11">11</a></span><span><span class="sd">        can use a lot of memory, or hang if the stream is infinite.</span></span>
+<span class="num"><a href="#12">12</a></span><span><span class="sd">    :return: ``(app_iter, status, headers)``</span></span>
+<span class="num"><a href="#13">13</a></span><span><span class="sd">    """</span></span>
+<span class="num"><a href="#14">14</a></span><span class="full run">    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">environ</span><span class="p">,</span> <span class="n">Request</span><span class="p">):</span></span>
+<span class="num"><a href="#15">15</a></span><span class="full not_run">        <span class="n">environ</span> <span class="o">=</span> <span class="n">environ</span><span class="o">.</span><span class="n">environ</span></span>
+<span class="num"><a href="#16">16</a></span><span></span>
+<span class="num"><a href="#17">17</a></span><span>    <span class="c1"># Copy environ to ensure any mutations by the app (ProxyFix, for</span></span>
+<span class="num"><a href="#18">18</a></span><span>    <span class="c1"># example) don't affect subsequent requests (such as redirects).</span></span>
+<span class="num"><a href="#19">19</a></span><span class="full run">    <span class="n">environ</span> <span class="o">=</span> <span class="n">environ</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span></span>
+<span class="num"><a href="#20">20</a></span><span>    <span class="n">status</span><span class="p">:</span> <span class="nb">str</span></span>
+<span class="num"><a href="#21">21</a></span><span class="full run">    <span class="n">response</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]]]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span></span>
+<span class="num"><a href="#22">22</a></span><span class="full run">    <span class="n">buffer</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">bytes</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span></span>
+<span class="num"><a href="#23">23</a></span><span></span>
+<span class="num"><a href="#24">24</a></span><span class="full run">    <span class="k">def</span><span class="w"> </span><span class="nf">start_response</span><span class="p">(</span></span>
+<span class="num"><a href="#25">25</a></span><span class="full not_run">        <span class="n">status</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span></span>
+<span class="num"><a href="#26">26</a></span><span class="full not_run">        <span class="n">headers</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]],</span></span>
+<span class="num"><a href="#27">27</a></span><span class="full not_run">        <span class="n">exc_info</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">type</span><span class="p">[</span><span class="ne">BaseException</span><span class="p">],</span> <span class="ne">BaseException</span><span class="p">,</span> <span class="n">TracebackType</span><span class="p">]</span></span>
+<span class="num"><a href="#28">28</a></span><span>        <span class="o">|</span> <span class="nb">tuple</span><span class="p">[</span><span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">]</span></span>
+<span class="num"><a href="#29">29</a></span><span>        <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span></span>
+<span class="num"><a href="#30">30</a></span><span class="full not_run">    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">t</span><span class="o">.</span><span class="n">Callable</span><span class="p">[[</span><span class="nb">bytes</span><span class="p">],</span> <span class="nb">object</span><span class="p">]:</span></span>
+<span class="num"><a href="#31">31</a></span><span>        <span class="k">nonlocal</span> <span class="n">response</span></span>
+<span class="num"><a href="#32">32</a></span><span></span>
+<span class="num"><a href="#33">33</a></span><span class="full not_run">        <span class="k">if</span> <span class="n">exc_info</span><span class="p">:</span></span>
+<span class="num"><a href="#34">34</a></span><span class="full not_run">            <span class="k">try</span><span class="p">:</span></span>
+<span class="num"><a href="#35">35</a></span><span class="full not_run">                <span class="k">raise</span> <span class="n">exc_info</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">with_traceback</span><span class="p">(</span><span class="n">exc_info</span><span class="p">[</span><span class="mi">2</span><span class="p">])</span>  <span class="c1"># type: ignore[union-attr]</span></span>
+<span class="num"><a href="#36">36</a></span><span>            <span class="k">finally</span><span class="p">:</span></span>
+<span class="num"><a href="#37">37</a></span><span class="full not_run">                <span class="n">exc_info</span> <span class="o">=</span> <span class="kc">None</span></span>
+<span class="num"><a href="#38">38</a></span><span></span>
+<span class="num"><a href="#39">39</a></span><span class="full not_run">        <span class="n">response</span> <span class="o">=</span> <span class="p">(</span><span class="n">status</span><span class="p">,</span> <span class="n">headers</span><span class="p">)</span></span>
+<span class="num"><a href="#40">40</a></span><span class="full not_run">        <span class="k">return</span> <span class="n">buffer</span><span class="o">.</span><span class="n">append</span></span>
+<span class="num"><a href="#41">41</a></span><span></span>
+<span class="num"><a href="#42">42</a></span><span class="full run">    <span class="n">app_rv</span> <span class="o">=</span> <span class="n">app</span><span class="p">(</span><span class="n">environ</span><span class="p">,</span> <span class="n">start_response</span><span class="p">)</span></span>
+<span class="num"><a href="#43">43</a></span><span class="full run">    <span class="n">close_func</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">app_rv</span><span class="p">,</span> <span class="s2">"close"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span></span>
+<span class="num"><a href="#44">44</a></span><span class="full run">    <span class="n">app_iter</span><span class="p">:</span> <span class="n">t</span><span class="o">.</span><span class="n">Iterable</span><span class="p">[</span><span class="nb">bytes</span><span class="p">]</span> <span class="o">=</span> <span class="nb">iter</span><span class="p">(</span><span class="n">app_rv</span><span class="p">)</span></span>
+<span class="num"><a href="#45">45</a></span><span></span>
+<span class="num"><a href="#46">46</a></span><span>    <span class="c1"># when buffering we emit the close call early and convert the</span></span>
+<span class="num"><a href="#47">47</a></span><span>    <span class="c1"># application iterator into a regular list</span></span>
+<span class="num"><a href="#48">48</a></span><span class="full run">    <span class="k">if</span> <span class="n">buffered</span><span class="p">:</span></span>
+<span class="num"><a href="#49">49</a></span><span class="full not_run">        <span class="k">try</span><span class="p">:</span></span>
+<span class="num"><a href="#50">50</a></span><span class="full not_run">            <span class="n">app_iter</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">app_iter</span><span class="p">)</span></span>
+<span class="num"><a href="#51">51</a></span><span>        <span class="k">finally</span><span class="p">:</span></span>
+<span class="num"><a href="#52">52</a></span><span class="full not_run">            <span class="k">if</span> <span class="n">close_func</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span></span>
+<span class="num"><a href="#53">53</a></span><span class="full not_run">                <span class="n">close_func</span><span class="p">()</span></span>
+<span class="num"><a href="#54">54</a></span><span></span>
+<span class="num"><a href="#55">55</a></span><span>    <span class="c1"># Otherwise, iterate until a response, chain any received data with the</span></span>
+<span class="num"><a href="#56">56</a></span><span>    <span class="c1"># original, and restore a close callable if needed.</span></span>
+<span class="num"><a href="#57">57</a></span><span>    <span class="k">else</span><span class="p">:</span></span>
+<span class="num"><a href="#58">58</a></span><span class="full run">        <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">app_iter</span><span class="p">:</span></span>
+<span class="num"><a href="#59">59</a></span><span class="full run">            <span class="n">buffer</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">item</span><span class="p">)</span></span>
+<span class="num"><a href="#60">60</a></span><span></span>
+<span class="num"><a href="#61">61</a></span><span class="full run">            <span class="k">if</span> <span class="n">response</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span></span>
+<span class="num"><a href="#62">62</a></span><span class="full run">                <span class="k">break</span></span>
+<span class="num"><a href="#63">63</a></span><span></span>
+<span class="num"><a href="#64">64</a></span><span class="full run">        <span class="k">if</span> <span class="n">buffer</span><span class="p">:</span></span>
+<span class="num"><a href="#65">65</a></span><span class="full run">            <span class="n">app_iter</span> <span class="o">=</span> <span class="n">chain</span><span class="p">(</span><span class="n">buffer</span><span class="p">,</span> <span class="n">app_iter</span><span class="p">)</span></span>
+<span class="num"><a href="#66">66</a></span><span></span>
+<span class="num"><a href="#67">67</a></span><span class="full run">        <span class="k">if</span> <span class="n">close_func</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">app_iter</span> <span class="ow">is</span> <span class="ow">not</span> <span class="n">app_rv</span><span class="p">:</span></span>
+<span class="num"><a href="#68">68</a></span><span class="full run">            <span class="n">app_iter</span> <span class="o">=</span> <span class="n">ClosingIterator</span><span class="p">(</span><span class="n">app_iter</span><span class="p">,</span> <span class="n">close_func</span><span class="p">)</span></span>
+<span class="num"><a href="#69">69</a></span><span></span>
+<span class="num"><a href="#70">70</a></span><span class="full run">    <span class="n">status</span><span class="p">,</span> <span class="n">headers</span> <span class="o">=</span> <span class="n">response</span>  <span class="c1"># type: ignore[misc]</span></span>
+<span class="num"><a href="#71">71</a></span><span class="full run">    <span class="k">return</span> <span class="n">app_iter</span><span class="p">,</span> <span class="n">status</span><span class="p">,</span> <span class="n">Headers</span><span class="p">(</span><span class="n">headers</span><span class="p">)</span></span>
+            </pre>
+            <hr>
+            <h3 id="call-2">werkzeug.test.run_wsgi_app (1)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.10 (19/193)
+                </button>
+                <button>
+                    Path pos: 2 out of 5
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">run_wsgi_app</span><span class="p">(</span></span>
+<span class="num"><a href="#2">2</a></span><span>    <span class="n">app</span><span class="p">:</span> <span class="n">wt</span><span class="o">.</span><span class="n">WSGIApplication</span><span class="p">,</span></span>
+<span class="num"><a href="#3">3</a></span><span>    <span class="n">environ</span><span class="p">:</span> <span class="n">wt</span><span class="o">.</span><span class="n">WSGIEnvironment</span> <span class="o">|</span> <span class="n">Request</span><span class="p">,</span></span>
+<span class="num"><a href="#4">4</a></span><span>    <span class="n">buffered</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span></span>
+<span class="num"><a href="#5">5</a></span><span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">t</span><span class="o">.</span><span class="n">Iterable</span><span class="p">[</span><span class="nb">bytes</span><span class="p">],</span> <span class="nb">str</span><span class="p">,</span> <span class="n">Headers</span><span class="p">]:</span></span>
+<span class="num"><a href="#6">6</a></span><span><span class="w">    </span><span class="sd">"""Run a WSGI application with request data to get response data.</span></span>
+<span class="num"><a href="#7">7</a></span><span></span>
+<span class="num"><a href="#8">8</a></span><span><span class="sd">    :param app: The WSGI application.</span></span>
+<span class="num"><a href="#9">9</a></span><span><span class="sd">    :param environ: The WSGI environment or request object.</span></span>
+<span class="num"><a href="#10">10</a></span><span><span class="sd">    :param buffered: Consume the response body iterator into a sequence. This</span></span>
+<span class="num"><a href="#11">11</a></span><span><span class="sd">        can use a lot of memory, or hang if the stream is infinite.</span></span>
+<span class="num"><a href="#12">12</a></span><span><span class="sd">    :return: ``(app_iter, status, headers)``</span></span>
+<span class="num"><a href="#13">13</a></span><span><span class="sd">    """</span></span>
+<span class="num"><a href="#14">14</a></span><span class="full run">    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">environ</span><span class="p">,</span> <span class="n">Request</span><span class="p">):</span></span>
+<span class="num"><a href="#15">15</a></span><span class="full not_run">        <span class="n">environ</span> <span class="o">=</span> <span class="n">environ</span><span class="o">.</span><span class="n">environ</span></span>
+<span class="num"><a href="#16">16</a></span><span></span>
+<span class="num"><a href="#17">17</a></span><span>    <span class="c1"># Copy environ to ensure any mutations by the app (ProxyFix, for</span></span>
+<span class="num"><a href="#18">18</a></span><span>    <span class="c1"># example) don't affect subsequent requests (such as redirects).</span></span>
+<span class="num"><a href="#19">19</a></span><span class="full run">    <span class="n">environ</span> <span class="o">=</span> <span class="n">environ</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span></span>
+<span class="num"><a href="#20">20</a></span><span>    <span class="n">status</span><span class="p">:</span> <span class="nb">str</span></span>
+<span class="num"><a href="#21">21</a></span><span class="full run">    <span class="n">response</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]]]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span></span>
+<span class="num"><a href="#22">22</a></span><span class="full run">    <span class="n">buffer</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">bytes</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span></span>
+<span class="num"><a href="#23">23</a></span><span></span>
+<span class="num"><a href="#24">24</a></span><span class="full run">    <span class="k">def</span><span class="w"> </span><span class="nf">start_response</span><span class="p">(</span></span>
+<span class="num"><a href="#25">25</a></span><span class="full not_run">        <span class="n">status</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span></span>
+<span class="num"><a href="#26">26</a></span><span class="full not_run">        <span class="n">headers</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]],</span></span>
+<span class="num"><a href="#27">27</a></span><span class="full not_run">        <span class="n">exc_info</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">type</span><span class="p">[</span><span class="ne">BaseException</span><span class="p">],</span> <span class="ne">BaseException</span><span class="p">,</span> <span class="n">TracebackType</span><span class="p">]</span></span>
+<span class="num"><a href="#28">28</a></span><span>        <span class="o">|</span> <span class="nb">tuple</span><span class="p">[</span><span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">]</span></span>
+<span class="num"><a href="#29">29</a></span><span>        <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span></span>
+<span class="num"><a href="#30">30</a></span><span class="full not_run">    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">t</span><span class="o">.</span><span class="n">Callable</span><span class="p">[[</span><span class="nb">bytes</span><span class="p">],</span> <span class="nb">object</span><span class="p">]:</span></span>
+<span class="num"><a href="#31">31</a></span><span>        <span class="k">nonlocal</span> <span class="n">response</span></span>
+<span class="num"><a href="#32">32</a></span><span></span>
+<span class="num"><a href="#33">33</a></span><span class="full not_run">        <span class="k">if</span> <span class="n">exc_info</span><span class="p">:</span></span>
+<span class="num"><a href="#34">34</a></span><span class="full not_run">            <span class="k">try</span><span class="p">:</span></span>
+<span class="num"><a href="#35">35</a></span><span class="full not_run">                <span class="k">raise</span> <span class="n">exc_info</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">with_traceback</span><span class="p">(</span><span class="n">exc_info</span><span class="p">[</span><span class="mi">2</span><span class="p">])</span>  <span class="c1"># type: ignore[union-attr]</span></span>
+<span class="num"><a href="#36">36</a></span><span>            <span class="k">finally</span><span class="p">:</span></span>
+<span class="num"><a href="#37">37</a></span><span class="full not_run">                <span class="n">exc_info</span> <span class="o">=</span> <span class="kc">None</span></span>
+<span class="num"><a href="#38">38</a></span><span></span>
+<span class="num"><a href="#39">39</a></span><span class="full not_run">        <span class="n">response</span> <span class="o">=</span> <span class="p">(</span><span class="n">status</span><span class="p">,</span> <span class="n">headers</span><span class="p">)</span></span>
+<span class="num"><a href="#40">40</a></span><span class="full not_run">        <span class="k">return</span> <span class="n">buffer</span><span class="o">.</span><span class="n">append</span></span>
+<span class="num"><a href="#41">41</a></span><span></span>
+<span class="num"><a href="#42">42</a></span><span class="full run">    <span class="n">app_rv</span> <span class="o">=</span> <span class="n">app</span><span class="p">(</span><span class="n">environ</span><span class="p">,</span> <span class="n">start_response</span><span class="p">)</span></span>
+<span class="num"><a href="#43">43</a></span><span class="full run">    <span class="n">close_func</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">app_rv</span><span class="p">,</span> <span class="s2">"close"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span></span>
+<span class="num"><a href="#44">44</a></span><span class="full run">    <span class="n">app_iter</span><span class="p">:</span> <span class="n">t</span><span class="o">.</span><span class="n">Iterable</span><span class="p">[</span><span class="nb">bytes</span><span class="p">]</span> <span class="o">=</span> <span class="nb">iter</span><span class="p">(</span><span class="n">app_rv</span><span class="p">)</span></span>
+<span class="num"><a href="#45">45</a></span><span></span>
+<span class="num"><a href="#46">46</a></span><span>    <span class="c1"># when buffering we emit the close call early and convert the</span></span>
+<span class="num"><a href="#47">47</a></span><span>    <span class="c1"># application iterator into a regular list</span></span>
+<span class="num"><a href="#48">48</a></span><span class="full run">    <span class="k">if</span> <span class="n">buffered</span><span class="p">:</span></span>
+<span class="num"><a href="#49">49</a></span><span class="full run">        <span class="k">try</span><span class="p">:</span></span>
+<span class="num"><a href="#50">50</a></span><span class="full run">            <span class="n">app_iter</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">app_iter</span><span class="p">)</span></span>
+<span class="num"><a href="#51">51</a></span><span>        <span class="k">finally</span><span class="p">:</span></span>
+<span class="num"><a href="#52">52</a></span><span class="full run">            <span class="k">if</span> <span class="n">close_func</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span></span>
+<span class="num"><a href="#53">53</a></span><span class="full run">                <span class="n">close_func</span><span class="p">()</span></span>
+<span class="num"><a href="#54">54</a></span><span></span>
+<span class="num"><a href="#55">55</a></span><span>    <span class="c1"># Otherwise, iterate until a response, chain any received data with the</span></span>
+<span class="num"><a href="#56">56</a></span><span>    <span class="c1"># original, and restore a close callable if needed.</span></span>
+<span class="num"><a href="#57">57</a></span><span>    <span class="k">else</span><span class="p">:</span></span>
+<span class="num"><a href="#58">58</a></span><span class="full not_run">        <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">app_iter</span><span class="p">:</span></span>
+<span class="num"><a href="#59">59</a></span><span class="full not_run">            <span class="n">buffer</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">item</span><span class="p">)</span></span>
+<span class="num"><a href="#60">60</a></span><span></span>
+<span class="num"><a href="#61">61</a></span><span class="full not_run">            <span class="k">if</span> <span class="n">response</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span></span>
+<span class="num"><a href="#62">62</a></span><span class="full not_run">                <span class="k">break</span></span>
+<span class="num"><a href="#63">63</a></span><span></span>
+<span class="num"><a href="#64">64</a></span><span class="full not_run">        <span class="k">if</span> <span class="n">buffer</span><span class="p">:</span></span>
+<span class="num"><a href="#65">65</a></span><span class="full not_run">            <span class="n">app_iter</span> <span class="o">=</span> <span class="n">chain</span><span class="p">(</span><span class="n">buffer</span><span class="p">,</span> <span class="n">app_iter</span><span class="p">)</span></span>
+<span class="num"><a href="#66">66</a></span><span></span>
+<span class="num"><a href="#67">67</a></span><span class="full not_run">        <span class="k">if</span> <span class="n">close_func</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">app_iter</span> <span class="ow">is</span> <span class="ow">not</span> <span class="n">app_rv</span><span class="p">:</span></span>
+<span class="num"><a href="#68">68</a></span><span class="full not_run">            <span class="n">app_iter</span> <span class="o">=</span> <span class="n">ClosingIterator</span><span class="p">(</span><span class="n">app_iter</span><span class="p">,</span> <span class="n">close_func</span><span class="p">)</span></span>
+<span class="num"><a href="#69">69</a></span><span></span>
+<span class="num"><a href="#70">70</a></span><span class="full run">    <span class="n">status</span><span class="p">,</span> <span class="n">headers</span> <span class="o">=</span> <span class="n">response</span>  <span class="c1"># type: ignore[misc]</span></span>
+<span class="num"><a href="#71">71</a></span><span class="full run">    <span class="k">return</span> <span class="n">app_iter</span><span class="p">,</span> <span class="n">status</span><span class="p">,</span> <span class="n">Headers</span><span class="p">(</span><span class="n">headers</span><span class="p">)</span></span>
+            </pre>
+        </div>
+    </div>
+</body>
+</html>

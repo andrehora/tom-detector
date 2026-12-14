@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <title>__main__.BaseXYTestCase.test_b64encode_padded</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=emulateIE7" />
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>&#128270;</text></svg>">
+    <link rel="stylesheet" href="highlight.css" type="text/css">
+</head>
+<body class="pyfile">
+    <div id="source">
+        <div class="highlight">
+            <div id="header">
+                <div class="content">
+                    <h1>Test: __main__.BaseXYTestCase.test_b64encode_padded</h1>
+                    <span>Methods: 1, </span>
+                    <span>Paths: 2, </span>
+                    <span>Calls: 7</span>
+                    <p>
+                        <button title="base64.b64encode: path 1" onclick="location.hash = 'call-1'">1</button>
+                        <button title="base64.b64encode: path 2" onclick="location.hash = 'call-2'">2</button>
+                    </p>
+                    <div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">test_b64encode_padded</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">b64encode</span> <span class="o">=</span> <span class="n">base64</span><span class="o">.</span><span class="n">b64encode</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">b64encode</span><span class="p">(</span><span class="sa">b</span><span class="s1">''</span><span class="p">,</span> <span class="n">padded</span><span class="o">=</span><span class="kc">False</span><span class="p">),</span> <span class="sa">b</span><span class="s1">''</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">b64encode</span><span class="p">(</span><span class="sa">b</span><span class="s1">'a'</span><span class="p">,</span> <span class="n">padded</span><span class="o">=</span><span class="kc">False</span><span class="p">),</span> <span class="sa">b</span><span class="s1">'YQ'</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">b64encode</span><span class="p">(</span><span class="sa">b</span><span class="s1">'ab'</span><span class="p">,</span> <span class="n">padded</span><span class="o">=</span><span class="kc">False</span><span class="p">),</span> <span class="sa">b</span><span class="s1">'YWI'</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">b64encode</span><span class="p">(</span><span class="sa">b</span><span class="s1">'abc'</span><span class="p">,</span> <span class="n">padded</span><span class="o">=</span><span class="kc">False</span><span class="p">),</span> <span class="sa">b</span><span class="s1">'YWJj'</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">b64encode</span><span class="p">(</span><span class="sa">b</span><span class="s1">'</span><span class="se">\xfb</span><span class="s1">'</span><span class="p">,</span> <span class="n">padded</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">altchars</span><span class="o">=</span><span class="sa">b</span><span class="s1">'-_'</span><span class="p">),</span> <span class="sa">b</span><span class="s1">'-w'</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">b64encode</span><span class="p">(</span><span class="sa">b</span><span class="s1">'</span><span class="se">\xfb\xff</span><span class="s1">'</span><span class="p">,</span> <span class="n">padded</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">altchars</span><span class="o">=</span><span class="sa">b</span><span class="s1">'-_'</span><span class="p">),</span>
+                         <span class="sa">b</span><span class="s1">'-_8'</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">b64encode</span><span class="p">(</span><span class="sa">b</span><span class="s1">'</span><span class="se">\xfb\xff\xbf</span><span class="s1">'</span><span class="p">,</span> <span class="n">padded</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">altchars</span><span class="o">=</span><span class="sa">b</span><span class="s1">'-_'</span><span class="p">),</span>
+                         <span class="sa">b</span><span class="s1">'-_-_'</span><span class="p">)</span>
+        <span class="n">urlsafe_b64encode</span> <span class="o">=</span> <span class="n">base64</span><span class="o">.</span><span class="n">urlsafe_b64encode</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">urlsafe_b64encode</span><span class="p">(</span><span class="sa">b</span><span class="s1">''</span><span class="p">,</span> <span class="n">padded</span><span class="o">=</span><span class="kc">False</span><span class="p">),</span> <span class="sa">b</span><span class="s1">''</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">urlsafe_b64encode</span><span class="p">(</span><span class="sa">b</span><span class="s1">'</span><span class="se">\xfb</span><span class="s1">'</span><span class="p">,</span> <span class="n">padded</span><span class="o">=</span><span class="kc">False</span><span class="p">),</span> <span class="sa">b</span><span class="s1">'-w'</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">urlsafe_b64encode</span><span class="p">(</span><span class="sa">b</span><span class="s1">'</span><span class="se">\xfb\xff</span><span class="s1">'</span><span class="p">,</span> <span class="n">padded</span><span class="o">=</span><span class="kc">False</span><span class="p">),</span> <span class="sa">b</span><span class="s1">'-_8'</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">urlsafe_b64encode</span><span class="p">(</span><span class="sa">b</span><span class="s1">'</span><span class="se">\xfb\xff\xbf</span><span class="s1">'</span><span class="p">,</span> <span class="n">padded</span><span class="o">=</span><span class="kc">False</span><span class="p">),</span>
+                         <span class="sa">b</span><span class="s1">'-_-_'</span><span class="p">)</span>
+</pre></div>
+                    <span><a href="index.html">Home</a></span>
+                </div>
+            </div>
+            <hr>
+            <h3 id="call-1">base64.b64encode (4)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.93 (124/134)
+                </button>
+                <button>
+                    Path pos: 1 out of 3
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">b64encode</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">altchars</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">padded</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">wrapcol</span><span class="o">=</span><span class="mi">0</span><span class="p">):</span></span>
+<span class="num"><a href="#2">2</a></span><span><span class="w">    </span><span class="sd">"""Encode the bytes-like object s using Base64 and return a bytes object.</span></span>
+<span class="num"><a href="#3">3</a></span><span></span>
+<span class="num"><a href="#4">4</a></span><span><span class="sd">    Optional altchars should be a byte string of length 2 which specifies an</span></span>
+<span class="num"><a href="#5">5</a></span><span><span class="sd">    alternative alphabet for the '+' and '/' characters.  This allows an</span></span>
+<span class="num"><a href="#6">6</a></span><span><span class="sd">    application to e.g. generate url or filesystem safe Base64 strings.</span></span>
+<span class="num"><a href="#7">7</a></span><span></span>
+<span class="num"><a href="#8">8</a></span><span><span class="sd">    If padded is false, omit padding in the output.</span></span>
+<span class="num"><a href="#9">9</a></span><span></span>
+<span class="num"><a href="#10">10</a></span><span><span class="sd">    If wrapcol is non-zero, insert a newline (b'\\n') character after at most</span></span>
+<span class="num"><a href="#11">11</a></span><span><span class="sd">    every wrapcol characters.</span></span>
+<span class="num"><a href="#12">12</a></span><span><span class="sd">    """</span></span>
+<span class="num"><a href="#13">13</a></span><span class="full run">    <span class="k">if</span> <span class="n">altchars</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span></span>
+<span class="num"><a href="#14">14</a></span><span class="full not_run">        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">altchars</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">2</span><span class="p">:</span></span>
+<span class="num"><a href="#15">15</a></span><span class="full not_run">            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s1">'invalid altchars: </span><span class="si">{</span><span class="n">altchars</span><span class="si">!r}</span><span class="s1">'</span><span class="p">)</span></span>
+<span class="num"><a href="#16">16</a></span><span class="full not_run">        <span class="n">alphabet</span> <span class="o">=</span> <span class="n">binascii</span><span class="o">.</span><span class="n">BASE64_ALPHABET</span><span class="p">[:</span><span class="o">-</span><span class="mi">2</span><span class="p">]</span> <span class="o">+</span> <span class="n">altchars</span></span>
+<span class="num"><a href="#17">17</a></span><span class="full not_run">        <span class="k">return</span> <span class="n">binascii</span><span class="o">.</span><span class="n">b2a_base64</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">padded</span><span class="o">=</span><span class="n">padded</span><span class="p">,</span> <span class="n">wrapcol</span><span class="o">=</span><span class="n">wrapcol</span><span class="p">,</span> <span class="n">newline</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span></span>
+<span class="num"><a href="#18">18</a></span><span class="full not_run">                                   <span class="n">alphabet</span><span class="o">=</span><span class="n">alphabet</span><span class="p">)</span></span>
+<span class="num"><a href="#19">19</a></span><span class="full run">    <span class="k">return</span> <span class="n">binascii</span><span class="o">.</span><span class="n">b2a_base64</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">padded</span><span class="o">=</span><span class="n">padded</span><span class="p">,</span> <span class="n">wrapcol</span><span class="o">=</span><span class="n">wrapcol</span><span class="p">,</span> <span class="n">newline</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span></span>
+            </pre>
+            <hr>
+            <h3 id="call-2">base64.b64encode (3)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.07 (9/134)
+                </button>
+                <button>
+                    Path pos: 2 out of 3
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">b64encode</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">altchars</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">padded</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">wrapcol</span><span class="o">=</span><span class="mi">0</span><span class="p">):</span></span>
+<span class="num"><a href="#2">2</a></span><span><span class="w">    </span><span class="sd">"""Encode the bytes-like object s using Base64 and return a bytes object.</span></span>
+<span class="num"><a href="#3">3</a></span><span></span>
+<span class="num"><a href="#4">4</a></span><span><span class="sd">    Optional altchars should be a byte string of length 2 which specifies an</span></span>
+<span class="num"><a href="#5">5</a></span><span><span class="sd">    alternative alphabet for the '+' and '/' characters.  This allows an</span></span>
+<span class="num"><a href="#6">6</a></span><span><span class="sd">    application to e.g. generate url or filesystem safe Base64 strings.</span></span>
+<span class="num"><a href="#7">7</a></span><span></span>
+<span class="num"><a href="#8">8</a></span><span><span class="sd">    If padded is false, omit padding in the output.</span></span>
+<span class="num"><a href="#9">9</a></span><span></span>
+<span class="num"><a href="#10">10</a></span><span><span class="sd">    If wrapcol is non-zero, insert a newline (b'\\n') character after at most</span></span>
+<span class="num"><a href="#11">11</a></span><span><span class="sd">    every wrapcol characters.</span></span>
+<span class="num"><a href="#12">12</a></span><span><span class="sd">    """</span></span>
+<span class="num"><a href="#13">13</a></span><span class="full run">    <span class="k">if</span> <span class="n">altchars</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span></span>
+<span class="num"><a href="#14">14</a></span><span class="full run">        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">altchars</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">2</span><span class="p">:</span></span>
+<span class="num"><a href="#15">15</a></span><span class="full not_run">            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s1">'invalid altchars: </span><span class="si">{</span><span class="n">altchars</span><span class="si">!r}</span><span class="s1">'</span><span class="p">)</span></span>
+<span class="num"><a href="#16">16</a></span><span class="full run">        <span class="n">alphabet</span> <span class="o">=</span> <span class="n">binascii</span><span class="o">.</span><span class="n">BASE64_ALPHABET</span><span class="p">[:</span><span class="o">-</span><span class="mi">2</span><span class="p">]</span> <span class="o">+</span> <span class="n">altchars</span></span>
+<span class="num"><a href="#17">17</a></span><span class="full run">        <span class="k">return</span> <span class="n">binascii</span><span class="o">.</span><span class="n">b2a_base64</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">padded</span><span class="o">=</span><span class="n">padded</span><span class="p">,</span> <span class="n">wrapcol</span><span class="o">=</span><span class="n">wrapcol</span><span class="p">,</span> <span class="n">newline</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span></span>
+<span class="num"><a href="#18">18</a></span><span class="full run">                                   <span class="n">alphabet</span><span class="o">=</span><span class="n">alphabet</span><span class="p">)</span></span>
+<span class="num"><a href="#19">19</a></span><span class="full not_run">    <span class="k">return</span> <span class="n">binascii</span><span class="o">.</span><span class="n">b2a_base64</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">padded</span><span class="o">=</span><span class="n">padded</span><span class="p">,</span> <span class="n">wrapcol</span><span class="o">=</span><span class="n">wrapcol</span><span class="p">,</span> <span class="n">newline</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span></span>
+            </pre>
+        </div>
+    </div>
+</body>
+</html>

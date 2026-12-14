@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <title>test_lexnparse.TestTokenStream.test_simple</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=emulateIE7" />
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>&#128270;</text></svg>">
+    <link rel="stylesheet" href="highlight.css" type="text/css">
+</head>
+<body class="pyfile">
+    <div id="source">
+        <div class="highlight">
+            <div id="header">
+                <div class="content">
+                    <h1>Test: test_lexnparse.TestTokenStream.test_simple</h1>
+                    <span>Methods: 1, </span>
+                    <span>Paths: 2, </span>
+                    <span>Calls: 2</span>
+                    <p>
+                        <button title="jinja2.lexer.TokenStream.__next__: path 1" onclick="location.hash = 'call-1'">1</button>
+                        <button title="jinja2.lexer.TokenStream.__next__: path 2" onclick="location.hash = 'call-2'">2</button>
+                    </p>
+                    <div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">test_simple</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">env</span><span class="p">):</span>
+        <span class="n">ts</span> <span class="o">=</span> <span class="n">TokenStream</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">test_tokens</span><span class="p">,</span> <span class="s2">"foo"</span><span class="p">,</span> <span class="s2">"bar"</span><span class="p">)</span>
+        <span class="k">assert</span> <span class="n">ts</span><span class="o">.</span><span class="n">current</span><span class="o">.</span><span class="n">type</span> <span class="ow">is</span> <span class="n">TOKEN_BLOCK_BEGIN</span>
+        <span class="k">assert</span> <span class="nb">bool</span><span class="p">(</span><span class="n">ts</span><span class="p">)</span>
+        <span class="k">assert</span> <span class="ow">not</span> <span class="nb">bool</span><span class="p">(</span><span class="n">ts</span><span class="o">.</span><span class="n">eos</span><span class="p">)</span>
+        <span class="nb">next</span><span class="p">(</span><span class="n">ts</span><span class="p">)</span>
+        <span class="k">assert</span> <span class="n">ts</span><span class="o">.</span><span class="n">current</span><span class="o">.</span><span class="n">type</span> <span class="ow">is</span> <span class="n">TOKEN_BLOCK_END</span>
+        <span class="k">assert</span> <span class="nb">bool</span><span class="p">(</span><span class="n">ts</span><span class="p">)</span>
+        <span class="k">assert</span> <span class="ow">not</span> <span class="nb">bool</span><span class="p">(</span><span class="n">ts</span><span class="o">.</span><span class="n">eos</span><span class="p">)</span>
+        <span class="nb">next</span><span class="p">(</span><span class="n">ts</span><span class="p">)</span>
+        <span class="k">assert</span> <span class="n">ts</span><span class="o">.</span><span class="n">current</span><span class="o">.</span><span class="n">type</span> <span class="ow">is</span> <span class="n">TOKEN_EOF</span>
+        <span class="k">assert</span> <span class="ow">not</span> <span class="nb">bool</span><span class="p">(</span><span class="n">ts</span><span class="p">)</span>
+        <span class="k">assert</span> <span class="nb">bool</span><span class="p">(</span><span class="n">ts</span><span class="o">.</span><span class="n">eos</span><span class="p">)</span>
+</pre></div>
+                    <span><a href="index.html">Home</a></span>
+                </div>
+            </div>
+            <hr>
+            <h3 id="call-1">jinja2.lexer.TokenStream.__next__ (1)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.94 (23366/24727)
+                </button>
+                <button>
+                    Path pos: 1 out of 4
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="fm">__next__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Token</span><span class="p">:</span></span>
+<span class="num"><a href="#2">2</a></span><span><span class="w">        </span><span class="sd">"""Go one token ahead and return the old one.</span></span>
+<span class="num"><a href="#3">3</a></span><span></span>
+<span class="num"><a href="#4">4</a></span><span><span class="sd">        Use the built-in :func:`next` instead of calling this directly.</span></span>
+<span class="num"><a href="#5">5</a></span><span><span class="sd">        """</span></span>
+<span class="num"><a href="#6">6</a></span><span class="full run">        <span class="n">rv</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">current</span></span>
+<span class="num"><a href="#7">7</a></span><span></span>
+<span class="num"><a href="#8">8</a></span><span class="full run">        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_pushed</span><span class="p">:</span></span>
+<span class="num"><a href="#9">9</a></span><span class="full not_run">            <span class="bp">self</span><span class="o">.</span><span class="n">current</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_pushed</span><span class="o">.</span><span class="n">popleft</span><span class="p">()</span></span>
+<span class="num"><a href="#10">10</a></span><span class="full run">        <span class="k">elif</span> <span class="bp">self</span><span class="o">.</span><span class="n">current</span><span class="o">.</span><span class="n">type</span> <span class="ow">is</span> <span class="ow">not</span> <span class="n">TOKEN_EOF</span><span class="p">:</span></span>
+<span class="num"><a href="#11">11</a></span><span class="full run">            <span class="k">try</span><span class="p">:</span></span>
+<span class="num"><a href="#12">12</a></span><span class="full run">                <span class="bp">self</span><span class="o">.</span><span class="n">current</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_iter</span><span class="p">)</span></span>
+<span class="num"><a href="#13">13</a></span><span class="full not_run">            <span class="k">except</span> <span class="ne">StopIteration</span><span class="p">:</span></span>
+<span class="num"><a href="#14">14</a></span><span class="full not_run">                <span class="bp">self</span><span class="o">.</span><span class="n">close</span><span class="p">()</span></span>
+<span class="num"><a href="#15">15</a></span><span></span>
+<span class="num"><a href="#16">16</a></span><span class="full run">        <span class="k">return</span> <span class="n">rv</span></span>
+            </pre>
+            <hr>
+            <h3 id="call-2">jinja2.lexer.TokenStream.__next__ (1)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.05 (1164/24727)
+                </button>
+                <button>
+                    Path pos: 2 out of 4
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="fm">__next__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Token</span><span class="p">:</span></span>
+<span class="num"><a href="#2">2</a></span><span><span class="w">        </span><span class="sd">"""Go one token ahead and return the old one.</span></span>
+<span class="num"><a href="#3">3</a></span><span></span>
+<span class="num"><a href="#4">4</a></span><span><span class="sd">        Use the built-in :func:`next` instead of calling this directly.</span></span>
+<span class="num"><a href="#5">5</a></span><span><span class="sd">        """</span></span>
+<span class="num"><a href="#6">6</a></span><span class="full run">        <span class="n">rv</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">current</span></span>
+<span class="num"><a href="#7">7</a></span><span></span>
+<span class="num"><a href="#8">8</a></span><span class="full run">        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_pushed</span><span class="p">:</span></span>
+<span class="num"><a href="#9">9</a></span><span class="full not_run">            <span class="bp">self</span><span class="o">.</span><span class="n">current</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_pushed</span><span class="o">.</span><span class="n">popleft</span><span class="p">()</span></span>
+<span class="num"><a href="#10">10</a></span><span class="full run">        <span class="k">elif</span> <span class="bp">self</span><span class="o">.</span><span class="n">current</span><span class="o">.</span><span class="n">type</span> <span class="ow">is</span> <span class="ow">not</span> <span class="n">TOKEN_EOF</span><span class="p">:</span></span>
+<span class="num"><a href="#11">11</a></span><span class="full run">            <span class="k">try</span><span class="p">:</span></span>
+<span class="num"><a href="#12">12</a></span><span class="full run">                <span class="bp">self</span><span class="o">.</span><span class="n">current</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_iter</span><span class="p">)</span></span>
+<span class="num"><a href="#13">13</a></span><span class="full run">            <span class="k">except</span> <span class="ne">StopIteration</span><span class="p">:</span></span>
+<span class="num"><a href="#14">14</a></span><span class="full run">                <span class="bp">self</span><span class="o">.</span><span class="n">close</span><span class="p">()</span></span>
+<span class="num"><a href="#15">15</a></span><span></span>
+<span class="num"><a href="#16">16</a></span><span class="full run">        <span class="k">return</span> <span class="n">rv</span></span>
+            </pre>
+        </div>
+    </div>
+</body>
+</html>

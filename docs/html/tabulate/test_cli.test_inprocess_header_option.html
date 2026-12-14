@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <title>test_cli.test_inprocess_header_option</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=emulateIE7" />
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>&#128270;</text></svg>">
+    <link rel="stylesheet" href="highlight.css" type="text/css">
+</head>
+<body class="pyfile">
+    <div id="source">
+        <div class="highlight">
+            <div id="header">
+                <div class="content">
+                    <h1>Test: test_cli.test_inprocess_header_option</h1>
+                    <span>Methods: 1, </span>
+                    <span>Paths: 2, </span>
+                    <span>Calls: 3</span>
+                    <p>
+                        <button title="tabulate.cli._main: path 1" onclick="location.hash = 'call-1'">1</button>
+                        <button title="tabulate.cli._main: path 2" onclick="location.hash = 'call-2'">2</button>
+                    </p>
+                    <div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">test_inprocess_header_option</span><span class="p">():</span>
+<span class="w">    </span><span class="sd">"""In-process: -1 / --header / --headers firstrow"""</span>
+    <span class="k">for</span> <span class="n">args</span> <span class="ow">in</span> <span class="p">[[</span><span class="s2">"-1"</span><span class="p">],</span> <span class="p">[</span><span class="s2">"--header"</span><span class="p">],</span> <span class="p">[</span><span class="s2">"--headers"</span><span class="p">,</span> <span class="s2">"firstrow"</span><span class="p">]]:</span>
+        <span class="n">out</span> <span class="o">=</span> <span class="n">run_main_in_process</span><span class="p">(</span><span class="n">args</span><span class="p">,</span> <span class="n">input_text</span><span class="o">=</span><span class="n">sample_input</span><span class="p">(</span><span class="n">with_headers</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
+        <span class="n">assert_equal</span><span class="p">(</span><span class="n">out</span><span class="o">.</span><span class="n">splitlines</span><span class="p">(),</span> <span class="n">SAMPLE_SIMPLE_FORMAT_WITH_HEADERS</span><span class="o">.</span><span class="n">splitlines</span><span class="p">())</span>
+</pre></div>
+                    <span><a href="index.html">Home</a></span>
+                </div>
+            </div>
+            <hr>
+            <h3 id="call-1">tabulate.cli._main (2)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.08 (2/26)
+                </button>
+                <button>
+                    Path pos: 1 out of 20
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">_main</span><span class="p">():</span></span>
+<span class="num"><a href="#2">2</a></span><span><span class="w">    </span><span class="sd">"""\</span></span>
+<span class="num"><a href="#3">3</a></span><span><span class="sd">    Usage: tabulate [options] [FILE ...]</span></span>
+<span class="num"><a href="#4">4</a></span><span></span>
+<span class="num"><a href="#5">5</a></span><span><span class="sd">    Pretty-print tabular data. Use Python module for more features.</span></span>
+<span class="num"><a href="#6">6</a></span><span></span>
+<span class="num"><a href="#7">7</a></span><span><span class="sd">    FILE                      a filename of the file with tabular data;</span></span>
+<span class="num"><a href="#8">8</a></span><span><span class="sd">                              if "-" or missing, read data from stdin.</span></span>
+<span class="num"><a href="#9">9</a></span><span></span>
+<span class="num"><a href="#10">10</a></span><span><span class="sd">    Options:</span></span>
+<span class="num"><a href="#11">11</a></span><span></span>
+<span class="num"><a href="#12">12</a></span><span><span class="sd">    -h, --help                show this message</span></span>
+<span class="num"><a href="#13">13</a></span><span></span>
+<span class="num"><a href="#14">14</a></span><span><span class="sd">    INPUT:</span></span>
+<span class="num"><a href="#15">15</a></span><span><span class="sd">    -r, --read FILEFORMAT     parse input FILEs as:</span></span>
+<span class="num"><a href="#16">16</a></span><span><span class="sd">                              rsv (REGEXP-separated values, default),</span></span>
+<span class="num"><a href="#17">17</a></span><span><span class="sd">                              csv (comma-separated valued, Excel dialect),</span></span>
+<span class="num"><a href="#18">18</a></span><span><span class="sd">                              jsonl (one JSON object per line)</span></span>
+<span class="num"><a href="#19">19</a></span><span><span class="sd">    -s REGEXP, --sep REGEXP   column separator for rsv data (default: whitespace)</span></span>
+<span class="num"><a href="#20">20</a></span><span></span>
+<span class="num"><a href="#21">21</a></span><span><span class="sd">    FORMAT:</span></span>
+<span class="num"><a href="#22">22</a></span><span><span class="sd">    --headers HEADERS         HEADERS can be one of:</span></span>
+<span class="num"><a href="#23">23</a></span><span><span class="sd">                              "firstrow" (for csv and rsv data),</span></span>
+<span class="num"><a href="#24">24</a></span><span><span class="sd">                              "keys" (for jsonl data),</span></span>
+<span class="num"><a href="#25">25</a></span><span><span class="sd">                              "HEADER1,HEADER2,..." (for csv and rsv data),</span></span>
+<span class="num"><a href="#26">26</a></span><span><span class="sd">                              "KEY1:HEADER1,KEY2:HEADER2,..." (for jsonl data)</span></span>
+<span class="num"><a href="#27">27</a></span><span><span class="sd">    -1                        use the first row of input data as a table header</span></span>
+<span class="num"><a href="#28">28</a></span><span><span class="sd">                              (the same as --headers firstrow)</span></span>
+<span class="num"><a href="#29">29</a></span><span><span class="sd">    -F FPFMT, --float FPFMT   floating point number format (default: g)</span></span>
+<span class="num"><a href="#30">30</a></span><span><span class="sd">    -I INTFMT, --int INTFMT   integer point number format (default: "")</span></span>
+<span class="num"><a href="#31">31</a></span><span><span class="sd">    -f FMT, --format FMT      set output table format (default: simple)</span></span>
+<span class="num"><a href="#32">32</a></span><span></span>
+<span class="num"><a href="#33">33</a></span><span><span class="sd">    Supported output formats: asciidoc, colon_grid, double_grid, double_outline,</span></span>
+<span class="num"><a href="#34">34</a></span><span><span class="sd">    fancy_grid, fancy_outline, github, grid, heavy_grid, heavy_outline, html, jira,</span></span>
+<span class="num"><a href="#35">35</a></span><span><span class="sd">    latex, latex_booktabs, latex_longtable, latex_raw, mediawiki, mixed_grid, mixed_outline,</span></span>
+<span class="num"><a href="#36">36</a></span><span><span class="sd">    moinmoin, orgtbl, outline, pipe, plain, presto, pretty, psql, rounded_grid,</span></span>
+<span class="num"><a href="#37">37</a></span><span><span class="sd">    rounded_outline, rst, simple, simple_grid, simple_outline, textile, tsv, unsafehtml.</span></span>
+<span class="num"><a href="#38">38</a></span><span></span>
+<span class="num"><a href="#39">39</a></span><span><span class="sd">    OUTPUT:</span></span>
+<span class="num"><a href="#40">40</a></span><span><span class="sd">    -o FILE, --output FILE    print table to FILE (default: stdout)</span></span>
+<span class="num"><a href="#41">41</a></span><span></span>
+<span class="num"><a href="#42">42</a></span><span><span class="sd">    """</span></span>
+<span class="num"><a href="#43">43</a></span><span class="full run">    <span class="kn">import</span><span class="w"> </span><span class="nn">getopt</span></span>
+<span class="num"><a href="#44">44</a></span><span></span>
+<span class="num"><a href="#45">45</a></span><span class="full run">    <span class="n">usage</span> <span class="o">=</span> <span class="n">textwrap</span><span class="o">.</span><span class="n">dedent</span><span class="p">(</span><span class="n">_main</span><span class="o">.</span><span class="vm">__doc__</span><span class="p">)</span></span>
+<span class="num"><a href="#46">46</a></span><span class="full run">    <span class="k">try</span><span class="p">:</span></span>
+<span class="num"><a href="#47">47</a></span><span class="full run">        <span class="n">opts</span><span class="p">,</span> <span class="n">args</span> <span class="o">=</span> <span class="n">getopt</span><span class="o">.</span><span class="n">getopt</span><span class="p">(</span></span>
+<span class="num"><a href="#48">48</a></span><span class="full run">            <span class="n">sys</span><span class="o">.</span><span class="n">argv</span><span class="p">[</span><span class="mi">1</span><span class="p">:],</span></span>
+<span class="num"><a href="#49">49</a></span><span class="full run">            <span class="s2">"h1H:r:o:s:F:I:f:"</span><span class="p">,</span></span>
+<span class="num"><a href="#50">50</a></span><span class="full run">            <span class="p">[</span></span>
+<span class="num"><a href="#51">51</a></span><span>                <span class="s2">"help"</span><span class="p">,</span></span>
+<span class="num"><a href="#52">52</a></span><span>                <span class="s2">"header"</span><span class="p">,</span>  <span class="c1"># deprecated in CLI &gt; 0.10</span></span>
+<span class="num"><a href="#53">53</a></span><span>                <span class="s2">"headers="</span><span class="p">,</span>  <span class="c1"># CLI &gt; 0.10</span></span>
+<span class="num"><a href="#54">54</a></span><span>                <span class="s2">"read="</span><span class="p">,</span>  <span class="c1"># CLI &gt; 0.10</span></span>
+<span class="num"><a href="#55">55</a></span><span>                <span class="s2">"output="</span><span class="p">,</span></span>
+<span class="num"><a href="#56">56</a></span><span>                <span class="s2">"sep="</span><span class="p">,</span></span>
+<span class="num"><a href="#57">57</a></span><span>                <span class="s2">"float="</span><span class="p">,</span></span>
+<span class="num"><a href="#58">58</a></span><span>                <span class="s2">"int="</span><span class="p">,</span></span>
+<span class="num"><a href="#59">59</a></span><span>                <span class="s2">"colalign="</span><span class="p">,</span></span>
+<span class="num"><a href="#60">60</a></span><span>                <span class="s2">"format="</span><span class="p">,</span></span>
+<span class="num"><a href="#61">61</a></span><span>            <span class="p">],</span></span>
+<span class="num"><a href="#62">62</a></span><span>        <span class="p">)</span></span>
+<span class="num"><a href="#63">63</a></span><span class="full not_run">    <span class="k">except</span> <span class="n">getopt</span><span class="o">.</span><span class="n">GetoptError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span></span>
+<span class="num"><a href="#64">64</a></span><span class="full not_run">        <span class="nb">print</span><span class="p">(</span><span class="n">e</span><span class="p">,</span> <span class="n">file</span><span class="o">=</span><span class="n">sys</span><span class="o">.</span><span class="n">stderr</span><span class="p">)</span></span>
+<span class="num"><a href="#65">65</a></span><span class="full not_run">        <span class="nb">print</span><span class="p">(</span><span class="n">usage</span><span class="p">)</span></span>
+<span class="num"><a href="#66">66</a></span><span class="full not_run">        <span class="n">sys</span><span class="o">.</span><span class="n">exit</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span></span>
+<span class="num"><a href="#67">67</a></span><span class="full run">    <span class="n">headers</span> <span class="o">=</span> <span class="p">[]</span></span>
+<span class="num"><a href="#68">68</a></span><span class="full run">    <span class="n">floatfmt</span> <span class="o">=</span> <span class="n">_DEFAULT_FLOATFMT</span></span>
+<span class="num"><a href="#69">69</a></span><span class="full run">    <span class="n">intfmt</span> <span class="o">=</span> <span class="n">_DEFAULT_INTFMT</span></span>
+<span class="num"><a href="#70">70</a></span><span class="full run">    <span class="n">colalign</span> <span class="o">=</span> <span class="kc">None</span></span>
+<span class="num"><a href="#71">71</a></span><span class="full run">    <span class="n">tablefmt</span> <span class="o">=</span> <span class="s2">"simple"</span></span>
+<span class="num"><a href="#72">72</a></span><span class="full run">    <span class="n">fileformat</span> <span class="o">=</span> <span class="s2">"rsv"</span></span>
+<span class="num"><a href="#73">73</a></span><span class="full run">    <span class="n">sep</span> <span class="o">=</span> <span class="sa">r</span><span class="s2">"\s+"</span></span>
+<span class="num"><a href="#74">74</a></span><span class="full run">    <span class="n">outfile</span> <span class="o">=</span> <span class="s2">"-"</span></span>
+<span class="num"><a href="#75">75</a></span><span class="full run">    <span class="n">special_headers_values</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"firstrow"</span><span class="p">,</span> <span class="s2">"keys"</span><span class="p">]</span></span>
+<span class="num"><a href="#76">76</a></span><span class="full run">    <span class="k">for</span> <span class="n">opt</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">opts</span><span class="p">:</span></span>
+<span class="num"><a href="#77">77</a></span><span class="full run">        <span class="k">if</span> <span class="n">opt</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"-1"</span><span class="p">,</span> <span class="s2">"--header"</span><span class="p">]:</span></span>
+<span class="num"><a href="#78">78</a></span><span>            <span class="c1"># "header" option is for backwards compatibility with CLI &lt;= 0.10</span></span>
+<span class="num"><a href="#79">79</a></span><span>            <span class="c1"># CLI &gt;= 0.11 should user --headers</span></span>
+<span class="num"><a href="#80">80</a></span><span class="full run">            <span class="n">headers</span> <span class="o">=</span> <span class="s2">"firstrow"</span></span>
+<span class="num"><a href="#81">81</a></span><span class="full run">        <span class="k">if</span> <span class="n">opt</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"-H"</span><span class="p">,</span> <span class="s2">"--headers"</span><span class="p">]:</span></span>
+<span class="num"><a href="#82">82</a></span><span class="full not_run">            <span class="k">if</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">special_headers_values</span><span class="p">:</span></span>
+<span class="num"><a href="#83">83</a></span><span class="full not_run">                <span class="n">headers</span> <span class="o">=</span> <span class="n">value</span></span>
+<span class="num"><a href="#84">84</a></span><span>            <span class="k">else</span><span class="p">:</span></span>
+<span class="num"><a href="#85">85</a></span><span class="full not_run">                <span class="n">headers</span> <span class="o">=</span> <span class="n">value</span>  <span class="c1"># may need to be processed</span></span>
+<span class="num"><a href="#86">86</a></span><span class="full run">        <span class="k">elif</span> <span class="n">opt</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"-o"</span><span class="p">,</span> <span class="s2">"--output"</span><span class="p">]:</span></span>
+<span class="num"><a href="#87">87</a></span><span class="full not_run">            <span class="n">outfile</span> <span class="o">=</span> <span class="n">value</span></span>
+<span class="num"><a href="#88">88</a></span><span class="full run">        <span class="k">elif</span> <span class="n">opt</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"-F"</span><span class="p">,</span> <span class="s2">"--float"</span><span class="p">]:</span></span>
+<span class="num"><a href="#89">89</a></span><span class="full not_run">            <span class="n">floatfmt</span> <span class="o">=</span> <span class="n">value</span></span>
+<span class="num"><a href="#90">90</a></span><span class="full run">        <span class="k">elif</span> <span class="n">opt</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"-I"</span><span class="p">,</span> <span class="s2">"--int"</span><span class="p">]:</span></span>
+<span class="num"><a href="#91">91</a></span><span class="full not_run">            <span class="n">intfmt</span> <span class="o">=</span> <span class="n">value</span></span>
+<span class="num"><a href="#92">92</a></span><span class="full run">        <span class="k">elif</span> <span class="n">opt</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"-C"</span><span class="p">,</span> <span class="s2">"--colalign"</span><span class="p">]:</span></span>
+<span class="num"><a href="#93">93</a></span><span class="full not_run">            <span class="n">colalign</span> <span class="o">=</span> <span class="n">value</span><span class="o">.</span><span class="n">split</span><span class="p">()</span></span>
+<span class="num"><a href="#94">94</a></span><span class="full run">        <span class="k">elif</span> <span class="n">opt</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"-r"</span><span class="p">,</span> <span class="s2">"--read"</span><span class="p">]:</span></span>
+<span class="num"><a href="#95">95</a></span><span class="full not_run">            <span class="n">fileformat</span> <span class="o">=</span> <span class="n">value</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span></span>
+<span class="num"><a href="#96">96</a></span><span class="full run">        <span class="k">elif</span> <span class="n">opt</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"-f"</span><span class="p">,</span> <span class="s2">"--format"</span><span class="p">]:</span></span>
+<span class="num"><a href="#97">97</a></span><span class="full not_run">            <span class="k">if</span> <span class="n">value</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">tabulate_formats</span><span class="p">:</span></span>
+<span class="num"><a href="#98">98</a></span><span class="full not_run">                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">value</span><span class="si">}</span><span class="s2"> is not a supported output format"</span><span class="p">,</span> <span class="n">file</span><span class="o">=</span><span class="n">sys</span><span class="o">.</span><span class="n">stderr</span><span class="p">)</span></span>
+<span class="num"><a href="#99">99</a></span><span class="full not_run">                <span class="nb">print</span><span class="p">(</span><span class="n">usage</span><span class="p">)</span></span>
+<span class="num"><a href="#100">100</a></span><span class="full not_run">                <span class="n">sys</span><span class="o">.</span><span class="n">exit</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span></span>
+<span class="num"><a href="#101">101</a></span><span class="full not_run">            <span class="n">tablefmt</span> <span class="o">=</span> <span class="n">value</span></span>
+<span class="num"><a href="#102">102</a></span><span class="full run">        <span class="k">elif</span> <span class="n">opt</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"-s"</span><span class="p">,</span> <span class="s2">"--sep"</span><span class="p">]:</span></span>
+<span class="num"><a href="#103">103</a></span><span class="full not_run">            <span class="n">sep</span> <span class="o">=</span> <span class="n">value</span></span>
+<span class="num"><a href="#104">104</a></span><span class="full run">        <span class="k">elif</span> <span class="n">opt</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"-h"</span><span class="p">,</span> <span class="s2">"--help"</span><span class="p">]:</span></span>
+<span class="num"><a href="#105">105</a></span><span class="full not_run">            <span class="nb">print</span><span class="p">(</span><span class="n">usage</span><span class="p">)</span></span>
+<span class="num"><a href="#106">106</a></span><span class="full not_run">            <span class="n">sys</span><span class="o">.</span><span class="n">exit</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span></span>
+<span class="num"><a href="#107">107</a></span><span>    <span class="c1"># choose a reader and parse headers option</span></span>
+<span class="num"><a href="#108">108</a></span><span class="full run">    <span class="k">if</span> <span class="n">fileformat</span> <span class="o">==</span> <span class="s2">"rsv"</span><span class="p">:</span></span>
+<span class="num"><a href="#109">109</a></span><span class="full run">        <span class="n">reader</span> <span class="o">=</span> <span class="n">partial</span><span class="p">(</span><span class="n">_read_rsv_file</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="n">sep</span><span class="p">)</span></span>
+<span class="num"><a href="#110">110</a></span><span class="full run">        <span class="k">if</span> <span class="nb">type</span><span class="p">(</span><span class="n">headers</span><span class="p">)</span> <span class="ow">is</span> <span class="nb">str</span> <span class="ow">and</span> <span class="n">headers</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">special_headers_values</span><span class="p">:</span></span>
+<span class="num"><a href="#111">111</a></span><span>            <span class="c1"># parse as CSV values</span></span>
+<span class="num"><a href="#112">112</a></span><span class="full not_run">            <span class="n">headers</span> <span class="o">=</span> <span class="n">headers</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">","</span><span class="p">)</span></span>
+<span class="num"><a href="#113">113</a></span><span class="full not_run">    <span class="k">elif</span> <span class="n">fileformat</span> <span class="o">==</span> <span class="s2">"csv"</span><span class="p">:</span></span>
+<span class="num"><a href="#114">114</a></span><span class="full not_run">        <span class="n">reader</span> <span class="o">=</span> <span class="n">_read_csv_file</span></span>
+<span class="num"><a href="#115">115</a></span><span class="full not_run">        <span class="k">if</span> <span class="nb">type</span><span class="p">(</span><span class="n">headers</span><span class="p">)</span> <span class="ow">is</span> <span class="nb">str</span> <span class="ow">and</span> <span class="n">headers</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">special_headers_values</span><span class="p">:</span></span>
+<span class="num"><a href="#116">116</a></span><span>            <span class="c1"># parse as CSV values</span></span>
+<span class="num"><a href="#117">117</a></span><span class="full not_run">            <span class="n">headers</span> <span class="o">=</span> <span class="n">headers</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">","</span><span class="p">)</span></span>
+<span class="num"><a href="#118">118</a></span><span class="full not_run">    <span class="k">elif</span> <span class="n">fileformat</span> <span class="o">==</span> <span class="s2">"jsonl"</span><span class="p">:</span></span>
+<span class="num"><a href="#119">119</a></span><span class="full not_run">        <span class="n">reader</span> <span class="o">=</span> <span class="n">_read_jsonl_file</span></span>
+<span class="num"><a href="#120">120</a></span><span class="full not_run">        <span class="k">if</span> <span class="ow">not</span> <span class="n">headers</span><span class="p">:</span></span>
+<span class="num"><a href="#121">121</a></span><span class="full not_run">            <span class="n">headers</span> <span class="o">=</span> <span class="s2">"keys"</span>  <span class="c1"># reasonable default</span></span>
+<span class="num"><a href="#122">122</a></span><span class="full not_run">        <span class="k">if</span> <span class="nb">type</span><span class="p">(</span><span class="n">headers</span><span class="p">)</span> <span class="ow">is</span> <span class="nb">str</span> <span class="ow">and</span> <span class="n">headers</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">special_headers_values</span><span class="p">:</span></span>
+<span class="num"><a href="#123">123</a></span><span>            <span class="c1"># "," and ":" in header titles are not supported in CLI</span></span>
+<span class="num"><a href="#124">124</a></span><span class="full not_run">            <span class="k">try</span><span class="p">:</span></span>
+<span class="num"><a href="#125">125</a></span><span class="full not_run">                <span class="n">headers2</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="nb">tuple</span><span class="p">(</span><span class="n">hh</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">":"</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span> <span class="k">for</span> <span class="n">hh</span> <span class="ow">in</span> <span class="n">headers</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">","</span><span class="p">))</span></span>
+<span class="num"><a href="#126">126</a></span><span class="full not_run">            <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span></span>
+<span class="num"><a href="#127">127</a></span><span class="full not_run">                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"cannot parse headers parameter: </span><span class="si">{</span><span class="n">headers</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">file</span><span class="o">=</span><span class="n">sys</span><span class="o">.</span><span class="n">stderr</span><span class="p">)</span></span>
+<span class="num"><a href="#128">128</a></span><span class="full not_run">                <span class="n">headers2</span> <span class="o">=</span> <span class="p">[]</span></span>
+<span class="num"><a href="#129">129</a></span><span class="full not_run">            <span class="n">headers</span> <span class="o">=</span> <span class="n">headers2</span></span>
+<span class="num"><a href="#130">130</a></span><span>    <span class="k">else</span><span class="p">:</span></span>
+<span class="num"><a href="#131">131</a></span><span class="full not_run">        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">fileformat</span><span class="si">}</span><span class="s2"> is not a supported file format"</span><span class="p">)</span></span>
+<span class="num"><a href="#132">132</a></span><span class="full not_run">        <span class="n">sys</span><span class="o">.</span><span class="n">exit</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span></span>
+<span class="num"><a href="#133">133</a></span><span>    <span class="c1"># format all input files</span></span>
+<span class="num"><a href="#134">134</a></span><span class="full run">    <span class="n">files</span> <span class="o">=</span> <span class="p">[</span><span class="n">sys</span><span class="o">.</span><span class="n">stdin</span><span class="p">]</span> <span class="k">if</span> <span class="ow">not</span> <span class="n">args</span> <span class="k">else</span> <span class="n">args</span></span>
+<span class="num"><a href="#135">135</a></span><span class="full run">    <span class="k">with</span> <span class="n">sys</span><span class="o">.</span><span class="n">stdout</span> <span class="k">if</span> <span class="n">outfile</span> <span class="o">==</span> <span class="s2">"-"</span> <span class="k">else</span> <span class="nb">open</span><span class="p">(</span><span class="n">outfile</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">)</span> <span class="k">as</span> <span class="n">out</span><span class="p">:</span></span>
+<span class="num"><a href="#136">136</a></span><span class="full run">        <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">files</span><span class="p">:</span></span>
+<span class="num"><a href="#137">137</a></span><span class="full run">            <span class="k">if</span> <span class="n">f</span> <span class="o">==</span> <span class="s2">"-"</span><span class="p">:</span></span>
+<span class="num"><a href="#138">138</a></span><span class="full not_run">                <span class="n">f</span> <span class="o">=</span> <span class="n">sys</span><span class="o">.</span><span class="n">stdin</span></span>
+<span class="num"><a href="#139">139</a></span><span class="full run">            <span class="n">_open_and_pprint_file</span><span class="p">(</span></span>
+<span class="num"><a href="#140">140</a></span><span class="full run">                <span class="n">reader</span><span class="p">,</span></span>
+<span class="num"><a href="#141">141</a></span><span class="full run">                <span class="n">f</span><span class="p">,</span></span>
+<span class="num"><a href="#142">142</a></span><span class="full run">                <span class="n">headers</span><span class="o">=</span><span class="n">headers</span><span class="p">,</span></span>
+<span class="num"><a href="#143">143</a></span><span class="full run">                <span class="n">tablefmt</span><span class="o">=</span><span class="n">tablefmt</span><span class="p">,</span></span>
+<span class="num"><a href="#144">144</a></span><span class="full run">                <span class="n">floatfmt</span><span class="o">=</span><span class="n">floatfmt</span><span class="p">,</span></span>
+<span class="num"><a href="#145">145</a></span><span class="full run">                <span class="n">intfmt</span><span class="o">=</span><span class="n">intfmt</span><span class="p">,</span></span>
+<span class="num"><a href="#146">146</a></span><span class="full run">                <span class="n">file</span><span class="o">=</span><span class="n">out</span><span class="p">,</span></span>
+<span class="num"><a href="#147">147</a></span><span class="full run">                <span class="n">colalign</span><span class="o">=</span><span class="n">colalign</span><span class="p">,</span></span>
+<span class="num"><a href="#148">148</a></span><span>            <span class="p">)</span></span>
+            </pre>
+            <hr>
+            <h3 id="call-2">tabulate.cli._main (1)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.04 (1/26)
+                </button>
+                <button>
+                    Path pos: 2 out of 20
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">_main</span><span class="p">():</span></span>
+<span class="num"><a href="#2">2</a></span><span><span class="w">    </span><span class="sd">"""\</span></span>
+<span class="num"><a href="#3">3</a></span><span><span class="sd">    Usage: tabulate [options] [FILE ...]</span></span>
+<span class="num"><a href="#4">4</a></span><span></span>
+<span class="num"><a href="#5">5</a></span><span><span class="sd">    Pretty-print tabular data. Use Python module for more features.</span></span>
+<span class="num"><a href="#6">6</a></span><span></span>
+<span class="num"><a href="#7">7</a></span><span><span class="sd">    FILE                      a filename of the file with tabular data;</span></span>
+<span class="num"><a href="#8">8</a></span><span><span class="sd">                              if "-" or missing, read data from stdin.</span></span>
+<span class="num"><a href="#9">9</a></span><span></span>
+<span class="num"><a href="#10">10</a></span><span><span class="sd">    Options:</span></span>
+<span class="num"><a href="#11">11</a></span><span></span>
+<span class="num"><a href="#12">12</a></span><span><span class="sd">    -h, --help                show this message</span></span>
+<span class="num"><a href="#13">13</a></span><span></span>
+<span class="num"><a href="#14">14</a></span><span><span class="sd">    INPUT:</span></span>
+<span class="num"><a href="#15">15</a></span><span><span class="sd">    -r, --read FILEFORMAT     parse input FILEs as:</span></span>
+<span class="num"><a href="#16">16</a></span><span><span class="sd">                              rsv (REGEXP-separated values, default),</span></span>
+<span class="num"><a href="#17">17</a></span><span><span class="sd">                              csv (comma-separated valued, Excel dialect),</span></span>
+<span class="num"><a href="#18">18</a></span><span><span class="sd">                              jsonl (one JSON object per line)</span></span>
+<span class="num"><a href="#19">19</a></span><span><span class="sd">    -s REGEXP, --sep REGEXP   column separator for rsv data (default: whitespace)</span></span>
+<span class="num"><a href="#20">20</a></span><span></span>
+<span class="num"><a href="#21">21</a></span><span><span class="sd">    FORMAT:</span></span>
+<span class="num"><a href="#22">22</a></span><span><span class="sd">    --headers HEADERS         HEADERS can be one of:</span></span>
+<span class="num"><a href="#23">23</a></span><span><span class="sd">                              "firstrow" (for csv and rsv data),</span></span>
+<span class="num"><a href="#24">24</a></span><span><span class="sd">                              "keys" (for jsonl data),</span></span>
+<span class="num"><a href="#25">25</a></span><span><span class="sd">                              "HEADER1,HEADER2,..." (for csv and rsv data),</span></span>
+<span class="num"><a href="#26">26</a></span><span><span class="sd">                              "KEY1:HEADER1,KEY2:HEADER2,..." (for jsonl data)</span></span>
+<span class="num"><a href="#27">27</a></span><span><span class="sd">    -1                        use the first row of input data as a table header</span></span>
+<span class="num"><a href="#28">28</a></span><span><span class="sd">                              (the same as --headers firstrow)</span></span>
+<span class="num"><a href="#29">29</a></span><span><span class="sd">    -F FPFMT, --float FPFMT   floating point number format (default: g)</span></span>
+<span class="num"><a href="#30">30</a></span><span><span class="sd">    -I INTFMT, --int INTFMT   integer point number format (default: "")</span></span>
+<span class="num"><a href="#31">31</a></span><span><span class="sd">    -f FMT, --format FMT      set output table format (default: simple)</span></span>
+<span class="num"><a href="#32">32</a></span><span></span>
+<span class="num"><a href="#33">33</a></span><span><span class="sd">    Supported output formats: asciidoc, colon_grid, double_grid, double_outline,</span></span>
+<span class="num"><a href="#34">34</a></span><span><span class="sd">    fancy_grid, fancy_outline, github, grid, heavy_grid, heavy_outline, html, jira,</span></span>
+<span class="num"><a href="#35">35</a></span><span><span class="sd">    latex, latex_booktabs, latex_longtable, latex_raw, mediawiki, mixed_grid, mixed_outline,</span></span>
+<span class="num"><a href="#36">36</a></span><span><span class="sd">    moinmoin, orgtbl, outline, pipe, plain, presto, pretty, psql, rounded_grid,</span></span>
+<span class="num"><a href="#37">37</a></span><span><span class="sd">    rounded_outline, rst, simple, simple_grid, simple_outline, textile, tsv, unsafehtml.</span></span>
+<span class="num"><a href="#38">38</a></span><span></span>
+<span class="num"><a href="#39">39</a></span><span><span class="sd">    OUTPUT:</span></span>
+<span class="num"><a href="#40">40</a></span><span><span class="sd">    -o FILE, --output FILE    print table to FILE (default: stdout)</span></span>
+<span class="num"><a href="#41">41</a></span><span></span>
+<span class="num"><a href="#42">42</a></span><span><span class="sd">    """</span></span>
+<span class="num"><a href="#43">43</a></span><span class="full run">    <span class="kn">import</span><span class="w"> </span><span class="nn">getopt</span></span>
+<span class="num"><a href="#44">44</a></span><span></span>
+<span class="num"><a href="#45">45</a></span><span class="full run">    <span class="n">usage</span> <span class="o">=</span> <span class="n">textwrap</span><span class="o">.</span><span class="n">dedent</span><span class="p">(</span><span class="n">_main</span><span class="o">.</span><span class="vm">__doc__</span><span class="p">)</span></span>
+<span class="num"><a href="#46">46</a></span><span class="full run">    <span class="k">try</span><span class="p">:</span></span>
+<span class="num"><a href="#47">47</a></span><span class="full run">        <span class="n">opts</span><span class="p">,</span> <span class="n">args</span> <span class="o">=</span> <span class="n">getopt</span><span class="o">.</span><span class="n">getopt</span><span class="p">(</span></span>
+<span class="num"><a href="#48">48</a></span><span class="full run">            <span class="n">sys</span><span class="o">.</span><span class="n">argv</span><span class="p">[</span><span class="mi">1</span><span class="p">:],</span></span>
+<span class="num"><a href="#49">49</a></span><span class="full run">            <span class="s2">"h1H:r:o:s:F:I:f:"</span><span class="p">,</span></span>
+<span class="num"><a href="#50">50</a></span><span class="full run">            <span class="p">[</span></span>
+<span class="num"><a href="#51">51</a></span><span>                <span class="s2">"help"</span><span class="p">,</span></span>
+<span class="num"><a href="#52">52</a></span><span>                <span class="s2">"header"</span><span class="p">,</span>  <span class="c1"># deprecated in CLI &gt; 0.10</span></span>
+<span class="num"><a href="#53">53</a></span><span>                <span class="s2">"headers="</span><span class="p">,</span>  <span class="c1"># CLI &gt; 0.10</span></span>
+<span class="num"><a href="#54">54</a></span><span>                <span class="s2">"read="</span><span class="p">,</span>  <span class="c1"># CLI &gt; 0.10</span></span>
+<span class="num"><a href="#55">55</a></span><span>                <span class="s2">"output="</span><span class="p">,</span></span>
+<span class="num"><a href="#56">56</a></span><span>                <span class="s2">"sep="</span><span class="p">,</span></span>
+<span class="num"><a href="#57">57</a></span><span>                <span class="s2">"float="</span><span class="p">,</span></span>
+<span class="num"><a href="#58">58</a></span><span>                <span class="s2">"int="</span><span class="p">,</span></span>
+<span class="num"><a href="#59">59</a></span><span>                <span class="s2">"colalign="</span><span class="p">,</span></span>
+<span class="num"><a href="#60">60</a></span><span>                <span class="s2">"format="</span><span class="p">,</span></span>
+<span class="num"><a href="#61">61</a></span><span>            <span class="p">],</span></span>
+<span class="num"><a href="#62">62</a></span><span>        <span class="p">)</span></span>
+<span class="num"><a href="#63">63</a></span><span class="full not_run">    <span class="k">except</span> <span class="n">getopt</span><span class="o">.</span><span class="n">GetoptError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span></span>
+<span class="num"><a href="#64">64</a></span><span class="full not_run">        <span class="nb">print</span><span class="p">(</span><span class="n">e</span><span class="p">,</span> <span class="n">file</span><span class="o">=</span><span class="n">sys</span><span class="o">.</span><span class="n">stderr</span><span class="p">)</span></span>
+<span class="num"><a href="#65">65</a></span><span class="full not_run">        <span class="nb">print</span><span class="p">(</span><span class="n">usage</span><span class="p">)</span></span>
+<span class="num"><a href="#66">66</a></span><span class="full not_run">        <span class="n">sys</span><span class="o">.</span><span class="n">exit</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span></span>
+<span class="num"><a href="#67">67</a></span><span class="full run">    <span class="n">headers</span> <span class="o">=</span> <span class="p">[]</span></span>
+<span class="num"><a href="#68">68</a></span><span class="full run">    <span class="n">floatfmt</span> <span class="o">=</span> <span class="n">_DEFAULT_FLOATFMT</span></span>
+<span class="num"><a href="#69">69</a></span><span class="full run">    <span class="n">intfmt</span> <span class="o">=</span> <span class="n">_DEFAULT_INTFMT</span></span>
+<span class="num"><a href="#70">70</a></span><span class="full run">    <span class="n">colalign</span> <span class="o">=</span> <span class="kc">None</span></span>
+<span class="num"><a href="#71">71</a></span><span class="full run">    <span class="n">tablefmt</span> <span class="o">=</span> <span class="s2">"simple"</span></span>
+<span class="num"><a href="#72">72</a></span><span class="full run">    <span class="n">fileformat</span> <span class="o">=</span> <span class="s2">"rsv"</span></span>
+<span class="num"><a href="#73">73</a></span><span class="full run">    <span class="n">sep</span> <span class="o">=</span> <span class="sa">r</span><span class="s2">"\s+"</span></span>
+<span class="num"><a href="#74">74</a></span><span class="full run">    <span class="n">outfile</span> <span class="o">=</span> <span class="s2">"-"</span></span>
+<span class="num"><a href="#75">75</a></span><span class="full run">    <span class="n">special_headers_values</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"firstrow"</span><span class="p">,</span> <span class="s2">"keys"</span><span class="p">]</span></span>
+<span class="num"><a href="#76">76</a></span><span class="full run">    <span class="k">for</span> <span class="n">opt</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">opts</span><span class="p">:</span></span>
+<span class="num"><a href="#77">77</a></span><span class="full run">        <span class="k">if</span> <span class="n">opt</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"-1"</span><span class="p">,</span> <span class="s2">"--header"</span><span class="p">]:</span></span>
+<span class="num"><a href="#78">78</a></span><span>            <span class="c1"># "header" option is for backwards compatibility with CLI &lt;= 0.10</span></span>
+<span class="num"><a href="#79">79</a></span><span>            <span class="c1"># CLI &gt;= 0.11 should user --headers</span></span>
+<span class="num"><a href="#80">80</a></span><span class="full not_run">            <span class="n">headers</span> <span class="o">=</span> <span class="s2">"firstrow"</span></span>
+<span class="num"><a href="#81">81</a></span><span class="full run">        <span class="k">if</span> <span class="n">opt</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"-H"</span><span class="p">,</span> <span class="s2">"--headers"</span><span class="p">]:</span></span>
+<span class="num"><a href="#82">82</a></span><span class="full run">            <span class="k">if</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">special_headers_values</span><span class="p">:</span></span>
+<span class="num"><a href="#83">83</a></span><span class="full run">                <span class="n">headers</span> <span class="o">=</span> <span class="n">value</span></span>
+<span class="num"><a href="#84">84</a></span><span>            <span class="k">else</span><span class="p">:</span></span>
+<span class="num"><a href="#85">85</a></span><span class="full not_run">                <span class="n">headers</span> <span class="o">=</span> <span class="n">value</span>  <span class="c1"># may need to be processed</span></span>
+<span class="num"><a href="#86">86</a></span><span class="full not_run">        <span class="k">elif</span> <span class="n">opt</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"-o"</span><span class="p">,</span> <span class="s2">"--output"</span><span class="p">]:</span></span>
+<span class="num"><a href="#87">87</a></span><span class="full not_run">            <span class="n">outfile</span> <span class="o">=</span> <span class="n">value</span></span>
+<span class="num"><a href="#88">88</a></span><span class="full not_run">        <span class="k">elif</span> <span class="n">opt</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"-F"</span><span class="p">,</span> <span class="s2">"--float"</span><span class="p">]:</span></span>
+<span class="num"><a href="#89">89</a></span><span class="full not_run">            <span class="n">floatfmt</span> <span class="o">=</span> <span class="n">value</span></span>
+<span class="num"><a href="#90">90</a></span><span class="full not_run">        <span class="k">elif</span> <span class="n">opt</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"-I"</span><span class="p">,</span> <span class="s2">"--int"</span><span class="p">]:</span></span>
+<span class="num"><a href="#91">91</a></span><span class="full not_run">            <span class="n">intfmt</span> <span class="o">=</span> <span class="n">value</span></span>
+<span class="num"><a href="#92">92</a></span><span class="full not_run">        <span class="k">elif</span> <span class="n">opt</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"-C"</span><span class="p">,</span> <span class="s2">"--colalign"</span><span class="p">]:</span></span>
+<span class="num"><a href="#93">93</a></span><span class="full not_run">            <span class="n">colalign</span> <span class="o">=</span> <span class="n">value</span><span class="o">.</span><span class="n">split</span><span class="p">()</span></span>
+<span class="num"><a href="#94">94</a></span><span class="full not_run">        <span class="k">elif</span> <span class="n">opt</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"-r"</span><span class="p">,</span> <span class="s2">"--read"</span><span class="p">]:</span></span>
+<span class="num"><a href="#95">95</a></span><span class="full not_run">            <span class="n">fileformat</span> <span class="o">=</span> <span class="n">value</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span></span>
+<span class="num"><a href="#96">96</a></span><span class="full not_run">        <span class="k">elif</span> <span class="n">opt</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"-f"</span><span class="p">,</span> <span class="s2">"--format"</span><span class="p">]:</span></span>
+<span class="num"><a href="#97">97</a></span><span class="full not_run">            <span class="k">if</span> <span class="n">value</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">tabulate_formats</span><span class="p">:</span></span>
+<span class="num"><a href="#98">98</a></span><span class="full not_run">                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">value</span><span class="si">}</span><span class="s2"> is not a supported output format"</span><span class="p">,</span> <span class="n">file</span><span class="o">=</span><span class="n">sys</span><span class="o">.</span><span class="n">stderr</span><span class="p">)</span></span>
+<span class="num"><a href="#99">99</a></span><span class="full not_run">                <span class="nb">print</span><span class="p">(</span><span class="n">usage</span><span class="p">)</span></span>
+<span class="num"><a href="#100">100</a></span><span class="full not_run">                <span class="n">sys</span><span class="o">.</span><span class="n">exit</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span></span>
+<span class="num"><a href="#101">101</a></span><span class="full not_run">            <span class="n">tablefmt</span> <span class="o">=</span> <span class="n">value</span></span>
+<span class="num"><a href="#102">102</a></span><span class="full not_run">        <span class="k">elif</span> <span class="n">opt</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"-s"</span><span class="p">,</span> <span class="s2">"--sep"</span><span class="p">]:</span></span>
+<span class="num"><a href="#103">103</a></span><span class="full not_run">            <span class="n">sep</span> <span class="o">=</span> <span class="n">value</span></span>
+<span class="num"><a href="#104">104</a></span><span class="full not_run">        <span class="k">elif</span> <span class="n">opt</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"-h"</span><span class="p">,</span> <span class="s2">"--help"</span><span class="p">]:</span></span>
+<span class="num"><a href="#105">105</a></span><span class="full not_run">            <span class="nb">print</span><span class="p">(</span><span class="n">usage</span><span class="p">)</span></span>
+<span class="num"><a href="#106">106</a></span><span class="full not_run">            <span class="n">sys</span><span class="o">.</span><span class="n">exit</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span></span>
+<span class="num"><a href="#107">107</a></span><span>    <span class="c1"># choose a reader and parse headers option</span></span>
+<span class="num"><a href="#108">108</a></span><span class="full run">    <span class="k">if</span> <span class="n">fileformat</span> <span class="o">==</span> <span class="s2">"rsv"</span><span class="p">:</span></span>
+<span class="num"><a href="#109">109</a></span><span class="full run">        <span class="n">reader</span> <span class="o">=</span> <span class="n">partial</span><span class="p">(</span><span class="n">_read_rsv_file</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="n">sep</span><span class="p">)</span></span>
+<span class="num"><a href="#110">110</a></span><span class="full run">        <span class="k">if</span> <span class="nb">type</span><span class="p">(</span><span class="n">headers</span><span class="p">)</span> <span class="ow">is</span> <span class="nb">str</span> <span class="ow">and</span> <span class="n">headers</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">special_headers_values</span><span class="p">:</span></span>
+<span class="num"><a href="#111">111</a></span><span>            <span class="c1"># parse as CSV values</span></span>
+<span class="num"><a href="#112">112</a></span><span class="full not_run">            <span class="n">headers</span> <span class="o">=</span> <span class="n">headers</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">","</span><span class="p">)</span></span>
+<span class="num"><a href="#113">113</a></span><span class="full not_run">    <span class="k">elif</span> <span class="n">fileformat</span> <span class="o">==</span> <span class="s2">"csv"</span><span class="p">:</span></span>
+<span class="num"><a href="#114">114</a></span><span class="full not_run">        <span class="n">reader</span> <span class="o">=</span> <span class="n">_read_csv_file</span></span>
+<span class="num"><a href="#115">115</a></span><span class="full not_run">        <span class="k">if</span> <span class="nb">type</span><span class="p">(</span><span class="n">headers</span><span class="p">)</span> <span class="ow">is</span> <span class="nb">str</span> <span class="ow">and</span> <span class="n">headers</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">special_headers_values</span><span class="p">:</span></span>
+<span class="num"><a href="#116">116</a></span><span>            <span class="c1"># parse as CSV values</span></span>
+<span class="num"><a href="#117">117</a></span><span class="full not_run">            <span class="n">headers</span> <span class="o">=</span> <span class="n">headers</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">","</span><span class="p">)</span></span>
+<span class="num"><a href="#118">118</a></span><span class="full not_run">    <span class="k">elif</span> <span class="n">fileformat</span> <span class="o">==</span> <span class="s2">"jsonl"</span><span class="p">:</span></span>
+<span class="num"><a href="#119">119</a></span><span class="full not_run">        <span class="n">reader</span> <span class="o">=</span> <span class="n">_read_jsonl_file</span></span>
+<span class="num"><a href="#120">120</a></span><span class="full not_run">        <span class="k">if</span> <span class="ow">not</span> <span class="n">headers</span><span class="p">:</span></span>
+<span class="num"><a href="#121">121</a></span><span class="full not_run">            <span class="n">headers</span> <span class="o">=</span> <span class="s2">"keys"</span>  <span class="c1"># reasonable default</span></span>
+<span class="num"><a href="#122">122</a></span><span class="full not_run">        <span class="k">if</span> <span class="nb">type</span><span class="p">(</span><span class="n">headers</span><span class="p">)</span> <span class="ow">is</span> <span class="nb">str</span> <span class="ow">and</span> <span class="n">headers</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">special_headers_values</span><span class="p">:</span></span>
+<span class="num"><a href="#123">123</a></span><span>            <span class="c1"># "," and ":" in header titles are not supported in CLI</span></span>
+<span class="num"><a href="#124">124</a></span><span class="full not_run">            <span class="k">try</span><span class="p">:</span></span>
+<span class="num"><a href="#125">125</a></span><span class="full not_run">                <span class="n">headers2</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="nb">tuple</span><span class="p">(</span><span class="n">hh</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">":"</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span> <span class="k">for</span> <span class="n">hh</span> <span class="ow">in</span> <span class="n">headers</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">","</span><span class="p">))</span></span>
+<span class="num"><a href="#126">126</a></span><span class="full not_run">            <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span></span>
+<span class="num"><a href="#127">127</a></span><span class="full not_run">                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"cannot parse headers parameter: </span><span class="si">{</span><span class="n">headers</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">file</span><span class="o">=</span><span class="n">sys</span><span class="o">.</span><span class="n">stderr</span><span class="p">)</span></span>
+<span class="num"><a href="#128">128</a></span><span class="full not_run">                <span class="n">headers2</span> <span class="o">=</span> <span class="p">[]</span></span>
+<span class="num"><a href="#129">129</a></span><span class="full not_run">            <span class="n">headers</span> <span class="o">=</span> <span class="n">headers2</span></span>
+<span class="num"><a href="#130">130</a></span><span>    <span class="k">else</span><span class="p">:</span></span>
+<span class="num"><a href="#131">131</a></span><span class="full not_run">        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">fileformat</span><span class="si">}</span><span class="s2"> is not a supported file format"</span><span class="p">)</span></span>
+<span class="num"><a href="#132">132</a></span><span class="full not_run">        <span class="n">sys</span><span class="o">.</span><span class="n">exit</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span></span>
+<span class="num"><a href="#133">133</a></span><span>    <span class="c1"># format all input files</span></span>
+<span class="num"><a href="#134">134</a></span><span class="full run">    <span class="n">files</span> <span class="o">=</span> <span class="p">[</span><span class="n">sys</span><span class="o">.</span><span class="n">stdin</span><span class="p">]</span> <span class="k">if</span> <span class="ow">not</span> <span class="n">args</span> <span class="k">else</span> <span class="n">args</span></span>
+<span class="num"><a href="#135">135</a></span><span class="full run">    <span class="k">with</span> <span class="n">sys</span><span class="o">.</span><span class="n">stdout</span> <span class="k">if</span> <span class="n">outfile</span> <span class="o">==</span> <span class="s2">"-"</span> <span class="k">else</span> <span class="nb">open</span><span class="p">(</span><span class="n">outfile</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">)</span> <span class="k">as</span> <span class="n">out</span><span class="p">:</span></span>
+<span class="num"><a href="#136">136</a></span><span class="full run">        <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">files</span><span class="p">:</span></span>
+<span class="num"><a href="#137">137</a></span><span class="full run">            <span class="k">if</span> <span class="n">f</span> <span class="o">==</span> <span class="s2">"-"</span><span class="p">:</span></span>
+<span class="num"><a href="#138">138</a></span><span class="full not_run">                <span class="n">f</span> <span class="o">=</span> <span class="n">sys</span><span class="o">.</span><span class="n">stdin</span></span>
+<span class="num"><a href="#139">139</a></span><span class="full run">            <span class="n">_open_and_pprint_file</span><span class="p">(</span></span>
+<span class="num"><a href="#140">140</a></span><span class="full run">                <span class="n">reader</span><span class="p">,</span></span>
+<span class="num"><a href="#141">141</a></span><span class="full run">                <span class="n">f</span><span class="p">,</span></span>
+<span class="num"><a href="#142">142</a></span><span class="full run">                <span class="n">headers</span><span class="o">=</span><span class="n">headers</span><span class="p">,</span></span>
+<span class="num"><a href="#143">143</a></span><span class="full run">                <span class="n">tablefmt</span><span class="o">=</span><span class="n">tablefmt</span><span class="p">,</span></span>
+<span class="num"><a href="#144">144</a></span><span class="full run">                <span class="n">floatfmt</span><span class="o">=</span><span class="n">floatfmt</span><span class="p">,</span></span>
+<span class="num"><a href="#145">145</a></span><span class="full run">                <span class="n">intfmt</span><span class="o">=</span><span class="n">intfmt</span><span class="p">,</span></span>
+<span class="num"><a href="#146">146</a></span><span class="full run">                <span class="n">file</span><span class="o">=</span><span class="n">out</span><span class="p">,</span></span>
+<span class="num"><a href="#147">147</a></span><span class="full run">                <span class="n">colalign</span><span class="o">=</span><span class="n">colalign</span><span class="p">,</span></span>
+<span class="num"><a href="#148">148</a></span><span>            <span class="p">)</span></span>
+            </pre>
+        </div>
+    </div>
+</body>
+</html>

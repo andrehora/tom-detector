@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <title>tests.test_parser.TestTzinfoParser.test_parse_utc_withoffset</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=emulateIE7" />
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>&#128270;</text></svg>">
+    <link rel="stylesheet" href="highlight.css" type="text/css">
+</head>
+<body class="pyfile">
+    <div id="source">
+        <div class="highlight">
+            <div id="header">
+                <div class="content">
+                    <h1>Test: tests.test_parser.TestTzinfoParser.test_parse_utc_withoffset</h1>
+                    <span>Methods: 1, </span>
+                    <span>Paths: 2, </span>
+                    <span>Calls: 4</span>
+                    <p>
+                        <button title="arrow.parser.TzinfoParser.parse: path 2" onclick="location.hash = 'call-1'">2</button>
+                        <button title="arrow.parser.TzinfoParser.parse: path 4" onclick="location.hash = 'call-2'">4</button>
+                    </p>
+                    <div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">test_parse_utc_withoffset</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">parser</span><span class="o">.</span><span class="n">parse</span><span class="p">(</span><span class="s2">"(UTC+01:00"</span><span class="p">)</span> <span class="o">==</span> <span class="n">timezone</span><span class="p">(</span><span class="n">timedelta</span><span class="p">(</span><span class="n">seconds</span><span class="o">=</span><span class="mi">3600</span><span class="p">))</span>
+        <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">parser</span><span class="o">.</span><span class="n">parse</span><span class="p">(</span><span class="s2">"(UTC-01:00"</span><span class="p">)</span> <span class="o">==</span> <span class="n">timezone</span><span class="p">(</span><span class="n">timedelta</span><span class="p">(</span><span class="n">seconds</span><span class="o">=-</span><span class="mi">3600</span><span class="p">))</span>
+        <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">parser</span><span class="o">.</span><span class="n">parse</span><span class="p">(</span><span class="s2">"(UTC+01:00"</span><span class="p">)</span> <span class="o">==</span> <span class="n">timezone</span><span class="p">(</span><span class="n">timedelta</span><span class="p">(</span><span class="n">seconds</span><span class="o">=</span><span class="mi">3600</span><span class="p">))</span>
+        <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">parser</span><span class="o">.</span><span class="n">parse</span><span class="p">(</span>
+            <span class="s2">"(UTC+01:00) Amsterdam, Berlin, Bern, Rom, Stockholm, Wien"</span>
+        <span class="p">)</span> <span class="o">==</span> <span class="n">timezone</span><span class="p">(</span><span class="n">timedelta</span><span class="p">(</span><span class="n">seconds</span><span class="o">=</span><span class="mi">3600</span><span class="p">))</span>
+</pre></div>
+                    <span><a href="index.html">Home</a></span>
+                </div>
+            </div>
+            <hr>
+            <h3 id="call-1">arrow.parser.TzinfoParser.parse (3)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.04 (26/722)
+                </button>
+                <button>
+                    Path pos: 2 out of 6
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="nd">@classmethod</span></span>
+<span class="num"><a href="#2">2</a></span><span>    <span class="k">def</span><span class="w"> </span><span class="nf">parse</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">tzinfo_string</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">dt_tzinfo</span><span class="p">:</span></span>
+<span class="num"><a href="#3">3</a></span><span><span class="w">        </span><span class="sd">"""</span></span>
+<span class="num"><a href="#4">4</a></span><span><span class="sd">        Parse a timezone string and return a datetime timezone object.</span></span>
+<span class="num"><a href="#5">5</a></span><span></span>
+<span class="num"><a href="#6">6</a></span><span><span class="sd">        :param tzinfo_string: The timezone string to parse.</span></span>
+<span class="num"><a href="#7">7</a></span><span><span class="sd">        :type tzinfo_string: str</span></span>
+<span class="num"><a href="#8">8</a></span><span><span class="sd">        :returns: The parsed datetime timezone object.</span></span>
+<span class="num"><a href="#9">9</a></span><span><span class="sd">        :rtype: datetime.timezone</span></span>
+<span class="num"><a href="#10">10</a></span><span><span class="sd">        :raises ParserError: If the timezone string cannot be parsed.</span></span>
+<span class="num"><a href="#11">11</a></span><span><span class="sd">        """</span></span>
+<span class="num"><a href="#12">12</a></span><span class="full run">        <span class="n">tzinfo</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">dt_tzinfo</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span></span>
+<span class="num"><a href="#13">13</a></span><span></span>
+<span class="num"><a href="#14">14</a></span><span class="full run">        <span class="k">if</span> <span class="n">tzinfo_string</span> <span class="o">==</span> <span class="s2">"local"</span><span class="p">:</span></span>
+<span class="num"><a href="#15">15</a></span><span class="full not_run">            <span class="n">tzinfo</span> <span class="o">=</span> <span class="n">datetime</span><span class="o">.</span><span class="n">now</span><span class="p">()</span><span class="o">.</span><span class="n">astimezone</span><span class="p">()</span><span class="o">.</span><span class="n">tzinfo</span></span>
+<span class="num"><a href="#16">16</a></span><span></span>
+<span class="num"><a href="#17">17</a></span><span class="full run">        <span class="k">elif</span> <span class="n">tzinfo_string</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"utc"</span><span class="p">,</span> <span class="s2">"UTC"</span><span class="p">,</span> <span class="s2">"Z"</span><span class="p">]:</span></span>
+<span class="num"><a href="#18">18</a></span><span class="full not_run">            <span class="n">tzinfo</span> <span class="o">=</span> <span class="n">timezone</span><span class="o">.</span><span class="n">utc</span></span>
+<span class="num"><a href="#19">19</a></span><span></span>
+<span class="num"><a href="#20">20</a></span><span>        <span class="k">else</span><span class="p">:</span></span>
+<span class="num"><a href="#21">21</a></span><span class="full run">            <span class="n">iso_match</span> <span class="o">=</span> <span class="bp">cls</span><span class="o">.</span><span class="n">_TZINFO_RE</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="n">tzinfo_string</span><span class="p">)</span></span>
+<span class="num"><a href="#22">22</a></span><span></span>
+<span class="num"><a href="#23">23</a></span><span class="full run">            <span class="k">if</span> <span class="n">iso_match</span><span class="p">:</span></span>
+<span class="num"><a href="#24">24</a></span><span>                <span class="n">sign</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span></span>
+<span class="num"><a href="#25">25</a></span><span>                <span class="n">hours</span><span class="p">:</span> <span class="nb">str</span></span>
+<span class="num"><a href="#26">26</a></span><span>                <span class="n">minutes</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="kc">None</span><span class="p">]</span></span>
+<span class="num"><a href="#27">27</a></span><span class="full run">                <span class="n">sign</span><span class="p">,</span> <span class="n">hours</span><span class="p">,</span> <span class="n">minutes</span> <span class="o">=</span> <span class="n">iso_match</span><span class="o">.</span><span class="n">groups</span><span class="p">()</span></span>
+<span class="num"><a href="#28">28</a></span><span class="full run">                <span class="n">seconds</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">hours</span><span class="p">)</span> <span class="o">*</span> <span class="mi">3600</span> <span class="o">+</span> <span class="nb">int</span><span class="p">(</span><span class="n">minutes</span> <span class="ow">or</span> <span class="mi">0</span><span class="p">)</span> <span class="o">*</span> <span class="mi">60</span></span>
+<span class="num"><a href="#29">29</a></span><span></span>
+<span class="num"><a href="#30">30</a></span><span class="full run">                <span class="k">if</span> <span class="n">sign</span> <span class="o">==</span> <span class="s2">"-"</span><span class="p">:</span></span>
+<span class="num"><a href="#31">31</a></span><span class="full not_run">                    <span class="n">seconds</span> <span class="o">*=</span> <span class="o">-</span><span class="mi">1</span></span>
+<span class="num"><a href="#32">32</a></span><span></span>
+<span class="num"><a href="#33">33</a></span><span class="full run">                <span class="n">tzinfo</span> <span class="o">=</span> <span class="n">timezone</span><span class="p">(</span><span class="n">timedelta</span><span class="p">(</span><span class="n">seconds</span><span class="o">=</span><span class="n">seconds</span><span class="p">))</span></span>
+<span class="num"><a href="#34">34</a></span><span></span>
+<span class="num"><a href="#35">35</a></span><span>            <span class="k">else</span><span class="p">:</span></span>
+<span class="num"><a href="#36">36</a></span><span class="full not_run">                <span class="k">try</span><span class="p">:</span></span>
+<span class="num"><a href="#37">37</a></span><span class="full not_run">                    <span class="n">tzinfo</span> <span class="o">=</span> <span class="n">ZoneInfo</span><span class="p">(</span><span class="n">tzinfo_string</span><span class="p">)</span></span>
+<span class="num"><a href="#38">38</a></span><span class="full not_run">                <span class="k">except</span> <span class="n">ZoneInfoNotFoundError</span><span class="p">:</span></span>
+<span class="num"><a href="#39">39</a></span><span class="full not_run">                    <span class="n">tzinfo</span> <span class="o">=</span> <span class="kc">None</span></span>
+<span class="num"><a href="#40">40</a></span><span></span>
+<span class="num"><a href="#41">41</a></span><span class="full run">        <span class="k">if</span> <span class="n">tzinfo</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span></span>
+<span class="num"><a href="#42">42</a></span><span class="full not_run">            <span class="k">raise</span> <span class="n">ParserError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Could not parse timezone expression </span><span class="si">{</span><span class="n">tzinfo_string</span><span class="si">!r}</span><span class="s2">."</span><span class="p">)</span></span>
+<span class="num"><a href="#43">43</a></span><span></span>
+<span class="num"><a href="#44">44</a></span><span class="full run">        <span class="k">return</span> <span class="n">tzinfo</span></span>
+            </pre>
+            <hr>
+            <h3 id="call-2">arrow.parser.TzinfoParser.parse (1)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.02 (16/722)
+                </button>
+                <button>
+                    Path pos: 4 out of 6
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="nd">@classmethod</span></span>
+<span class="num"><a href="#2">2</a></span><span>    <span class="k">def</span><span class="w"> </span><span class="nf">parse</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">tzinfo_string</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">dt_tzinfo</span><span class="p">:</span></span>
+<span class="num"><a href="#3">3</a></span><span><span class="w">        </span><span class="sd">"""</span></span>
+<span class="num"><a href="#4">4</a></span><span><span class="sd">        Parse a timezone string and return a datetime timezone object.</span></span>
+<span class="num"><a href="#5">5</a></span><span></span>
+<span class="num"><a href="#6">6</a></span><span><span class="sd">        :param tzinfo_string: The timezone string to parse.</span></span>
+<span class="num"><a href="#7">7</a></span><span><span class="sd">        :type tzinfo_string: str</span></span>
+<span class="num"><a href="#8">8</a></span><span><span class="sd">        :returns: The parsed datetime timezone object.</span></span>
+<span class="num"><a href="#9">9</a></span><span><span class="sd">        :rtype: datetime.timezone</span></span>
+<span class="num"><a href="#10">10</a></span><span><span class="sd">        :raises ParserError: If the timezone string cannot be parsed.</span></span>
+<span class="num"><a href="#11">11</a></span><span><span class="sd">        """</span></span>
+<span class="num"><a href="#12">12</a></span><span class="full run">        <span class="n">tzinfo</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">dt_tzinfo</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span></span>
+<span class="num"><a href="#13">13</a></span><span></span>
+<span class="num"><a href="#14">14</a></span><span class="full run">        <span class="k">if</span> <span class="n">tzinfo_string</span> <span class="o">==</span> <span class="s2">"local"</span><span class="p">:</span></span>
+<span class="num"><a href="#15">15</a></span><span class="full not_run">            <span class="n">tzinfo</span> <span class="o">=</span> <span class="n">datetime</span><span class="o">.</span><span class="n">now</span><span class="p">()</span><span class="o">.</span><span class="n">astimezone</span><span class="p">()</span><span class="o">.</span><span class="n">tzinfo</span></span>
+<span class="num"><a href="#16">16</a></span><span></span>
+<span class="num"><a href="#17">17</a></span><span class="full run">        <span class="k">elif</span> <span class="n">tzinfo_string</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"utc"</span><span class="p">,</span> <span class="s2">"UTC"</span><span class="p">,</span> <span class="s2">"Z"</span><span class="p">]:</span></span>
+<span class="num"><a href="#18">18</a></span><span class="full not_run">            <span class="n">tzinfo</span> <span class="o">=</span> <span class="n">timezone</span><span class="o">.</span><span class="n">utc</span></span>
+<span class="num"><a href="#19">19</a></span><span></span>
+<span class="num"><a href="#20">20</a></span><span>        <span class="k">else</span><span class="p">:</span></span>
+<span class="num"><a href="#21">21</a></span><span class="full run">            <span class="n">iso_match</span> <span class="o">=</span> <span class="bp">cls</span><span class="o">.</span><span class="n">_TZINFO_RE</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="n">tzinfo_string</span><span class="p">)</span></span>
+<span class="num"><a href="#22">22</a></span><span></span>
+<span class="num"><a href="#23">23</a></span><span class="full run">            <span class="k">if</span> <span class="n">iso_match</span><span class="p">:</span></span>
+<span class="num"><a href="#24">24</a></span><span>                <span class="n">sign</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span></span>
+<span class="num"><a href="#25">25</a></span><span>                <span class="n">hours</span><span class="p">:</span> <span class="nb">str</span></span>
+<span class="num"><a href="#26">26</a></span><span>                <span class="n">minutes</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="kc">None</span><span class="p">]</span></span>
+<span class="num"><a href="#27">27</a></span><span class="full run">                <span class="n">sign</span><span class="p">,</span> <span class="n">hours</span><span class="p">,</span> <span class="n">minutes</span> <span class="o">=</span> <span class="n">iso_match</span><span class="o">.</span><span class="n">groups</span><span class="p">()</span></span>
+<span class="num"><a href="#28">28</a></span><span class="full run">                <span class="n">seconds</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">hours</span><span class="p">)</span> <span class="o">*</span> <span class="mi">3600</span> <span class="o">+</span> <span class="nb">int</span><span class="p">(</span><span class="n">minutes</span> <span class="ow">or</span> <span class="mi">0</span><span class="p">)</span> <span class="o">*</span> <span class="mi">60</span></span>
+<span class="num"><a href="#29">29</a></span><span></span>
+<span class="num"><a href="#30">30</a></span><span class="full run">                <span class="k">if</span> <span class="n">sign</span> <span class="o">==</span> <span class="s2">"-"</span><span class="p">:</span></span>
+<span class="num"><a href="#31">31</a></span><span class="full run">                    <span class="n">seconds</span> <span class="o">*=</span> <span class="o">-</span><span class="mi">1</span></span>
+<span class="num"><a href="#32">32</a></span><span></span>
+<span class="num"><a href="#33">33</a></span><span class="full run">                <span class="n">tzinfo</span> <span class="o">=</span> <span class="n">timezone</span><span class="p">(</span><span class="n">timedelta</span><span class="p">(</span><span class="n">seconds</span><span class="o">=</span><span class="n">seconds</span><span class="p">))</span></span>
+<span class="num"><a href="#34">34</a></span><span></span>
+<span class="num"><a href="#35">35</a></span><span>            <span class="k">else</span><span class="p">:</span></span>
+<span class="num"><a href="#36">36</a></span><span class="full not_run">                <span class="k">try</span><span class="p">:</span></span>
+<span class="num"><a href="#37">37</a></span><span class="full not_run">                    <span class="n">tzinfo</span> <span class="o">=</span> <span class="n">ZoneInfo</span><span class="p">(</span><span class="n">tzinfo_string</span><span class="p">)</span></span>
+<span class="num"><a href="#38">38</a></span><span class="full not_run">                <span class="k">except</span> <span class="n">ZoneInfoNotFoundError</span><span class="p">:</span></span>
+<span class="num"><a href="#39">39</a></span><span class="full not_run">                    <span class="n">tzinfo</span> <span class="o">=</span> <span class="kc">None</span></span>
+<span class="num"><a href="#40">40</a></span><span></span>
+<span class="num"><a href="#41">41</a></span><span class="full run">        <span class="k">if</span> <span class="n">tzinfo</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span></span>
+<span class="num"><a href="#42">42</a></span><span class="full not_run">            <span class="k">raise</span> <span class="n">ParserError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Could not parse timezone expression </span><span class="si">{</span><span class="n">tzinfo_string</span><span class="si">!r}</span><span class="s2">."</span><span class="p">)</span></span>
+<span class="num"><a href="#43">43</a></span><span></span>
+<span class="num"><a href="#44">44</a></span><span class="full run">        <span class="k">return</span> <span class="n">tzinfo</span></span>
+            </pre>
+        </div>
+    </div>
+</body>
+</html>

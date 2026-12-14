@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <title>__main__.UrlParseTestCase.test_telurl_params</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=emulateIE7" />
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>&#128270;</text></svg>">
+    <link rel="stylesheet" href="highlight.css" type="text/css">
+</head>
+<body class="pyfile">
+    <div id="source">
+        <div class="highlight">
+            <div id="header">
+                <div class="content">
+                    <h1>Test: __main__.UrlParseTestCase.test_telurl_params</h1>
+                    <span>Methods: 1, </span>
+                    <span>Paths: 2, </span>
+                    <span>Calls: 5</span>
+                    <p>
+                        <button title="urllib.parse.urlparse: path 1" onclick="location.hash = 'call-1'">1</button>
+                        <button title="urllib.parse.urlparse: path 2" onclick="location.hash = 'call-2'">2</button>
+                    </p>
+                    <div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">test_telurl_params</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">p1</span> <span class="o">=</span> <span class="n">urllib</span><span class="o">.</span><span class="n">parse</span><span class="o">.</span><span class="n">urlparse</span><span class="p">(</span><span class="s1">'tel:123-4;phone-context=+1-650-516'</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">p1</span><span class="o">.</span><span class="n">scheme</span><span class="p">,</span> <span class="s1">'tel'</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">p1</span><span class="o">.</span><span class="n">path</span><span class="p">,</span> <span class="s1">'123-4'</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">p1</span><span class="o">.</span><span class="n">params</span><span class="p">,</span> <span class="s1">'phone-context=+1-650-516'</span><span class="p">)</span>
+        <span class="n">p1</span> <span class="o">=</span> <span class="n">urllib</span><span class="o">.</span><span class="n">parse</span><span class="o">.</span><span class="n">urlparse</span><span class="p">(</span><span class="s1">'tel:+1-201-555-0123'</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">p1</span><span class="o">.</span><span class="n">scheme</span><span class="p">,</span> <span class="s1">'tel'</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">p1</span><span class="o">.</span><span class="n">path</span><span class="p">,</span> <span class="s1">'+1-201-555-0123'</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">p1</span><span class="o">.</span><span class="n">params</span><span class="p">,</span> <span class="s1">''</span><span class="p">)</span>
+        <span class="n">p1</span> <span class="o">=</span> <span class="n">urllib</span><span class="o">.</span><span class="n">parse</span><span class="o">.</span><span class="n">urlparse</span><span class="p">(</span><span class="s1">'tel:+1-201-555-0123'</span><span class="p">,</span> <span class="n">missing_as_none</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">p1</span><span class="o">.</span><span class="n">scheme</span><span class="p">,</span> <span class="s1">'tel'</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">p1</span><span class="o">.</span><span class="n">path</span><span class="p">,</span> <span class="s1">'+1-201-555-0123'</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">p1</span><span class="o">.</span><span class="n">params</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="n">p1</span> <span class="o">=</span> <span class="n">urllib</span><span class="o">.</span><span class="n">parse</span><span class="o">.</span><span class="n">urlparse</span><span class="p">(</span><span class="s1">'tel:7042;phone-context=example.com'</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">p1</span><span class="o">.</span><span class="n">scheme</span><span class="p">,</span> <span class="s1">'tel'</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">p1</span><span class="o">.</span><span class="n">path</span><span class="p">,</span> <span class="s1">'7042'</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">p1</span><span class="o">.</span><span class="n">params</span><span class="p">,</span> <span class="s1">'phone-context=example.com'</span><span class="p">)</span>
+        <span class="n">p1</span> <span class="o">=</span> <span class="n">urllib</span><span class="o">.</span><span class="n">parse</span><span class="o">.</span><span class="n">urlparse</span><span class="p">(</span><span class="s1">'tel:863-1234;phone-context=+1-914-555'</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">p1</span><span class="o">.</span><span class="n">scheme</span><span class="p">,</span> <span class="s1">'tel'</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">p1</span><span class="o">.</span><span class="n">path</span><span class="p">,</span> <span class="s1">'863-1234'</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">p1</span><span class="o">.</span><span class="n">params</span><span class="p">,</span> <span class="s1">'phone-context=+1-914-555'</span><span class="p">)</span>
+</pre></div>
+                    <span><a href="index.html">Home</a></span>
+                </div>
+            </div>
+            <hr>
+            <h3 id="call-1">urllib.parse.urlparse (4)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.56 (432/765)
+                </button>
+                <button>
+                    Path pos: 1 out of 4
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">urlparse</span><span class="p">(</span><span class="n">url</span><span class="p">,</span> <span class="n">scheme</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">allow_fragments</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">missing_as_none</span><span class="o">=</span><span class="n">_MISSING_AS_NONE_DEFAULT</span><span class="p">):</span></span>
+<span class="num"><a href="#2">2</a></span><span><span class="w">    </span><span class="sd">"""Parse a URL into 6 components:</span></span>
+<span class="num"><a href="#3">3</a></span><span><span class="sd">    &lt;scheme&gt;://&lt;netloc&gt;/&lt;path&gt;;&lt;params&gt;?&lt;query&gt;#&lt;fragment&gt;</span></span>
+<span class="num"><a href="#4">4</a></span><span></span>
+<span class="num"><a href="#5">5</a></span><span><span class="sd">    The result is a named 6-tuple with fields corresponding to the</span></span>
+<span class="num"><a href="#6">6</a></span><span><span class="sd">    above. It is either a ParseResult or ParseResultBytes object,</span></span>
+<span class="num"><a href="#7">7</a></span><span><span class="sd">    depending on the type of the url parameter.</span></span>
+<span class="num"><a href="#8">8</a></span><span></span>
+<span class="num"><a href="#9">9</a></span><span><span class="sd">    The username, password, hostname, and port sub-components of netloc</span></span>
+<span class="num"><a href="#10">10</a></span><span><span class="sd">    can also be accessed as attributes of the returned object.</span></span>
+<span class="num"><a href="#11">11</a></span><span></span>
+<span class="num"><a href="#12">12</a></span><span><span class="sd">    The scheme argument provides the default value of the scheme</span></span>
+<span class="num"><a href="#13">13</a></span><span><span class="sd">    component when no scheme is found in url.</span></span>
+<span class="num"><a href="#14">14</a></span><span></span>
+<span class="num"><a href="#15">15</a></span><span><span class="sd">    If allow_fragments is False, no attempt is made to separate the</span></span>
+<span class="num"><a href="#16">16</a></span><span><span class="sd">    fragment component from the previous component, which can be either</span></span>
+<span class="num"><a href="#17">17</a></span><span><span class="sd">    path or query.</span></span>
+<span class="num"><a href="#18">18</a></span><span></span>
+<span class="num"><a href="#19">19</a></span><span><span class="sd">    Note that % escapes are not expanded.</span></span>
+<span class="num"><a href="#20">20</a></span><span></span>
+<span class="num"><a href="#21">21</a></span><span><span class="sd">    urlsplit() should generally be used instead of urlparse().</span></span>
+<span class="num"><a href="#22">22</a></span><span><span class="sd">    """</span></span>
+<span class="num"><a href="#23">23</a></span><span class="full run">    <span class="n">url</span><span class="p">,</span> <span class="n">scheme</span><span class="p">,</span> <span class="n">_coerce_result</span> <span class="o">=</span> <span class="n">_coerce_args</span><span class="p">(</span><span class="n">url</span><span class="p">,</span> <span class="n">scheme</span><span class="p">)</span></span>
+<span class="num"><a href="#24">24</a></span><span class="full run">    <span class="k">if</span> <span class="n">url</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span></span>
+<span class="num"><a href="#25">25</a></span><span class="full not_run">        <span class="n">url</span> <span class="o">=</span> <span class="s1">''</span></span>
+<span class="num"><a href="#26">26</a></span><span class="full run">    <span class="n">scheme</span><span class="p">,</span> <span class="n">netloc</span><span class="p">,</span> <span class="n">url</span><span class="p">,</span> <span class="n">params</span><span class="p">,</span> <span class="n">query</span><span class="p">,</span> <span class="n">fragment</span> <span class="o">=</span> <span class="n">_urlparse</span><span class="p">(</span><span class="n">url</span><span class="p">,</span> <span class="n">scheme</span><span class="p">,</span> <span class="n">allow_fragments</span><span class="p">)</span></span>
+<span class="num"><a href="#27">27</a></span><span class="full run">    <span class="k">if</span> <span class="ow">not</span> <span class="n">missing_as_none</span><span class="p">:</span></span>
+<span class="num"><a href="#28">28</a></span><span class="full run">        <span class="k">if</span> <span class="n">scheme</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span> <span class="n">scheme</span> <span class="o">=</span> <span class="s1">''</span></span>
+<span class="num"><a href="#29">29</a></span><span class="full run">        <span class="k">if</span> <span class="n">netloc</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span> <span class="n">netloc</span> <span class="o">=</span> <span class="s1">''</span></span>
+<span class="num"><a href="#30">30</a></span><span class="full run">        <span class="k">if</span> <span class="n">params</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span> <span class="n">params</span> <span class="o">=</span> <span class="s1">''</span></span>
+<span class="num"><a href="#31">31</a></span><span class="full run">        <span class="k">if</span> <span class="n">query</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span> <span class="n">query</span> <span class="o">=</span> <span class="s1">''</span></span>
+<span class="num"><a href="#32">32</a></span><span class="full run">        <span class="k">if</span> <span class="n">fragment</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span> <span class="n">fragment</span> <span class="o">=</span> <span class="s1">''</span></span>
+<span class="num"><a href="#33">33</a></span><span class="full run">    <span class="n">result</span> <span class="o">=</span> <span class="n">ParseResult</span><span class="p">(</span><span class="n">scheme</span><span class="p">,</span> <span class="n">netloc</span><span class="p">,</span> <span class="n">url</span><span class="p">,</span> <span class="n">params</span><span class="p">,</span> <span class="n">query</span><span class="p">,</span> <span class="n">fragment</span><span class="p">)</span></span>
+<span class="num"><a href="#34">34</a></span><span class="full run">    <span class="n">result</span> <span class="o">=</span> <span class="n">_coerce_result</span><span class="p">(</span><span class="n">result</span><span class="p">)</span></span>
+<span class="num"><a href="#35">35</a></span><span class="full run">    <span class="n">result</span><span class="o">.</span><span class="n">_keep_empty</span> <span class="o">=</span> <span class="n">missing_as_none</span></span>
+<span class="num"><a href="#36">36</a></span><span class="full run">    <span class="k">return</span> <span class="n">result</span></span>
+            </pre>
+            <hr>
+            <h3 id="call-2">urllib.parse.urlparse (1)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.42 (321/765)
+                </button>
+                <button>
+                    Path pos: 2 out of 4
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">urlparse</span><span class="p">(</span><span class="n">url</span><span class="p">,</span> <span class="n">scheme</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">allow_fragments</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">missing_as_none</span><span class="o">=</span><span class="n">_MISSING_AS_NONE_DEFAULT</span><span class="p">):</span></span>
+<span class="num"><a href="#2">2</a></span><span><span class="w">    </span><span class="sd">"""Parse a URL into 6 components:</span></span>
+<span class="num"><a href="#3">3</a></span><span><span class="sd">    &lt;scheme&gt;://&lt;netloc&gt;/&lt;path&gt;;&lt;params&gt;?&lt;query&gt;#&lt;fragment&gt;</span></span>
+<span class="num"><a href="#4">4</a></span><span></span>
+<span class="num"><a href="#5">5</a></span><span><span class="sd">    The result is a named 6-tuple with fields corresponding to the</span></span>
+<span class="num"><a href="#6">6</a></span><span><span class="sd">    above. It is either a ParseResult or ParseResultBytes object,</span></span>
+<span class="num"><a href="#7">7</a></span><span><span class="sd">    depending on the type of the url parameter.</span></span>
+<span class="num"><a href="#8">8</a></span><span></span>
+<span class="num"><a href="#9">9</a></span><span><span class="sd">    The username, password, hostname, and port sub-components of netloc</span></span>
+<span class="num"><a href="#10">10</a></span><span><span class="sd">    can also be accessed as attributes of the returned object.</span></span>
+<span class="num"><a href="#11">11</a></span><span></span>
+<span class="num"><a href="#12">12</a></span><span><span class="sd">    The scheme argument provides the default value of the scheme</span></span>
+<span class="num"><a href="#13">13</a></span><span><span class="sd">    component when no scheme is found in url.</span></span>
+<span class="num"><a href="#14">14</a></span><span></span>
+<span class="num"><a href="#15">15</a></span><span><span class="sd">    If allow_fragments is False, no attempt is made to separate the</span></span>
+<span class="num"><a href="#16">16</a></span><span><span class="sd">    fragment component from the previous component, which can be either</span></span>
+<span class="num"><a href="#17">17</a></span><span><span class="sd">    path or query.</span></span>
+<span class="num"><a href="#18">18</a></span><span></span>
+<span class="num"><a href="#19">19</a></span><span><span class="sd">    Note that % escapes are not expanded.</span></span>
+<span class="num"><a href="#20">20</a></span><span></span>
+<span class="num"><a href="#21">21</a></span><span><span class="sd">    urlsplit() should generally be used instead of urlparse().</span></span>
+<span class="num"><a href="#22">22</a></span><span><span class="sd">    """</span></span>
+<span class="num"><a href="#23">23</a></span><span class="full run">    <span class="n">url</span><span class="p">,</span> <span class="n">scheme</span><span class="p">,</span> <span class="n">_coerce_result</span> <span class="o">=</span> <span class="n">_coerce_args</span><span class="p">(</span><span class="n">url</span><span class="p">,</span> <span class="n">scheme</span><span class="p">)</span></span>
+<span class="num"><a href="#24">24</a></span><span class="full run">    <span class="k">if</span> <span class="n">url</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span></span>
+<span class="num"><a href="#25">25</a></span><span class="full not_run">        <span class="n">url</span> <span class="o">=</span> <span class="s1">''</span></span>
+<span class="num"><a href="#26">26</a></span><span class="full run">    <span class="n">scheme</span><span class="p">,</span> <span class="n">netloc</span><span class="p">,</span> <span class="n">url</span><span class="p">,</span> <span class="n">params</span><span class="p">,</span> <span class="n">query</span><span class="p">,</span> <span class="n">fragment</span> <span class="o">=</span> <span class="n">_urlparse</span><span class="p">(</span><span class="n">url</span><span class="p">,</span> <span class="n">scheme</span><span class="p">,</span> <span class="n">allow_fragments</span><span class="p">)</span></span>
+<span class="num"><a href="#27">27</a></span><span class="full run">    <span class="k">if</span> <span class="ow">not</span> <span class="n">missing_as_none</span><span class="p">:</span></span>
+<span class="num"><a href="#28">28</a></span><span class="full not_run">        <span class="k">if</span> <span class="n">scheme</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span> <span class="n">scheme</span> <span class="o">=</span> <span class="s1">''</span></span>
+<span class="num"><a href="#29">29</a></span><span class="full not_run">        <span class="k">if</span> <span class="n">netloc</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span> <span class="n">netloc</span> <span class="o">=</span> <span class="s1">''</span></span>
+<span class="num"><a href="#30">30</a></span><span class="full not_run">        <span class="k">if</span> <span class="n">params</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span> <span class="n">params</span> <span class="o">=</span> <span class="s1">''</span></span>
+<span class="num"><a href="#31">31</a></span><span class="full not_run">        <span class="k">if</span> <span class="n">query</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span> <span class="n">query</span> <span class="o">=</span> <span class="s1">''</span></span>
+<span class="num"><a href="#32">32</a></span><span class="full not_run">        <span class="k">if</span> <span class="n">fragment</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span> <span class="n">fragment</span> <span class="o">=</span> <span class="s1">''</span></span>
+<span class="num"><a href="#33">33</a></span><span class="full run">    <span class="n">result</span> <span class="o">=</span> <span class="n">ParseResult</span><span class="p">(</span><span class="n">scheme</span><span class="p">,</span> <span class="n">netloc</span><span class="p">,</span> <span class="n">url</span><span class="p">,</span> <span class="n">params</span><span class="p">,</span> <span class="n">query</span><span class="p">,</span> <span class="n">fragment</span><span class="p">)</span></span>
+<span class="num"><a href="#34">34</a></span><span class="full run">    <span class="n">result</span> <span class="o">=</span> <span class="n">_coerce_result</span><span class="p">(</span><span class="n">result</span><span class="p">)</span></span>
+<span class="num"><a href="#35">35</a></span><span class="full run">    <span class="n">result</span><span class="o">.</span><span class="n">_keep_empty</span> <span class="o">=</span> <span class="n">missing_as_none</span></span>
+<span class="num"><a href="#36">36</a></span><span class="full run">    <span class="k">return</span> <span class="n">result</span></span>
+            </pre>
+        </div>
+    </div>
+</body>
+</html>

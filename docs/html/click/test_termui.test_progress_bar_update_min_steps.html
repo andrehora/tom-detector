@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <title>test_termui.test_progress_bar_update_min_steps</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=emulateIE7" />
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>&#128270;</text></svg>">
+    <link rel="stylesheet" href="highlight.css" type="text/css">
+</head>
+<body class="pyfile">
+    <div id="source">
+        <div class="highlight">
+            <div id="header">
+                <div class="content">
+                    <h1>Test: test_termui.test_progress_bar_update_min_steps</h1>
+                    <span>Methods: 1, </span>
+                    <span>Paths: 2, </span>
+                    <span>Calls: 2</span>
+                    <p>
+                        <button title="click._termui_impl.ProgressBar.update: path 1" onclick="location.hash = 'call-1'">1</button>
+                        <button title="click._termui_impl.ProgressBar.update: path 2" onclick="location.hash = 'call-2'">2</button>
+                    </p>
+                    <div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">test_progress_bar_update_min_steps</span><span class="p">(</span><span class="n">runner</span><span class="p">):</span>
+    <span class="n">bar</span> <span class="o">=</span> <span class="n">_create_progress</span><span class="p">(</span><span class="n">update_min_steps</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span>
+    <span class="n">bar</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+    <span class="k">assert</span> <span class="n">bar</span><span class="o">.</span><span class="n">_completed_intervals</span> <span class="o">==</span> <span class="mi">3</span>
+    <span class="k">assert</span> <span class="n">bar</span><span class="o">.</span><span class="n">pos</span> <span class="o">==</span> <span class="mi">0</span>
+    <span class="n">bar</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+    <span class="k">assert</span> <span class="n">bar</span><span class="o">.</span><span class="n">_completed_intervals</span> <span class="o">==</span> <span class="mi">0</span>
+    <span class="k">assert</span> <span class="n">bar</span><span class="o">.</span><span class="n">pos</span> <span class="o">==</span> <span class="mi">5</span>
+</pre></div>
+                    <span><a href="index.html">Home</a></span>
+                </div>
+            </div>
+            <hr>
+            <h3 id="call-1">click._termui_impl.ProgressBar.update (1)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.58 (163/282)
+                </button>
+                <button>
+                    Path pos: 1 out of 3
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">update</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">n_steps</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">current_item</span><span class="p">:</span> <span class="n">V</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span></span>
+<span class="num"><a href="#2">2</a></span><span><span class="w">        </span><span class="sd">"""Update the progress bar by advancing a specified number of</span></span>
+<span class="num"><a href="#3">3</a></span><span><span class="sd">        steps, and optionally set the ``current_item`` for this new</span></span>
+<span class="num"><a href="#4">4</a></span><span><span class="sd">        position.</span></span>
+<span class="num"><a href="#5">5</a></span><span></span>
+<span class="num"><a href="#6">6</a></span><span><span class="sd">        :param n_steps: Number of steps to advance.</span></span>
+<span class="num"><a href="#7">7</a></span><span><span class="sd">        :param current_item: Optional item to set as ``current_item``</span></span>
+<span class="num"><a href="#8">8</a></span><span><span class="sd">            for the updated position.</span></span>
+<span class="num"><a href="#9">9</a></span><span></span>
+<span class="num"><a href="#10">10</a></span><span><span class="sd">        .. versionchanged:: 8.0</span></span>
+<span class="num"><a href="#11">11</a></span><span><span class="sd">            Added the ``current_item`` optional parameter.</span></span>
+<span class="num"><a href="#12">12</a></span><span></span>
+<span class="num"><a href="#13">13</a></span><span><span class="sd">        .. versionchanged:: 8.0</span></span>
+<span class="num"><a href="#14">14</a></span><span><span class="sd">            Only render when the number of steps meets the</span></span>
+<span class="num"><a href="#15">15</a></span><span><span class="sd">            ``update_min_steps`` threshold.</span></span>
+<span class="num"><a href="#16">16</a></span><span><span class="sd">        """</span></span>
+<span class="num"><a href="#17">17</a></span><span class="full run">        <span class="k">if</span> <span class="n">current_item</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span></span>
+<span class="num"><a href="#18">18</a></span><span class="full not_run">            <span class="bp">self</span><span class="o">.</span><span class="n">current_item</span> <span class="o">=</span> <span class="n">current_item</span></span>
+<span class="num"><a href="#19">19</a></span><span></span>
+<span class="num"><a href="#20">20</a></span><span class="full run">        <span class="bp">self</span><span class="o">.</span><span class="n">_completed_intervals</span> <span class="o">+=</span> <span class="n">n_steps</span></span>
+<span class="num"><a href="#21">21</a></span><span></span>
+<span class="num"><a href="#22">22</a></span><span class="full run">        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_completed_intervals</span> <span class="o">&gt;=</span> <span class="bp">self</span><span class="o">.</span><span class="n">update_min_steps</span><span class="p">:</span></span>
+<span class="num"><a href="#23">23</a></span><span class="full not_run">            <span class="bp">self</span><span class="o">.</span><span class="n">make_step</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_completed_intervals</span><span class="p">)</span></span>
+<span class="num"><a href="#24">24</a></span><span class="full not_run">            <span class="bp">self</span><span class="o">.</span><span class="n">render_progress</span><span class="p">()</span></span>
+<span class="num"><a href="#25">25</a></span><span class="full not_run">            <span class="bp">self</span><span class="o">.</span><span class="n">_completed_intervals</span> <span class="o">=</span> <span class="mi">0</span></span>
+            </pre>
+            <hr>
+            <h3 id="call-2">click._termui_impl.ProgressBar.update (1)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.41 (116/282)
+                </button>
+                <button>
+                    Path pos: 2 out of 3
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">update</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">n_steps</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">current_item</span><span class="p">:</span> <span class="n">V</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span></span>
+<span class="num"><a href="#2">2</a></span><span><span class="w">        </span><span class="sd">"""Update the progress bar by advancing a specified number of</span></span>
+<span class="num"><a href="#3">3</a></span><span><span class="sd">        steps, and optionally set the ``current_item`` for this new</span></span>
+<span class="num"><a href="#4">4</a></span><span><span class="sd">        position.</span></span>
+<span class="num"><a href="#5">5</a></span><span></span>
+<span class="num"><a href="#6">6</a></span><span><span class="sd">        :param n_steps: Number of steps to advance.</span></span>
+<span class="num"><a href="#7">7</a></span><span><span class="sd">        :param current_item: Optional item to set as ``current_item``</span></span>
+<span class="num"><a href="#8">8</a></span><span><span class="sd">            for the updated position.</span></span>
+<span class="num"><a href="#9">9</a></span><span></span>
+<span class="num"><a href="#10">10</a></span><span><span class="sd">        .. versionchanged:: 8.0</span></span>
+<span class="num"><a href="#11">11</a></span><span><span class="sd">            Added the ``current_item`` optional parameter.</span></span>
+<span class="num"><a href="#12">12</a></span><span></span>
+<span class="num"><a href="#13">13</a></span><span><span class="sd">        .. versionchanged:: 8.0</span></span>
+<span class="num"><a href="#14">14</a></span><span><span class="sd">            Only render when the number of steps meets the</span></span>
+<span class="num"><a href="#15">15</a></span><span><span class="sd">            ``update_min_steps`` threshold.</span></span>
+<span class="num"><a href="#16">16</a></span><span><span class="sd">        """</span></span>
+<span class="num"><a href="#17">17</a></span><span class="full run">        <span class="k">if</span> <span class="n">current_item</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span></span>
+<span class="num"><a href="#18">18</a></span><span class="full not_run">            <span class="bp">self</span><span class="o">.</span><span class="n">current_item</span> <span class="o">=</span> <span class="n">current_item</span></span>
+<span class="num"><a href="#19">19</a></span><span></span>
+<span class="num"><a href="#20">20</a></span><span class="full run">        <span class="bp">self</span><span class="o">.</span><span class="n">_completed_intervals</span> <span class="o">+=</span> <span class="n">n_steps</span></span>
+<span class="num"><a href="#21">21</a></span><span></span>
+<span class="num"><a href="#22">22</a></span><span class="full run">        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_completed_intervals</span> <span class="o">&gt;=</span> <span class="bp">self</span><span class="o">.</span><span class="n">update_min_steps</span><span class="p">:</span></span>
+<span class="num"><a href="#23">23</a></span><span class="full run">            <span class="bp">self</span><span class="o">.</span><span class="n">make_step</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_completed_intervals</span><span class="p">)</span></span>
+<span class="num"><a href="#24">24</a></span><span class="full run">            <span class="bp">self</span><span class="o">.</span><span class="n">render_progress</span><span class="p">()</span></span>
+<span class="num"><a href="#25">25</a></span><span class="full run">            <span class="bp">self</span><span class="o">.</span><span class="n">_completed_intervals</span> <span class="o">=</span> <span class="mi">0</span></span>
+            </pre>
+        </div>
+    </div>
+</body>
+</html>

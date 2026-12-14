@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <title>__main__.UnicodeTranslationsPluralTest.test_unicode_msgid</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=emulateIE7" />
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>&#128270;</text></svg>">
+    <link rel="stylesheet" href="highlight.css" type="text/css">
+</head>
+<body class="pyfile">
+    <div id="source">
+        <div class="highlight">
+            <div id="header">
+                <div class="content">
+                    <h1>Test: __main__.UnicodeTranslationsPluralTest.test_unicode_msgid</h1>
+                    <span>Methods: 1, </span>
+                    <span>Paths: 2, </span>
+                    <span>Calls: 2</span>
+                    <p>
+                        <button title="gettext.GNUTranslations.ngettext: path 2" onclick="location.hash = 'call-1'">2</button>
+                        <button title="gettext.GNUTranslations.ngettext: path 2" onclick="location.hash = 'call-2'">2</button>
+                    </p>
+                    <div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">test_unicode_msgid</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">unless</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">assertTrue</span>
+        <span class="n">unless</span><span class="p">(</span><span class="nb">isinstance</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">ngettext</span><span class="p">(</span><span class="s1">''</span><span class="p">,</span> <span class="s1">''</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="nb">str</span><span class="p">))</span>
+        <span class="n">unless</span><span class="p">(</span><span class="nb">isinstance</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">ngettext</span><span class="p">(</span><span class="s1">''</span><span class="p">,</span> <span class="s1">''</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="nb">str</span><span class="p">))</span>
+</pre></div>
+                    <span><a href="index.html">Home</a></span>
+                </div>
+            </div>
+            <hr>
+            <h3 id="call-1">gettext.GNUTranslations.ngettext (1)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.20 (7/35)
+                </button>
+                <button>
+                    Path pos: 2 out of 5
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">ngettext</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">msgid1</span><span class="p">,</span> <span class="n">msgid2</span><span class="p">,</span> <span class="n">n</span><span class="p">):</span></span>
+<span class="num"><a href="#2">2</a></span><span class="full run">        <span class="k">try</span><span class="p">:</span></span>
+<span class="num"><a href="#3">3</a></span><span class="full run">            <span class="n">tmsg</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_catalog</span><span class="p">[(</span><span class="n">msgid1</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">plural</span><span class="p">(</span><span class="n">n</span><span class="p">))]</span></span>
+<span class="num"><a href="#4">4</a></span><span class="full run">        <span class="k">except</span> <span class="ne">KeyError</span><span class="p">:</span></span>
+<span class="num"><a href="#5">5</a></span><span class="full run">            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_fallback</span><span class="p">:</span></span>
+<span class="num"><a href="#6">6</a></span><span class="full not_run">                <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_fallback</span><span class="o">.</span><span class="n">ngettext</span><span class="p">(</span><span class="n">msgid1</span><span class="p">,</span> <span class="n">msgid2</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span></span>
+<span class="num"><a href="#7">7</a></span><span class="full run">            <span class="k">if</span> <span class="n">n</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span></span>
+<span class="num"><a href="#8">8</a></span><span class="full run">                <span class="n">tmsg</span> <span class="o">=</span> <span class="n">msgid1</span></span>
+<span class="num"><a href="#9">9</a></span><span>            <span class="k">else</span><span class="p">:</span></span>
+<span class="num"><a href="#10">10</a></span><span class="full not_run">                <span class="n">tmsg</span> <span class="o">=</span> <span class="n">msgid2</span></span>
+<span class="num"><a href="#11">11</a></span><span class="full run">        <span class="k">return</span> <span class="n">tmsg</span></span>
+            </pre>
+            <hr>
+            <h3 id="call-2">gettext.GNUTranslations.ngettext (1)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.20 (7/35)
+                </button>
+                <button>
+                    Path pos: 2 out of 5
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">ngettext</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">msgid1</span><span class="p">,</span> <span class="n">msgid2</span><span class="p">,</span> <span class="n">n</span><span class="p">):</span></span>
+<span class="num"><a href="#2">2</a></span><span class="full run">        <span class="k">try</span><span class="p">:</span></span>
+<span class="num"><a href="#3">3</a></span><span class="full run">            <span class="n">tmsg</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_catalog</span><span class="p">[(</span><span class="n">msgid1</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">plural</span><span class="p">(</span><span class="n">n</span><span class="p">))]</span></span>
+<span class="num"><a href="#4">4</a></span><span class="full run">        <span class="k">except</span> <span class="ne">KeyError</span><span class="p">:</span></span>
+<span class="num"><a href="#5">5</a></span><span class="full run">            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_fallback</span><span class="p">:</span></span>
+<span class="num"><a href="#6">6</a></span><span class="full not_run">                <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_fallback</span><span class="o">.</span><span class="n">ngettext</span><span class="p">(</span><span class="n">msgid1</span><span class="p">,</span> <span class="n">msgid2</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span></span>
+<span class="num"><a href="#7">7</a></span><span class="full run">            <span class="k">if</span> <span class="n">n</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span></span>
+<span class="num"><a href="#8">8</a></span><span class="full not_run">                <span class="n">tmsg</span> <span class="o">=</span> <span class="n">msgid1</span></span>
+<span class="num"><a href="#9">9</a></span><span>            <span class="k">else</span><span class="p">:</span></span>
+<span class="num"><a href="#10">10</a></span><span class="full run">                <span class="n">tmsg</span> <span class="o">=</span> <span class="n">msgid2</span></span>
+<span class="num"><a href="#11">11</a></span><span class="full run">        <span class="k">return</span> <span class="n">tmsg</span></span>
+            </pre>
+        </div>
+    </div>
+</body>
+</html>

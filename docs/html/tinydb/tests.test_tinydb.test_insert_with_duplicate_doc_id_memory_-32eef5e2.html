@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <title>tests.test_tinydb.test_insert_with_duplicate_doc_id[memory]</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=emulateIE7" />
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>&#128270;</text></svg>">
+    <link rel="stylesheet" href="highlight.css" type="text/css">
+</head>
+<body class="pyfile">
+    <div id="source">
+        <div class="highlight">
+            <div id="header">
+                <div class="content">
+                    <h1>Test: tests.test_tinydb.test_insert_with_duplicate_doc_id[memory]</h1>
+                    <span>Methods: 1, </span>
+                    <span>Paths: 2, </span>
+                    <span>Calls: 2</span>
+                    <p>
+                        <button title="tinydb.table.Table.insert: path 1" onclick="location.hash = 'call-1'">1</button>
+                        <button title="tinydb.table.Table.insert: path 3" onclick="location.hash = 'call-2'">3</button>
+                    </p>
+                    <div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">test_insert_with_duplicate_doc_id</span><span class="p">(</span><span class="n">db</span><span class="p">:</span> <span class="n">TinyDB</span><span class="p">):</span>
+    <span class="n">db</span><span class="o">.</span><span class="n">drop_tables</span><span class="p">()</span>
+    <span class="k">assert</span> <span class="n">db</span><span class="o">.</span><span class="n">insert</span><span class="p">({</span><span class="s1">'int'</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s1">'char'</span><span class="p">:</span> <span class="s1">'a'</span><span class="p">})</span> <span class="o">==</span> <span class="mi">1</span>
+    <span class="k">with</span> <span class="n">pytest</span><span class="o">.</span><span class="n">raises</span><span class="p">(</span><span class="ne">ValueError</span><span class="p">):</span>
+        <span class="n">db</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="n">Document</span><span class="p">({</span><span class="s1">'int'</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s1">'char'</span><span class="p">:</span> <span class="s1">'a'</span><span class="p">},</span> <span class="mi">1</span><span class="p">))</span>
+</pre></div>
+                    <span><a href="index.html">Home</a></span>
+                </div>
+            </div>
+            <hr>
+            <h3 id="call-1">tinydb.table.Table.insert (1)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.88 (122/139)
+                </button>
+                <button>
+                    Path pos: 1 out of 5
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">insert</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">document</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span></span>
+<span class="num"><a href="#2">2</a></span><span><span class="w">        </span><span class="sd">"""</span></span>
+<span class="num"><a href="#3">3</a></span><span><span class="sd">        Insert a new document into the table.</span></span>
+<span class="num"><a href="#4">4</a></span><span></span>
+<span class="num"><a href="#5">5</a></span><span><span class="sd">        :param document: the document to insert</span></span>
+<span class="num"><a href="#6">6</a></span><span><span class="sd">        :returns: the inserted document's ID</span></span>
+<span class="num"><a href="#7">7</a></span><span><span class="sd">        """</span></span>
+<span class="num"><a href="#8">8</a></span><span></span>
+<span class="num"><a href="#9">9</a></span><span>        <span class="c1"># Make sure the document implements the ``Mapping`` interface</span></span>
+<span class="num"><a href="#10">10</a></span><span class="full run">        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">document</span><span class="p">,</span> <span class="n">Mapping</span><span class="p">):</span></span>
+<span class="num"><a href="#11">11</a></span><span class="full not_run">            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">'Document is not a Mapping'</span><span class="p">)</span></span>
+<span class="num"><a href="#12">12</a></span><span></span>
+<span class="num"><a href="#13">13</a></span><span>        <span class="c1"># First, we get the document ID for the new document</span></span>
+<span class="num"><a href="#14">14</a></span><span class="full run">        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">document</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">document_class</span><span class="p">):</span></span>
+<span class="num"><a href="#15">15</a></span><span>            <span class="c1"># For a `Document` object we use the specified ID</span></span>
+<span class="num"><a href="#16">16</a></span><span class="full not_run">            <span class="n">doc_id</span> <span class="o">=</span> <span class="n">document</span><span class="o">.</span><span class="n">doc_id</span></span>
+<span class="num"><a href="#17">17</a></span><span></span>
+<span class="num"><a href="#18">18</a></span><span>            <span class="c1"># We also reset the stored next ID so the next insert won't</span></span>
+<span class="num"><a href="#19">19</a></span><span>            <span class="c1"># re-use document IDs by accident when storing an old value</span></span>
+<span class="num"><a href="#20">20</a></span><span class="full not_run">            <span class="bp">self</span><span class="o">.</span><span class="n">_next_id</span> <span class="o">=</span> <span class="kc">None</span></span>
+<span class="num"><a href="#21">21</a></span><span>        <span class="k">else</span><span class="p">:</span></span>
+<span class="num"><a href="#22">22</a></span><span>            <span class="c1"># In all other cases we use the next free ID</span></span>
+<span class="num"><a href="#23">23</a></span><span class="full run">            <span class="n">doc_id</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_next_id</span><span class="p">()</span></span>
+<span class="num"><a href="#24">24</a></span><span></span>
+<span class="num"><a href="#25">25</a></span><span>        <span class="c1"># Now, we update the table and add the document</span></span>
+<span class="num"><a href="#26">26</a></span><span class="full run">        <span class="k">def</span><span class="w"> </span><span class="nf">updater</span><span class="p">(</span><span class="n">table</span><span class="p">:</span> <span class="nb">dict</span><span class="p">):</span></span>
+<span class="num"><a href="#27">27</a></span><span class="full not_run">            <span class="k">if</span> <span class="n">doc_id</span> <span class="ow">in</span> <span class="n">table</span><span class="p">:</span></span>
+<span class="num"><a href="#28">28</a></span><span class="full not_run">                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Document with ID </span><span class="si">{</span><span class="nb">str</span><span class="p">(</span><span class="n">doc_id</span><span class="p">)</span><span class="si">}</span><span class="s1"> '</span></span>
+<span class="num"><a href="#29">29</a></span><span>                                 <span class="sa">f</span><span class="s1">'already exists'</span><span class="p">)</span></span>
+<span class="num"><a href="#30">30</a></span><span></span>
+<span class="num"><a href="#31">31</a></span><span>            <span class="c1"># By calling ``dict(document)`` we convert the data we got to a</span></span>
+<span class="num"><a href="#32">32</a></span><span>            <span class="c1"># ``dict`` instance even if it was a different class that</span></span>
+<span class="num"><a href="#33">33</a></span><span>            <span class="c1"># implemented the ``Mapping`` interface</span></span>
+<span class="num"><a href="#34">34</a></span><span class="full not_run">            <span class="n">table</span><span class="p">[</span><span class="n">doc_id</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">document</span><span class="p">)</span></span>
+<span class="num"><a href="#35">35</a></span><span></span>
+<span class="num"><a href="#36">36</a></span><span>        <span class="c1"># See below for details on ``Table._update``</span></span>
+<span class="num"><a href="#37">37</a></span><span class="full run">        <span class="bp">self</span><span class="o">.</span><span class="n">_update_table</span><span class="p">(</span><span class="n">updater</span><span class="p">)</span></span>
+<span class="num"><a href="#38">38</a></span><span></span>
+<span class="num"><a href="#39">39</a></span><span class="full run">        <span class="k">return</span> <span class="n">doc_id</span></span>
+            </pre>
+            <hr>
+            <h3 id="call-2">tinydb.table.Table.insert (1)</h3>
+            <p>
+                <button>
+                    Path ratio: 0.03 (4/139)
+                </button>
+                <button>
+                    Path pos: 3 out of 5
+                </button>
+            </p>
+            <pre>
+<span class="num"><a href="#1">1</a></span><span><span class="k">def</span><span class="w"> </span><span class="nf">insert</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">document</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span></span>
+<span class="num"><a href="#2">2</a></span><span><span class="w">        </span><span class="sd">"""</span></span>
+<span class="num"><a href="#3">3</a></span><span><span class="sd">        Insert a new document into the table.</span></span>
+<span class="num"><a href="#4">4</a></span><span></span>
+<span class="num"><a href="#5">5</a></span><span><span class="sd">        :param document: the document to insert</span></span>
+<span class="num"><a href="#6">6</a></span><span><span class="sd">        :returns: the inserted document's ID</span></span>
+<span class="num"><a href="#7">7</a></span><span><span class="sd">        """</span></span>
+<span class="num"><a href="#8">8</a></span><span></span>
+<span class="num"><a href="#9">9</a></span><span>        <span class="c1"># Make sure the document implements the ``Mapping`` interface</span></span>
+<span class="num"><a href="#10">10</a></span><span class="full run">        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">document</span><span class="p">,</span> <span class="n">Mapping</span><span class="p">):</span></span>
+<span class="num"><a href="#11">11</a></span><span class="full not_run">            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">'Document is not a Mapping'</span><span class="p">)</span></span>
+<span class="num"><a href="#12">12</a></span><span></span>
+<span class="num"><a href="#13">13</a></span><span>        <span class="c1"># First, we get the document ID for the new document</span></span>
+<span class="num"><a href="#14">14</a></span><span class="full run">        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">document</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">document_class</span><span class="p">):</span></span>
+<span class="num"><a href="#15">15</a></span><span>            <span class="c1"># For a `Document` object we use the specified ID</span></span>
+<span class="num"><a href="#16">16</a></span><span class="full run">            <span class="n">doc_id</span> <span class="o">=</span> <span class="n">document</span><span class="o">.</span><span class="n">doc_id</span></span>
+<span class="num"><a href="#17">17</a></span><span></span>
+<span class="num"><a href="#18">18</a></span><span>            <span class="c1"># We also reset the stored next ID so the next insert won't</span></span>
+<span class="num"><a href="#19">19</a></span><span>            <span class="c1"># re-use document IDs by accident when storing an old value</span></span>
+<span class="num"><a href="#20">20</a></span><span class="full run">            <span class="bp">self</span><span class="o">.</span><span class="n">_next_id</span> <span class="o">=</span> <span class="kc">None</span></span>
+<span class="num"><a href="#21">21</a></span><span>        <span class="k">else</span><span class="p">:</span></span>
+<span class="num"><a href="#22">22</a></span><span>            <span class="c1"># In all other cases we use the next free ID</span></span>
+<span class="num"><a href="#23">23</a></span><span class="full not_run">            <span class="n">doc_id</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_next_id</span><span class="p">()</span></span>
+<span class="num"><a href="#24">24</a></span><span></span>
+<span class="num"><a href="#25">25</a></span><span>        <span class="c1"># Now, we update the table and add the document</span></span>
+<span class="num"><a href="#26">26</a></span><span class="full run">        <span class="k">def</span><span class="w"> </span><span class="nf">updater</span><span class="p">(</span><span class="n">table</span><span class="p">:</span> <span class="nb">dict</span><span class="p">):</span></span>
+<span class="num"><a href="#27">27</a></span><span class="full not_run">            <span class="k">if</span> <span class="n">doc_id</span> <span class="ow">in</span> <span class="n">table</span><span class="p">:</span></span>
+<span class="num"><a href="#28">28</a></span><span class="full not_run">                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Document with ID </span><span class="si">{</span><span class="nb">str</span><span class="p">(</span><span class="n">doc_id</span><span class="p">)</span><span class="si">}</span><span class="s1"> '</span></span>
+<span class="num"><a href="#29">29</a></span><span>                                 <span class="sa">f</span><span class="s1">'already exists'</span><span class="p">)</span></span>
+<span class="num"><a href="#30">30</a></span><span></span>
+<span class="num"><a href="#31">31</a></span><span>            <span class="c1"># By calling ``dict(document)`` we convert the data we got to a</span></span>
+<span class="num"><a href="#32">32</a></span><span>            <span class="c1"># ``dict`` instance even if it was a different class that</span></span>
+<span class="num"><a href="#33">33</a></span><span>            <span class="c1"># implemented the ``Mapping`` interface</span></span>
+<span class="num"><a href="#34">34</a></span><span class="full not_run">            <span class="n">table</span><span class="p">[</span><span class="n">doc_id</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">document</span><span class="p">)</span></span>
+<span class="num"><a href="#35">35</a></span><span></span>
+<span class="num"><a href="#36">36</a></span><span>        <span class="c1"># See below for details on ``Table._update``</span></span>
+<span class="num"><a href="#37">37</a></span><span class="full run">        <span class="bp">self</span><span class="o">.</span><span class="n">_update_table</span><span class="p">(</span><span class="n">updater</span><span class="p">)</span></span>
+<span class="num"><a href="#38">38</a></span><span></span>
+<span class="num"><a href="#39">39</a></span><span class="full not_run">        <span class="k">return</span> <span class="n">doc_id</span></span>
+            </pre>
+        </div>
+    </div>
+</body>
+</html>
