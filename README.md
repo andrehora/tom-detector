@@ -11,7 +11,7 @@ Paper: [Test Behaviors, Not Methods! Detecting Tests Obsessed by Methods](https:
 
 Testing best practices say that each test should verify a single behavior. Tests that verify several behaviors lack focus: they are harder to understand and maintain, and their names cannot describe what they check. A focused test can be named after the behavior it verifies, so when it fails, the name points to the behavior that broke.
 
-For example, [test_setfirstweekday](https://github.com/python/cpython/blob/5e58eaad7c58df58dfa8ea549c87996e01dd1077/Lib/test/test_calendar.py#L579-L588) (from the standard library's `test_calendar`) calls only [calendar.setfirstweekday](https://github.com/python/cpython/blob/5e58eaad7c58df58dfa8ea549c87996e01dd1077/Lib/calendar.py#L834-L837) and covers its 3 paths: a `TypeError`, an `IllegalWeekdayError` and a valid input. Each path is a separate behavior that could be its own test:
+For example, [test_setfirstweekday](https://github.com/python/cpython/blob/5e58eaad7c58df58dfa8ea549c87996e01dd1077/Lib/test/test_calendar.py#L579-L588) (from the standard library's `test_calendar`) calls [calendar.setfirstweekday](https://github.com/python/cpython/blob/5e58eaad7c58df58dfa8ea549c87996e01dd1077/Lib/calendar.py#L834-L837) and covers its 3 paths: a `TypeError`, an `IllegalWeekdayError` and a valid input. Each path is a separate behavior that could be its own test:
 
 ![test_setfirstweekday covers 3 paths of setfirstweekday](test_setfirstweekday.png)
 
