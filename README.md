@@ -34,20 +34,6 @@ def test_setfirstweekday_valid(self):
     calendar.setfirstweekday(orig)
 ```
 
-## How it works
-
-tom-detector runs the test suite with [SpotFlow](https://github.com/andrehora/spotflow), which records the lines each call runs, and counts, for each test:
-
-| Column | Meaning |
-| --- | --- |
-| methods | Distinct app methods the test calls directly |
-| paths | Distinct paths (sets of lines run by one call) in those methods |
-| calls | Direct calls to those methods |
-
-Only direct calls (no other app method between the test and the call) to methods with two or more paths in the whole run are counted, and a few noisy methods and callers are ignored (`IGNORED_METHODS` and `IGNORED_CALLERS` in [tom_detector/runner.py](tom_detector/runner.py)).
-
-A test is reported as TOM when it has 1 method, 2 or more paths, no decorator and more than one line of code. `test_setfirstweekday` has 1 method, 3 paths and 6 calls.
-
 ## Setup
 
 ```sh
