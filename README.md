@@ -55,7 +55,7 @@ pip install -e .
 
 `-t` is the target module (the app code); the rest is the test command.
 
-A unittest suite (here, the standard library's `calendar`):
+A unittest suite (here, the standard library's [`calendar`](https://github.com/python/cpython/blob/5e58eaad7c58df58dfa8ea549c87996e01dd1077/Lib/calendar.py), tested by [`test_calendar`](https://github.com/python/cpython/blob/5e58eaad7c58df58dfa8ea549c87996e01dd1077/Lib/test/test_calendar.py)):
 
 ```sh
 python -m tom_detector -t calendar test.test_calendar
