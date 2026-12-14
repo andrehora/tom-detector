@@ -53,7 +53,7 @@ git clone https://github.com/andrehora/spotflow
 python -m venv .venv
 source .venv/bin/activate
 
-# 3. Install SpotFlow first (otherwise pip looks for it on PyPI), then tom-detector
+# 3. Install SpotFlow first, then tom-detector
 pip install -e ./spotflow
 pip install -e .
 ```
