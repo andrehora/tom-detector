@@ -75,12 +75,10 @@ cd click
 python -m tom_detector -t click pytest tests
 ```
 
-`-arg` names the report (default: the first `-t`). Reports go to `reports/` in the tom-detector folder, wherever the command runs:
+Reports go to `reports/` in the tom-detector folder:
 
-- `reports/csv/<name>/tests.csv`: one row per test
-- `reports/html/<name>/index.html`: sortable table, with one page per test showing its paths
-
-The other arguments are those of `python -m spotflow`.
+- `reports/csv/<name>/tests.csv`
+- `reports/html/<name>/index.html`
 
 ## Example of TOM reports
 
