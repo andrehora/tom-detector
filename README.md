@@ -36,14 +36,16 @@ def test_setfirstweekday_valid(self):
 
 ## Setup
 
+tom-detector requires Python 3.15.
+
 ```sh
 # 1. Download tom-detector, and SpotFlow inside it
 git clone https://github.com/andrehora/tom-detector
 cd tom-detector
 git clone https://github.com/andrehora/spotflow
 
-# 2. Create a Python 3.15 virtual environment and activate it
-python3.15 -m venv .venv
+# 2. Create a Python virtual environment and activate it
+python -m venv .venv
 source .venv/bin/activate
 
 # 3. Install SpotFlow first (otherwise pip looks for it on PyPI), then tom-detector
