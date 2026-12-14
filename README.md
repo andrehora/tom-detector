@@ -68,7 +68,7 @@ A unittest suite (here, the standard library's [`calendar`](https://github.com/p
 python -m tom_detector -t calendar test.test_calendar
 ```
 
-A pytest suite (here, [click](https://github.com/pallets/click), cloned and installed in the same venv):
+A pytest suite (here, [pallets/click](https://github.com/pallets/click), cloned and installed in the same venv):
 
 ```sh
 git clone https://github.com/pallets/click
