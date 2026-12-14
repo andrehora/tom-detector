@@ -12,6 +12,8 @@ For example, [`test_setfirstweekday`](https://github.com/python/cpython/blob/5e5
 
 ![test_setfirstweekday covers 3 paths of setfirstweekday](test_setfirstweekday.png)
 
+See its [tom-detector report](https://andrehora.github.io/tom-detector/html/calendar/__main__.CalendarTestCase.test_setfirstweekday.html).
+
 Splitting it into one test per path gives focused tests with the same coverage.
 
 ```python
@@ -81,27 +83,27 @@ The other arguments are those of `python -m spotflow`.
 
 ### Python standard library
 
-| Module | Report |
+| Module | TOM Report |
 | --- | --- |
-| [`base64`](https://github.com/python/cpython/blob/5e58eaad7c58df58dfa8ea549c87996e01dd1077/Lib/base64.py) | [index.html](https://andrehora.github.io/tom-detector/html/base64/index.html) |
-| [`calendar`](https://github.com/python/cpython/blob/5e58eaad7c58df58dfa8ea549c87996e01dd1077/Lib/calendar.py) | [index.html](https://andrehora.github.io/tom-detector/html/calendar/index.html) |
-| [`contextlib`](https://github.com/python/cpython/blob/5e58eaad7c58df58dfa8ea549c87996e01dd1077/Lib/contextlib.py) | [index.html](https://andrehora.github.io/tom-detector/html/contextlib/index.html) |
-| [`copy`](https://github.com/python/cpython/blob/5e58eaad7c58df58dfa8ea549c87996e01dd1077/Lib/copy.py) | [index.html](https://andrehora.github.io/tom-detector/html/copy/index.html) |
-| [`difflib`](https://github.com/python/cpython/blob/5e58eaad7c58df58dfa8ea549c87996e01dd1077/Lib/difflib.py) | [index.html](https://andrehora.github.io/tom-detector/html/difflib/index.html) |
-| [`fractions`](https://github.com/python/cpython/blob/5e58eaad7c58df58dfa8ea549c87996e01dd1077/Lib/fractions.py) | [index.html](https://andrehora.github.io/tom-detector/html/fractions/index.html) |
-| [`gettext`](https://github.com/python/cpython/blob/5e58eaad7c58df58dfa8ea549c87996e01dd1077/Lib/gettext.py) | [index.html](https://andrehora.github.io/tom-detector/html/gettext/index.html) |
-| [`gzip`](https://github.com/python/cpython/blob/5e58eaad7c58df58dfa8ea549c87996e01dd1077/Lib/gzip.py) | [index.html](https://andrehora.github.io/tom-detector/html/gzip/index.html) |
-| [`http.cookiejar`](https://github.com/python/cpython/blob/5e58eaad7c58df58dfa8ea549c87996e01dd1077/Lib/http/cookiejar.py) | [index.html](https://andrehora.github.io/tom-detector/html/http.cookiejar/index.html) |
-| [`pprint`](https://github.com/python/cpython/blob/5e58eaad7c58df58dfa8ea549c87996e01dd1077/Lib/pprint.py) | [index.html](https://andrehora.github.io/tom-detector/html/pprint/index.html) |
-| [`shlex`](https://github.com/python/cpython/blob/5e58eaad7c58df58dfa8ea549c87996e01dd1077/Lib/shlex.py) | [index.html](https://andrehora.github.io/tom-detector/html/shlex/index.html) |
-| [`textwrap`](https://github.com/python/cpython/blob/5e58eaad7c58df58dfa8ea549c87996e01dd1077/Lib/textwrap.py) | [index.html](https://andrehora.github.io/tom-detector/html/textwrap/index.html) |
-| [`timeit`](https://github.com/python/cpython/blob/5e58eaad7c58df58dfa8ea549c87996e01dd1077/Lib/timeit.py) | [index.html](https://andrehora.github.io/tom-detector/html/timeit/index.html) |
-| [`urllib.parse`](https://github.com/python/cpython/blob/5e58eaad7c58df58dfa8ea549c87996e01dd1077/Lib/urllib/parse.py) | [index.html](https://andrehora.github.io/tom-detector/html/urllib.parse/index.html) |
-| [`webbrowser`](https://github.com/python/cpython/blob/5e58eaad7c58df58dfa8ea549c87996e01dd1077/Lib/webbrowser.py) | [index.html](https://andrehora.github.io/tom-detector/html/webbrowser/index.html) |
+| [base64](https://github.com/python/cpython/blob/5e58eaad7c58df58dfa8ea549c87996e01dd1077/Lib/base64.py) | [index.html](https://andrehora.github.io/tom-detector/html/base64/index.html) |
+| [calendar](https://github.com/python/cpython/blob/5e58eaad7c58df58dfa8ea549c87996e01dd1077/Lib/calendar.py) | [index.html](https://andrehora.github.io/tom-detector/html/calendar/index.html) |
+| [contextlib](https://github.com/python/cpython/blob/5e58eaad7c58df58dfa8ea549c87996e01dd1077/Lib/contextlib.py) | [index.html](https://andrehora.github.io/tom-detector/html/contextlib/index.html) |
+| [copy](https://github.com/python/cpython/blob/5e58eaad7c58df58dfa8ea549c87996e01dd1077/Lib/copy.py) | [index.html](https://andrehora.github.io/tom-detector/html/copy/index.html) |
+| [difflib](https://github.com/python/cpython/blob/5e58eaad7c58df58dfa8ea549c87996e01dd1077/Lib/difflib.py) | [index.html](https://andrehora.github.io/tom-detector/html/difflib/index.html) |
+| [fractions](https://github.com/python/cpython/blob/5e58eaad7c58df58dfa8ea549c87996e01dd1077/Lib/fractions.py) | [index.html](https://andrehora.github.io/tom-detector/html/fractions/index.html) |
+| [gettext](https://github.com/python/cpython/blob/5e58eaad7c58df58dfa8ea549c87996e01dd1077/Lib/gettext.py) | [index.html](https://andrehora.github.io/tom-detector/html/gettext/index.html) |
+| [gzip](https://github.com/python/cpython/blob/5e58eaad7c58df58dfa8ea549c87996e01dd1077/Lib/gzip.py) | [index.html](https://andrehora.github.io/tom-detector/html/gzip/index.html) |
+| [http.cookiejar](https://github.com/python/cpython/blob/5e58eaad7c58df58dfa8ea549c87996e01dd1077/Lib/http/cookiejar.py) | [index.html](https://andrehora.github.io/tom-detector/html/http.cookiejar/index.html) |
+| [pprint](https://github.com/python/cpython/blob/5e58eaad7c58df58dfa8ea549c87996e01dd1077/Lib/pprint.py) | [index.html](https://andrehora.github.io/tom-detector/html/pprint/index.html) |
+| [shlex](https://github.com/python/cpython/blob/5e58eaad7c58df58dfa8ea549c87996e01dd1077/Lib/shlex.py) | [index.html](https://andrehora.github.io/tom-detector/html/shlex/index.html) |
+| [textwrap](https://github.com/python/cpython/blob/5e58eaad7c58df58dfa8ea549c87996e01dd1077/Lib/textwrap.py) | [index.html](https://andrehora.github.io/tom-detector/html/textwrap/index.html) |
+| [timeit](https://github.com/python/cpython/blob/5e58eaad7c58df58dfa8ea549c87996e01dd1077/Lib/timeit.py) | [index.html](https://andrehora.github.io/tom-detector/html/timeit/index.html) |
+| [urllib.parse](https://github.com/python/cpython/blob/5e58eaad7c58df58dfa8ea549c87996e01dd1077/Lib/urllib/parse.py) | [index.html](https://andrehora.github.io/tom-detector/html/urllib.parse/index.html) |
+| [webbrowser](https://github.com/python/cpython/blob/5e58eaad7c58df58dfa8ea549c87996e01dd1077/Lib/webbrowser.py) | [index.html](https://andrehora.github.io/tom-detector/html/webbrowser/index.html) |
 
 ### Third-party projects
 
-| Project | Report |
+| Project | TOM Report |
 | --- | --- |
 | [arrow-py/arrow](https://github.com/arrow-py/arrow) | [index.html](https://andrehora.github.io/tom-detector/html/arrow/index.html) |
 | [astanin/python-tabulate](https://github.com/astanin/python-tabulate) | [index.html](https://andrehora.github.io/tom-detector/html/tabulate/index.html) |
