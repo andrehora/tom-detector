@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <title>{{test.name}}</title>
+    {# IE8 rounds line-height incorrectly, and adding this emulateIE7 line makes it right! #}
+    {# http://social.msdn.microsoft.com/Forums/en-US/iewebdevelopment/thread/7684445e-f080-4d8f-8529-132763348e21 #}
+    <meta http-equiv="X-UA-Compatible" content="IE=emulateIE7" />
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🔎</text></svg>">
+    <link rel="stylesheet" href="highlight.css" type="text/css">
+</head>
+
+<body class="pyfile">
+    <div id="source">
+        <div class="highlight">
+            <div id="header">
+                <div class="content">
+                    <h1>Test: {{test.name}}</h1>
+                    <span>Methods: {{test.method_count}}, </span>
+                    <span>Paths: {{test.path_count}}, </span>
+                    <span>Calls: {{test.call_count}}</span>
+                    {% if test.copies %}
+                    <p>Also reported as:
+                        {% for copy in test.copies %}
+                        <br>{{copy}}
+                        {% endfor %}
+                    </p>
+                    {% endif %}
+                    <p>
+                        {% for call in test.distinct_calls %}
+                        <button title="{{call.title}}" onclick="location.hash = '{{call.anchor}}'">{{call.path.pos}}</button>
+                        {% endfor %}
+                    </p>
+                    {{test.info.code_as_html}}
+                    <span><a href="index.html">Home</a></span>
+                </div>
+            </div>
+
+
+            {% for call in test.distinct_calls %}
+            <hr>
+            <h3 id="{{call.anchor}}">{{call.monitored_method.full_name}} ({{call.count}})</h3>
+
+            <p>
+                <button>
+                    Path ratio: {{call.path.call_ratio_f}} ({{call.path.call_count}}/{{call.path.total_calls}})
+                </button>
+
+                <button>
+                    Path pos: {{call.path.pos}} out of {{call.monitored_method.total_paths}}
+                </button>
+            </p>
+
+
+            <pre>
+                {% for line in call.path_info.lines %}
+                {% if line.is_run %}
+<span class="num"><a href="#{{line.lineno}}">{{line.lineno}}</a></span><span class="full run">{{line.html}}</span>
+                {% endif %}
+                {% if line.is_not_run %}
+<span class="num"><a href="#{{line.lineno}}">{{line.lineno}}</a></span><span class="full not_run">{{line.html}}</span>
+                {% endif %}
+                {% if line.is_not_exec %}
+<span class="num"><a href="#{{line.lineno}}">{{line.lineno}}</a></span><span>{{line.html}}</span>
+                {% endif %}
+                {% endfor %}
+            </pre>
+            {% endfor %}
+        </div>
+    </div>
+</body>
+
+</html>

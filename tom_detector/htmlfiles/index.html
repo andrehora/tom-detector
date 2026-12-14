@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <title>TOM Detector</title>
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🔎</text></svg>">
+    <link rel="stylesheet" href="style.css" type="text/css">
+    <script type="text/javascript" src="coverage_html.js" defer></script>
+</head>
+
+<body class="indexfile">
+
+    <header>
+        <div class="content">
+            <h1>TOM Detector</h1>
+            <p>Tests: {{monitored_program.test_count}}</p>
+
+        </div>
+    </header>
+
+    <main id="index">
+        <table class="index" data-sortable>
+            <thead>
+                {# The title="" attr doesn"t work in Safari. #}
+                <tr class="tablehead" title="Click to sort">
+                    <th class="name left" aria-sort="none" data-shortcut="n">test name</th>
+                    <th aria-sort="none" data-default-sort-order="descending">methods</th>
+                    <th aria-sort="none" data-default-sort-order="descending">paths</th>
+                    <th aria-sort="none" data-default-sort-order="descending">calls</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for test in monitored_program.tests %}
+                <tr class="file">
+                    <td class="name left"><a href="{{test.page}}.html">{{test.name}}</a></td>
+                    <td>{{test.method_count}}</td>
+                    <td>{{test.path_count}}</td>
+                    <td>{{test.call_count}}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+    </main>
+
+
+</body>
+
+</html>
